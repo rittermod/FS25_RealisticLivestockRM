@@ -832,6 +832,7 @@
         <text name="rl_menu_filters_value_label" text="Valor"/>
         <text name="rl_menu_filters_value_invalid_number" text="Número no válido"/>
         <text name="rl_menu_filters_preserved_banner" text="%d condición(es) oculta(s); editable en una fase posterior. Se guarda al cerrar."/>
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
 
         <!-- Field labels per catalog key. Phase 1 needs labels for
              number + bool fields; enum/string fields keep their key as a
@@ -889,6 +890,7 @@
         <text name="rl_menu_filter_chip_active" text="Filtro: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filtro: FR"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filtro: FR + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Rotar filtro"/>
         <text name="rl_menu_filter_chip_unnamed" text="(sin nombre)"/>
 
@@ -947,6 +949,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Required"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Value must be a whole number between %d and %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Value must be a whole number, %d or more"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_dealerSale_title" text="Animals for Sale"/>
         <text name="rl_menu_dealerSale_empty" text="No animals available at this dealer."/>
         <text name="rl_menu_herdsman_destination_butcher_suffix" text="(butcher)"/>

@@ -5,9 +5,11 @@
 --   node      = group | condition
 --   group     = { op="AND"|"OR", children={node, ...} }
 --   condition = { field="<catalog key>", cmp="<|<=|==|!=|>=|>|in|notin|contains|notcontains", value=<scalar|list> }
+--               | { field, cmp, raw={ value, values } }   -- unreadable, kept as text
 --   filter    = { id, name, animalType, farmId, expression=<node>, version }
 --
 -- Evaluation rules:
+--   - a `raw` (unreadable) condition at any depth -> the whole filter is false, checked once in evaluate
 --   - empty AND children -> true (vacuous); logged at :debug
 --   - empty OR children  -> false (vacuous); logged at :debug
 --   - unknown field      -> false; :warning once per outer call via ctx
@@ -190,6 +192,27 @@ end
 -- Public entry point
 -- =============================================================================
 
+--- True when a node or anything below it is unreadable.
+---@param node any
+---@return boolean
+local function nodeHasUnreadable(node)
+    if type(node) ~= "table" then return false end
+    if node.raw ~= nil then return true end
+    if type(node.children) ~= "table" then return false end
+    for _, child in ipairs(node.children) do
+        if nodeHasUnreadable(child) then return true end
+    end
+    return false
+end
+
+--- True when any condition at any depth is unreadable, which makes the filter invalid.
+---@param filterOrNode table|nil filter (with .expression) or node
+---@return boolean invalid
+function RLFilterEvaluator.hasUnreadable(filterOrNode)
+    if type(filterOrNode) ~= "table" then return false end
+    return nodeHasUnreadable(filterOrNode.expression or filterOrNode)
+end
+
 --- Evaluate a filter record (carrying `.expression`) or a bare node against an animal. A fresh
 --- `ctx` is allocated per outer call when none is supplied, giving per-call warning dedup.
 ---@param filterOrNode table filter (with .expression) or node (group|condition)
@@ -214,9 +237,16 @@ function RLFilterEvaluator.evaluate(filterOrNode, animal, ctx)
     end
 
     local node = filterOrNode.expression or filterOrNode
-    local result = evalNode(node, animal, ctx)
-
     local filterId = filterOrNode.id or "<inline>"
+    local result = false
+    if RLFilterEvaluator.hasUnreadable(node) then
+        -- The whole filter, not the leaf: a matching OR sibling would hand a capped task a substitute animal.
+        Log:trace("RLFilterEvaluator.evaluate: filter=%s has an unreadable condition; invalid, returning false",
+            tostring(filterId))
+    else
+        result = evalNode(node, animal, ctx)
+    end
+
     Log:debug("RLFilterEvaluator.evaluate: filter=%s animal.uniqueId=%s -> %s",
         tostring(filterId),
         tostring(animal and animal.uniqueId),

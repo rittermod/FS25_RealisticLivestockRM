@@ -9,7 +9,7 @@
 --       @op                        -- "AND" | "OR"
 --       .condition(j)
 --         @field, @cmp, @value     -- scalar (type per catalog)
---         .value(k)                -- list elements for `in` / `notin` only
+--         .value(k)                -- list elements; also any a kept condition was saved with
 --       .group(j)                  -- nested child group (recursive)
 --
 -- Value encoding is driven by RLFilterFieldCatalog entry.type:
@@ -21,10 +21,9 @@
 -- animalType is stored as the STABLE STRING NAME, not the runtime int index, so it survives
 -- AnimalType reordering across game versions or mod sets. The MP wire still carries the index.
 --
--- FAIL-CLOSED both directions: a failed animalType resolution skips the filter, a missing `.group` on
--- read skips the filter rather than fabricating an empty AND that matches every animal, a
--- scalar with a nil `value` is rejected at write time before it reaches the XML bindings, and
--- `cmp` is validated against the catalog whitelist on read and write alike.
+-- A condition this module cannot read or type is KEPT as text under `raw` and written back as
+-- that text, so it never leaves the filter; the evaluator makes such a filter match nothing.
+-- A filter with no id, no `.group` or an unresolved animalType is skipped.
 
 local Log = RmLogging.getLogger("RLRM")
 
@@ -112,8 +111,8 @@ end
 -- cmp validation (whitelist against catalog field.cmps)
 -- =============================================================================
 
---- True when `cmp` appears in `field.cmps`, so an invalid comparator fails
---- closed at the I/O boundary rather than silently in the evaluator.
+--- True when `cmp` appears in `field.cmps`, so a refused comparator is
+--- kept as text at the I/O boundary.
 ---@param field table catalog entry
 ---@param cmp string
 ---@return boolean
@@ -129,63 +128,71 @@ end
 -- Condition (leaf) IO
 -- =============================================================================
 
---- Write a single condition node into `condKey`. False on an unknown field or
---- codec, a missing value, or a disallowed comparator - each skips and warns.
+--- Why the typed writer cannot write this condition, or nil when it can.
+---@param cond table|nil
+---@return string|nil reason
+local function getUntypeableReason(cond)
+    if cond == nil or cond.field == nil or cond.cmp == nil then return "missing field or comparator" end
+    local field = RLFilterFieldCatalog.get(cond.field)
+    if field == nil then return "unknown field" end
+    if not isCmpAllowed(field, cond.cmp) then return "comparator not allowed" end
+    if TYPE_CODECS[field.type] == nil then return "unknown value type" end
+
+    if cond.cmp == "in" or cond.cmp == "notin" then
+        if type(cond.value) ~= "table" or #cond.value == 0 then return "no list values" end
+        for i = 1, #cond.value do
+            if cond.value[i] == nil or cond.value[i] == "" then return "empty list value" end
+        end
+    elseif cond.value == nil then
+        return "missing value"
+    end
+    return nil
+end
+
+--- True for NaN and both infinities, which `!=` and `notin` would match.
+---@param v any
+---@return boolean
+local function isNonFinite(v)
+    return type(v) == "number" and (v ~= v or v == math.huge or v == -math.huge)
+end
+
+--- Write a kept condition as the text it holds, through string setters only.
 ---@param xmlFile table XMLFile handle
 ---@param condKey string path prefix for this condition
----@param cond table { field, cmp, value }
----@return boolean wrote
+---@param cond table|nil raw or untypeable condition
+local function writeRawCondition(xmlFile, condKey, cond)
+    local kept = RLFilterFieldCatalog.toRawCondition(cond)
+    -- #field is always written, so the element exists and the next index stays reachable.
+    xmlFile:setString(condKey .. "#field", kept.field or "")
+    if kept.cmp ~= nil then xmlFile:setString(condKey .. "#cmp", kept.cmp) end
+    if kept.raw.value ~= nil then xmlFile:setString(condKey .. "#value", kept.raw.value) end
+    for k, text in ipairs(kept.raw.values) do
+        xmlFile:setString(string.format("%s.value(%d)#value", condKey, k - 1), text)
+    end
+    Log:trace("RLFilterSerialization.writeRawCondition: %s field=%s cmp=%s kept as text, list#=%d",
+        tostring(condKey), tostring(kept.field), tostring(kept.cmp), #kept.raw.values)
+end
+
+--- Write a single condition node into `condKey`: typed, or as text when it cannot be typed.
+---@param xmlFile table XMLFile handle
+---@param condKey string path prefix for this condition
+---@param cond table|nil { field, cmp, value } or { field, cmp, raw }
 local function writeCondition(xmlFile, condKey, cond)
-    if cond == nil or cond.field == nil or cond.cmp == nil then
-        Log:warning("RLFilterSerialization.writeCondition: malformed condition at %s (field=%s cmp=%s); skipping",
-            tostring(condKey), tostring(cond and cond.field), tostring(cond and cond.cmp))
-        return false
+    if cond ~= nil and cond.raw ~= nil then
+        Log:trace("RLFilterSerialization.writeCondition: %s is already raw", tostring(condKey))
+        writeRawCondition(xmlFile, condKey, cond)
+        return
     end
 
-    local field = RLFilterFieldCatalog.get(cond.field)
-    if field == nil then
-        Log:warning("RLFilterSerialization.writeCondition: unknown field '%s' at %s; skipping (fail-closed)",
-            tostring(cond.field), tostring(condKey))
-        return false
+    local reason = getUntypeableReason(cond)
+    if reason ~= nil then
+        Log:warning("RLFilterSerialization.writeCondition: %s at %s (field=%s cmp=%s); saving it as text",
+            reason, tostring(condKey), tostring(cond and cond.field), tostring(cond and cond.cmp))
+        writeRawCondition(xmlFile, condKey, cond)
+        return
     end
 
-    -- Reject unknown / not-allowed comparators at the I/O boundary so a
-    -- future deprecated `cmp` does not silently persist into saves.
-    if not isCmpAllowed(field, cond.cmp) then
-        Log:warning("RLFilterSerialization.writeCondition: cmp '%s' is not in whitelist for field '%s' at %s; skipping",
-            tostring(cond.cmp), tostring(cond.field), tostring(condKey))
-        return false
-    end
-
-    local codec = TYPE_CODECS[field.type]
-    if codec == nil then
-        Log:warning("RLFilterSerialization.writeCondition: no codec for type '%s' (field %s); skipping",
-            tostring(field.type), tostring(cond.field))
-        return false
-    end
-
-    -- Validate the value shape BEFORE emitting any XML. Writing @field/@cmp first
-    -- would leave orphan attrs on disk for a bad value, and writeGroup's index-reuse
-    -- only overwrites on a later successful write - the orphan would reload as a
-    -- `notin []` matching every animal, or a nil-valued scalar.
-    if cond.cmp == "in" or cond.cmp == "notin" then
-        if type(cond.value) ~= "table" then
-            Log:warning("RLFilterSerialization.writeCondition: cmp=%s expects list value, got %s at %s; skipping (no XML written)",
-                cond.cmp, type(cond.value), tostring(condKey))
-            return false
-        end
-    else
-        -- Nil scalar value reaching setXMLFloat/Bool/String via the C
-        -- binding is unsafe (undefined behavior / crash). Fail-closed here
-        -- so one malformed condition can't abort the entire AnimalSystem save.
-        if cond.value == nil then
-            Log:warning("RLFilterSerialization.writeCondition: scalar cmp='%s' on field '%s' has nil value at %s; skipping (no XML written)",
-                tostring(cond.cmp), tostring(cond.field), tostring(condKey))
-            return false
-        end
-    end
-
-    -- All validation passed; safe to emit.
+    local codec = TYPE_CODECS[RLFilterFieldCatalog.get(cond.field).type]
     xmlFile:setString(condKey .. "#field", cond.field)
     xmlFile:setString(condKey .. "#cmp", cond.cmp)
 
@@ -201,63 +208,79 @@ local function writeCondition(xmlFile, condKey, cond)
         Log:trace("RLFilterSerialization.writeCondition: %s field=%s cmp=%s value=%s",
             condKey, cond.field, cond.cmp, tostring(cond.value))
     end
-
-    return true
 end
 
---- Read a condition from `condKey`, or nil when field/codec/cmp is unknown.
+--- Read the typed value or list of a condition, or the reason it cannot be read.
 ---@param xmlFile table XMLFile handle
 ---@param condKey string path prefix for this condition
----@return table|nil condition
+---@param fieldKey string|nil
+---@param cmp string|nil
+---@return any value
+---@return string|nil reason
+local function readTypedValue(xmlFile, condKey, fieldKey, cmp)
+    if fieldKey == nil or cmp == nil then return nil, "missing field or comparator" end
+    local field = RLFilterFieldCatalog.get(fieldKey)
+    if field == nil then return nil, "unknown field" end
+    if not isCmpAllowed(field, cmp) then return nil, "comparator not allowed" end
+    local codec = TYPE_CODECS[field.type]
+    if codec == nil then return nil, "unknown value type" end
+
+    if cmp == "in" or cmp == "notin" then
+        local values, reason = {}, nil
+        xmlFile:iterate(condKey .. ".value", function(_, vKey)
+            local v = codec.read(xmlFile, vKey .. "#value", nil)
+            -- An empty element is unreadable for every type, string and enum included.
+            if v == nil or v == "" or isNonFinite(v) then
+                reason = "unreadable list value"
+            else
+                values[#values + 1] = v
+            end
+        end)
+        if reason ~= nil then return nil, reason end
+        if #values == 0 then return nil, "no list values" end
+        return values, nil
+    end
+
+    -- Presence is the attribute's, so an empty string or enum value keeps its literal meaning.
+    if not xmlFile:hasProperty(condKey .. "#value") then return nil, "missing value" end
+    local v = codec.read(xmlFile, condKey .. "#value", nil)
+    if v == nil or isNonFinite(v) then return nil, "unreadable value" end
+    return v, nil
+end
+
+--- Read a condition. One that cannot be read comes back raw, with its saved text; never nil.
+---@param xmlFile table XMLFile handle
+---@param condKey string path prefix for this condition
+---@return table condition { field, cmp, value } or { field, cmp, raw }
 local function readCondition(xmlFile, condKey)
     local fieldKey = xmlFile:getString(condKey .. "#field")
     local cmp = xmlFile:getString(condKey .. "#cmp")
+    if fieldKey == "" then fieldKey = nil end
+    if cmp == "" then cmp = nil end
 
-    if fieldKey == nil or cmp == nil then
-        Log:warning("RLFilterSerialization.readCondition: missing field/cmp at %s (field=%s cmp=%s); skipping",
-            tostring(condKey), tostring(fieldKey), tostring(cmp))
-        return nil
+    local value, reason = readTypedValue(xmlFile, condKey, fieldKey, cmp)
+    if reason == nil then
+        if type(value) == "table" then
+            Log:trace("RLFilterSerialization.readCondition: %s field=%s cmp=%s list#=%d",
+                condKey, fieldKey, cmp, #value)
+        else
+            Log:trace("RLFilterSerialization.readCondition: %s field=%s cmp=%s value=%s",
+                condKey, fieldKey, cmp, tostring(value))
+        end
+        return { field = fieldKey, cmp = cmp, value = value }
     end
 
-    local field = RLFilterFieldCatalog.get(fieldKey)
-    if field == nil then
-        Log:warning("RLFilterSerialization.readCondition: unknown field '%s' at %s; skipping (fail-closed)",
-            tostring(fieldKey), tostring(condKey))
-        return nil
+    local kept = { values = {} }
+    if xmlFile:hasProperty(condKey .. "#value") then
+        kept.value = xmlFile:getString(condKey .. "#value", "")
     end
+    xmlFile:iterate(condKey .. ".value", function(_, vKey)
+        kept.values[#kept.values + 1] = xmlFile:getString(vKey .. "#value", "")
+    end)
 
-    -- Reject unknown / not-allowed comparators at the I/O boundary.
-    if not isCmpAllowed(field, cmp) then
-        Log:warning("RLFilterSerialization.readCondition: cmp '%s' is not in whitelist for field '%s' at %s; skipping",
-            tostring(cmp), tostring(fieldKey), tostring(condKey))
-        return nil
-    end
-
-    local codec = TYPE_CODECS[field.type]
-    if codec == nil then
-        Log:warning("RLFilterSerialization.readCondition: no codec for type '%s' (field %s); skipping",
-            tostring(field.type), tostring(fieldKey))
-        return nil
-    end
-
-    local cond = { field = fieldKey, cmp = cmp }
-
-    if cmp == "in" or cmp == "notin" then
-        local values = {}
-        xmlFile:iterate(condKey .. ".value", function(_, vKey)
-            local v = codec.read(xmlFile, vKey .. "#value", nil)
-            if v ~= nil then table.insert(values, v) end
-        end)
-        cond.value = values
-        Log:trace("RLFilterSerialization.readCondition: %s field=%s cmp=%s list#=%d",
-            condKey, fieldKey, cmp, #values)
-    else
-        cond.value = codec.read(xmlFile, condKey .. "#value", nil)
-        Log:trace("RLFilterSerialization.readCondition: %s field=%s cmp=%s value=%s",
-            condKey, fieldKey, cmp, tostring(cond.value))
-    end
-
-    return cond
+    Log:warning("RLFilterSerialization.readCondition: %s at %s (field=%s cmp=%s); kept, the filter is invalid",
+        reason, tostring(condKey), tostring(fieldKey), tostring(cmp))
+    return RLFilterFieldCatalog.toRawCondition({ field = fieldKey, cmp = cmp, raw = kept })
 end
 
 -- =============================================================================
@@ -282,14 +305,12 @@ local function writeGroup(xmlFile, groupKey, group)
     local children = group.children or {}
     local condIdx, groupIdx = 0, 0
 
-    -- First pass: conditions. Skipped writes (unknown field/codec) do not
-    -- advance condIdx, so the resulting XML has no gaps.
+    -- First pass: conditions. Every one is written, so the indices have no gaps.
     for _, child in ipairs(children) do
         if not isGroup(child) then
             local childKey = string.format("%s.condition(%d)", groupKey, condIdx)
-            if writeCondition(xmlFile, childKey, child) then
-                condIdx = condIdx + 1
-            end
+            writeCondition(xmlFile, childKey, child)
+            condIdx = condIdx + 1
         end
     end
 
@@ -309,18 +330,20 @@ end
 --- Read a group node (recursive). Load order is `conditions[] ++ groups[]`.
 ---@param xmlFile table
 ---@param groupKey string
+---@param stats table { unreadable = number }, counted across the whole tree
 ---@return table group { op, children }
-local function readGroup(xmlFile, groupKey)
+local function readGroup(xmlFile, groupKey, stats)
     local op = xmlFile:getString(groupKey .. "#op", "AND")
     local children = {}
 
     xmlFile:iterate(groupKey .. ".condition", function(_, condKey)
         local c = readCondition(xmlFile, condKey)
-        if c ~= nil then table.insert(children, c) end
+        if c.raw ~= nil then stats.unreadable = stats.unreadable + 1 end
+        table.insert(children, c)
     end)
 
     xmlFile:iterate(groupKey .. ".group", function(_, childGroupKey)
-        table.insert(children, readGroup(xmlFile, childGroupKey))
+        table.insert(children, readGroup(xmlFile, childGroupKey, stats))
     end)
 
     Log:trace("RLFilterSerialization.readGroup: %s op=%s #children=%d",
@@ -433,7 +456,12 @@ function RLFilterSerialization.readFilter(xmlFile, filterKey)
         return nil
     end
 
-    local expression = readGroup(xmlFile, groupKey)
+    local stats = { unreadable = 0 }
+    local expression = readGroup(xmlFile, groupKey, stats)
+    if stats.unreadable > 0 then
+        Log:debug("RLFilterSerialization.readFilter: filter id=%s farmId=%s holds %d unreadable condition(s); invalid",
+            tostring(id), tostring(farmId), stats.unreadable)
+    end
 
     Log:trace("RLFilterSerialization.readFilter: %s id=%s name=%s animalType=%s farmId=%s usage=%s version=%d",
         filterKey, id, tostring(name), tostring(typeName), tostring(farmId), tostring(usage), version)

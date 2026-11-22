@@ -140,10 +140,9 @@ The `value` attribute is interpreted per the field's type - see the
 ```
 
 Use the list form for `in` and `notin` comparators. Each `<value>` element
-has a single `value` attribute. An empty list (no `<value>` children):
+has a single `value` attribute.
 
-- `in` against an empty list -> false (the animal can't be "in" nothing)
-- `notin` against an empty list -> true (vacuously not-in)
+`in` or `notin` with no values, or with a value the game cannot read, is kept and makes the filter invalid, and an invalid filter matches no animal.
 
 Mixing forms (a `value=` attribute *and* `<value>` children on the same
 condition) is undefined; the engine reads the form that matches the
@@ -185,9 +184,7 @@ comparator's expected shape.
 - **string** comparators (`contains` / `notcontains`) are case-**in**sensitive
   substring matches.
 
-`==` and `!=` enforce **type strictness**: a number-vs-string comparison
-returns false rather than fail-open, so a non-numeric typo like `value="abc"`
-on the `age` field yields nil and will silently exclude every animal.
+`==` and `!=` enforce type strictness. A value the game cannot read, such as `value="abc"` on `age`, is kept as written and makes the filter invalid, and an invalid filter matches no animal.
 
 ---
 
@@ -259,12 +256,7 @@ mostly-unnamed animals still get filtered sensibly.
 unnamed animals; `name contains "betty"` filters to animals named with
 "betty" anywhere in their name. Use the one that matches your intent.
 
-**Empty `AND` matches everything.** A condition that fails to load
-(unknown field, unknown comparator, etc.) is dropped during load, but
-the *group* is preserved. If every condition in an `AND` group is
-dropped, you end up with an empty `AND` that matches every animal.
-Watch the game log for `RLFilterSerialization` warnings on first load
-to catch this.
+**Empty `AND` matches everything.** An `AND` group with no conditions matches every animal. A condition the game cannot read does not empty its group: it stays in the filter and makes the filter invalid, and an invalid filter matches no animal.
 
 **Genetics are 0-99.** Every genetics field reads on the same 0-99 scale
 you see on the in-game info card, not the game's internal values.
@@ -277,22 +269,23 @@ share the same `id`, the second one wins on load. Pick distinct ids.
 
 ## Validation behaviour
 
-The filter loader is fail-closed: a malformed condition is **dropped with
-a warning**, not silently passed through. On first load after editing,
+A condition the game cannot read is kept, makes the filter invalid and logs a warning. An invalid filter matches no animal. Its field, comparator and values are saved back, so it works again when its field returns or you correct the file. On first load after editing,
 watch the game log for warnings like:
 
 | Log line | Meaning | Fix |
 |----------|---------|-----|
-| `RLFilterSerialization.readCondition: unknown field 'X' at ...; skipping (fail-closed)` | Field name doesn't exist in the catalog. | Check spelling against the [Field reference](#field-reference). |
-| `RLFilterSerialization.readCondition: cmp 'X' is not in ... for field 'Y' at ...; skipping` | Comparator isn't valid for that field's type. | Pick a comparator from the field's row in the table. |
-| `RLFilterSerialization.readCondition: missing field/cmp at ... (field=... cmp=...); skipping` | One of the required attributes is absent. | Add the missing attribute. |
+| `RLFilterSerialization.readCondition: unknown field at ... (field=... cmp=...); kept, the filter is invalid` | Field name doesn't exist in the catalog, or the mod that added it is not loaded. | Check spelling against the [Field reference](#field-reference). |
+| `RLFilterSerialization.readCondition: comparator not allowed at ... (field=... cmp=...); kept, the filter is invalid` | Comparator isn't valid for that field's type. | Pick a comparator from the field's row in the table. |
+| `RLFilterSerialization.readCondition: missing field or comparator at ... (field=... cmp=...); kept, the filter is invalid` | One of the required attributes is absent or empty. | Add the missing attribute. |
+| `RLFilterSerialization.readCondition: missing value at ... (field=... cmp=...); kept, the filter is invalid` or `RLFilterSerialization.readCondition: unreadable value at ... (field=... cmp=...); kept, the filter is invalid` | `value` is absent, or is not a value of the field's type. | Add or correct the `value`. |
+| `RLFilterSerialization.readCondition: no list values at ... (field=... cmp=...); kept, the filter is invalid` or `RLFilterSerialization.readCondition: unreadable list value at ... (field=... cmp=...); kept, the filter is invalid` | `in` or `notin` has no `<value>`, or one is empty or not a value of the field's type. | Add or correct the `<value>` elements. |
 | `RLFilterSerialization.readFilter: missing id at ...; skipping filter` | `<filter>` lacks an `id` attribute. | Add a unique `id`. |
 | `RLFilterSerialization.readFilter: filter id=... names animal type 'X', which is not registered; skipping filter` | `animalType` names a type this game doesn't have: a typo, or a map, pack or DLC that isn't active. | Fix the spelling, or load the savegame with that content active. |
 | `RLFilterSerialization.readFilter: filter id=... at ... has no .group subtree; skipping (corrupt save?)` | `<filter>` has no `<group>` child. | Wrap conditions in a `<group op="AND">...</group>`. |
 
-Anything skipped here is not kept: the next save rewrites the file without
-the dropped condition or filter, so hold on to your backup until the log is
-clean.
+A filter with no id, no group or an unknown animal type is skipped and is not saved again, so keep a backup until the log is clean.
+
+An element with a misspelt name is not a condition: the game ignores it and does not save it again.
 
 A filter that loads cleanly but matches every animal usually means an
 empty `AND` group - see *Empty `AND` matches everything* above.

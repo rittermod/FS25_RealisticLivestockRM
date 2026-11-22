@@ -860,6 +860,7 @@ function RLMenuTransferFrame:updateFilterChip()
     end
 
     local s = RLFilterChipHelper.composeChipState(self.filters, self.activeFilter)
+    RLFilterChipHelper.setInvalidColour(chip, s.invalid)
     chip:setVisible(s.visible)
     if s.visible then
         if s.savedName ~= nil then
@@ -868,8 +869,9 @@ function RLMenuTransferFrame:updateFilterChip()
             chip:setText(g_i18n:getText(s.textKey))
         end
     end
-    Log:trace("RLMenuTransferFrame:updateFilterChip: visible=%s key=%s saved=%s",
-        tostring(s.visible), tostring(s.textKey), tostring(s.savedName))
+    local branch = s.invalid and "invalid" or tostring(s.textKey)
+    Log:trace("RLMenuTransferFrame:updateFilterChip: visible=%s branch=%s saved=%s",
+        tostring(s.visible), branch, tostring(s.savedName))
 
     if chip.absPosition ~= nil and chip.size ~= nil then
         Log:debug("RLMenuTransferFrame:updateFilterChip: absPos=(%.0f,%.0f)px size=(%.0f,%.0f)px",

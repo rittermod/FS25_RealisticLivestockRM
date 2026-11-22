@@ -184,13 +184,12 @@
         encapsulates that override so the frame XML stays clean.
 
         Additional overrides:
-          - `anchorTopStretchingX` (instead of inheriting `anchorBottomCenter`)
+          - `anchorTopStretchingX`
             spans the parent's full horizontal width. `anchorTopCenter` would
             place the widget in the right half of the parent, not centered
             across it, so it is not used here.
-          - `position` reset to 0,0 (the inherited profile carries a Y offset
-            appropriate for its original bottom-anchored host; not needed when
-            this widget flows as a BoxLayout child).
+          - `position` reset to 0,0, because this widget flows as a BoxLayout
+            child.
           - `absoluteSizeOffset` overridden to shrink the widget by 40px
             (see below).
     -->
@@ -487,11 +486,9 @@
         as sibling to filtersListContainer (fs25_subCategoryContainer, 410px
         fixed width) inside subCategoryPages[2].
 
-        Cannot reuse fs25_subCategoryContainer: that profile uses
-        anchorStretchingYLeft which only Y-stretches and pins X to the
-        profile's fixed width=410px - inline size/absoluteSizeOffset cannot
-        override the anchor's width-pin (runtime-measured 410x783px instead
-        of expected 1088x783px).
+        Cannot reuse fs25_subCategoryContainer: the pane then keeps the
+        sidebar's width whatever inline size or absoluteSizeOffset it is
+        given (runtime-measured 410x783px instead of expected 1088x783px).
 
         Mirrors the rlMenu_animalScrollLayout pattern in this file:
         anchorStretchingYStretchingX + size 100% 100% + pivotTopLeft to
@@ -644,10 +641,9 @@
         banner. Anchored above the conditions list so warnings render
         above the list rows rather than inside them. x=50 aligns the
         banner's left edge with the conditions-row text inset.
-        Note: the same element is reused by RLMenuSettingsFrame as a
-        transient subType-refuse surface (see openConditionEditDialog).
-        Both messages now appear at this above-list location - acceptable
-        UX since both are above-list warnings.
+        RLMenuSettingsFrame owns what the element says and in which colour
+        (renderConditionsForFilter, openConditionEditDialog). Every message
+        it carries is an above-list warning.
     -->
     <Profile name="rl_filterConditionsBanner" extends="fs25_textDefault" with="anchorTopLeft pivotTopLeft">
         <size value="100% 30px"/>
@@ -678,19 +674,17 @@
     </Profile>
 
     <!-- Per-row REASON line for the herdsman rule editor: a second Text stacked in the same value
-         widget, in the same rect as the help line above, carrying the "Required" / bounds string for
-         a row whose data is missing or out of domain.
+         widget, in the same rect as the help line above, carrying the text
+         RLMenuHerdsmanFrame:applyRowReason sets for a row's issue.
 
          This profile's colour table is the INVERSE of the help line's, which is what makes the
          idle/focused swap free of any Lua focus hook: the help line is visible only while its parent
          widget is focused or highlighted, so painting this one on the opposite states puts exactly
          one of the two in the shared rect at a time. A focus hook would not survive here anyway -
-         the frame's own tint pass invalidates the layout on every render, which re-wraps focus
-         handlers on a scrolling layout's children.
+         one set on these rows is lost at the frame's next render.
 
-         Six of the seven text states are declared, because an undeclared one resolves through its
-         own fallback chain and can paint both strings or neither; highlighted-selected falls back to
-         the transparent selected colour.
+         Six of the seven text states are declared, because leaving one of them out can paint both
+         strings or neither; highlighted-selected needs none and paints transparent, as selected does.
 
          `textDisabledColor` is deliberately the VISIBLE colour - a disabled row that is still
          missing required data must keep saying so.

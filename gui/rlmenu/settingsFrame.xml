@@ -314,12 +314,10 @@
                      render a misplaced "scroller" bar; the ScrollingLayout
                      works without a visible thumb. -->
 
-                <!-- Banner above the conditions list. Shows the preserved
-                     count when the partition finds conditions the editor
-                     cannot render (nested groups, unsupported field types,
-                     in/notin on a non-enum field), hidden at zero.
+                <!-- Banner above the conditions list. Its text, colour and
+                     visibility are renderConditionsForFilter's;
                      openConditionEditDialog reuses it for a transient
-                     refusal when an enum row has an empty domain. -->
+                     refusal. -->
                 <Text profile="rl_filterConditionsBanner" id="filterConditionsBanner"
                       visible="false"/>
 

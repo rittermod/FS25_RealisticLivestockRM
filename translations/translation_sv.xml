@@ -794,6 +794,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Krävs"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Värdet måste vara ett heltal mellan %d och %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Värdet måste vara ett heltal, %d eller mer"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_herdsman_filter_select" text="Välj filter"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Välj filter"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Inga filter tillgängliga för denna uppgift."/>
@@ -873,6 +874,7 @@
         <text name="rl_menu_filters_value_label" text="Värde"/>
         <text name="rl_menu_filters_value_invalid_number" text="Ogiltigt nummer"/>
         <text name="rl_menu_filters_preserved_banner" text="%d villkor dolda – kan redigeras i ett senare skede. Sparas vid stängning."/>
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
 
         <!-- Field labels per catalog key - one label for every field in
              RLFilterFieldCatalog (number, bool, enum, and string). -->
@@ -932,6 +934,7 @@
         <text name="rl_menu_filter_chip_active" text="Filter: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filter: QF"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filter: QF + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Byt filter"/>
         <text name="rl_menu_filter_chip_unnamed" text="(namnlös)"/>
 

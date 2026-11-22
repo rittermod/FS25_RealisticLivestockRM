@@ -758,6 +758,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Обов’язково"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Значення має бути цілим числом від %d до %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Значення має бути цілим числом не менше %d"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_herdsman_filter_select" text="Обрати фільтр"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Обрати фільтр"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Немає доступних фільтрів для цього завдання."/>
@@ -818,6 +819,7 @@
         <text name="rl_menu_filter_chip_active" text="Фільтр: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Фільтр: ШФ"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Фільтр: ШФ + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Переключити фільтр"/>
         <text name="rl_menu_filter_chip_unnamed" text="(без назви)"/>
         <text name="rl_settings_geneticsDisplay_label" text="Відображення генетики"/>
@@ -864,6 +866,7 @@
         <text name="rl_menu_filters_value_label" text="Значення"/>
         <text name="rl_menu_filters_value_invalid_number" text="Некоректне число"/>
         <text name="rl_menu_filters_preserved_banner" text="Приховано %d умов(и) — можна буде відредагувати пізніше. Зберігається при закритті."/>
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
         <text name="rl_menu_filters_field_age" text="Вік"/>
         <text name="rl_menu_filters_field_isCastrated" text="Кастровано"/>
         <text name="rl_menu_filters_field_isPregnant" text="Вагітна"/>

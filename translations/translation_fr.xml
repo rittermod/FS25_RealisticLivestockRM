@@ -807,6 +807,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Required"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Value must be a whole number between %d and %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Value must be a whole number, %d or more"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_herdsman_filter_select" text="Sélectionner un filtre"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Sélectionner un filtre"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Aucun filtre disponible pour cette opération."/>
@@ -876,6 +877,7 @@
         <text name="rl_menu_filter_chip_active" text="Filtre : %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filtre : QF"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filtre : QF + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Changer de filtre"/>
         <text name="rl_menu_filter_chip_unnamed" text="(sans nom)"/>
         <!-- Herdsman rule lifecycle -->
@@ -907,6 +909,7 @@
         <text name="rl_menu_filters_value_label" text="Valeur"/>
         <text name="rl_menu_filters_value_invalid_number" text="Nombre invalide"/>
         <text name="rl_menu_filters_preserved_banner" text="%d condition(s) masquée(s) - modifiable(s) dans une phase ultérieure. Enregistré à la fermeture."/>
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
         <text name="rl_menu_filters_field_age" text="Âge"/>
         <text name="rl_menu_filters_field_isCastrated" text="Castré"/>
         <text name="rl_menu_filters_field_isPregnant" text="Gestante"/>

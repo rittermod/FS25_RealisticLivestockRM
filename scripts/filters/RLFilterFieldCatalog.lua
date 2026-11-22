@@ -356,6 +356,42 @@ function RLFilterFieldCatalog.get(key)
     return RLFilterFieldCatalog._BY_KEY[key]
 end
 
+--- Saved text for one value, or nil for none.
+---@param v any
+---@return string|nil text
+local function toText(v)
+    if v == nil then return nil end
+    return tostring(v)
+end
+
+--- The kept-as-text form of a condition that cannot be typed; a raw one keeps its content.
+---@param cond table|nil { field, cmp, value } or { field, cmp, raw }
+---@return table rawCond { field, cmp, raw = { value = string|nil, values = string[] } }
+function RLFilterFieldCatalog.toRawCondition(cond)
+    local c = type(cond) == "table" and cond or {}
+    local field, cmp = toText(c.field), toText(c.cmp)
+    if field == "" then field = nil end
+    if cmp == "" then cmp = nil end
+
+    local value, list
+    if c.raw ~= nil then
+        value, list = toText(c.raw.value), c.raw.values
+    elseif type(c.value) == "table" then
+        list = c.value
+    else
+        value = toText(c.value)
+    end
+
+    local values = {}
+    if type(list) == "table" then
+        for i = 1, #list do values[i] = toText(list[i]) or "" end
+    end
+
+    Log:trace("RLFilterFieldCatalog.toRawCondition: field=%s cmp=%s hasValue=%s values#=%d",
+        tostring(field), tostring(cmp), tostring(value ~= nil), #values)
+    return { field = field, cmp = cmp, raw = { value = value, values = values } }
+end
+
 --- Inclusive-range check for editor commits, run after the NaN reject. EDITOR-ONLY: the
 --- evaluator never consults min/max, and an out-of-range value still evaluates correctly.
 ---@param field table|nil entry from FIELDS (nil-tolerant; treated as in-range)

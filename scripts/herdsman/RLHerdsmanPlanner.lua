@@ -63,8 +63,9 @@
 -- while the presenter DOES gate the destination - so a declaration added for `move` would be
 -- honoured by the editor's destination picker and ignored by the runtime on that axis.
 --
--- Candidate match is RLFilterEvaluator.evaluate, which fails closed: a nil or deleted filter selects
--- nothing and never raises. Naming carries no filter and selects every remaining UNNAMED animal.
+-- Candidate match is RLFilterEvaluator.evaluate: a nil, deleted or invalid (unreadable condition)
+-- filter selects nothing and never raises. Naming reads no filter and selects every remaining
+-- UNNAMED animal.
 
 local Log = RmLogging.getLogger("RLRM")
 
@@ -657,6 +658,11 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                 LOG_PREFIX, tostring(rule.id), tostring(rule.operation))
         else
             runnable[#runnable + 1] = rule
+            if rule.operation ~= "naming" and RLFilterEvaluator.hasUnreadable(filtersById[rule.filterId]) then
+                Log:warning("%s rule=%s farmId=%s op=%s: filter=%s is invalid (unreadable condition); it selects nothing",
+                    LOG_PREFIX, tostring(rule.id), tostring(rule.farmId), tostring(rule.operation),
+                    tostring(rule.filterId))
+            end
         end
     end
 

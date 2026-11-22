@@ -125,6 +125,8 @@ For the complete field-and-comparator reference - and for power users who want t
 
 On the **Buy**, **Sell**, **Move**, **Manage**, and trailer **Transfer** screens, press **F** to cycle through the filters available there. A chip in the header shows the active filter (`Filter: <name>`) and is hidden when none is active. Keep pressing **F** to move to the next filter, or past the last one to clear the filter.
 
+A filter is invalid when the game cannot read one of its conditions, for example after you remove a mod that added the field. An invalid filter matches no animals: the chip reads `Invalid filter: <name>`, and the Filters screen shows a warning.
+
 Only filters whose **Show on** scope and **animal type** fit the current screen appear in the cycle - so you never have to scroll past filters that don't apply.
 
 ---

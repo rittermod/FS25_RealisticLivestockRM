@@ -1223,11 +1223,11 @@ end
 --- spam the log (same one-shot contract as validateParams).
 local _warnedRowIssuesUnknownOp = false
 
---- Which rows are required-but-empty or filled-but-out-of-domain, as field -> "required" |
---- "invalid" | nil. Driven by REQUIREMENT, never by the flush breakdown, which is enable-gated
---- and reports clean on exactly the post-demote draft a player is staring at. An unresolvable
---- reference counts as absent; husbandries mark only when EVERY target fails, unresolvable
---- uids being deliberately preserved.
+--- Which rows are required-but-empty or unusable, as field -> "required" | "invalid" | nil.
+---
+--- Unusable is out of domain or an invalid filter. Driven by REQUIREMENT, never the enable-gated flush breakdown,
+--- which reports clean on the post-demote draft a player sees. An unresolvable reference counts as absent;
+--- husbandries mark only when EVERY target fails, unresolvable uids being deliberately preserved.
 ---@param draft table|nil the overlay-merged rule record
 ---@param resolveFilter function|nil function(filterId) -> filter table|nil
 ---@param resolveName function|nil function(uid) -> placeable name string|nil
@@ -1284,8 +1284,16 @@ function RLHerdsmanRulePresenter.rowIssues(draft, resolveFilter, resolveName)
     if vis.filter == true then
         if not filterIdPresent(draft) then
             out.filter = "required"
-        elseif type(resolveFilter) ~= "function" or not isUsableFilter(resolveFilter(draft.filterId)) then
-            out.filter = "required"
+        else
+            local filter = nil
+            if type(resolveFilter) == "function" then filter = resolveFilter(draft.filterId) end
+            if not isUsableFilter(filter) then
+                out.filter = "required"
+            elseif RLFilterEvaluator.hasUnreadable(filter) then
+                -- A marker only: validateFlush and the demote axes never see it, so the rule stays as stored.
+                out.filter = "invalid"
+                Log:trace("RLHerdsmanRulePresenter.rowIssues: filter=%s is invalid", tostring(draft.filterId))
+            end
         end
     end
 

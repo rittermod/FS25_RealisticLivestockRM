@@ -54,7 +54,14 @@ local function cloneNode(node)
         for i, v in ipairs(value) do list[i] = v end
         value = list
     end
-    return { field = node.field, cmp = node.cmp, value = value }
+    local raw = nil
+    if node.raw ~= nil then
+        local values = {}
+        for i, v in ipairs(node.raw.values or {}) do values[i] = v end
+        raw = { value = node.raw.value, values = values }
+        Log:trace("RLFilterService.cloneNode: copied raw field=%s values#=%d", tostring(node.field), #values)
+    end
+    return { field = node.field, cmp = node.cmp, value = value, raw = raw }
 end
 
 --- Shallow-clone the filter's top-level scalars and deep-clone its expression.

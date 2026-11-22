@@ -8,7 +8,7 @@
 --     bool        -> streamWriteBool
 --     enum/string -> streamWriteString
 --
---   writeCondition(streamId, c):
+--   writeCondition(streamId, c):              -- a typeable condition; the marker is below
 --     streamWriteString c.field
 --     streamWriteString c.cmp
 --     type = catalog[c.field].type
@@ -17,6 +17,12 @@
 --         for each v in c.value: writeByType(streamId, v, type)
 --     else:
 --         writeByType(streamId, c.value, type)     -- no leading byte
+--
+--   writeMarker(streamId, c):                 -- a raw or untypeable condition, as text
+--     String ""  String ""
+--     String field, String cmp                -- "" reads back as nil
+--     Bool hasValue  [String value]
+--     UInt8 n        n * String
 --
 --   writeGroup(streamId, g):
 --     streamWriteString g.op
@@ -29,14 +35,10 @@
 --     streamWriteInt32  f.animalType   (-1 for nil, else AnimalType int)
 --     streamWriteInt32  f.farmId       (-1 for nil, else farmId)
 --     streamWriteUInt16 f.version      (widened from UInt8 to survive long-lived filters)
+--     streamWriteUInt8  f.usage        (RLFilterUsage.BYTE)
 --     writeGroup(streamId, f.expression)
 --
--- Sentinel -1 for an optional int avoids an extra bool per field. A malformed condition is
--- emitted as two empty strings, the empty field being the reader's sentinel.
---
--- FAIL-CLOSED on read: an unknown catalog field warns and returns nil, and the group reader
--- will likely desync from there - accepted, since the receiver then drops the event. An
--- out-of-set cmp warns, DRAINS its elements so the stream stays aligned, and returns nil.
+-- Sentinel -1 for an optional int avoids an extra bool per field.
 
 local Log = RmLogging.getLogger("RLRM")
 
@@ -126,9 +128,7 @@ local function isListCmp(cmp)
     return cmp == "in" or cmp == "notin"
 end
 
---- True when `cmp` appears in `field.cmps` (catalog whitelist). Matches
---- RLFilterSerialization policy so wire + XML fail-closed on the same
---- invariants.
+--- True when `cmp` is in `field.cmps`, the serializer's rule, so both codecs keep the same comparators as text.
 ---@param field table catalog entry
 ---@param cmp string
 ---@return boolean
@@ -144,48 +144,72 @@ end
 -- Condition (leaf) IO
 -- =============================================================================
 
---- Write a single condition, trusting the service's pre-dispatch validation. A malformed
---- input writes the two-empty-string sentinel and no payload bytes.
+--- Why a condition cannot go typed on the wire, or nil when it can.
+---@param cond table|nil
+---@return string|nil reason
+local function getUntypeableReason(cond)
+    if cond == nil or cond.field == nil or cond.cmp == nil then return "missing field or comparator" end
+    local field = RLFilterFieldCatalog.get(cond.field)
+    if field == nil then return "unknown field" end
+    if not isCmpAllowed(field, cond.cmp) then return "comparator not allowed" end
+
+    if isListCmp(cond.cmp) then
+        if type(cond.value) ~= "table" or #cond.value == 0 then return "no list values" end
+        for i = 1, #cond.value do
+            if cond.value[i] == nil or cond.value[i] == "" then return "empty list value" end
+        end
+    elseif cond.value == nil then
+        return "missing value"
+    end
+    return nil
+end
+
+--- Write the marker: two empty strings, then the condition as text.
 ---@param streamId number
----@param cond table { field, cmp, value }
----@return boolean wrote true on success
+---@param cond table|nil raw or untypeable condition
+local function writeMarker(streamId, cond)
+    local kept = RLFilterFieldCatalog.toRawCondition(cond)
+    streamWriteString(streamId, "")
+    streamWriteString(streamId, "")
+    streamWriteString(streamId, kept.field or "")
+    streamWriteString(streamId, kept.cmp or "")
+
+    local hasValue = kept.raw.value ~= nil
+    streamWriteBool(streamId, hasValue)
+    if hasValue then streamWriteString(streamId, kept.raw.value) end
+
+    local n = clampU8(#kept.raw.values, "kept condition list")
+    streamWriteUInt8(streamId, n)
+    for i = 1, n do streamWriteString(streamId, kept.raw.values[i]) end
+
+    Log:trace("RLFilterWire.writeMarker: field=%s cmp=%s hasValue=%s list#=%d",
+        tostring(kept.field), tostring(kept.cmp), tostring(hasValue), n)
+end
+
+--- Write a single condition: typed, or the marker with its text when it cannot be typed.
+---@param streamId number
+---@param cond table|nil { field, cmp, value } or { field, cmp, raw }
 local function writeCondition(streamId, cond)
-    if cond == nil or cond.field == nil or cond.cmp == nil then
-        Log:warning("RLFilterWire.writeCondition: malformed condition (field=%s cmp=%s); writing sentinel",
-            tostring(cond and cond.field), tostring(cond and cond.cmp))
-        streamWriteString(streamId, "")
-        streamWriteString(streamId, "")
-        return false
+    if cond ~= nil and cond.raw ~= nil then
+        Log:trace("RLFilterWire.writeCondition: field=%s is already raw", tostring(cond.field))
+        writeMarker(streamId, cond)
+        return
+    end
+
+    local reason = getUntypeableReason(cond)
+    if reason ~= nil then
+        Log:warning("RLFilterWire.writeCondition: %s (field=%s cmp=%s); sending it as text",
+            reason, tostring(cond and cond.field), tostring(cond and cond.cmp))
+        writeMarker(streamId, cond)
+        return
     end
 
     local field = RLFilterFieldCatalog.get(cond.field)
-    if field == nil then
-        Log:warning("RLFilterWire.writeCondition: unknown field '%s'; writing sentinel",
-            tostring(cond.field))
-        streamWriteString(streamId, "")
-        streamWriteString(streamId, "")
-        return false
-    end
-
-    if not isCmpAllowed(field, cond.cmp) then
-        Log:warning("RLFilterWire.writeCondition: cmp '%s' not in whitelist for field '%s'; writing sentinel",
-            tostring(cond.cmp), tostring(cond.field))
-        streamWriteString(streamId, "")
-        streamWriteString(streamId, "")
-        return false
-    end
-
     streamWriteString(streamId, cond.field)
     streamWriteString(streamId, cond.cmp)
 
     if isListCmp(cond.cmp) then
         local list = cond.value
-        if type(list) ~= "table" then
-            Log:warning("RLFilterWire.writeCondition: cmp=%s expects table value, got %s (writing empty list)",
-                cond.cmp, type(list))
-            streamWriteUInt8(streamId, 0)
-            return false
-        end
         local n = clampU8(#list, string.format("condition '%s' list", cond.field))
         streamWriteUInt8(streamId, n)
         for i = 1, n do
@@ -194,42 +218,39 @@ local function writeCondition(streamId, cond)
         Log:trace("RLFilterWire.writeCondition: field=%s cmp=%s list=[%s]",
             cond.field, cond.cmp, joinValues(list, n))
     else
-        if cond.value == nil then
-            Log:warning("RLFilterWire.writeCondition: nil scalar value on field '%s' cmp='%s'; writing type default",
-                cond.field, cond.cmp)
-            -- A type default keeps the stream aligned; the service layer already rejects
-            -- nil-scalar conditions before dispatch, so this is defence in depth.
-            if field.type == "number" then
-                streamWriteFloat32(streamId, 0)
-            elseif field.type == "bool" then
-                streamWriteBool(streamId, false)
-            elseif field.type == "enum" then
-                streamWriteString(streamId, "")
-            elseif field.type == "string" then
-                streamWriteString(streamId, "")
-            end
-            return false
-        end
         writeByType(streamId, cond.value, field.type)
         Log:trace("RLFilterWire.writeCondition: field=%s cmp=%s value=%s",
             cond.field, cond.cmp, tostring(cond.value))
     end
-
-    return true
 end
 
---- Read a single condition, or nil on sentinel, unknown field or rejected cmp. A rejected
---- cmp still DRAINS its payload so the surrounding group stream stays aligned.
+--- Read the payload behind the marker.
+---@param streamId number
+---@return table cond { field, cmp, raw }
+local function readMarker(streamId)
+    local field = streamReadString(streamId)
+    local cmp = streamReadString(streamId)
+    local value = nil
+    if streamReadBool(streamId) then value = streamReadString(streamId) end
+    local values = {}
+    local n = streamReadUInt8(streamId) or 0
+    for i = 1, n do values[i] = streamReadString(streamId) end
+
+    Log:trace("RLFilterWire.readMarker: kept condition field='%s' cmp='%s' list#=%d",
+        tostring(field), tostring(cmp), n)
+    return RLFilterFieldCatalog.toRawCondition({ field = field, cmp = cmp, raw = { value = value, values = values } })
+end
+
+--- Read a condition; the marker reads back raw. Nil on an unknown field (may desync) or a refused cmp (drained).
 ---@param streamId number
 ---@return table|nil cond
 local function readCondition(streamId)
     local fieldKey = streamReadString(streamId)
     local cmp = streamReadString(streamId)
 
-    if fieldKey == nil or fieldKey == "" or cmp == nil or cmp == "" then
-        Log:warning("RLFilterWire.readCondition: sentinel (field='%s' cmp='%s'); skipping",
-            tostring(fieldKey), tostring(cmp))
-        return nil
+    if fieldKey == "" and cmp == "" then
+        Log:trace("RLFilterWire.readCondition: marker, reading the kept text")
+        return readMarker(streamId)
     end
 
     local field = RLFilterFieldCatalog.get(fieldKey)

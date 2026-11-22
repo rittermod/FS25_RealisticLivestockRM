@@ -810,6 +810,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Required"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Value must be a whole number between %d and %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Value must be a whole number, %d or more"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_herdsman_filter_select" text="Select filter"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Select Filter"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="No filters available for this task."/>
@@ -889,6 +890,7 @@
         <text name="rl_menu_filters_value_label" text="Value"/>
         <text name="rl_menu_filters_value_invalid_number" text="Invalid number"/>
         <text name="rl_menu_filters_preserved_banner" text="%d condition(s) hidden - editable in a later phase. Saved on close."/>
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
 
         <!-- Field labels per catalog key - one label for every field in
              RLFilterFieldCatalog (number, bool, enum, and string). -->
@@ -948,6 +950,7 @@
         <text name="rl_menu_filter_chip_active" text="Filter: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filter: QF"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filter: QF + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Cycle filter"/>
         <text name="rl_menu_filter_chip_unnamed" text="(unnamed)"/>
 

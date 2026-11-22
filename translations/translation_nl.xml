@@ -778,6 +778,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Verplicht"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Waarde moet een heel getal zijn tussen %d en %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Waarde moet een heel getal zijn, %d of hoger"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_herdsman_filter_select" text="Filter selecteren"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Filter selecteren"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="No filters available for this task."/>
@@ -838,6 +839,7 @@
         <text name="rl_menu_filter_chip_active" text="Filter: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filter: SF"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filter: SF + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Filter wisselen"/>
         <text name="rl_menu_filter_chip_unnamed" text="(naamloos)"/>
         <text name="rl_settings_geneticsDisplay_label" text="Genetica weergave"/>
@@ -884,6 +886,7 @@
         <text name="rl_menu_filters_value_label" text="Waarde"/>
         <text name="rl_menu_filters_value_invalid_number" text="Ongeldig getal"/>
         <text name="rl_menu_filters_preserved_banner" text="%d voorwaarde(n) verborgen - bewerkbaar in een latere fase. Opgeslagen bij sluiten."/>
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
         <text name="rl_menu_filters_field_age" text="Leeftijd"/>
         <text name="rl_menu_filters_field_isCastrated" text="Gecastreerd"/>
         <text name="rl_menu_filters_field_isPregnant" text="Drachtig"/>

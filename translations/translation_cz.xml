@@ -801,6 +801,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Vyžadováno"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Hodnota musí být celé číslo od %d do %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Hodnota musí být celé číslo, minimálně %d"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_herdsman_filter_select" text="Vybrat filtr"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Vyberte filtr"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Pro tento úkol nejsou k dispozici žádné filtry."/>
@@ -861,6 +862,7 @@
         <text name="rl_menu_filter_chip_active" text="Filtr: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filtr: QF"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filtr: QF + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Přepnout filtr"/>
         <text name="rl_menu_filter_chip_unnamed" text="(bez názvu)"/>
         <!-- Herdsman rule lifecycle -->
@@ -892,6 +894,7 @@
         <text name="rl_menu_filters_value_label" text="Hodnota" />
         <text name="rl_menu_filters_value_invalid_number" text="Neplatné číslo" />
         <text name="rl_menu_filters_preserved_banner" text="Skryto %d podmínek – upravitelné v pozdější fázi. Uloží se při zavření." />
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
         <text name="rl_menu_filters_field_age" text="Věk" />
         <text name="rl_menu_filters_field_isCastrated" text="Vykastrováno" />
         <text name="rl_menu_filters_field_isPregnant" text="Březí" />

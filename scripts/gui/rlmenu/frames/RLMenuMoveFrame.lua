@@ -1184,6 +1184,7 @@ function RLMenuMoveFrame:updateFilterChip()
     end
 
     local s = RLFilterChipHelper.composeChipState(self.filters, self.activeFilter)
+    RLFilterChipHelper.setInvalidColour(chip, s.invalid)
     chip:setVisible(s.visible)
     if s.visible then
         if s.savedName ~= nil then
@@ -1196,6 +1197,8 @@ function RLMenuMoveFrame:updateFilterChip()
     local branch
     if not s.visible then
         branch = "hidden"
+    elseif s.invalid then
+        branch = "invalid"
     elseif s.textKey == "rl_menu_filter_chip_quick" then
         branch = "quick-only"
     elseif s.textKey == "rl_menu_filter_chip_active" then

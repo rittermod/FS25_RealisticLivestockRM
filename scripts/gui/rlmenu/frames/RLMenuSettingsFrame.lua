@@ -245,9 +245,9 @@ function RLMenuSettingsFrame:onGuiSetupFinished()
     end
 
     -- Action-bar focus triggers, so the bar cannot go stale when focus moves
-    -- between sections. A ScrollingLayoutElement re-replaces a child's
-    -- onFocusEnter on every layout update, so hook scrollingFocusEnter_orig
-    -- where it exists - a wrap on onFocusEnter is clobbered.
+    -- between sections. Inside a scrolling layout a wrap on onFocusEnter is
+    -- lost at the next layout update, so the wiring below hooks the handler
+    -- that survives one, where the element has it.
     local function makeFocusTrigger(frame)
         return function(_elem)
             frame:updateButtonVisibility()
@@ -1012,7 +1012,7 @@ end
 
 local deepEqualGroup -- forward decl for mutual recursion with deepEqualNode
 
---- Compare one expression node: groups recurse, leaves compare field/cmp/value.
+--- Compare one expression node: groups recurse, leaves compare field/cmp/value/raw content.
 ---@param a table|nil
 ---@param b table|nil
 ---@return boolean
@@ -1023,6 +1023,12 @@ local function deepEqualNode(a, b)
     if ag then return deepEqualGroup(a, b) end
     if a.field ~= b.field then return false end
     if a.cmp ~= b.cmp then return false end
+    if (a.raw == nil) ~= (b.raw == nil) then return false end
+    if a.raw ~= nil then
+        -- By content: every boundary clones, so identity never holds.
+        if a.raw.value ~= b.raw.value then return false end
+        if not deepEqualConditionValue(a.raw.values or {}, b.raw.values or {}) then return false end
+    end
     return deepEqualConditionValue(a.value, b.value)
 end
 
@@ -1423,6 +1429,11 @@ local SUPPORTED_TYPES = { number = true, bool = true, enum = true, string = true
 local function isSupportedConditionNode(node)
     if type(node) ~= "table" then return false end
     if node.op ~= nil then return false end -- group, not a condition
+    if node.raw ~= nil then
+        -- An editable row is a fresh {field, cmp, value} and would drop the kept text.
+        Log:trace("isSupportedConditionNode: field=%s is unreadable; preserved", tostring(node.field))
+        return false
+    end
     if node.field == nil or node.cmp == nil then return false end
     local field = RLFilterFieldCatalog.get(node.field)
     if field == nil then return false end
@@ -1625,7 +1636,14 @@ renderConditionsForFilter = function(self, merged)
     }
 
     if self.filterConditionsBanner ~= nil then
-        if #preserved > 0 then
+        local invalid = RLFilterEvaluator.hasUnreadable(merged.expression)
+        RLFilterChipHelper.setInvalidColour(self.filterConditionsBanner, invalid)
+        if invalid then
+            -- An invalid filter never reads as the hidden-conditions case.
+            self.filterConditionsBanner:setText(g_i18n:getText("rl_menu_filters_invalid_banner"))
+            self.filterConditionsBanner:setVisible(true)
+            Log:trace("renderConditionsForFilter: id=%s invalid, banner shows it", tostring(merged.id))
+        elseif #preserved > 0 then
             -- pcall: a translator-supplied placeholder mismatch would raise
             -- and abort the render mid-frame.
             local fmt = g_i18n:getText("rl_menu_filters_preserved_banner")
@@ -1803,6 +1821,7 @@ end
 
 --- Open the condition dialog: rowIndex nil adds, non-nil edits. The dialog
 --- calls back into onConditionDialogClosed, with nil on Cancel.
+---@param rowIndex integer|nil
 function RLMenuSettingsFrame:openConditionEditDialog(rowIndex)
     if self.selectedFilterId == nil then
         Log:trace("RLMenuSettingsFrame:openConditionEditDialog: no selection, ignoring")
@@ -1836,6 +1855,7 @@ function RLMenuSettingsFrame:openConditionEditDialog(rowIndex)
                 -- Surface the refusal on the conditions banner. The next
                 -- render overwrites it, so the hint is transient by design.
                 if self.filterConditionsBanner ~= nil and g_i18n ~= nil then
+                    RLFilterChipHelper.setInvalidColour(self.filterConditionsBanner, false)
                     self.filterConditionsBanner:setText(
                         g_i18n:getText("rl_menu_filters_subtypeRequiresAnimalType"))
                     self.filterConditionsBanner:setVisible(true)
@@ -2553,8 +2573,8 @@ function RLMenuSettingsFrame:populateCellForItemInSection(list, _section, index,
     conditionText:setText(displayText)
 
     -- Depth-aware indent, inert while every row is at depth 0. setPosition
-    -- takes NORMALIZED coordinates, and GuiUtils.getNormalizedXValue is
-    -- string-aware only, so the pixel offset is converted here explicitly.
+    -- takes NORMALIZED coordinates, so the pixel offset is converted here
+    -- explicitly.
     local depth = 0
     if self.conditionRowDepths ~= nil and self.conditionRowDepths[index] ~= nil then
         depth = self.conditionRowDepths[index]

@@ -40,9 +40,9 @@ local OPERATION_TITLE_KEY = {
 -- no test can see is a declaration nothing checks. Read it; never mutate it.
 RLMenuHerdsmanFrame.OPERATION_TITLE_KEY = OPERATION_TITLE_KEY
 
--- Row field -> the bounds string an "invalid" row marker renders. Only the two numeric rows
--- can ever be invalid, so a field absent here is not a gap. The args are read from the
--- presenter at CALL time, so the sentence and the rule that rejected the value cannot drift.
+-- Row field -> the sentence an "invalid" row marker renders. RLHerdsmanRulePresenter.rowIssues
+-- decides which rows can be invalid, so a field absent here is not a gap. The args are read from
+-- the presenter at CALL time, so the sentence and the rule that rejected the value cannot drift.
 local REASON_INVALID = {
     maxAnimals = {
         key = "rl_menu_herdsman_detail_wholeNumberRange",
@@ -54,6 +54,10 @@ local REASON_INVALID = {
     ["budget|fixed"] = {
         key = "rl_menu_herdsman_detail_wholeNumberMin",
         args = function() return RLHerdsmanRulePresenter.BUDGET_FIXED_MIN end,
+    },
+    filter = {
+        key = "rl_menu_herdsman_detail_filterInvalid",
+        args = function() end,
     },
 }
 
@@ -128,12 +132,10 @@ local function setRowVisible(row, visible)
     if row ~= nil then row:setVisible(visible == true) end
 end
 
---- Force a BinaryOption's slider onto `targetState`. A bare setState short-circuits when
---- the state already matches and never re-seats a slider stranded while the row was hidden,
---- so this toggles THROUGH the opposite state to make the terminal push a real change.
---- CALL ONLY ON A VISIBLE toggle: a hidden one gets no update(dt) and the push strands.
---- The toggle-through emits TWO notifyIndexChange notifications, so never attach an
---- index-change observer to a toggle seated this way.
+--- Force a BinaryOption's slider onto `targetState`. Setting the state it already has leaves
+--- a slider stranded while hidden, so this toggles through the opposite state.
+--- CALL ONLY ON A VISIBLE toggle, or the slider stays stranded. It changes the index twice,
+--- so never attach an index-change observer to a toggle seated this way.
 ---@param toggle table|nil BinaryOptionElement
 ---@param targetState number BinaryOptionElement.STATE_LEFT (1) or STATE_RIGHT (2)
 local function forceSeatToggle(toggle, targetState)

@@ -772,6 +772,7 @@
         <text name="rl_menu_herdsman_detail_required" text="Required"/>
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Value must be a whole number between %d and %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Value must be a whole number, %d or more"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
         <text name="rl_menu_herdsman_filter_select" text="Seleziona filtro"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Seleziona filtro"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Nessun filtro disponibile per questa operazione."/>
@@ -832,6 +833,7 @@
         <text name="rl_menu_filter_chip_active" text="Filtro: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filtro: QF"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filtro: QF + %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Cambia filtro"/>
         <text name="rl_menu_filter_chip_unnamed" text="(senza nome)"/>
         <text name="rl_ui_buyAllRejected" text="Nessuno degli animali selezionati può essere acquistato in questo allevamento."/>
@@ -866,6 +868,7 @@
         <text name="rl_menu_filters_value_label" text="Valore"/>
         <text name="rl_menu_filters_value_invalid_number" text="Numero non valido"/>
         <text name="rl_menu_filters_preserved_banner" text="%d condizione/i nascoste - modificabili in una fase successiva. Salvate alla chiusura."/>
+        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
         <text name="rl_menu_filters_field_age" text="Età"/>
         <text name="rl_menu_filters_field_isCastrated" text="Castrato"/>
         <text name="rl_menu_filters_field_isPregnant" text="In gravidanza"/>
