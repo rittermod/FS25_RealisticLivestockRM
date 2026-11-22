@@ -1,6 +1,7 @@
 -- RLFilterValueSetDialog.lua
 -- Multi-select dialog opened from RLFilterConditionDialog's value
--- row when cmp = `in`/`notin`. User toggles per-row checkmarks; OK commits
+-- row when cmp = `in`/`notin`, for any enum field the display module lists
+-- (Gender, Breed, the diseases). User toggles per-row checkmarks; OK commits
 -- an array of stable internal keys back to the condition dialog. Empty-set
 -- on OK is rejected (mirrors the empty-string reject in the condition
 -- dialog). Drifted stored values are stripped on commit + WARN-logged.
@@ -37,7 +38,7 @@ function RLFilterValueSetDialog.new(target, customMt)
 
     self.callback       = nil
     self.callbackTarget = nil
-    self.fieldKey       = nil       -- "gender" / "subType"
+    self.fieldKey       = nil       -- an enum field's catalog key
     self.animalType     = nil       -- AnimalType index or nil for ANY
     self.domain         = {}        -- ordered array of stable internal keys
     self.labels         = {}        -- domain-aligned display labels (i18n + fallback)
@@ -51,7 +52,7 @@ end
 --- domain - those render unchecked and are stripped on OK commit).
 ---@param callback function fn(target, list|nil) - list of selected internal keys, nil on cancel
 ---@param target table callback target (the condition dialog)
----@param fieldKey string "gender" or "subType"
+---@param fieldKey string an enum field's catalog key
 ---@param animalType number|nil filter scope; nil triggers cross-species union for subType
 ---@param initialList table|nil array of internal keys to pre-check (drift-tolerant)
 function RLFilterValueSetDialog.show(callback, target, fieldKey, animalType, initialList)
@@ -212,8 +213,7 @@ end
 --- Resolve a row label. For the unscoped subType union, prefix the animal-
 --- type i18n so two species with name-different breeds disambiguate at a
 --- glance ("COW: Holstein", "PIG: Yorkshire"). Subtype names are globally
---- unique (the AnimalSystem XML loader rejects duplicates), so the prefix
---- is decorative, not a key-collision fix.
+--- unique, so the prefix is decorative, not a key-collision fix.
 function RLFilterValueSetDialog:_resolveLabel(internalKey)
     if self.fieldKey == "subType" and self.animalType == nil then
         local base = RLFilterFieldDisplay.getEnumValueDisplayName("subType", internalKey, nil)

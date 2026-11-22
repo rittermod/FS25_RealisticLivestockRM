@@ -10,7 +10,9 @@
 --     animalTypes  = "all" | { "COW", "SHEEP", ... },  -- stable names, resolved at
 --                                                       -- runtime: the AnimalType global
 --                                                       -- is populated after this load
---     getter       = function(animal) -> value | nil,
+--     getter       = function(animal) -> value | nil, or a list for a multiValue field,
+--     multiValue   = true | nil,     -- getter returns a list, never nil; cmps are in/notin only
+--     defaultCmp   = "<cmp>" | nil,  -- overrides the type's default for a new row
 --     monitorGated = true | false,   -- true means getter requires monitor.active
 --     scale        = "0-99" | nil,   -- presentation scale hint for UI
 --     min          = number | nil,   -- inclusive lower bound, number fields only
@@ -36,10 +38,12 @@ local NUMBER_CMPS = { "<", "<=", "==", "!=", ">=", ">", "in", "notin" }
 local BOOL_CMPS   = { "==" }
 local ENUM_CMPS   = { "==", "!=", "in", "notin" }
 local STRING_CMPS = { "contains", "notcontains" }
+-- Never widen: on a list getter, `!=` is true for any animal against a list pick, false against a single one.
+local MULTI_CMPS  = { "in", "notin" }
 
--- Per-type default comparator for a newly added row. Each is picked so the row MATCHES
--- EVERY ANIMAL at its default value and the user tightens from there - taking cmps[1]
--- for a number would default to `age < 0`, which matches nothing.
+-- Per-type default comparator for a new row, which a field's `defaultCmp` overrides. A number's is picked
+-- so the row MATCHES EVERY ANIMAL at its default value and the user tightens from there - taking cmps[1]
+-- would default to `age < 0`, which matches nothing.
 local DEFAULT_CMP_BY_TYPE = {
     number = ">=",
     bool   = "==",
@@ -80,6 +84,20 @@ local function monitorActive(animal)
         and animal.monitor ~= nil
         and animal.monitor.active == true
         and animal.monitor.removed ~= true
+end
+
+--- A disease field's list from the manager, read at call time: it is sourced after this file.
+---@param method string a DiseaseManager title helper
+---@param animal table
+---@return string[] titles empty without a manager, never nil
+local function diseaseTitles(method, animal)
+    local manager = g_diseaseManager
+    if manager == nil then
+        Log:trace("RLFilterFieldCatalog.diseaseTitles: no disease manager for %s; empty (uniqueId=%s)",
+            tostring(method), tostring(animal.uniqueId))
+        return {}
+    end
+    return manager[method](manager, animal)
 end
 
 -- =============================================================================
@@ -165,6 +183,36 @@ RLFilterFieldCatalog.FIELDS = {
             end
             return false
         end,
+        monitorGated = false,
+    },
+    {
+        key         = "hasDisease",
+        type        = "enum",
+        cmps        = MULTI_CMPS,
+        defaultCmp  = "in",
+        multiValue  = true,
+        animalTypes = "all",
+        getter      = function(animal) return diseaseTitles("getDiseasedTitles", animal) end,
+        monitorGated = false,
+    },
+    {
+        key         = "needsTreatment",
+        type        = "enum",
+        cmps        = MULTI_CMPS,
+        defaultCmp  = "in",
+        multiValue  = true,
+        animalTypes = "all",
+        getter      = function(animal) return diseaseTitles("getNeedsTreatmentTitles", animal) end,
+        monitorGated = false,
+    },
+    {
+        key         = "needsVaccination",
+        type        = "enum",
+        cmps        = MULTI_CMPS,
+        defaultCmp  = "in",
+        multiValue  = true,
+        animalTypes = "all",
+        getter      = function(animal) return diseaseTitles("getDueVaccineTitles", animal) end,
         monitorGated = false,
     },
     {
@@ -307,8 +355,7 @@ RLFilterFieldCatalog.FIELDS = {
         cmps        = NUMBER_CMPS,
         animalTypes = "all",
         scale       = "0-99",
-        -- Overall = scaleToNinetyNine(avg of present stats). Matches the
-        -- name-tag convention at AnimalScreenBase.formatDisplayName.
+        -- Overall is the average of the present stats on the 0-99 scale.
         getter      = function(animal)
             if animal.genetics == nil then return nil end
             local total, count = 0, 0
@@ -479,24 +526,28 @@ function RLFilterFieldCatalog.getAllForAnimalType(animalTypeIndex, typeFilter)
     return out
 end
 
---- Per-type default for a newly seeded row: 0, false or the empty needle. ENUM returns NIL -
---- its domains live with the display layer, and the dialog patches in domain[1] after coercion.
+-- Enum domains live with the display layer: the dialog seeds domain[1] for a single pick, nothing for a list.
+--- Per-type default for a newly seeded row: 0, false or the empty needle, NIL for an enum.
 ---@param fieldType string|nil
 ---@return any default value (nil for enum and unknown types)
 function RLFilterFieldCatalog.getDefaultValueForType(fieldType)
     if fieldType == "number" then return 0 end
     if fieldType == "bool"   then return false end
     if fieldType == "string" then return "" end
-    -- enum: nil so the dialog seeds from RLFilterFieldDisplay.getEnumDomain
+    -- enum: nil, the dialog owns that seed
     return nil
 end
 
---- The default cmp for a field, falling back to its first cmp so a future type still gets
---- a deterministic default. Returns nil only for a field with neither - a catalog defect.
+--- The default cmp for a field: its own `defaultCmp`, else the type's, else its first cmp.
 ---@param field table entry from FIELDS
 ---@return string|nil cmp
 function RLFilterFieldCatalog.getDefaultCmpForField(field)
     if field == nil then return nil end
+    if field.defaultCmp ~= nil then
+        Log:trace("RLFilterFieldCatalog.getDefaultCmpForField: key=%s uses its own default %s",
+            tostring(field.key), tostring(field.defaultCmp))
+        return field.defaultCmp
+    end
     local byType = DEFAULT_CMP_BY_TYPE[field.type]
     if byType ~= nil then return byType end
     if field.cmps ~= nil and field.cmps[1] ~= nil then
@@ -512,17 +563,14 @@ end
 -- Exposed for tests that need to inspect the default table directly.
 RLFilterFieldCatalog._DEFAULT_CMP_BY_TYPE = DEFAULT_CMP_BY_TYPE
 
---- Coerce a condition row after a field change. The cmp survives if the new field accepts it,
---- else resets; a diverging TYPE also resets the value and names the stale rawText in
---- clearKeys, a nil-valued key vanishing from a table literal. The CALLER decides which cmps
---- are editable.
+-- patch has `field` unless an argument is nil, and `cmp` when reset. A type change clears rawText and patches
+-- the typed default, or clears value for an enum. Two enum fields, either multiValue, clear both. A patch can't
+-- hold a nil, so clearKeys names them, else it is nil. The CALLER decides which cmps are editable.
+--- Coerce a condition row after a field change: the cmp survives if the new field accepts it.
 ---@param oldCond table {field=string, cmp=string, value=any, rawText=string?}
 ---@param newFieldKey string the field the user just selected
 ---@param editableCmps string[]|nil whitelist of cmps the caller's editor renders
 ---@return table {patch=table, clearKeys=string[]|nil}
----   patch always carries `field`. `cmp` is present only when reset.
----   `value` is present only when types diverge.
----   `clearKeys` is `{"rawText"}` when types diverge, nil otherwise.
 function RLFilterFieldCatalog.coerceConditionOnFieldChange(oldCond, newFieldKey, editableCmps)
     if oldCond == nil or newFieldKey == nil then
         Log:warning("RLFilterFieldCatalog.coerceConditionOnFieldChange: nil oldCond=%s newFieldKey=%s",
@@ -556,7 +604,7 @@ function RLFilterFieldCatalog.coerceConditionOnFieldChange(oldCond, newFieldKey,
         local defaultValue = RLFilterFieldCatalog.getDefaultValueForType(newField.type)
         if defaultValue == nil then
             -- Enum's default is domain-driven and the catalog cannot seed it, so flag
-            -- `value` for explicit clearing and let the dialog patch in domain[1].
+            -- `value` for explicit clearing and leave any seed to the dialog.
             -- Without this the stale enum value survives the type swap, the patch merge
             -- guarding on `~= nil`.
             clearKeys = { "rawText", "value" }
@@ -564,6 +612,12 @@ function RLFilterFieldCatalog.coerceConditionOnFieldChange(oldCond, newFieldKey,
             patch.value = defaultValue
             clearKeys = { "rawText" }
         end
+    elseif newField.type == "enum" and newField.key ~= oldField.key
+        and (newField.multiValue or oldField.multiValue) then
+        -- A pick never carries into or out of a multiValue field, even one both lists offer.
+        clearKeys = { "rawText", "value" }
+        Log:trace("RLFilterFieldCatalog.coerceConditionOnFieldChange: %s -> %s clears the picks",
+            tostring(oldField.key), tostring(newField.key))
     end
 
     Log:trace("RLFilterFieldCatalog.coerceConditionOnFieldChange: oldField=%s newField=%s typesDiverge=%s cmpReset=%s",

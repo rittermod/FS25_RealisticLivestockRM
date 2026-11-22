@@ -115,7 +115,16 @@ The most useful fields:
 - **Pregnant**, **Lactating** (cows), **Castrated**
 - **Name** / **Has name**
 - **Has any disease**, **Has any mark**
+- **Has disease**, **Needs treatment**, **Needs vaccination** (the diseases you pick)
 - **Weight** and **Health** - but only for animals with an **active monitor**; without one, these tests never match, so pair them with another condition.
+
+**Has disease**, **Needs treatment** and **Needs vaccination** take one or more diseases and use `is one of` or `is none of`.
+
+- **Has disease** - the animal is sick with one of the diseases, treated or not. An incubating or immune animal and a CVM carrier are not sick.
+- **Needs treatment** - the animal is sick with one of the diseases, it can be treated, and no course is running. A paused course counts.
+- **Needs vaccination** - the animal is due a vaccine against one of the diseases: it has no protection or a month or less left, is old enough to catch the disease or within a month of that age, and is not visibly sick with it. For mastitis it must also be a cow or female goat that is pregnant or in milk. A disease switched off in **Choose Diseases** is never due.
+
+`is none of` matches every other animal, including those that can't get the disease. While diseases are Off, `is one of` matches no animal and `is none of` matches every animal.
 
 For the complete field-and-comparator reference - and for power users who want to hand-write filters in the save file - see [Hand-Crafting Saveable Filters](filter-preview.md).
 

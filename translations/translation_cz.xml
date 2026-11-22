@@ -901,6 +901,9 @@
         <text name="rl_menu_filters_field_isLactating" text="Laktující" />
         <text name="rl_menu_filters_field_hasName" text="Má jméno" />
         <text name="rl_menu_filters_field_hasAnyDisease" text="Má nějakou nemoc" />
+        <text name="rl_menu_filters_field_hasDisease" text="Has disease"/>
+        <text name="rl_menu_filters_field_needsTreatment" text="Needs treatment"/>
+        <text name="rl_menu_filters_field_needsVaccination" text="Needs vaccination"/>
         <text name="rl_menu_filters_field_hasAnyMark" text="Označený" />
         <text name="rl_menu_filters_field_weight" text="Hmotnost" />
         <text name="rl_menu_filters_field_health" text="Zdraví" />
@@ -917,6 +920,7 @@
         <text name="rl_menu_filters_gender_female" text="Samičí" />
         <text name="rl_menu_filters_emptyValueRejected" text="Hodnota nesmí být prázdná" />
         <text name="rl_menu_filters_subtypeRequiresAnimalType" text="Pro úpravu této podmínky nejprve nastavte druh zvířete ve filtru" />
+        <text name="rl_menu_filters_diseaseNoneForAnimalType" text="This condition has no diseases for this filter's animal type"/>
         <text name="rl_menu_filters_invalidNumber" text="Zadejte platné číslo" />
         <text name="rl_menu_filters_enumValueDrifted" text="Uložená hodnota již není platná – vyberte náhradu" />
         <text name="rl_menu_filters_valueSet_title" text="Vybrat hodnoty" />

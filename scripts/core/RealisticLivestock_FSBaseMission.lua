@@ -205,14 +205,9 @@ end
 --- Mission start: re-bind the AnimalScreen GUI, read the visual-animal cap and register every RLRM dialog.
 function RealisticLivestock_FSBaseMission:onStartMission()
 
-    -- Re-load the BASE AnimalScreen GUI so its callback bindings re-snapshot.
-    --
-    -- The GUI layer captures onOpen / onClose / onCreate as function references at XML parse
-    -- time and never re-looks-up the class table, so the base game's snapshot holds the
-    -- vanilla onOpen and RLAnimalScreenBridge's wrapper is invisible to it. Re-loading
-    -- re-points the callbacks; removing this line silently orphans the onOpen redirect, which
-    -- no automated test can see. The name must stay the BASE screen - RLRM ships no
-    -- AnimalScreen XML, and the redirect needs the base GUI registered under it.
+    -- Reload the screen so the redirect takes effect; without it the redirect silently never
+    -- runs, which no automated test can see. The name must stay AnimalScreen: RLRM ships no
+    -- XML of that name, and the redirect needs a screen registered under it.
     if g_gui.guis.AnimalScreen ~= nil then
         g_gui.guis.AnimalScreen:delete()
         g_gui:loadGui("dataS/gui/AnimalScreen.xml", "AnimalScreen", g_animalScreen)
@@ -277,9 +272,8 @@ function RealisticLivestock_FSBaseMission:onStartMission()
         local animals = placeable:getClusters()
 
         for _, animal in pairs(animals) do
-            -- Repair fallback ids from a load-order race: placeables load before
-            -- FarmManager:loadFromXMLFile, so the farm lookup in Animal.new returns nil on a
-            -- first-time install over an existing save. By onStartMission it resolves.
+            -- Repair fallback ids: on a first install over an existing save, farm data may be
+            -- missing when animals load; it resolves by mission start.
             if isServer and animal.uniqueId == "1" and animal.farmId == "1" then
                 animal:setUniqueId()
                 Log:debug("Fallback ID repair: 1/1 -> %s/%s (subType=%s)",
@@ -419,7 +413,7 @@ function RealisticLivestock_FSBaseMission:sendInitialClientState(connection, _, 
     end
 
     -- The switched-off disease titles, sent even when empty so a client reconstructs to empty.
-    -- Only the admin dialog reads it on a client; every producer gate is server-side.
+    -- A client reads it in the admin dialog and in Needs vaccination; the producer gates are server-side.
     if g_rlDiseaseOverrideRegistry ~= nil then
         local diseaseOverrides = g_rlDiseaseOverrideRegistry:enumerate()
         RLDiseaseOverrideStateEvent.sendEvent(diseaseOverrides, connection)

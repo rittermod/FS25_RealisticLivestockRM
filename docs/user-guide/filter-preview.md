@@ -161,6 +161,9 @@ comparator's expected shape.
 | `isLactating` | bool | `==` | **COW only** | On every other species the condition is always false, even `isLactating == false`. Goats (a SHEEP subtype, `subType="GOAT"`) do track lactation internally, but this filter field is scoped to COW, so an `isLactating` condition always evaluates false for goats. |
 | `hasName` | bool | `==` | all | True if the animal has a non-empty player-set name. |
 | `hasAnyDisease` | bool | `==` | all | True if at least one disease is showing symptoms. A cured disease (still counting down its immunity), a genetic carrier state (CVM) and a disease still in its hidden phase on **Hard** or **Very hard** do NOT count - those animals match `hasAnyDisease == false`, the same "Healthy" the quick filter offers. This also steers Herdsman tasks built on this field: a task on it never selects cured animals, hidden cases or CVM carriers, and because a sick animal cannot be sold, a Herdsman Sell task on it sells and marks nothing. |
+| `hasDisease` | enum (list) | `in` `notin` | all | The animal is sick with one of the listed diseases, treated or not. An incubating or immune animal and a CVM carrier are not sick. Values are the stored disease names: `mastitis`, `cvm`, `footAndMouth`, `ped`, `avianFluLPAI`, `avianFluHPAI`, `brd`, `clostridial`, `colic`, `footRot`. A misspelt name is not reported: it never matches, so `notin` passes it. |
+| `needsTreatment` | enum (list) | `in` `notin` | all | The animal is sick with one of the listed diseases, it can be treated, and no course is running. A paused course counts. Values as for `hasDisease`. |
+| `needsVaccination` | enum (list) | `in` `notin` | all | The animal is due a vaccine against one of the listed diseases: it has no protection or a month or less left, is old enough to catch the disease or within a month of that age, and is not visibly sick with it. For mastitis it must also be a cow or female goat that is pregnant or in milk. A disease switched off in Choose Diseases is never due. Values as for `hasDisease`. |
 | `hasAnyMark` | bool | `==` | all | True if any mark is active (player-set or Herdsman). |
 | `name` | string | `contains` `notcontains` | all | Case-insensitive substring match. Unnamed animals are treated as empty string, so `notcontains anything` is true for them. |
 | `weight` | number | `<` `<=` `==` `!=` `>=` `>` `in` `notin` | all | **Monitor-gated.** Returns no value when the animal's monitor is not active; the condition then evaluates to false. |
@@ -179,8 +182,11 @@ comparator's expected shape.
   float literals both work in the XML; ages are integer in practice,
   genetics/weight/health are floats.
 - **bool** values are the literal strings `true` / `false`.
-- **enum** values are stable lowercase / uppercase internal keys (see notes
-  per field). Enum keys are case-sensitive.
+- **enum** values are stable internal keys, lowercase, uppercase or mixed case
+  such as `footRot` (see notes per field). Enum keys are case-sensitive.
+- **enum (list)** fields can hold several values for one animal: `in` is true
+  when any of them is listed, `notin` when none is. While diseases are Off
+  these fields hold no value, so `in` is false and `notin` is true.
 - **string** comparators (`contains` / `notcontains`) are case-**in**sensitive
   substring matches.
 
@@ -195,6 +201,7 @@ comparator's expected shape.
 | number | `<`  `<=`  `==`  `!=`  `>=`  `>`  `in`  `notin` |
 | bool | `==` only |
 | enum | `==`  `!=`  `in`  `notin` |
+| enum (list) | `in`  `notin` |
 | string | `contains`  `notcontains` |
 
 `in` and `notin` on a number field work in a hand-written filter, but the

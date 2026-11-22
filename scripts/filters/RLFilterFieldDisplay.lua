@@ -1,7 +1,7 @@
 -- RLFilterFieldDisplay.lua
 -- UI-layer helper for the saveable-filter editor. Owns everything the
 -- pure-data RLFilterFieldCatalog deliberately refuses to know about: i18n
--- key lookup and FillTypeManager resolution for subType labels. Loading this
+-- key lookup, subType labels through FillTypeManager and disease names through DiseaseManager. Loading this
 -- module pulls in no additional runtime state; every helper is callable from
 -- a stub frame as long as g_currentMission / g_i18n / g_fillTypeManager are
 -- mockable (the tests mock them).
@@ -20,6 +20,9 @@ RLFilterFieldDisplay = {}
 -- Fixed gender domain, as stable internal keys the UI translates at render time. ORDER
 -- MATTERS: it drives the picker's option order, which maps to the index the dialog persists.
 local GENDER_DOMAIN = { "male", "female" }
+
+-- The disease fields and the manager list kind each picker shows.
+local DISEASE_LIST_KINDS = { hasDisease = "disease", needsTreatment = "treatment", needsVaccination = "vaccine" }
 
 -- =============================================================================
 -- Internal helpers
@@ -55,16 +58,63 @@ local function resolveAnimalType(animalTypeIndex)
     return nil
 end
 
+--- A disease title's shown name; the title when the registry cannot name it.
+---@param title string
+---@return string name
+local function diseaseName(title)
+    local model
+    if g_diseaseManager ~= nil then model = g_diseaseManager:getDiseaseByTitle(title) end
+    if model ~= nil and model.name ~= nil then return model.name end
+    Log:trace("RLFilterFieldDisplay.diseaseName: no name for title=%s; showing the title", tostring(title))
+    return tostring(title)
+end
+
+--- A disease field's titles for one type, ordered by shown name, then title.
+---@param kind string a DiseaseManager:getFilterTitles kind
+---@param animalTypeIndex number|nil nil lists every type's; an index without a name lists nothing
+---@return string[] titles
+local function diseaseDomain(kind, animalTypeIndex)
+    if g_diseaseManager == nil then
+        Log:trace("RLFilterFieldDisplay.diseaseDomain: no disease manager; empty (kind=%s)", tostring(kind))
+        return {}
+    end
+
+    local typeName
+    if animalTypeIndex ~= nil then
+        local animalSystem
+        if g_currentMission ~= nil then animalSystem = g_currentMission.animalSystem end
+        if animalSystem ~= nil and animalSystem.typeIndexToName ~= nil then
+            typeName = animalSystem.typeIndexToName[animalTypeIndex]
+        end
+        if typeName == nil then
+            Log:trace("RLFilterFieldDisplay.diseaseDomain: animalTypeIndex=%s has no name; empty (kind=%s)",
+                tostring(animalTypeIndex), tostring(kind))
+            return {}
+        end
+    end
+
+    local titles, names = g_diseaseManager:getFilterTitles(kind, typeName), {}
+    for _, title in ipairs(titles) do names[title] = diseaseName(title) end
+    table.sort(titles, function(a, b)
+        if names[a] ~= names[b] then return names[a] < names[b] end
+        return a < b
+    end)
+
+    Log:trace("RLFilterFieldDisplay.diseaseDomain: kind=%s type=%s -> %s value(s)", tostring(kind),
+        tostring(typeName), tostring(#titles))
+    return titles
+end
+
 -- =============================================================================
 -- Enum domain resolution
 -- =============================================================================
 
---- The ordered internal-key values for an enum field: gender fixed, subType per animal type
---- in XML-load order. An unresolvable domain returns EMPTY, which callers read as "omit this
---- field from the picker, and refuse an edit on an existing row of it".
----@param fieldKey string "gender" or "subType"
----@param animalTypeIndex number|nil filter's animalType scope (nil = ANY)
----@return string[] ordered internal keys (empty if unresolvable)
+-- A domain that can't be resolved, or has nothing for the type, returns EMPTY, which callers read as
+-- "omit this field from the picker, and refuse an edit on an existing row of it".
+--- The ordered internal keys of an enum field: gender fixed, subType in XML-load order, diseases by shown name.
+---@param fieldKey string an enum field's catalog key
+---@param animalTypeIndex number|nil filter's animalType scope (nil = ANY: every disease, no subType)
+---@return string[] ordered internal keys (empty if unresolvable or none apply)
 function RLFilterFieldDisplay.getEnumDomain(fieldKey, animalTypeIndex)
     if fieldKey == "gender" then
         -- Shallow-copy so callers can mutate the result without polluting
@@ -97,6 +147,9 @@ function RLFilterFieldDisplay.getEnumDomain(fieldKey, animalTypeIndex)
             tostring(animalTypeIndex), #out)
         return out
     end
+
+    local kind = DISEASE_LIST_KINDS[fieldKey]
+    if kind ~= nil then return diseaseDomain(kind, animalTypeIndex) end
 
     Log:trace("RLFilterFieldDisplay.getEnumDomain: unknown enum fieldKey=%s; returning empty",
         tostring(fieldKey))
@@ -137,13 +190,14 @@ end
 -- Enum value display name resolution
 -- =============================================================================
 
---- The translated display name for an enum value, falling back to the capitalised internal key
---- so a missing translation never renders blank. A subType's label is its fill type's title.
----@param fieldKey string "gender" or "subType"
----@param value string internal key (e.g. "male", "<subtype-name>")
+-- A subType shows its fill type's title, a disease its registry name. On a miss, gender and subType
+-- fall back to the capitalised internal key, and a title the registry can't name shows as stored.
+--- The translated display name for an enum value.
+---@param fieldKey string an enum field's catalog key
+---@param value string internal key (for example "male", "<subtype-name>", "<disease title>")
 ---@param animalTypeIndex number|nil filter's animalType scope (used to
 ---       resolve subType label even when the animal entity scope mismatches)
----@return string display name (capitalised internal key on l10n miss)
+---@return string name the display name, or the fallback on a miss
 function RLFilterFieldDisplay.getEnumValueDisplayName(fieldKey, value, animalTypeIndex)
     if value == nil then return "" end
 
@@ -195,6 +249,8 @@ function RLFilterFieldDisplay.getEnumValueDisplayName(fieldKey, value, animalTyp
             tostring(value))
         return capitalise(tostring(value))
     end
+
+    if DISEASE_LIST_KINDS[fieldKey] ~= nil then return diseaseName(value) end
 
     Log:trace("RLFilterFieldDisplay.getEnumValueDisplayName: unknown enum fieldKey=%s value=%s",
         tostring(fieldKey), tostring(value))

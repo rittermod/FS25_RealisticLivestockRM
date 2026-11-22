@@ -16,6 +16,7 @@
 --   - type-mismatch      -> false; :trace once per (field, outer-call) via ctx
 --   - monitor-gated off  -> false; :trace
 --   - getter returns nil for any reason -> false (graceful)
+--   - getter returns a list -> `in` is true when any element is picked, `notin` when none is
 
 local Log = RmLogging.getLogger("RLRM")
 
@@ -25,8 +26,9 @@ RLFilterEvaluator = {}
 -- Comparator implementations
 -- =============================================================================
 
---- Return true when `animalValue op conditionValue` holds. Graceful on nil inputs - any nil
---- operand fails the comparison. `in` / `notin` treat `conditionValue` as a list.
+-- Never raises on a nil operand, and evalCondition has already failed a nil getter value. `in` / `notin`
+-- treat `conditionValue` as a list, and a list `animalValue` is any-of for `in`, none-of for `notin`.
+--- Return true when `animalValue op conditionValue` holds.
 ---@param op string comparator token
 ---@param animalValue any value returned by field getter
 ---@param conditionValue any value stored on the condition
@@ -46,10 +48,24 @@ local function compare(op, animalValue, conditionValue)
     if op == "in" or op == "notin" then
         if type(conditionValue) ~= "table" then return false end
         local found = false
-        for _, v in ipairs(conditionValue) do
-            if animalValue == v then
-                found = true
-                break
+        if type(animalValue) == "table" then
+            for _, element in ipairs(animalValue) do
+                for _, v in ipairs(conditionValue) do
+                    if element == v then
+                        found = true
+                        break
+                    end
+                end
+                if found then break end
+            end
+            Log:trace("RLFilterEvaluator.compare: list op=%s elements=%s picks=%s found=%s",
+                tostring(op), tostring(#animalValue), tostring(#conditionValue), tostring(found))
+        else
+            for _, v in ipairs(conditionValue) do
+                if animalValue == v then
+                    found = true
+                    break
+                end
             end
         end
         if op == "in" then return found end
@@ -84,6 +100,14 @@ end
 -- =============================================================================
 -- Leaf (condition) evaluation
 -- =============================================================================
+
+--- A value as log text: a list as its elements, never a table address.
+---@param value any
+---@return string text
+local function describe(value)
+    if type(value) == "table" then return "[" .. table.concat(value, ",") .. "]" end
+    return tostring(value)
+end
 
 --- Evaluate a condition node against an animal. Never raises: every graceful-degrade case
 --- returns false and logs its reason, with `ctx` deduping warnings per outer call.
@@ -131,7 +155,7 @@ local function evalCondition(condition, animal, ctx)
     local result = compare(condition.cmp, animalValue, condition.value)
     Log:trace("RLFilterEvaluator.evalCondition: field=%s cmp=%s animal=%s cond=%s -> %s",
         tostring(fieldKey), tostring(condition.cmp),
-        tostring(animalValue), tostring(condition.value), tostring(result))
+        describe(animalValue), describe(condition.value), tostring(result))
     return result
 end
 

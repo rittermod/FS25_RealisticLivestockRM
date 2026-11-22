@@ -21,8 +21,8 @@ local UNSUPPORTED_CMPS_BY_TYPE = {
     string = { ["in"] = true, ["notin"] = true },  -- substring cmps only
 }
 
--- Field types this dialog can render: number, bool, enum (gender / subType
--- single-pick), and string (name contains / notcontains). Multi-value
+-- Field types this dialog can render: number, bool, enum (single-pick, or a list
+-- for in / notin), and string (name contains / notcontains). Multi-value
 -- editor for in/notin (ENUM only) opens RLFilterValueSetDialog.
 local SUPPORTED_TYPES_DIALOG = { number = true, bool = true, enum = true, string = true }
 
@@ -569,6 +569,8 @@ end
 -- =============================================================================
 
 --- Field picker advanced. Coerce cmp + value via the shared catalog helper.
+---@param state number the picker's new state
+---@param _widget table|nil unused
 function RLFilterConditionDialog:onFieldChanged(state, _widget)
     local newField = self.fieldOptions[state]
     if newField == nil then
@@ -602,11 +604,15 @@ function RLFilterConditionDialog:onFieldChanged(state, _widget)
         end
     end
 
-    -- When divergence cleared value AND the new type is enum, patch
-    -- in domain[1] so the picker starts on a real value. For string, the
-    -- catalog already returns "" via getDefaultValueForType. For number /
-    -- bool, the catalog returns 0 / false directly.
-    if self.workingValue == nil and newField.type == "enum" then
+    -- When a clear left the value empty AND the new type is enum, patch
+    -- in domain[1] so a single-pick starts on a real value. A list starts empty:
+    -- the player picks, and OK refuses until then. Number, bool and string
+    -- already carry the catalog's typed default.
+    local listCmp = self.workingCmp == "in" or self.workingCmp == "notin"
+    if self.workingValue == nil and newField.type == "enum" and listCmp then
+        Log:trace("RLFilterConditionDialog:onFieldChanged: field=%s cmp=%s starts with nothing selected",
+            tostring(newField.key), tostring(self.workingCmp))
+    elseif self.workingValue == nil and newField.type == "enum" then
         self.workingValue = self:resolveDefaultEnumValue(newField.key)
         Log:trace("RLFilterConditionDialog:onFieldChanged: seeded enum default value=%s for field=%s",
             tostring(self.workingValue), tostring(newField.key))

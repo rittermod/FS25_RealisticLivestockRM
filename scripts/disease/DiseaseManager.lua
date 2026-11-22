@@ -12,8 +12,9 @@
 
     The active difficulty preset (`diseaseDifficulty`, stored by `onDifficultyChanged` on every
     peer) scales the roll, the seed and the spread entries; `diseasesEnabled` is derived from it.
-    `isTitleEnabled` is the per-title gate of the four infection and inheritance producers; a
-    vaccine dose and a newborn's maternal protection do not read it.
+    `isTitleEnabled` is the per-title gate of the four infection and inheritance producers, and of
+    what vaccine is due (the herdsman task, and the saved-filter condition on every peer). A vaccine
+    dose and a newborn's maternal protection do not read it, nor do the saved-filter picker lists.
 ]]
 
 DiseaseManager = {}
@@ -404,9 +405,107 @@ function DiseaseManager:getHerdsmanDosesFor(animal)
 end
 
 
--- The one per-title producer gate: the roll, the seed, the spread entries and inheritance read it.
+--- The titles an animal is sick with, treated or not.
+---@param animal table the live animal, or a cluster without `diseases`
+---@return string[] titles a fresh array; empty when diseases are off
+function DiseaseManager:getDiseasedTitles(animal)
+
+    local titles = {}
+
+    if self.diseasesEnabled and animal.diseases ~= nil then
+        for _, record in ipairs(animal.diseases) do
+            if RLDiseaseStatus.isDiseased(record) then titles[#titles + 1] = record.title end
+        end
+    end
+
+    Log:trace("DiseaseManager:getDiseasedTitles: %s title(s) (uniqueId=%s)", tostring(#titles),
+        tostring(animal.uniqueId))
+
+    return titles
+
+end
+
+
+--- The titles an animal is sick with that are treatable and have no course running, paused included.
+---@param animal table the live animal, or a cluster without `diseases`
+---@return string[] titles a fresh array; empty when diseases are off
+function DiseaseManager:getNeedsTreatmentTitles(animal)
+
+    local titles = {}
+
+    if self.diseasesEnabled and animal.diseases ~= nil then
+        local GROUP = RLDiseaseStatus.ROW_GROUP
+
+        for _, record in ipairs(animal.diseases) do
+            -- Never resolve's label: its paused arm also fires on a DEAD record.
+            local group = RLDiseaseStatus.rowGroup(record, record.model)
+
+            if group == GROUP.NOT_TREATED or group == GROUP.TREATMENT_PAUSED then
+                titles[#titles + 1] = record.title
+            end
+        end
+    end
+
+    Log:trace("DiseaseManager:getNeedsTreatmentTitles: %s title(s) (uniqueId=%s)", tostring(#titles),
+        tostring(animal.uniqueId))
+
+    return titles
+
+end
+
+
+--- The titles an animal is due a vaccine against, as the herdsman Vaccination task decides it.
+---@param animal table the live animal, or a cluster without `diseases`
+---@return string[] titles a fresh array; empty when diseases are off
+function DiseaseManager:getDueVaccineTitles(animal)
+
+    local titles = {}
+
+    if self.diseasesEnabled and animal.diseases ~= nil then
+        for _, model in ipairs(self:getHerdsmanDosesFor(animal)) do titles[#titles + 1] = model.title end
+    end
+
+    Log:trace("DiseaseManager:getDueVaccineTitles: %s title(s) (uniqueId=%s)", tostring(#titles),
+        tostring(animal.uniqueId))
+
+    return titles
+
+end
+
+
+--- The titles a saved-filter picker offers. Reads no setting and no per-title switch.
+---@param kind string "disease", or "treatment" / "vaccine" for titles carrying that block
+---@param typeName string|nil uppercase animal type name; nil lists every type's
+---@return string[] titles a fresh array in sorted title order
+function DiseaseManager:getFilterTitles(kind, typeName)
+
+    local titles = {}
+
+    for _, title in ipairs(self:getSortedTitles()) do
+        local model = self.diseases[title]
+        local applies = typeName == nil
+
+        for _, name in ipairs(model.animals) do
+            if name == typeName then applies = true end
+        end
+
+        if kind == "treatment" and model.treatment == nil then applies = false end
+        if kind == "vaccine" and model.vaccine == nil then applies = false end
+
+        if applies then titles[#titles + 1] = title end
+    end
+
+    Log:trace("DiseaseManager:getFilterTitles: kind=%s type=%s -> %s title(s)", tostring(kind),
+        tostring(typeName), tostring(#titles))
+
+    return titles
+
+end
+
+
+-- The one per-title gate: the four producers read it on the server, getHerdsmanDosesFor on any peer.
 -- Hot path, so silent; the global is bootstrapped at source time, so it takes no guard.
---- True when a title may produce new cases.
+--- True when a title is switched on: it may produce new cases and its vaccine may fall due.
 ---@param title string the disease title
 ---@return boolean enabled
 function DiseaseManager:isTitleEnabled(title)

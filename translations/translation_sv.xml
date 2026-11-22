@@ -884,6 +884,9 @@
         <text name="rl_menu_filters_field_isLactating" text="Lakterande"/>
         <text name="rl_menu_filters_field_hasName" text="Har namn"/>
         <text name="rl_menu_filters_field_hasAnyDisease" text="Har någon sjukdom"/>
+        <text name="rl_menu_filters_field_hasDisease" text="Has disease"/>
+        <text name="rl_menu_filters_field_needsTreatment" text="Needs treatment"/>
+        <text name="rl_menu_filters_field_needsVaccination" text="Needs vaccination"/>
         <text name="rl_menu_filters_field_hasAnyMark" text="Har någon markering"/>
         <text name="rl_menu_filters_field_weight" text="Vikt"/>
         <text name="rl_menu_filters_field_health" text="Hälsa"/>
@@ -911,6 +914,7 @@
              resolves empty under the current filter scope). -->
         <text name="rl_menu_filters_emptyValueRejected" text="Värdet kan inte vara tomt"/>
         <text name="rl_menu_filters_subtypeRequiresAnimalType" text="Ställ in filtrets djurtyp först för att redigera detta villkor"/>
+        <text name="rl_menu_filters_diseaseNoneForAnimalType" text="This condition has no diseases for this filter's animal type"/>
         <text name="rl_menu_filters_invalidNumber" text="Ange ett giltigt nummer"/>
         <text name="rl_menu_filters_enumValueDrifted" text="Det lagrade värdet är inte längre giltigt – välj ett annat"/>
         <text name="rl_menu_filters_valueOutOfRange_both" text="Värdet måste vara mellan %d och %d"/>

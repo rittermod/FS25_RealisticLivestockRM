@@ -843,6 +843,9 @@
         <text name="rl_menu_filters_field_isLactating" text="Lactando"/>
         <text name="rl_menu_filters_field_hasName" text="Tiene nombre"/>
         <text name="rl_menu_filters_field_hasAnyDisease" text="Tiene alguna enfermedad"/>
+        <text name="rl_menu_filters_field_hasDisease" text="Has disease"/>
+        <text name="rl_menu_filters_field_needsTreatment" text="Needs treatment"/>
+        <text name="rl_menu_filters_field_needsVaccination" text="Needs vaccination"/>
         <text name="rl_menu_filters_field_hasAnyMark" text="Tiene alguna marca"/>
         <text name="rl_menu_filters_field_weight" text="Peso"/>
         <text name="rl_menu_filters_field_health" text="Salud"/>
@@ -867,6 +870,7 @@
              resolves empty under the current filter scope). -->
         <text name="rl_menu_filters_emptyValueRejected" text="El valor no puede estar vacío"/>
         <text name="rl_menu_filters_subtypeRequiresAnimalType" text="Primero define el tipo de animal del filtro para editar esta condición"/>
+        <text name="rl_menu_filters_diseaseNoneForAnimalType" text="This condition has no diseases for this filter's animal type"/>
         <text name="rl_menu_filters_invalidNumber" text="Introduce un número válido"/>
         <text name="rl_menu_filters_enumValueDrifted" text="El valor guardado ya no es válido; elige un reemplazo"/>
         <text name="rl_menu_filters_valueOutOfRange_both" text="El valor debe estar entre %d y %d"/>

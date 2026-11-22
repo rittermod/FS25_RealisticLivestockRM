@@ -916,6 +916,9 @@
         <text name="rl_menu_filters_field_isLactating" text="En lactation"/>
         <text name="rl_menu_filters_field_hasName" text="Possède un nom"/>
         <text name="rl_menu_filters_field_hasAnyDisease" text="Possède une maladie"/>
+        <text name="rl_menu_filters_field_hasDisease" text="Has disease"/>
+        <text name="rl_menu_filters_field_needsTreatment" text="Needs treatment"/>
+        <text name="rl_menu_filters_field_needsVaccination" text="Needs vaccination"/>
         <text name="rl_menu_filters_field_hasAnyMark" text="Possède un marquage"/>
         <text name="rl_menu_filters_field_weight" text="Poids"/>
         <text name="rl_menu_filters_field_health" text="Santé"/>
@@ -932,6 +935,7 @@
         <text name="rl_menu_filters_gender_female" text="Femelle"/>
         <text name="rl_menu_filters_emptyValueRejected" text="La valeur ne peut pas être vide"/>
         <text name="rl_menu_filters_subtypeRequiresAnimalType" text="Définissez d'abord le type d'animal du filtre pour modifier cette condition"/>
+        <text name="rl_menu_filters_diseaseNoneForAnimalType" text="This condition has no diseases for this filter's animal type"/>
         <text name="rl_menu_filters_invalidNumber" text="Entrez un nombre valide"/>
         <text name="rl_menu_filters_enumValueDrifted" text="La valeur enregistrée n'est plus valide - choisissez-en une autre"/>
         <text name="rl_menu_filters_valueSet_title" text="Sélectionner des valeurs"/>

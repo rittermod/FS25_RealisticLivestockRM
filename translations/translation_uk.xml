@@ -873,6 +873,9 @@
         <text name="rl_menu_filters_field_isLactating" text="Лактація"/>
         <text name="rl_menu_filters_field_hasName" text="Має ім’я"/>
         <text name="rl_menu_filters_field_hasAnyDisease" text="Має хворобу"/>
+        <text name="rl_menu_filters_field_hasDisease" text="Has disease"/>
+        <text name="rl_menu_filters_field_needsTreatment" text="Needs treatment"/>
+        <text name="rl_menu_filters_field_needsVaccination" text="Needs vaccination"/>
         <text name="rl_menu_filters_field_hasAnyMark" text="Має позначку"/>
         <text name="rl_menu_filters_field_weight" text="Вага"/>
         <text name="rl_menu_filters_field_health" text="Здоров’я"/>
@@ -889,6 +892,7 @@
         <text name="rl_menu_filters_gender_female" text="Самка"/>
         <text name="rl_menu_filters_emptyValueRejected" text="Значення не може бути порожнім"/>
         <text name="rl_menu_filters_subtypeRequiresAnimalType" text="Спочатку вкажіть тип тварини у фільтрі, щоб редагувати цю умову"/>
+        <text name="rl_menu_filters_diseaseNoneForAnimalType" text="This condition has no diseases for this filter's animal type"/>
         <text name="rl_menu_filters_invalidNumber" text="Введіть коректне число"/>
         <text name="rl_menu_filters_enumValueDrifted" text="Збережене значення більше недійсне — оберіть заміну"/>
         <text name="rl_menu_filters_valueSet_title" text="Обрати значення"/>

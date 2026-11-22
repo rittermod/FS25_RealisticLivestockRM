@@ -1854,10 +1854,12 @@ function RLMenuSettingsFrame:openConditionEditDialog(rowIndex)
                     rowIndex, tostring(row.field), tostring(animalType))
                 -- Surface the refusal on the conditions banner. The next
                 -- render overwrites it, so the hint is transient by design.
+                local refusalKey = "rl_menu_filters_subtypeRequiresAnimalType"
+                if field.multiValue then refusalKey = "rl_menu_filters_diseaseNoneForAnimalType" end
+                Log:trace("RLMenuSettingsFrame:openConditionEditDialog: refusal text key=%s", refusalKey)
                 if self.filterConditionsBanner ~= nil and g_i18n ~= nil then
                     RLFilterChipHelper.setInvalidColour(self.filterConditionsBanner, false)
-                    self.filterConditionsBanner:setText(
-                        g_i18n:getText("rl_menu_filters_subtypeRequiresAnimalType"))
+                    self.filterConditionsBanner:setText(g_i18n:getText(refusalKey))
                     self.filterConditionsBanner:setVisible(true)
                 end
                 return

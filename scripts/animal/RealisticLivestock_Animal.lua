@@ -1375,9 +1375,9 @@ function Animal:onPeriodChanged()
 end
 
 
--- ONE setDirty per animal per tick however many transitions land, because the flag is
--- per-container and the countdown between transitions deliberately does not replicate.
--- It leads every write this function makes; the driver's own writes precede it.
+-- ONE setDirty per animal per tick however many transitions land: the flag is per-container. A
+-- countdown step does not flag, except the one that enters the due window, so clients answer due.
+-- The flag leads every write this function makes; the driver's own writes precede it.
 --- Advance each non-genetic record one daily tick, roll an affected genetic record's death, and apply the result.
 ---@param daysPerPeriod number The environment's configured days per period, 1..28.
 ---@return boolean died True when a record killed this animal on this tick.
@@ -1442,9 +1442,19 @@ function Animal:onDiseaseTick(daysPerPeriod)
             local stateBefore = disease.state
             local runningBefore = disease.treatmentRunning
             local counterBefore = disease.treatmentMonthsRemaining
+            local immunityBefore = disease.immunityMonthsRemaining
 
             local instruction, treatmentCost, treatmentResult =
                 disease:onDayChanged(self, self.deathEnabled, daysPerPeriod)
+
+            -- No per-title switch: a client would be stale when the title is switched back on.
+            if RLDiseaseVaccination.entersDueWindow(stateBefore, immunityBefore, disease, disease.model) then
+                flagOnce()
+
+                Log:debug("onDiseaseTick: protection entered the due window, flagged (disease=%s months %s -> %s "
+                    .. "farmId=%s uniqueId=%s)", tostring(disease.title), tostring(immunityBefore),
+                    tostring(disease.immunityMonthsRemaining), tostring(self.farmId), tostring(self.uniqueId))
+            end
 
             totalTreatmentCost = totalTreatmentCost + treatmentCost
 

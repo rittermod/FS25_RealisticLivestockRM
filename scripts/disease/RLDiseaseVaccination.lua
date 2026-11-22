@@ -4,7 +4,8 @@
     dose on an immune one tops the protection up and never shortens it, and a dose on an infected
     one is wasted: charged by the caller, nothing changes. Every dose takes. At birth, each newborn
     takes the block's maternal months for every disease its dam holds at RECOVERED. `isDue` and
-    `isAtRisk` are the herdsman's half: whether a dose is worth giving, never whether it is allowed.
+    `isAtRisk` say whether a dose is worth giving (the herdsman task and the saved-filter condition),
+    never whether it is allowed. `entersDueWindow` says when a record's countdown makes it due.
 
     Pure: no setting, no g_*, no GUI. Callers log the outcome.
 ]]
@@ -52,7 +53,40 @@ function RLDiseaseVaccination.check(animal, model)
 end
 
 
---- Whether the herdsman should dose: no record, protection in its renewal window, or an illness the player can't see.
+-- The epsilon absorbs save quantisation, so a counter reloaded a hair above the threshold stays due.
+--- The months left at or under which protection is due: a month, capped at half a short vaccine's.
+---@param model table The disease's registry entry, carrying `vaccine`.
+---@return number window
+local function dueWindow(model)
+    return math.min(1, model.vaccine.protectionMonths / 2) + RLDiseaseProgression.COMPLETION_EPSILON
+end
+
+
+--- Whether a tick moved an immune record's protection into the due window.
+---@param stateBefore string The record's state before the tick.
+---@param monthsBefore number Its immunityMonthsRemaining before the tick.
+---@param record table The record after the tick.
+---@param model table The disease's registry entry.
+---@return boolean enters True only on the crossing tick, and only for a disease with a vaccine.
+function RLDiseaseVaccination.entersDueWindow(stateBefore, monthsBefore, record, model)
+    local RECOVERED = RLDiseaseRecord.STATE.RECOVERED
+
+    if stateBefore ~= RECOVERED or record.state ~= RECOVERED or model.vaccine == nil then
+        return false
+    end
+
+    local window = dueWindow(model)
+    local enters = monthsBefore > window and not (record.immunityMonthsRemaining > window)
+
+    Log:trace("RLDiseaseVaccination.entersDueWindow: title=%s months %s -> %s window=%s enters=%s",
+        tostring(record.title), tostring(monthsBefore), tostring(record.immunityMonthsRemaining),
+        tostring(window), tostring(enters))
+
+    return enters
+end
+
+
+--- Whether a dose is due: no record, protection in its renewal window, or an illness the player can't see.
 ---@param record table|nil The animal's record of the disease, nil when it holds none.
 ---@param model table The disease's registry entry, carrying `vaccine`.
 ---@return boolean due True when a dose should be given.
@@ -62,10 +96,8 @@ function RLDiseaseVaccination.isDue(record, model)
     end
 
     if record.state == RLDiseaseRecord.STATE.RECOVERED then
-        -- A month or less left, capped at half a short vaccine's protection; the epsilon keeps a
-        -- counter reloaded a hair above the window due. Inverted so a NaN counter is due too.
-        local window = math.min(1, model.vaccine.protectionMonths / 2) + RLDiseaseProgression.COMPLETION_EPSILON
-        return not (record.immunityMonthsRemaining > window)
+        -- Inverted so a NaN counter is due too.
+        return not (record.immunityMonthsRemaining > dueWindow(model))
     end
 
     return not Disease.isVisibleToPlayer(record)

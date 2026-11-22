@@ -188,6 +188,8 @@ carriers. A sick animal cannot be sold, so a herdsman sell rule for animals with
 none, and in mark mode marks none. The Cull button is only for animals showing symptoms; to remove a
 carrier, sell it.
 
+The disease conditions in saved filters never count an incubating animal as sick. A disease switched off in Choose Diseases still counts for Has disease and Needs treatment, and never for Needs vaccination, though you can still pick it.
+
 > **Multiplayer note:** on a client, a cure - like any other disease change - shows moments after
 > the server's daily update, when the pen syncs. The server always has the correct state.
 
@@ -602,6 +604,8 @@ Sets the level - **Off**, **Easy**, **Normal** (the default), **Hard** or **Very
 ### Choose Diseases
 
 Directly below the **Diseases** row. Untick a disease and no new case of it starts, and it stops spreading - even from animals already ill with it. Existing cases carry on: an animal already ill with it still recovers or dies as usual, treatment still works, and a CVM carrier keeps its extra milk. An animal already in the hidden phase still falls ill and gets the "Contracted" message; the Settings Reference lists every case that keeps a switched-off disease. For CVM, unticking it also means no dealer animal stocked from then on carries it and no calf conceived from then on inherits it. An unticked disease's vaccine still works: you can still vaccinate against it, and newborns still get their mother's protection. While **Diseases** is **Off**, no disease starts whatever is ticked. Admin only in multiplayer.
+
+In saved filters, a disease switched off here still counts for Has disease and Needs treatment, and never for Needs vaccination, though you can still pick it.
 
 ### Animal Death
 
