@@ -151,8 +151,7 @@
 			incubationTicks="1" r0="1.5" durationMonths="6" recoveryChancePerMonth="0.5"
 			caseFatality="0" immunityMonths="6" salePrice="0.65">
 			<infection>
-				<key ageMonths="5" perMonth="0"/>
-				<key ageMonths="6" perMonth="0.01"/>
+				<key ageMonths="0" perMonth="0.01"/>
 			</infection>
 			<treatment months="1" cost="100" efficacy="0.9" outcome="cure"/>
 			<vaccine protectionMonths="6" cost="10"/>

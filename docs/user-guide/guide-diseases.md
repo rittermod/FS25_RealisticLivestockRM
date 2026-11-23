@@ -560,7 +560,7 @@ Colic is a painful digestive condition. It never passes between horses - every c
 
 **Affects:** Cattle, sheep and goats
 
-Footrot is a contagious hoof infection that lames an animal and cuts what it produces. It never kills, but it lingers: an untreated case lasts at least 6 months, usually about 7. From 6 months old, animals can catch it on their own; younger stock do not, but any animal can still catch it from a sick pen mate. It spreads slowly through a pen.
+Footrot is a contagious hoof infection that lames an animal and cuts what it produces. It never kills, but it lingers: an untreated case lasts at least 6 months, usually about 7. Animals of any age can catch it, on their own or from a sick pen mate, and it spreads slowly through a pen.
 
 | Parameter | Value |
 |-----------|-------|
