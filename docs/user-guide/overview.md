@@ -149,6 +149,7 @@ RLRM works on virtually any map out of the box - it does not need to be on a lis
 - **[Hof Bergmann](map-hof-bergmann.md)** - Ducks, geese, cats, rabbits, alpacas, and quail fully supported with breeding, genetics, and reproduction. See the [dedicated page](map-hof-bergmann.md) for supported versions and known limitations (pasture bulls, dogs).
 - **[Witcombe](map-witcombe.md)** - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) plus rabbit keeping, fully supported with breeding, genetics, and reproduction. See the [dedicated page](map-witcombe.md) for supported versions and the Hereford heritage profile.
 - **[Le Mechet](map-le-mechet.md)** - French breeds (Charolais, Montbeliarde, Simmental, Vosgienne) fully supported with breeding, genetics, and reproduction, using the map's native 3D models. See the [dedicated page](map-le-mechet.md) for supported versions and caveats.
+- **[Geistal](map-geistal.md)** - a drake so ducks breed with drakes instead of roosters, rabbit breeding and litters, and realistic duck and rabbit weights. See the [dedicated page](map-geistal.md) for supported versions and what an older save sees.
 
 If a map updates to a version that hasn't been tested yet, you'll see a warning dialog when the game starts. The dialog includes a link to report any problems.
 
@@ -179,6 +180,7 @@ Each species has a detailed factsheet with breed comparisons, production ranges,
 - [Hof Bergmann Map Support](map-hof-bergmann.md) - Exotic animals, supported versions, known limitations
 - [Witcombe Map Support](map-witcombe.md) - UK breeds, supported versions, and the Hereford heritage profile
 - [Le Mechet Map Support](map-le-mechet.md) - French breeds, supported versions, and caveats
+- [Geistal Map Support](map-geistal.md) - ducks and drakes, rabbits, supported versions, and what an older save sees
 - [Animal Packs](guide-animal-packs.md) - Installing and using third-party animal packs
 - [Breeding Reference](reference-breeding.md) - Per-breed breeding ages, gestation, and litter sizes
 - [Settings Reference](reference-settings.md) - Every configurable option explained

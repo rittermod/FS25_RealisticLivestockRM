@@ -46,6 +46,7 @@ RLRM works on virtually any map out of the box - it does not need to be on a sup
 - **[Hof Bergmann](map-hof-bergmann.md)** - Ducks, geese, cats, rabbits, alpacas, and quail fully supported with breeding, genetics, and reproduction
 - **[Witcombe](map-witcombe.md)** - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) fully supported with breeding, genetics, and reproduction. Hereford also gets a heritage breed profile. Adds rabbit keeping with breeding support.
 - **[Le Mechet](map-le-mechet.md)** - French breeds (Charolais, Montbeliarde, Simmental, Vosgienne) with their map-native 3D models, fully supported with breeding, genetics, and reproduction
+- **[Geistal](map-geistal.md)** - drakes so ducks breed with drakes instead of roosters, rabbit breeding and litters, and realistic duck and rabbit weights
 
 If a map updates to an untested version, you'll see a warning at game start - you're encouraged to report any issues.
 
@@ -84,6 +85,7 @@ In-depth explanations of the mod's core systems:
 - [Hof Bergmann](map-hof-bergmann.md) - Exotic animals, supported versions, and known limitations
 - [Witcombe](map-witcombe.md) - UK breeds, supported versions, and the Hereford heritage profile
 - [Le Mechet](map-le-mechet.md) - French breeds, supported versions, and the Hereford-hidden / Highland-remap caveats
+- [Geistal](map-geistal.md) - ducks and drakes, rabbits, supported versions, and what an older save sees
 
 ### Customization
 

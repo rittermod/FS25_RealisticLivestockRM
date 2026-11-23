@@ -33,6 +33,11 @@ RLMapBridge.SUPPORTED_MAPS = {
         modName = "FS25_The_Mechet",
         basePath = "mod_support/FS25_The_Mechet/",
         name = "Le Mechet"
+    },
+    {
+        modName = "FS25_Geistal",
+        basePath = "mod_support/FS25_Geistal/",
+        name = "Geistal"
     }
 }
 
@@ -964,8 +969,8 @@ end
 
 
 --- Reload Lua-side model data after a configOverride changed animalType.configFilename.
---- The C++ engine reads configFilename directly, but the Lua side maintains a parallel
---- animalType.animals[] array with variation data for texture selection.
+--- animalType.animals[] holds the per-model variation data used for texture selection, so it
+--- has to follow the new config file.
 --- After replacing the config, this function:
 ---   1. Clears and reloads animalType.animals from the new config
 ---   2. Re-links existing subtypes' visual.visualAnimal references to the new model objects
@@ -1564,7 +1569,7 @@ end
 
 
 --- Build pregnancy data (function + average) from average and max children counts.
---- Replicates the pregnancy probability distribution used by the animal system.
+--- Half the draws give the average count; other counts up to the maximum are rarer.
 ---@param averageChildren number Average number of offspring per pregnancy
 ---@param maxChildren number Maximum number of offspring per pregnancy
 ---@return table pregnancy { get = function, average = number }
@@ -1617,7 +1622,7 @@ function RLMapBridge.isBreedingCompatible(maleSubTypeName, femaleSubTypeName)
 
     -- Both in same group = compatible; otherwise incompatible
     local compatible = maleGroup == femaleGroup
-    Log:debug("MapBridge: isBreedingCompatible('%s' [%s], '%s' [%s]) = %s",
+    Log:trace("MapBridge: isBreedingCompatible('%s' [%s], '%s' [%s]) = %s",
         maleSubTypeName, maleGroup or "none", femaleSubTypeName, femaleGroup or "none", tostring(compatible))
     return compatible
 end

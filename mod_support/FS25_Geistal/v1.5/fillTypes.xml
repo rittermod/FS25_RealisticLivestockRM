@@ -1,0 +1,13 @@
+<map xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="$data/shared/xml/schema/fillTypes.xsd">
+	<fillTypes>
+
+		<!-- Bridge fill type for Geistal (male duck). Mass and price are the map DUCK's. -->
+
+		<fillType name="DUCK_MALE" title="$l10n_fillType_duck_male" showOnPriceTable="false">
+			<physics massPerLiter="3.0" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="3"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_chicken.png"/>
+		</fillType>
+
+	</fillTypes>
+</map>

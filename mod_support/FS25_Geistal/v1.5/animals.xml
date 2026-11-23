@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+    RLRM bridge for Geistal (FS25_Geistal).
+
+    1. NEW SUBTYPE: DUCK_MALE (drake) under CHICKEN, the type the map files DUCK under.
+    2. PROPERTY OVERRIDES: duck weights; rabbit litter, fertility, weights, breeding ages,
+       pregnancy length, feed and water, and rabbit store descriptions.
+    3. BREEDING GROUP: drakes breed only with ducks, and ducks only with drakes.
+
+    Only explicitly defined properties are overridden (omitted = keep current value).
+-->
+<animals>
+
+    <!-- ======================================================================
+         CHICKEN: no type-level change, so hens keep their litter, fertility
+         and roosters.
+
+         DUCK and DUCK_MALE both hold breed DUCK: a male child resolves to a
+         drake by breed, because DUCK_MALE registers after the RABBIT subtypes.
+         Weights are a duck's, in kg.
+         ====================================================================== -->
+    <animal type="CHICKEN">
+
+        <subType subType="DUCK" breed="DUCK" minWeight="0.2" targetWeight="3.5" maxWeight="5.5"/>
+
+        <!-- New: DUCK_MALE. Price, transport, input and manure curves are the map DUCK's;
+             no egg output. Models 4 (duckling) and 5 (duck) are the map's duck rows. -->
+        <subType subType="DUCK_MALE" fillTypeName="DUCK_MALE"
+                 gender="male" breed="DUCK"
+                 minWeight="0.2" targetWeight="3.5" maxWeight="5.5">
+            <visuals>
+                <visual minAge="0" visualAnimalIndex="4"
+                        image="mapGT/animals/domesticated/duck/store_duckling.png"
+                        canBeBought="true">
+                    <description>$l10n_rl_bridge_drakeDucklingDesc</description>
+                </visual>
+                <visual minAge="6" visualAnimalIndex="5"
+                        image="mapGT/animals/domesticated/duck/store_duck.png"
+                        canBeBought="true">
+                    <description>$l10n_rl_bridge_drakeAdultDesc</description>
+                </visual>
+            </visuals>
+            <reproduction supported="false" minAgeMonth="6"/>
+            <buyPrice>
+                <key ageMonth="0" value="15"/>
+                <key ageMonth="3" value="300"/>
+                <key ageMonth="6" value="200"/>
+            </buyPrice>
+            <sellPrice>
+                <key ageMonth="0" value="15"/>
+                <key ageMonth="3" value="300"/>
+                <key ageMonth="4" value="300"/>
+                <key ageMonth="6" value="200"/>
+                <key ageMonth="48" value="80"/>
+                <key ageMonth="180" value="10"/>
+            </sellPrice>
+            <transportPrice>
+                <key ageMonth="0" value="5"/>
+                <key ageMonth="6" value="10"/>
+            </transportPrice>
+            <input>
+                <food>
+                    <key ageMonth="0" value="5"/>
+                    <key ageMonth="6" value="10"/>
+                </food>
+                <straw>
+                    <key ageMonth="0" value="5"/>
+                    <key ageMonth="6" value="5"/>
+                </straw>
+                <water>
+                    <key ageMonth="0" value="1"/>
+                    <key ageMonth="6" value="1"/>
+                </water>
+            </input>
+            <output>
+                <manure>
+                    <key ageMonth="0" value="5"/>
+                    <key ageMonth="6" value="5"/>
+                </manure>
+            </output>
+        </subType>
+    </animal>
+
+    <!-- ======================================================================
+         RABBIT: litter, fertility, weights, breeding ages and feed.
+         Prices and straw stay the map's. The models do too, except that a
+         buck under 6 months uses the kit and young models the does use.
+
+         Fertility reads 0 at 4 months and opens at 5 (the repeated key at 4),
+         and is 0 from 60 months.
+         Descriptions are plain text attributes on the map's stages.
+         ====================================================================== -->
+    <animal type="RABBIT">
+        <pregnancy average="4" max="8"/>
+
+        <fertility>
+            <key ageMonth="0"  value="0"/>
+            <key ageMonth="4"  value="0"/>
+            <key ageMonth="4"  value="900"/>
+            <key ageMonth="6"  value="980"/>
+            <key ageMonth="24" value="970"/>
+            <key ageMonth="36" value="800"/>
+            <key ageMonth="48" value="300"/>
+            <key ageMonth="60" value="0"/>
+        </fertility>
+
+        <subType subType="RABBIT" breed="RABBIT" minWeight="0.1" targetWeight="2.5" maxWeight="5.0">
+            <visuals>
+                <visual minAge="0" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Does can conceive from 5 months until about 5 years if a buck of at least 4 months shares the pen. The animals also need a well-being level of at least 75 percent."/>
+                <visual minAge="4" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Does can conceive from 5 months until about 5 years if a buck of at least 4 months shares the pen. The animals also need a well-being level of at least 75 percent."/>
+                <visual minAge="8" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Does can conceive from 5 months until about 5 years if a buck of at least 4 months shares the pen. The animals also need a well-being level of at least 75 percent."/>
+            </visuals>
+            <reproduction minAgeMonth="4" durationMonth="1"/>
+            <input>
+                <food>
+                    <key ageMonth="0" value="0.2"/>
+                    <key ageMonth="5" value="1.5"/>
+                </food>
+                <water>
+                    <key ageMonth="0" value="0.1"/>
+                    <key ageMonth="5" value="0.5"/>
+                </water>
+            </input>
+        </subType>
+
+        <subType subType="RABBIT_MALE" breed="RABBIT" minWeight="0.1" targetWeight="3.0" maxWeight="5.5">
+            <visuals>
+                <visual minAge="0" visualAnimalIndex="1" image="mapGT/animals/domesticated/rabbit/store_rabbit_bunny.png" canBeBought="true" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Bucks can sire litters from 4 months. An average buck stops at 10 years, and one with low fertility sooner."/>
+                <visual minAge="4" visualAnimalIndex="2" image="mapGT/animals/domesticated/rabbit/store_rabbit_young.png" canBeBought="true" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Bucks can sire litters from 4 months. An average buck stops at 10 years, and one with low fertility sooner."/>
+                <visual minAge="6" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Bucks can sire litters from 4 months. An average buck stops at 10 years, and one with low fertility sooner."/>
+            </visuals>
+            <reproduction minAgeMonth="4"/>
+            <input>
+                <food>
+                    <key ageMonth="0" value="0.2"/>
+                    <key ageMonth="5" value="1.5"/>
+                </food>
+                <water>
+                    <key ageMonth="0" value="0.1"/>
+                    <key ageMonth="5" value="0.5"/>
+                </water>
+            </input>
+        </subType>
+    </animal>
+
+    <!-- Drakes breed only with ducks, until 36 months. -->
+    <breedingGroups>
+        <group name="DUCK" maxFertilityAge="36">
+            <subType name="DUCK"/>
+            <subType name="DUCK_MALE"/>
+        </group>
+    </breedingGroups>
+
+</animals>

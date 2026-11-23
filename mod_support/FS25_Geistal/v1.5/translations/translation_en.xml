@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+	<texts>
+		<!-- Fill type for the bridge-added male subtype -->
+		<text name="fillType_duck_male" text="Drake"/>
+
+		<!-- Drake visual descriptions -->
+		<text name="rl_bridge_drakeDucklingDesc" text="A young male duck."/>
+		<text name="rl_bridge_drakeAdultDesc" text="An adult drake. Drakes can breed with ducks from 6 months until 3 years."/>
+	</texts>
+</l10n>

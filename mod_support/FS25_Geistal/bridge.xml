@@ -1,0 +1,16 @@
+<!--
+    Version entries can use range specifiers (">=1.5,<1.6") with PEP 440 normalization.
+    Specifiers use operators: >=, <=, >, <, ==, != with comma-separated AND logic.
+    NOTE: XML requires < to be escaped as &lt; inside attribute values.
+
+    v1.5/ config built for Geistal 1.5.1.0.
+-->
+<bridge>
+    <configs>
+        <config id="v1.5" path="v1.5/">
+            <supportedVersions>
+                <version value=">=1.5,&lt;1.6"/>
+            </supportedVersions>
+        </config>
+    </configs>
+</bridge>
