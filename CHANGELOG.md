@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.3.0-dev.2:
+- Added saved-filter conditions for specific diseases, treatment and vaccination, so you can pick the animals to treat, cull or vaccinate.
+- Added a warning on the Herdsman screen, the Filters screen and the filter chip when a saved filter is invalid.
+- Added Geistal map support, with drakes, earlier rabbit breeding with larger litters, and realistic duck and rabbit weights.
+- Changed ducks in existing Geistal saves to need a drake for natural breeding.
+- Fixed taking a straw from a dewar with E doing nothing when some mods are installed or another farm's vehicle is nearby.
+- Fixed saved filters matching too many animals, up to all of them, when one of their conditions could not be loaded.
+- Fixed ducks on Geistal breeding naturally with roosters and hatching chickens.
+- Documented the disease filter conditions in the user guide.
+- Documented invalid saved filters in the user guide.
+- Documented Geistal map support in the user guide.
+
 ## 1.4.3.0-dev.1:
 
 ### Added
