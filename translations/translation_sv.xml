@@ -789,6 +789,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="Gårdspengar %"/>
         <text name="rl_menu_herdsman_detail_semen" text="Säd"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Inhägnader"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Filter"/>
         <text name="rl_menu_herdsman_detail_none" text="(ingen)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(saknas)"/>
         <text name="rl_menu_herdsman_detail_required" text="Krävs"/>

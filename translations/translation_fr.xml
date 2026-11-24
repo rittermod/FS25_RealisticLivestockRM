@@ -802,6 +802,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="% de l'argent de la ferme"/>
         <text name="rl_menu_herdsman_detail_semen" text="Semence"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Élevages"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Filtre"/>
         <text name="rl_menu_herdsman_detail_none" text="(aucun)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(manquant)"/>
         <text name="rl_menu_herdsman_detail_required" text="Required"/>

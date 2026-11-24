@@ -767,6 +767,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="% del denaro della fattoria"/>
         <text name="rl_menu_herdsman_detail_semen" text="Seme"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Allevamenti"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Filtro"/>
         <text name="rl_menu_herdsman_detail_none" text="(nessuno)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(mancante)"/>
         <text name="rl_menu_herdsman_detail_required" text="Required"/>

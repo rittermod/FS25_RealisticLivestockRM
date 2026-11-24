@@ -774,6 +774,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="Farm Money %"/>
         <text name="rl_menu_herdsman_detail_semen" text="Semen"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Husbandries"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Filter"/>
         <text name="rl_menu_herdsman_detail_none" text="(none)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(missing)"/>
         <text name="rl_menu_herdsman_detail_required" text="Required"/>

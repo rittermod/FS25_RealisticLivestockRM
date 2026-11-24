@@ -308,10 +308,12 @@ function RLMenuHerdsmanFrame:onGuiSetupFinished()
         self.ruleOperationSelector:setTexts(opTexts)
     end
     if self.ruleEnabledToggle ~= nil then
-        self.ruleEnabledToggle:setTexts({
-            g_i18n:getText("setting_disasterDestructionState_disabled"),
-            g_i18n:getText("setting_disasterDestructionState_enabled"),
-        })
+        -- Mod-owned keys: a game-shipped off/on pair can read inverted in some locales,
+        -- which translate it as the answer to a differently worded setting.
+        local offText = g_i18n:getText("rl_settings_off")
+        local onText  = g_i18n:getText("rl_settings_on")
+        self.ruleEnabledToggle:setTexts({ offText, onText })
+        Log:trace("RLMenuHerdsmanFrame:onGuiSetupFinished: enabled toggle texts [%s | %s]", offText, onText)
     end
     if self.ruleMarkToggle ~= nil then
         -- The Mark row is the Action selector: state 1 Perform (mark=false), state 2

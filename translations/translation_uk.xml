@@ -753,6 +753,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="% від коштів ферми"/>
         <text name="rl_menu_herdsman_detail_semen" text="Сперма"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Загони"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Фільтр"/>
         <text name="rl_menu_herdsman_detail_none" text="(немає)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(відсутній)"/>
         <text name="rl_menu_herdsman_detail_required" text="Обов’язково"/>

@@ -220,7 +220,7 @@
                             <Text profile="rlMenu_herdsmanRowTooltip" name="tooltip"/>
                             <Text profile="rlMenu_herdsmanRowReason" name="reason"/>
                         </Button>
-                        <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rl_menu_info_filter_button"/>
+                        <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rl_menu_herdsman_detail_filter"/>
                     </Bitmap>
 
                     <!-- Husbandries (interactive; always visible). Button-as-value: an in-row

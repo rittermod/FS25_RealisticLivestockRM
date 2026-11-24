@@ -796,6 +796,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="Peníze farmy %"/>
         <text name="rl_menu_herdsman_detail_semen" text="Sperma"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Chovné objekty"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Filtr"/>
         <text name="rl_menu_herdsman_detail_none" text="(žádné)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(chybí)"/>
         <text name="rl_menu_herdsman_detail_required" text="Vyžadováno"/>

@@ -764,6 +764,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="% del dinero de la granja"/>
         <text name="rl_menu_herdsman_detail_semen" text="Semen"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Explotaciones"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Filtro"/>
         <text name="rl_menu_herdsman_detail_none" text="(ninguna)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(falta)"/>
         <text name="rl_menu_herdsman_filter_select" text="Seleccionar filtro"/>

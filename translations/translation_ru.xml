@@ -771,6 +771,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="Денег фермы %"/>
         <text name="rl_menu_herdsman_detail_semen" text="Семя/Биоматериал"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Загоны"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Фильтр"/>
         <text name="rl_menu_herdsman_detail_none" text="(нет)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(отсутствует)"/>
         <text name="rl_menu_herdsman_detail_required" text="Обязательно"/>

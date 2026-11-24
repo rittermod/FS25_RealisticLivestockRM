@@ -773,6 +773,7 @@
         <text name="rl_menu_herdsman_detail_budgetpercentage" text="Farm Money %"/>
         <text name="rl_menu_herdsman_detail_semen" text="Sperma"/>
         <text name="rl_menu_herdsman_detail_husbandries" text="Bedrijven"/>
+        <text name="rl_menu_herdsman_detail_filter" text="Filter"/>
         <text name="rl_menu_herdsman_detail_none" text="(geen)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(ontbreekt)"/>
         <text name="rl_menu_herdsman_detail_required" text="Verplicht"/>
