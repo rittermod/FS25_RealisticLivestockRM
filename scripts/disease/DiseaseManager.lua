@@ -848,10 +848,10 @@ function DiseaseManager:contractGenetic(animal, model, genes, isCarrier)
 end
 
 
--- The spontaneous roll's three guards, in its order. Only `createNewSaleAnimal` calls this, so an AI
+-- The spontaneous roll's three guards, in its order. Only `RLAnimalFactory.build` calls this, so an AI
 -- stud is never seeded. Titles walk SORTED, and a refused title consumes no draw.
---- Seed a freshly generated sale animal with each genetic disease its type can carry, at the authored chance.
----@param animal table the sale animal `createNewSaleAnimal` just built
+--- Seed a freshly built animal with each genetic disease its type can carry, at the authored chance.
+---@param animal table the animal `RLAnimalFactory.build` just built (dealer or API)
 function DiseaseManager:setGeneticDiseasesForSaleAnimal(animal)
 
     if g_server == nil then

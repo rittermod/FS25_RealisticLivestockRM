@@ -209,7 +209,7 @@ end
 --- agree on isPregnant because the orphaned window no longer exists.
 ---
 --- Module-level on purpose: called from this file's local advancePregnancy
---- (one consumer in-file) AND from AnimalSystem:createNewSaleAnimal (the
+--- (one consumer in-file) AND from RLAnimalFactory.build (the
 --- second consumer in another file). Both call sites delegate; no inline
 --- four-field assignment remains anywhere in the codebase.
 ---

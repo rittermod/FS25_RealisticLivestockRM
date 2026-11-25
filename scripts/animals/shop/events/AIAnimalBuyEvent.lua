@@ -72,7 +72,7 @@ function AIAnimalBuyEvent:run(connection)
 
 		end
 
-		self.object:addAnimals(self.animals)
+		RLAnimalPlacement.add(self.object, self.animals)
 
 		if g_server ~= nil then
 

@@ -265,6 +265,12 @@ source(modDirectory .. "scripts/gui/rlmenu/RLMenu.lua")
 -- overrides, and it reads RLMenu's constants at load.
 source(modDirectory .. "scripts/gui/rlmenu/RLAnimalScreenBridge.lua")
 
+-- SECTION 13c: Public API for other mods. The factory, the placement checks, then the API that
+-- forwards to them; each reads its siblings at call time only.
+source(modDirectory .. "scripts/animal/RLAnimalFactory.lua")
+source(modDirectory .. "scripts/animals/RLAnimalPlacement.lua")
+source(modDirectory .. "scripts/api/RealisticLivestockAPI.lua")
+
 -- SECTION 14: Migration System
 source(modDirectory .. "scripts/migration/RmMigrationManager.lua")
 source(modDirectory .. "scripts/migration/RmMigrationDialog.lua")

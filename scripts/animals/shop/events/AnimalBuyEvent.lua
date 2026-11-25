@@ -178,7 +178,7 @@ function AnimalBuyEvent:run(connection)
 		Log:trace("AnimalBuyEvent:run phase: removeSale took %.2fms", phaseDoneMs())
 
 		phaseReset()
-		self.object:addAnimals(self.animals)
+		RLAnimalPlacement.add(self.object, self.animals)
 		Log:trace("AnimalBuyEvent:run phase: addAnimals took %.2fms", phaseDoneMs())
 
 		phaseReset()

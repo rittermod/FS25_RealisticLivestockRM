@@ -85,9 +85,8 @@ end
 --- so partial failure does not strand animals out of state. For husbandry targets
 --- queues animals on the cluster system and flushes via updateNow with before/after
 --- visual-count snapshots; the caller runs source-flush BEFORE this call to preserve
---- the husbandry-target source-first invariant (target's updateClusters tail-calls
---- updateVisualAnimals which reassigns idFull on the shared Animal entity, so source
---- bookkeeping must complete first).
+--- the husbandry-target source-first invariant (a husbandry target's flush rewrites the
+--- shared animal's visual id, so source bookkeeping must complete first).
 ---
 --- @param targetObject table The destination of the move (husbandry placeable or EPP factory)
 --- @param transferList table Array of {animal, sourceCluster} entries to deliver
@@ -286,7 +285,6 @@ function AnimalMoveEvent:run(connection)
 		-- Pass 1: EPP filter + source-cluster lookup. Pre-resolving source references here
 		-- avoids a second linear scan inside addPendingRemoveCluster, and skipping EPP-failed
 		-- animals at this stage keeps them out of both pending queues entirely.
-		local targetClusterSystem = self.targetObject:getClusterSystem()
 		local transferList = {}
 		local skippedSick = 0
 		for i, animal in pairs(self.animals) do
@@ -326,64 +324,9 @@ function AnimalMoveEvent:run(connection)
 			Log:debug("AnimalMoveEvent:run: %d sick animal(s) left in source, %d to deliver", skippedSick, #transferList)
 		end
 
-		-- Pass 2: ordering depends on target type.
-		-- Husbandry target: source-first is mandatory. Target's updateClusters tail-calls
-		-- updateVisualAnimals which reassigns animal.idFull on the shared entity; source's
-		-- removeCluster must read source-side handles before that rewrite to keep
-		-- husbandryIdsToVisualAnimalCount in sync.
-		-- EPP target (animalsTypeData + per-instance addCluster, no spec_husbandryAnimals):
-		-- target-first per-animal-atomic. Source-flush is staged for delivered animals only,
-		-- so a per-animal failure leaves un-delivered animals in source uncredited (no loss,
-		-- no duplication). EPP targets do not run updateVisualAnimals so the husbandry
-		-- ordering hazard does not apply.
-		local isEPPTarget = self.targetObject.animalsTypeData ~= nil
-			and type(self.targetObject.addCluster) == "function"
-			and self.targetObject.spec_husbandryAnimals == nil
-
-		local ok1, err1, ok2, err2 = true, nil, true, nil
-		local okTarget, errTarget, deliveredList = true, nil, transferList
-
-		if isEPPTarget then
-			okTarget, errTarget, deliveredList = AnimalMoveEvent._dispatchTargetDelivery(
-				self.targetObject, transferList, targetClusterSystem)
-
-			ok1, err1 = pcall(function()
-				AnimalMoveEvent._stageSourceFlushForDelivered(clusterSystemSource, deliveredList)
-			end)
-			AnimalMoveEvent._logVisualCountSnapshot("source", "before", clusterSystemSource)
-			ok2, err2 = pcall(function() clusterSystemSource:updateNow() end)
-			AnimalMoveEvent._logVisualCountSnapshot("source", "after", clusterSystemSource)
-
-			-- Source-flush failure after target credit means animals are credited to
-			-- the target AND still in source = duplication. Source-flush is RLRM-internal
-			-- (cluster bookkeeping) and idempotent under normal conditions, so this is
-			-- a rare residual risk. When it happens, enumerate affected animals so the
-			-- player can clean up. Duplication is a player-favoured failure mode in a
-			-- leisure game; loss would not be.
-			if (not ok1 or not ok2) and #deliveredList > 0 then
-				local idList = {}
-				for _, entry in ipairs(deliveredList) do
-					table.insert(idList, string.format("farmId=%s uniqueId=%s",
-						tostring(entry.animal.farmId), tostring(entry.animal.uniqueId)))
-				end
-				Log:error("AnimalMoveEvent:run: EPP source-flush FAILED after target credit; %d animal(s) duplicated (credited to target AND still in source): %s",
-					#deliveredList, table.concat(idList, "; "))
-			end
-		else
-			ok1, err1 = pcall(function()
-				for _, entry in ipairs(transferList) do
-					clusterSystemSource:addPendingRemoveCluster(entry.sourceCluster)
-				end
-			end)
-			AnimalMoveEvent._logVisualCountSnapshot("source", "before", clusterSystemSource)
-			ok2, err2 = pcall(function() clusterSystemSource:updateNow() end)
-			AnimalMoveEvent._logVisualCountSnapshot("source", "after", clusterSystemSource)
-
-			okTarget, errTarget, deliveredList = AnimalMoveEvent._dispatchTargetDelivery(
-				self.targetObject, transferList, targetClusterSystem)
-		end
-
-		local okAll = ok1 and ok2 and okTarget
+		-- Pass 2: the shared apply delivers the payload copies and flushes both sides.
+		local okAll, deliveredList, err1, err2, errTarget, isEPPTarget = RLAnimalPlacement.applyMove(
+			self.sourceObject, self.targetObject, transferList)
 
 		if okAll then
 			Log:debug("AnimalMoveEvent:run: transfer complete path=%s delivered=%d source=%s target=%s, sending success",

@@ -4,13 +4,6 @@ local Log = RmLogging.getLogger("RLRM")
 local modName = g_currentModName
 local modDirectory = g_currentModDirectory
 
--- One-shot warning latch for the dealer-quality reshape, matching the per-site
--- latches RLDealerQualityModel carries. The warn site sits inside the per-animal
--- generation loop, so an unlatched WARNING would fire once per animal per type on
--- every hourly restock and on every dealer reset. Lifetime is the MAP LOAD: FS25
--- re-sources every mod file on each load, so this resets to false then.
-local warnedReshapeReturnedNil = false
-
 -- Absolute upper bound, in game days, on how long one animal may sit on the
 -- dealer's shelf. It backstops the genetics retention roll in onHourChanged,
 -- whose threshold can reach or exceed 1.0 and then never rotates that listing
@@ -98,22 +91,6 @@ local function noteSaleGenerationBail(site, animalTypeIndex, level, message)
     end
 
     saleGenerationBailLatches[latchKey] = true
-end
-
-
-local function getDaysInMonth(month)
-    -- Nil-guard retained as defensive pattern for load-order safety
-    local daysPerMonth = RLConstants ~= nil and RLConstants.DAYS_PER_MONTH or nil
-    if daysPerMonth == nil then
-        Log:warning("DAYS_PER_MONTH not available, using fallback of 1")
-        return 1
-    end
-    local days = daysPerMonth[month]
-    if days == nil then
-        Log:warning("No days defined for month %d, using fallback of 1", month)
-        return 1
-    end
-    return days
 end
 
 
@@ -869,8 +846,7 @@ end
 AnimalSystem.loadSubType = Utils.overwrittenFunction(AnimalSystem.loadSubType, RealisticLivestock_AnimalSystem.loadSubType)
 
 
---- Visual node-path attributes that the registry tracks. Order matches the order
---- VisualAnimal:load reads them in. Treated uniformly by the populate/fill code.
+--- Visual node-path attributes that the registry tracks, treated uniformly by the populate/fill code.
 local VISUAL_PATH_KEYS = { "earTagLeft", "earTagRight", "noseRing", "bumId", "monitor", "marker" }
 
 
@@ -1603,8 +1579,10 @@ end
 --- @param averageBuyAge number Animal-type average buy age (cluster centre)
 --- @param maxBuyAge number Animal-type maximum buy age (upper bound)
 --- @param randomFn function|nil `function(lo, hi) -> int` for integer draws; defaults to math.random
+--- @param anyVisual boolean|nil true builds the union from every visual, ignoring the for-sale flags
+--- @param minAge number|nil drops every age below it from the union
 --- @return number|nil age Integer age in months, or nil if no buyable visuals exist
-function AnimalSystem:_pickSaleAnimalAge(subType, averageBuyAge, maxBuyAge, randomFn)
+function AnimalSystem:_pickSaleAnimalAge(subType, averageBuyAge, maxBuyAge, randomFn, anyVisual, minAge)
     randomFn = randomFn or math.random
 
     -- 1. Build buyable union: ascending list of [lo, hi] integer intervals.
@@ -1614,17 +1592,22 @@ function AnimalSystem:_pickSaleAnimalAge(subType, averageBuyAge, maxBuyAge, rand
         local storeAtMinAge = {}
         for i = 1, n do
             local visual = subType.visuals[i]
-            if visual.store ~= nil and storeAtMinAge[visual.minAge] then
+            local counts = anyVisual == true or visual.store ~= nil
+            if counts and storeAtMinAge[visual.minAge] then
                 Log:trace("_pickSaleAnimalAge: subType=%s visual %d shares minAge %s with an earlier one; skipped",
                     tostring(subType.name), i, tostring(visual.minAge))
-            elseif visual.store ~= nil and visual.store.canBeBought then
+            elseif anyVisual == true or (visual.store ~= nil and visual.store.canBeBought) then
                 local lo = visual.minAge
                 local hi = maxBuyAge
                 for j = i + 1, n do
-                    if subType.visuals[j].minAge > lo then
+                    if subType.visuals[j].minAge > visual.minAge then
                         hi = subType.visuals[j].minAge - 1
                         break
                     end
+                end
+                if minAge ~= nil and lo < minAge then
+                    Log:trace("_pickSaleAnimalAge: visual %d range [%d,%d] floored at minAge %d", i, lo, hi, minAge)
+                    lo = minAge
                 end
                 if hi >= lo then
                     -- Merge with previous if adjacent / overlapping.
@@ -1636,13 +1619,18 @@ function AnimalSystem:_pickSaleAnimalAge(subType, averageBuyAge, maxBuyAge, rand
                     end
                 end
             end
-            if visual.store ~= nil then storeAtMinAge[visual.minAge] = true end
+            if counts then storeAtMinAge[visual.minAge] = true end
         end
     end
 
     if #union == 0 then
-        Log:warning("_pickSaleAnimalAge: empty buyable union for subType=%s (buyableSubTypes filter should have excluded this)",
-            subType and subType.name or "?")
+        if anyVisual == true then
+            Log:debug("_pickSaleAnimalAge: no age for subType=%s at or above minAge %s", subType and subType.name or "?",
+                tostring(minAge))
+        else
+            Log:warning("_pickSaleAnimalAge: empty buyable union for subType=%s (buyableSubTypes filter should have excluded this)",
+                subType and subType.name or "?")
+        end
         return nil
     end
 
@@ -1753,18 +1741,9 @@ end
 
 
 --- Build a new sale animal for the dealer of the given animal type.
---- Selects a buyable subtype (respecting bridge `canBeBought` overrides), assigns
---- random genetics + age, and may create an in-progress pregnancy. If the
---- pregnancy block produces no children, the orphaned-state cleanup at the
---- tail of this function delegates to AnimalReproduction._clearOrphanedPregnancy
---- so the canonical four-field clear runs (pregnancy + impregnatedBy +
---- isPregnant + reproduction) - mirrors the in-game pen-side cleanup so the
---- invariant `isPregnant <=> pregnancy ~= nil` holds for sale animals too.
---- Age picker honours per-visual `canBeBought` via `_pickSaleAnimalAge`.
---- Genetics come from `RLGeneticsDraw.draw`, which is called before `Animal.new`
---- so stored health, genetic diseases and offspring all derive from them.
+--- Picks a buyable subtype, has RLAnimalFactory build the animal with a dealer age, stamps the sale day.
 --- @param animalTypeIndex number Index into the animal-type registry
---- @return table|nil animal Newly built sale animal, or nil if the animal-type lookup fails
+--- @return table|nil animal Newly built sale animal, or nil when nothing could be generated
 function AnimalSystem:createNewSaleAnimal(animalTypeIndex)
 
     local animalType = self:getTypeByIndex(animalTypeIndex)
@@ -1805,349 +1784,39 @@ function AnimalSystem:createNewSaleAnimal(animalTypeIndex)
     end
 
     local subTypeIndex = buyableSubTypes[math.random(1, #buyableSubTypes)]
-    local subType = self:getSubTypeByIndex(subTypeIndex)
-
-    local farmId, farmQuality, farmCountryIndex, lastAnimalId
-    local attemptedCountryIndexes = {}
-
-
-    while farmId == nil do
-
-        if #attemptedCountryIndexes == #self.countries then
-            noteSaleGenerationBail("noValidFarms", animalTypeIndex, "debug", string.format(
-                "createNewSaleAnimal: no country has a source farm that keeps %s (%d attempted), "
-                .. "so generation produces nothing until the country/farm data changes. "
-                .. "Further attempts this map load are silent.",
-                RLAnimalUtil.getAnimalTypeDisplayName(animalType), #attemptedCountryIndexes))
-            return nil
-        end
-
-        local countryIndex
-        local wasMapPick = false
-
-        if #attemptedCountryIndexes == 0 and math.random() >= 0.12 then
-            countryIndex = RealisticLivestock.getMapCountryIndex()
-            wasMapPick = true
-        else
-            countryIndex = math.random(1, #self.countries)
-            while table.find(attemptedCountryIndexes, countryIndex) ~= nil do
-                countryIndex = math.random(1, #self.countries)
-            end
-        end
-
-        table.insert(attemptedCountryIndexes, countryIndex)
-
-        local country = self.countries[countryIndex]
-        local validFarms = {}
-
-        for i = 1, #country.farms do
-        
-            local farm = country.farms[i]
-
-            if farm.ids[animalTypeIndex] ~= nil then table.insert(validFarms, i) end
-
-        end
-
-        if #validFarms == 0 then
-            if wasMapPick then
-                Log:debug("createNewSaleAnimal: map/override country %d has no valid farms for animalTypeIndex=%d; cycling random countries", countryIndex, animalTypeIndex)
-            end
-            continue
-        end
-
-        local farmIndex = validFarms[math.random(1, #validFarms)]
-        local farm = country.farms[farmIndex]
-
-        farmId = farm.id
-        farmQuality = farm.quality
-        farmCountryIndex = countryIndex
-
-        farm.ids[animalTypeIndex] = (farm.ids[animalTypeIndex] or 0) + 1
-        lastAnimalId = farm.ids[animalTypeIndex]
-
-    end
-
 
     local averageBuyAge = animalType.averageBuyAge or 12
     local maxBuyAge = animalType.maxBuyAge or 60
 
-    -- per-stage canBeBought-aware age picker. Helper guarantees range and
-    -- returns nil only if subType has zero buyable visuals (which the
-    -- buyableSubTypes filter above already excludes).
-    local age = self:_pickSaleAnimalAge(subType, averageBuyAge, maxBuyAge)
-    if age == nil then return nil end
-    local viableReproductionMonths = age - (subType.reproductionMinAgeMonth + subType.reproductionDurationMonth)
-    local isParent, isPregnant, monthsSinceLastBirth = false, false, 12
-    local animalGender = subType.gender
-
-
-    if viableReproductionMonths >= 0 and math.random(0, 100) <= viableReproductionMonths then
-        isParent = true
-        monthsSinceLastBirth = math.random(0, viableReproductionMonths)
-    end
-
-    -- Guard against pregnancy for non-reproductive subtypes (e.g. BULL, DOG).
-    -- Without this, gender auto-detection mismatches can create pregnant males.
-    if subType.supportsReproduction and animalGender == "female" and age - subType.reproductionMinAgeMonth >= 0 and math.random() >= 0.95 then
-        isPregnant = true
-        Log:debug("createNewSaleAnimal: pregnant %s(%d) age=%d", subType.name or "?", subTypeIndex, age)
-    end
-
-
-
-    local uniqueId = RLAnimalUtil.generateUniqueId(farmId, lastAnimalId)
-
-
-    -- Genetics come from the shared bell draw, which centres every sale animal
-    -- on its own base quality rather than on the source farm's. Productivity is
-    -- drawn only for the types that carry it.
-    local traitKeys = (animalTypeIndex == AnimalType.COW or animalTypeIndex == AnimalType.SHEEP
-        or animalTypeIndex == AnimalType.CHICKEN or animalTypeIndex == AnimalType.ALPACA)
-        and RLGeneticsDraw.TRAITS_WITH_PRODUCTIVITY or RLGeneticsDraw.TRAITS_BASE
-
-    local genetics = RLGeneticsDraw.draw(traitKeys)
-
-    -- Reshape the base draw into the active dealer-quality preset's band. This
-    -- MUST sit before Animal.new: the stored health argument, the targetWeight
-    -- derivation in the constructor, the disease pass and the pregnant-offspring
-    -- bands all read this table, so reshaping afterwards would leave them on the
-    -- unreshaped values. It must also stay BEFORE the name draw below: under a
-    -- non-default preset the reshape consumes an outlier draw from the SHARED
-    -- math.random stream, so moving it past the name draw would change which
-    -- animals get names. Standard is the identity preset - it returns the table
-    -- unchanged and consumes no draw at all.
-    local presetIndex = RLDealerQualityResolver.getActiveIndex()
-    local reshaped, wasOutlier = RLDealerQualityModel.reshapeGenetics(genetics, presetIndex)
-
-    if reshaped ~= nil then
-        genetics = reshaped                     -- MUST reassign: reshapeGenetics is non-mutating
-    elseif not warnedReshapeReturnedNil then
-        warnedReshapeReturnedNil = true
-        Log:warning("createNewSaleAnimal: reshapeGenetics returned nil (preset=%s); keeping raw genetics",
-            tostring(presetIndex))
-    end
-
-
-    local name
-
-    if math.random() >= 0.85 then name = g_currentMission.animalNameSystem:getRandomName(animalGender) end
-
-
-    -- Bound to a local so the value handed to the constructor can be logged beside
-    -- the genetics it derives from - the two numbers whose ratio shows whether the
-    -- reshape preceded construction. Its position is load-bearing in THREE ways and
-    -- each has a different failure mode:
-    --   AFTER the reshape above  - otherwise stored health derives from unreshaped
-    --                              genetics, which IS the post-hoc dealer-quality
-    --                              defect this whole seam exists to prevent.
-    --   AFTER the name draw      - the name gate directly above draws from the same
-    --                              math.random stream, so lifting this roll over it
-    --                              swaps the two draws and silently changes WHICH
-    --                              animals get names for a given seed.
-    --   BEFORE Animal.new        - the constructor consumes the value.
-    local storedHealth = math.clamp((math.random(650, 1000) / 10) * genetics.health, 0, 100)
-
-    -- Level-guarded: Lua evaluates call arguments before the logger can check its
-    -- level, so the getPreset lookup and the string.format below would be paid on
-    -- every generated animal even at ERROR. Exactly ONE line per generated animal,
-    -- carrying the health as it was BEFORE the disease pass. Triage aid, not a
-    -- pass/fail surface - the values are rounded, and the ratio only discriminates
-    -- on rows below the 100 clamp.
-    if Log.level >= RmLogging.LOG_LEVEL.DEBUG then
-        Log:debug("createNewSaleAnimal: reshaped genetics preset=%d(%s) outlier=%s met=%.3f qua=%.3f fer=%.3f hea=%.3f health=%.2f prd=%s",
-            presetIndex, RLDealerQualityModel.getPreset(presetIndex).key, tostring(wasOutlier),
-            genetics.metabolism, genetics.quality, genetics.fertility, genetics.health, storedHealth,
-            genetics.productivity ~= nil and string.format("%.3f", genetics.productivity) or "-")
-    end
-
-
-    local animal = Animal.new({
-        age = age,
-        health = storedHealth,
-        monthsSinceLastBirth = monthsSinceLastBirth,
-        gender = animalGender,
+    local animal, reason, attempted = RLAnimalFactory.build({
+        animalSystem = self,
+        diseaseManager = g_diseaseManager,
+        nameSystem = g_currentMission.animalNameSystem,
+        environment = g_currentMission.environment,
+    }, {
+        animalTypeIndex = animalTypeIndex,
         subTypeIndex = subTypeIndex,
-        isParent = isParent,
-        isPregnant = isPregnant,
-        isLactating = RLAnimalTypeSupport.canLactate(animalType.name, subType.name, animalGender)
-            and isParent and monthsSinceLastBirth < 10,
-        name = name,
-        genetics = genetics
+        ageRoll = function(st) return self:_pickSaleAnimalAge(st, averageBuyAge, maxBuyAge) end,
+        presetIndex = RLDealerQualityResolver.getActiveIndex(),
     })
 
-    animal.farmId = tostring(farmId)
-    animal.uniqueId = uniqueId
-    animal.birthday.country = farmCountryIndex
-
-    Log:trace("createNewSaleAnimal: uniqueId=%s subType=%s isParent=%s monthsSinceLastBirth=%s isLactating=%s",
-        tostring(uniqueId), tostring(subType.name), tostring(isParent), tostring(monthsSinceLastBirth),
-        tostring(animal.isLactating))
-
-    local variations = self:getVisualByAge(subTypeIndex, age, animal).visualAnimal.variations
-    local variationIndex = 1
-
-    if #variations > 1 then variationIndex = math.random(1, #variations) end
-
-    animal.variation = variationIndex
-
-    local environment = g_currentMission.environment
-    local month, year = RLCalendar.getMonthAndYear(environment)
-
-    Log:trace("createNewSaleAnimal: calendar month=%s year=%s (animalTypeIndex=%s)",
-        tostring(month), tostring(year), tostring(animalTypeIndex))
-
-
-    animal.diseases = {}
-
-    -- No spontaneous roll here: dealer stock sits in `self.animals`, which the DAY tick already
-    -- rolls once per animal per day. A generation roll would convert the same monthly chance
-    -- through `perTick` a second time, and an animal generated late in the day would draw twice.
-    g_diseaseManager:setGeneticDiseasesForSaleAnimal(animal)
-
-
-    if isPregnant then
-
-        local childNum = animal:generateRandomOffspring()
-        local children = {}
-
-        Log:trace("createNewSaleAnimal: generating %d offspring for %s(%d)",
-            childNum, subType.name or "?", subTypeIndex)
-
-        local minMetabolism, maxMetabolism = genetics.metabolism * 0.9, genetics.metabolism * 1.1
-        local minMeat, maxMeat = genetics.quality * 0.9, genetics.quality * 1.1
-        local minHealth, maxHealth = genetics.health * 0.9, genetics.health * 1.1
-        local minFertility, maxFertility = genetics.fertility * 0.9, genetics.fertility * 1.1
-        local minProductivity, maxProductivity
-        
-        if genetics.productivity ~= nil then minProductivity, maxProductivity = genetics.productivity * 0.9, genetics.productivity * 1.1 end
-
-        local function getSubType(stIndex) return self:getSubTypeByIndex(stIndex) end
-
-        for i = 1, childNum do
-
-            local rolledGender = math.random() >= 0.5 and "male" or "female"
-            local candidateIndex = subTypeIndex + (rolledGender == "male" and 1 or 0)
-
-            -- The child's subtype always comes from the mother's type, and its gender from that subtype.
-            local childSubTypeIndex, gender, reason = RLAnimalTypeSupport.resolveOffspringSubType(
-                animalType.typeIndex, animalType.subTypes, getSubType, candidateIndex, subTypeIndex,
-                subType.breed, rolledGender, math.random)
-
-            if reason ~= "candidate" then
-                Log:debug("createNewSaleAnimal: child[%d] subtype %s: index %d -> %d, gender %s -> %s (type %s)",
-                    i, reason, candidateIndex, childSubTypeIndex, rolledGender, gender, tostring(animalType.name))
-            end
-
-            local resolvedSubType = self:getSubTypeByIndex(childSubTypeIndex)
-            local childBreed = resolvedSubType and resolvedSubType.breed or "?"
-            local childSubTypeName = resolvedSubType and resolvedSubType.name or "?"
-            Log:debug("createNewSaleAnimal child[%d]: gender=%s, parent=%s(idx=%d) breed=%s -> child=%s(idx=%d) breed=%s",
-                i, gender, subType.name, subTypeIndex, subType.breed or "?",
-                childSubTypeName, childSubTypeIndex, childBreed)
-
-            if childBreed ~= "?" and childBreed ~= (subType.breed or "") then
-                Log:warning("Sale animal breed switch: parent=%s child got %s (idx=%d %s)",
-                    subType.breed or "?", childBreed, childSubTypeIndex, childSubTypeName)
-            end
-
-            local child = Animal.new({
-                age = -1, health = 100, gender = gender,
-                subTypeIndex = childSubTypeIndex,
-                motherId = animal:getIdentifiers()
-            })
-
-            local metabolism = math.random(minMetabolism * 100, maxMetabolism * 100) / 100
-            local quality = math.random(minMeat * 100, maxMeat * 100) / 100
-            local healthGenetics = math.random(minHealth * 100, maxHealth * 100) / 100
-            local fertility = math.random(minFertility * 100, maxFertility * 100) / 100
-            local productivity = nil
-                        
-            if genetics.productivity ~= nil then productivity = math.clamp(math.random(minProductivity * 100, maxProductivity * 100) / 100, 0.25, 1.75) end
-
-
-            child:setGenetics({
-                ["metabolism"] = math.clamp(metabolism, 0.25, 1.75),
-                ["quality"] = math.clamp(quality, 0.25, 1.75),
-                ["health"] = math.clamp(healthGenetics, 0.25, 1.75),
-                ["fertility"] = math.clamp(fertility, 0.25, 1.75),
-                ["productivity"] = productivity
-            })
-        
-        
-            for _, disease in pairs(animal.diseases) do
-
-                disease:affectReproduction(child)
-
-            end
-
-
-            table.insert(children, child)
-
+    if animal == nil then
+        if reason == "noValidFarms" then
+            noteSaleGenerationBail("noValidFarms", animalTypeIndex, "debug", string.format(
+                "createNewSaleAnimal: no country has a source farm that keeps %s (%d attempted), "
+                .. "so generation produces nothing until the country/farm data changes. "
+                .. "Further attempts this map load are silent.",
+                RLAnimalUtil.getAnimalTypeDisplayName(animalType), attempted or 0))
+        else
+            Log:trace("createNewSaleAnimal: factory built nothing (%s) for type %s", tostring(reason),
+                tostring(animalType.name))
         end
-
-
-        local reproductionDuration = subType.reproductionDurationMonth
-                    
-        if math.random() >= 0.99 then
-
-            if math.random() >= 0.95 then
-                reproductionDuration = reproductionDuration + math.random() >= 0.75 and -2 or 2
-            else
-                reproductionDuration = reproductionDuration + math.random() >= 0.85 and -1 or 1
-            end
-
-            reproductionDuration = math.max(reproductionDuration, 2)
-
-        end
-
-        local expectedYear = year + math.floor(reproductionDuration / 12)
-        local expectedMonth = month + (reproductionDuration % 12)
-
-        while expectedMonth > 12 do
-            expectedMonth = expectedMonth - 12
-            expectedYear = expectedYear + 1
-        end
-
-        local expectedDay = math.random(1, getDaysInMonth(expectedMonth))
-
-        if #children > 0 then
-
-            animal.pregnancy = {
-                ["duration"] = reproductionDuration,
-                ["expected"] = {
-                    ["day"] = expectedDay,
-                    ["month"] = expectedMonth,
-                    ["year"] = expectedYear
-                },
-                ["pregnancies"] = children
-            }
-
-        end
-
+        return nil
     end
 
     animal.sale = {
-        --["day"] = day,
-        --["month"] = month,
-        --["year"] = year
-        ["day"] = environment.currentMonotonicDay
+        ["day"] = g_currentMission.environment.currentMonotonicDay
     }
-
-    -- Orphaned pregnancy state cleanup for sale animals: the children
-    -- generation block produced no usable children, so the pregnancy table
-    -- assignment was skipped while animal.isPregnant was set true earlier
-    -- in this function. Delegate to the shared helper so the canonical
-    -- four-field clear runs (pregnancy + impregnatedBy + isPregnant +
-    -- reproduction).
-    --
-    -- Guard differs from site 1 (advancePregnancy) on purpose: this flow
-    -- never assigns animal.reproduction, so the pen-side `reproduction > 0`
-    -- precondition would be unreachable here (Animal.new defaults
-    -- reproduction to 0). Gate on the actual invariant violation instead:
-    -- isPregnant=true paired with no usable pregnancy data.
-    if animal.isPregnant and (animal.pregnancy == nil or #animal.pregnancy.pregnancies == 0) then
-        AnimalReproduction._clearOrphanedPregnancy(animal, "pregnancy-nil")
-    end
 
     return animal
 

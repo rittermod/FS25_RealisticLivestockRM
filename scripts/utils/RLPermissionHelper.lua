@@ -23,8 +23,17 @@ RLPermissionHelper.REASON = {
 --- and invalid ids; all three reach a permission check as ordinary-looking numbers.
 ---@param id any Candidate farm id
 ---@return boolean valid True when the id denotes a real player farm
-local function isRealFarmId(id)
+function RLPermissionHelper.isRealFarmId(id)
     return type(id) == "number" and id > 0 and id <= FarmManager.MAX_NUM_FARMS
+end
+
+local isRealFarmId = RLPermissionHelper.isRealFarmId
+
+
+--- Whether this process is the server (singleplayer, listen host, dedicated). Tests swap this, not `g_server`.
+---@return boolean isServer
+function RLPermissionHelper.isServer()
+    return g_server ~= nil
 end
 
 
