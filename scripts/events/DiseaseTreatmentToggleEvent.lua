@@ -1,3 +1,7 @@
+-- DiseaseTreatmentToggleEvent.lua
+-- Starts, resumes or stops a disease treatment course. The event and the herdsman share two
+-- seams: `getRefusal` (may a course start on this record) and `apply` (the writes).
+
 DiseaseTreatmentToggleEvent = {}
 local DiseaseTreatmentToggleEvent_mt = Class(DiseaseTreatmentToggleEvent, Event)
 InitEventClass(DiseaseTreatmentToggleEvent, "DiseaseTreatmentToggleEvent")
@@ -49,6 +53,45 @@ local function findRecord(clusterSystem, identifiers, title)
     end
 
     return nil
+end
+
+--- Why a course may not start on this record (the dialog's gate). `run` keeps the permission check.
+---@param record table A disease record (never nil - callers resolve it first)
+---@return string|nil reason "not-infectious", "untreatable", or nil when a course may start
+function DiseaseTreatmentToggleEvent.getRefusal(record)
+    if record.state ~= RLDiseaseRecord.STATE.INFECTIOUS then
+        Log:trace("DiseaseTreatmentToggleEvent.getRefusal: %s -> not-infectious (state=%s)",
+            tostring(record.title), tostring(record.state))
+        return "not-infectious"
+    end
+    if record.model.treatment == nil then
+        Log:trace("DiseaseTreatmentToggleEvent.getRefusal: %s -> untreatable", tostring(record.title))
+        return "untreatable"
+    end
+    return nil
+end
+
+--- Write a toggle onto one record. UNGUARDED: every caller asks `getRefusal` first.
+---@param animal table The animal carrying the record (its setDirty schedules the pen flush)
+---@param record table The disease record to toggle
+---@param running boolean True to start or resume a course, false to stop it
+function DiseaseTreatmentToggleEvent.apply(animal, record, running)
+    -- The flag LEADS the writes: it is the sole cause of replication, so writing it last puts it
+    -- behind every statement that can raise.
+    animal:setDirty()
+
+    record.treatmentRunning = running
+
+    -- START only. On a resume the refusal of a non-zero counter IS the pause contract, so the
+    -- served months survive. No wire field is needed: the value is `treatment.months` off a model
+    -- every peer holds identically.
+    if running then
+        RLDiseaseRecord.enrolTreatment(record, record.model.treatment)
+    end
+
+    Log:trace("DiseaseTreatmentToggleEvent.apply: %s treatment=%s treatmentMonthsRemaining=%s uniqueId=%s",
+        tostring(record.title), tostring(running), tostring(record.treatmentMonthsRemaining),
+        tostring(animal.uniqueId))
 end
 
 --- Apply a disease-treatment toggle on this receiver, validating it first when this machine
@@ -106,15 +149,10 @@ function DiseaseTreatmentToggleEvent:run(connection)
         local disease = findRecord(clusterSystem, identifiers, self.diseaseTitle)
         local refusal
 
-        -- Both clauses must keep mirroring the dialog's own gate exactly - that mirroring is
-        -- the whole reason this block exists. INFECTIOUS is the state enrolTreatment accepts,
-        -- so a record outside it can never have a course started behind the flag.
+        -- getRefusal mirrors the dialog's own gate exactly - that mirroring is the whole reason
+        -- this block exists. It is never handed a nil record.
         if disease ~= nil then
-            if disease.state ~= RLDiseaseRecord.STATE.INFECTIOUS then
-                refusal = "not-infectious"
-            elseif disease.model.treatment == nil then
-                refusal = "untreatable"
-            end
+            refusal = DiseaseTreatmentToggleEvent.getRefusal(disease)
         end
 
         if refusal ~= nil then
@@ -140,22 +178,7 @@ function DiseaseTreatmentToggleEvent:run(connection)
     if animal ~= nil then
         for _, disease in pairs(animal.diseases) do
             if disease.title == self.diseaseTitle then
-                -- The flag LEADS the writes: it is the sole cause of replication, so writing
-                -- it last puts it behind every statement that can raise.
-                animal:setDirty()
-
-                disease.treatmentRunning = self.treatmentRunning
-
-                -- START only. On a resume the refusal of a non-zero counter IS the pause
-                -- contract, so the served months survive. No wire field is needed: the value
-                -- is `treatment.months` off a model every peer holds identically.
-                if self.treatmentRunning then
-                    RLDiseaseRecord.enrolTreatment(disease, disease.model.treatment)
-                end
-
-                Log:trace("DiseaseTreatmentToggleEvent:run: %s treatment=%s treatmentMonthsRemaining=%s uniqueId=%s",
-                    self.diseaseTitle, tostring(self.treatmentRunning),
-                    tostring(disease.treatmentMonthsRemaining), tostring(identifiers.uniqueId))
+                DiseaseTreatmentToggleEvent.apply(animal, disease, self.treatmentRunning)
                 return
             end
         end

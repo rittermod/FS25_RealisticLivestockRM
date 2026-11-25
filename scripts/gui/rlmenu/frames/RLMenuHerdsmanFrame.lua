@@ -30,6 +30,7 @@ local OPERATION_TITLE_KEY = {
     move      = "rl_menu_herdsman_section_move",
     buy       = "rl_menu_herdsman_section_buy",
     cull      = "rl_ui_cull",
+    treat     = "rl_menu_herdsman_section_treat",
     castrate  = "rl_menu_herdsman_section_castrate",
     naming    = "rl_menu_herdsman_section_naming",
     ai        = "rl_menu_herdsman_section_ai",
@@ -487,9 +488,9 @@ function RLMenuHerdsmanFrame:update(dt)
     if not self.didMeasureLayout and self:logLayoutMeasurements() then
         self.didMeasureLayout = true
     end
-    -- Drain the one-shot op-param seat proof once the re-seated sliders settle. The
-    -- physical move ran in the child BinaryOptionElement:update above (superClass:update), so a
-    -- settle-retry (mirrors logLayoutMeasurements) observes the final position, not mid-slide.
+    -- Drain the one-shot op-param seat proof once the re-seated sliders settle. A slider animates
+    -- over several frames, so a settle-retry (mirrors logLayoutMeasurements) observes the final
+    -- position, not mid-slide.
     if not self.didLogSeat and self:logToggleSeatOnce() then
         self.didLogSeat = true
     end
@@ -531,9 +532,7 @@ function RLMenuHerdsmanFrame:logLayoutMeasurements()
     return true
 end
 
---- One-shot proof that the op-param sliders seated on their stored option. The physical move
---- runs in BinaryOptionElement:update(dt), so this returns false while any slider is still
---- moving and the update seam retries. Hidden toggles are never in the list.
+--- One-shot proof the visible op-param sliders seated; false while one still animates, so the update seam retries.
 --- @return boolean logged true once emitted (or nothing to prove); false while a slider still moves
 function RLMenuHerdsmanFrame:logToggleSeatOnce()
     local expected = self.seatLogExpected

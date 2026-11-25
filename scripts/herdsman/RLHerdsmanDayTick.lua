@@ -27,7 +27,7 @@
 --     buyMarkup              = number,                          -- active dealer-quality markup (buy pricing)
 --     dealerQualityIndex     = number|nil,                      -- preset index it came from; DEBUG readout ONLY
 --     defer(fn)              -> nil,                            -- run fn after the current DAY_CHANGED chain (horse care only)
---     diseaseManager         = <DiseaseManager>,                -- g_diseaseManager (vaccination only)
+--     diseaseManager         = <DiseaseManager>,                -- g_diseaseManager (vaccination and treat only)
 --     server, mission, ruleService, animalSystem, animalNameSystem,
 --   }
 -- `defer`, `buyMarkup` and `diseaseManager` are forwarded verbatim into the executor / planner ctx,
@@ -205,7 +205,8 @@ local function buildPlannerCtx(farm, husbandriesById, env)
         -- Deliberately NOT defaulted here: the planner treats it as a structural dep and must
         -- raise on a ctx that lacks it rather than price at a stale markup.
         buyMarkup           = env.buyMarkup,
-        -- Not defaulted either: the vaccinate arm asks it which doses each animal is due.
+        -- Not defaulted either: the vaccinate arm asks it which doses each animal is due, and the
+        -- treat arm whether diseases are on.
         diseaseManager      = env.diseaseManager,
     }
 end
@@ -352,9 +353,7 @@ end
 -- In-game glue (reads g_* - the ONLY non-dual-run layer)
 -- =============================================================================
 
---- Assemble the run(env) seam from live g_* globals. Every closure passes its farmId EXPLICITLY:
---- a nil farmId to getPlaceablesByFarm defaults to g_localPlayer.farmId, which is nil on a
---- dedicated server and crashes.
+--- Build the run(env) seam from live g_*. Pass farmId explicitly: getPlaceablesByFarm without one crashes a dedi.
 ---@return table env
 function RLHerdsmanDayTick.buildEnv()
     local mission = g_currentMission

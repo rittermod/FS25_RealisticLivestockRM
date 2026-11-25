@@ -12,7 +12,7 @@
 --
 -- Validity floor, enforced on BOTH create and update:
 --   * `name`              non-empty string
---   * `operation`         one of sell|move|buy|cull|castrate|naming|ai|horseCare|vaccinate
+--   * `operation`         one of sell|move|buy|cull|treat|castrate|naming|ai|horseCare|vaccinate
 --   * `farmId`            integer (the owning farm)
 --   * `enabled`           boolean
 --   * `params`            table (opaque here; the per-operation codec owns its shape)
@@ -45,6 +45,7 @@ RLHerdsmanRuleService.OPERATIONS = {
     move      = true,
     buy       = true,
     cull      = true,
+    treat     = true,
     castrate  = true,
     naming    = true,
     ai        = true,
@@ -56,7 +57,8 @@ RLHerdsmanRuleService.OPERATIONS = {
 -- an operation may sit anywhere; moving one reorders the run and the selector.
 
 --- Canonical run and selector order (Sell frees space for Buy); presenter and planner derive ranks from it.
-RLHerdsmanRuleService.OPERATION_ORDER = { "sell", "move", "buy", "cull", "vaccinate", "castrate", "naming", "ai", "horseCare" }
+RLHerdsmanRuleService.OPERATION_ORDER = { "sell", "move", "buy", "cull", "treat", "vaccinate", "castrate", "naming",
+    "ai", "horseCare" }
 
 --- Within-operation comparator: alphabetical by name, case-insensitive, with a nil-safe
 --- `tostring(id)` tie-break. Shared by the presenter's section sort and the planner's run-order
@@ -325,7 +327,8 @@ local function validateRuleFields(r)
         return false, string.format("name must be a non-empty string (got %s)", tostring(r.name))
     end
     if type(r.operation) ~= "string" or not RLHerdsmanRuleService.OPERATIONS[r.operation] then
-        return false, string.format("operation must be one of sell|move|buy|cull|castrate|naming|ai|horseCare|vaccinate (got %s)", tostring(r.operation))
+        return false, string.format("operation must be one of "
+            .. "sell|move|buy|cull|treat|castrate|naming|ai|horseCare|vaccinate (got %s)", tostring(r.operation))
     end
     if type(r.farmId) ~= "number" or math.floor(r.farmId) ~= r.farmId then
         return false, string.format("farmId must be an integer (got %s)", tostring(r.farmId))

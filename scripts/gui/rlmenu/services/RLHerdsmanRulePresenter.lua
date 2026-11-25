@@ -49,6 +49,7 @@ local PARAM_VISIBILITY = {
     ai        = { filter = true, maxAnimals = true, mark = true, semen = true },
     horseCare = { filter = true },
     vaccinate = { filter = true },
+    treat     = { filter = true },
 }
 
 --- operation -> allowed filter-usage set. Buy draws from the dealer pool, every
@@ -64,6 +65,7 @@ local ALLOWED_USAGES = {
     ai        = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
     horseCare = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
     vaccinate = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
+    treat     = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
 }
 
 --- Operation x animalType restrictions, declared by type NAME and OWNED by
@@ -243,12 +245,14 @@ function RLHerdsmanRulePresenter.getTooltipDescriptor(operation, field, state, v
     elseif field == "name" then
         key = "rl_menu_herdsman_name_tooltip"
     elseif field == "enabled" then
-        -- Move, cull, horse care and vaccination have no carried-over string family, so they need
+        -- Move, cull, treat, horse care and vaccination have no carried-over string family, so they need
         -- their own branch: falling through would build a key that exists in no locale.
         if operation == "move" then
             key = "rl_menu_herdsman_enabled_move_tooltip"
         elseif operation == "cull" then
             key = "rl_menu_herdsman_enabled_cull_tooltip"
+        elseif operation == "treat" then
+            key = "rl_menu_herdsman_enabled_treat_tooltip"
         elseif operation == "horseCare" then
             key = "rl_menu_herdsman_enabled_horseCare_tooltip"
         elseif operation == "vaccinate" then
@@ -398,6 +402,9 @@ function RLHerdsmanRulePresenter.defaultParamsForOperation(operation)
     elseif operation == "vaccinate" then
         -- Param-free for the same reason as horse care; explicit so it does not hit the warning.
         params = {}
+    elseif operation == "treat" then
+        -- Param-free for the same reason as horse care; explicit so it does not hit the warning.
+        params = {}
     else
         Log:warning("RLHerdsmanRulePresenter.defaultParamsForOperation: unknown operation '%s'; returning empty params", tostring(operation))
         return {}
@@ -502,6 +509,7 @@ local PARAM_VALIDATORS = {
     horseCare = {},
     -- Param-free like horseCare; the entry is what marks the operation as known.
     vaccinate = {},
+    treat = {},
 }
 
 --- Process-lifetime flag: warn exactly once if validateParams is called with an unknown

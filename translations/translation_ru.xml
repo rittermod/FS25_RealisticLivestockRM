@@ -599,6 +599,8 @@
         <text name="rl_message_aiManager_vaccinated_multiple" text="Пастух вакцинировал %s животных за %s"/>
         <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
         <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
+        <text name="rl_message_aiManager_treated_single" text="Herdsman started treatment for 1 animal"/>
+        <text name="rl_message_aiManager_treated_multiple" text="Herdsman started treatment for %s animals"/>
 
 
 
@@ -639,6 +641,7 @@
         <text name="rl_message_dailyHorseCareSummary" text="Обслужено %s лошадей в %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Вакцинировано %s животных в %s за %s"/>
         <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
+        <text name="rl_message_dailyTreatmentsSummary" text="Started treatment for %s animals at %s"/>
         <text name="rl_message_dailySalesSummary" text="Продано %s животных в %s за %s"/>
         <text name="rl_settings_accidentsChance_tooltip_github" text="Изменить вероятность гибели животных из-за случайных несчастных случаев"/>
         <text name="rl_settings_deathEnabled_label_github" text="Смерть животных"/>
@@ -758,6 +761,7 @@
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Будет ли пастух каждый день выполнять задачу по уходу за лошадьми."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Будет ли пастух каждый день выполнять задачу по вакцинации."/>
         <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Whether the herdsman runs this treatment task each day."/>
         <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Будет ли пастух каждый день выполнять задачу по перемещению."/>
         <text name="rl_menu_herdsman_empty" text="Задач для пастуха пока нет"/>
@@ -769,6 +773,7 @@
         <text name="rl_menu_herdsman_section_ai" text="Осеменение"/>
         <text name="rl_menu_herdsman_section_horsecare" text="Уход за лошадьми"/>
         <text name="rl_menu_herdsman_section_vaccinate" text="Вакцинация"/>
+        <text name="rl_menu_herdsman_section_treat" text="Treatment"/>
         <text name="rl_menu_herdsman_detail_operation" text="Задача"/>
         <text name="rl_menu_herdsman_detail_enabled" text="Включено"/>
         <text name="rl_menu_herdsman_detail_convention" text="Правило именования"/>

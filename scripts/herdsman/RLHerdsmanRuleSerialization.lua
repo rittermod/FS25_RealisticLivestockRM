@@ -10,7 +10,7 @@
 --     .targetHusbandries.target(k)     -- @uniqueId per target string; none when empty
 --     .params                          -- operation-specific subtree (PARAMS_CODECS)
 --
--- A param-free operation (horseCare, vaccinate) emits NO `.params` node at all. Its codec entry
+-- A param-free operation (horseCare, vaccinate, treat) emits NO `.params` node at all. Its codec entry
 -- still has to exist: `writeRule` resolves the codec before emitting any XML and skips the whole
 -- record when there is none, so a missing entry silently drops the rule at save time.
 --
@@ -187,6 +187,13 @@ local PARAMS_CODECS = {
         -- ZERO params, for the same reason as horseCare: which vaccines to give is decided per
         -- animal from diseases.xml, so the rule is enabled or it is not. The entry still has to
         -- exist, or the rule vanishes on save.
+        validate = function(_p) return true end,
+        write = function(_x, _k, _p) end,
+        read = function(_x, _k) return {} end,
+    },
+    treat = {
+        -- ZERO params: which courses to start is decided per record, so the rule is enabled or it is
+        -- not. The entry still has to exist, or the rule vanishes on save.
         validate = function(_p) return true end,
         write = function(_x, _k, _p) end,
         read = function(_x, _k) return {} end,

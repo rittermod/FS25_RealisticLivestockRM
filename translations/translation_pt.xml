@@ -611,6 +611,8 @@
         <text name="rl_message_aiManager_vaccinated_multiple" text="O tratador vacinou %s animais por %s"/>
         <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
         <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
+        <text name="rl_message_aiManager_treated_single" text="Herdsman started treatment for 1 animal"/>
+        <text name="rl_message_aiManager_treated_multiple" text="Herdsman started treatment for %s animals"/>
 
 
 
@@ -651,6 +653,7 @@
         <text name="rl_message_dailyHorseCareSummary" text="Cared for %s horses at %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="%s animais vacinados em %s por %s"/>
         <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
+        <text name="rl_message_dailyTreatmentsSummary" text="Started treatment for %s animals at %s"/>
         <text name="rl_message_dailySalesSummary" text="Vendidos %s animais em %s por %s"/>
         <text name="rl_settings_accidentsChance_tooltip_github" text="Alterar a probabilidade de morte de animais devido a acidentes aleatórios"/>
         <text name="rl_settings_deathEnabled_label_github" text="Morte de Animais"/>
@@ -763,6 +766,7 @@
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Whether the herdsman runs this horse care task each day."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Se o tratador executa esta tarefa de vacinação todos os dias."/>
         <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Whether the herdsman runs this treatment task each day."/>
         <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Whether the herdsman runs this move task each day."/>
         <text name="rl_menu_herdsman_empty" text="No herdsman tasks yet"/>
@@ -774,6 +778,7 @@
         <text name="rl_menu_herdsman_section_ai" text="Artificial Insemination"/>
         <text name="rl_menu_herdsman_section_horsecare" text="Horse Care"/>
         <text name="rl_menu_herdsman_section_vaccinate" text="Vacinação"/>
+        <text name="rl_menu_herdsman_section_treat" text="Treatment"/>
         <text name="rl_menu_herdsman_detail_operation" text="Task"/>
         <text name="rl_menu_herdsman_detail_enabled" text="Enabled"/>
         <text name="rl_menu_herdsman_detail_convention" text="Naming Convention"/>

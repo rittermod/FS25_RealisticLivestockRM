@@ -651,6 +651,8 @@
         <text name="rl_message_aiManager_vaccinated_multiple" text="Herdsman vaccinated %s animals for %s"/>
         <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
         <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
+        <text name="rl_message_aiManager_treated_single" text="Herdsman started treatment for 1 animal"/>
+        <text name="rl_message_aiManager_treated_multiple" text="Herdsman started treatment for %s animals"/>
 
         <!-- Daily summary messages -->
         <text name="rl_message_dailyBirthsSummary" text="%s animals were born at %s"/>
@@ -669,6 +671,7 @@
         <text name="rl_message_dailyHorseCareSummary" text="Cared for %s horses at %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Vaccinated %s animals at %s for %s"/>
         <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
+        <text name="rl_message_dailyTreatmentsSummary" text="Started treatment for %s animals at %s"/>
 
 
 
@@ -792,6 +795,7 @@
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Whether the herdsman runs this horse care task each day."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Whether the herdsman runs this vaccination task each day."/>
         <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Whether the herdsman runs this treatment task each day."/>
         <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Whether the herdsman runs this move task each day."/>
         <text name="rl_menu_herdsman_empty" text="No herdsman tasks yet"/>
@@ -803,6 +807,7 @@
         <text name="rl_menu_herdsman_section_ai" text="Artificial Insemination"/>
         <text name="rl_menu_herdsman_section_horsecare" text="Horse Care"/>
         <text name="rl_menu_herdsman_section_vaccinate" text="Vaccination"/>
+        <text name="rl_menu_herdsman_section_treat" text="Treatment"/>
         <text name="rl_menu_herdsman_detail_operation" text="Task"/>
         <text name="rl_menu_herdsman_detail_enabled" text="Enabled"/>
         <text name="rl_menu_herdsman_detail_convention" text="Naming Convention"/>

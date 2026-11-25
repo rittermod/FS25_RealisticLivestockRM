@@ -1,6 +1,6 @@
 # Herdsman Automation
 
-The Herdsman handles your routine herd chores automatically, once a day. You set up **tasks** - each task does one job (sell, move, buy, cull, vaccinate, castrate, name, inseminate, or look after your horses) to the animals a [saved filter](guide-saved-filters.md) picks out, in the pens you choose. Set your tasks once and the Herdsman keeps your herd in shape while you get on with farming.
+The Herdsman handles your routine herd chores automatically, once a day. You set up **tasks** - each task does one job (sell, move, buy, cull, treat, vaccinate, castrate, name, inseminate, or look after your horses) to the animals a [saved filter](guide-saved-filters.md) picks out, in the pens you choose. Set your tasks once and the Herdsman keeps your herd in shape while you get on with farming.
 
 > **Note:** This documentation was generated with AI assistance and may contain inaccuracies. If you spot an error, please [open an issue](https://github.com/rittermod/FS25_RealisticLivestockRM/issues).
 
@@ -24,14 +24,14 @@ In multiplayer you need the **trade animals** farm permission to create or edit 
 
 Every task has four parts:
 
-- **Operation** (labeled **Task** in the menu) - the single job it does: Sell, Move, Buy, Cull, Vaccination, Castrate, Naming, Artificial Insemination, or Horse Care.
+- **Operation** (labeled **Task** in the menu) - the single job it does: Sell, Move, Buy, Cull, Treatment, Vaccination, Castrate, Naming, Artificial Insemination, or Horse Care.
 - **Filter** - a [saved filter](guide-saved-filters.md) that decides which animals qualify. (Naming tasks don't need one.)
 - **Pens** - which of your husbandries the task looks at. A task with **no pens does nothing** - it never falls back to "all pens".
-- **Settings** - the options for that operation (how many animals per day, a buy budget, a semen source, and so on), plus an on/off switch. Some operations have no options of their own - Horse Care and Vaccination just need a filter and their pens - so this section only shows the on/off switch. The daily limit and the buy budget apply to each selected pen separately, not to the task as a whole: a Sell task limited to 5 animals a day on three pens can sell 15.
+- **Settings** - the options for that operation (how many animals per day, a buy budget, a semen source, and so on), plus an on/off switch. Some operations have no options of their own - Horse Care, Vaccination and Treat just need a filter and their pens - so this section only shows the on/off switch. The daily limit and the buy budget apply to each selected pen separately, not to the task as a whole: a Sell task limited to 5 animals a day on three pens can sell 15.
 
 Each day the Herdsman runs tasks in a **fixed order**:
 
-**Sell -> Move -> Buy -> Cull -> Vaccination -> Castrate -> Naming -> Artificial Insemination -> Horse Care**
+**Sell -> Move -> Buy -> Cull -> Treatment -> Vaccination -> Castrate -> Naming -> Artificial Insemination -> Horse Care**
 
 So selling happens before buying - a "sell old cows, then buy young ones" pair does the sensible thing within a single day. Vaccination runs after Cull and before Castrate, so animals sold or culled that day are never vaccinated and animals bought that day are.
 
@@ -43,6 +43,7 @@ So selling happens before buying - a "sell old cows, then buy young ones" pair d
 - **Move** - moves matching animals to another of your pens, or delivers them to a **butcher** (an Extended Production Point). On a butcher delivery, animals outside the butcher's accepted age range, and sick animals, are skipped and reported. If the butcher has fewer free places than the animals picked, it takes as many as fit and the rest stay in the pen. The wage covers only the animals delivered. A move between your own pens takes them along.
 - **Buy** - buys animals from the dealer into each chosen pen, up to a daily budget and count per pen.
 - **Cull** - culls matching animals that show symptoms of a disease, the same cull and compensation as the Diseases dialog, up to the daily limit per pen. A filter on Has disease picks which diseases. Animals that are incubating, carriers or immune are never culled. The day's compensation is paid as one animal sale per farm and reported as one message per pen. Without a Has disease filter it culls any animal that shows symptoms, including animals already being treated. Culled animals are also listed among the day's deaths.
+- **Treat** - starts a course of treatment for every disease a matching animal shows symptoms of and has no course for, the same course and fee as Start Treatment in the Diseases dialog. It never resumes a course you stopped, and it skips diseases with no treatment, such as high-pathogenic avian flu, which can only be culled. Course fees are charged day by day as usual, on top of the wage. A filter on Has disease or Needs treatment picks the animals; the task still starts every course a picked animal needs. Nothing is treated while diseases are switched off.
 - **Castrate** - castrates matching males. Not available for chickens.
 - **Naming** - gives unnamed animals names, either at random or alphabetically. No filter needed.
 - **Artificial Insemination** - inseminates matching females using stored semen (from a source you choose, or any available).

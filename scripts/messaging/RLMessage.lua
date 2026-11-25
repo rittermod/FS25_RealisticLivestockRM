@@ -269,6 +269,17 @@ RLMessage = {
 		["title"] = "aiManager",
 		["severity"] = RLConstants.SEVERITY.INFO
 	},
+	-- Herdsman treat op (count-only: animals given at least one course; the pen tick bills the fee).
+	["AI_MANAGER_TREATED_SINGLE"] = {
+		["text"] = "aiManager_treated_single",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.INFO
+	},
+	["AI_MANAGER_TREATED_MULTIPLE"] = {
+		["text"] = "aiManager_treated_multiple",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.INFO
+	},
 	-- Herdsman move age-skip (EPP butcher destinations): animals outside the butcher's
 	-- accepted age window are skipped at delivery. Count-only, INDIVIDUAL (not in
 	-- RLMessageAggregator.AGGREGATABLE) - exceptional + actionable, so it stays out of the daily
@@ -375,6 +386,11 @@ RLMessage = {
 	},
 	["DAILY_CULLS_SUMMARY"] = {
 		["text"] = "dailyCullsSummary",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.INFO
+	},
+	["DAILY_TREATMENTS_SUMMARY"] = {
+		["text"] = "dailyTreatmentsSummary",
 		["title"] = "aiManager",
 		["severity"] = RLConstants.SEVERITY.INFO
 	}

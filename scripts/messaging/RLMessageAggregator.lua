@@ -53,7 +53,10 @@ RLMessageAggregator.AGGREGATABLE = {
     AI_MANAGER_VACCINATED_MULTIPLE = "vaccinations",
     -- Cull (money, like sales: the salvage; perform-only - no mark family).
     AI_MANAGER_CULLED_SINGLE = "culls",
-    AI_MANAGER_CULLED_MULTIPLE = "culls"
+    AI_MANAGER_CULLED_MULTIPLE = "culls",
+    -- Treatment (count-only, perform-only - no mark family).
+    AI_MANAGER_TREATED_SINGLE = "treatments",
+    AI_MANAGER_TREATED_MULTIPLE = "treatments"
 }
 
 -- The count-only herdsman summary categories in their FIXED emission order (decision 1b):
@@ -75,7 +78,8 @@ RLMessageAggregator.HERDSMAN_SUMMARY_CATEGORIES = {
     -- Appended at the END so every already-shipped tuple keeps its deterministic append order.
     { category = "moves",             id = "DAILY_MOVES_SUMMARY" },
     { category = "markMoves",         id = "DAILY_MARK_MOVE_SUMMARY" },
-    { category = "horseCares",        id = "DAILY_HORSE_CARE_SUMMARY" }
+    { category = "horseCares",        id = "DAILY_HORSE_CARE_SUMMARY" },
+    { category = "treatments",        id = "DAILY_TREATMENTS_SUMMARY" }
 }
 
 -- Membership set derived from the ordered list above, so queueMessage routes the herdsman ids to
@@ -195,6 +199,7 @@ local function queue(husbandry, id, animal, args, date, amount)
             moves = { count = 0 },
             markMoves = { count = 0 },
             horseCares = { count = 0 },
+            treatments = { count = 0 },
             -- Herdsman vaccination: a money bucket like purchases, not a count-only one above.
             vaccinations = { count = 0, totalValue = 0 },
             culls = { count = 0, totalValue = 0 }

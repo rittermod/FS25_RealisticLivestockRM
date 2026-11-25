@@ -635,6 +635,8 @@
         <text name="rl_message_aiManager_vaccinated_multiple" text="Djurvaktaren vaccinerade %s djur för %s"/>
         <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
         <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
+        <text name="rl_message_aiManager_treated_single" text="Herdsman started treatment for 1 animal"/>
+        <text name="rl_message_aiManager_treated_multiple" text="Herdsman started treatment for %s animals"/>
 
         <!-- Daily summary messages -->
         <text name="rl_message_dailyBirthsSummary" text="%s djur föddes i %s"/>
@@ -653,6 +655,7 @@
         <text name="rl_message_dailyHorseCareSummary" text="Sköt om %s hästar i %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Vaccinerade %s djur i %s för %s"/>
         <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
+        <text name="rl_message_dailyTreatmentsSummary" text="Started treatment for %s animals at %s"/>
 
 
 
@@ -776,6 +779,7 @@
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Huruvida djurvaktaren utför denna hästvårdsuppgift varje dag."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Huruvida djurvaktaren utför denna vaccinationsuppgift varje dag."/>
         <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Whether the herdsman runs this treatment task each day."/>
         <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Huruvida djurvaktaren utför denna flyttuppgift varje dag."/>
         <text name="rl_menu_herdsman_empty" text="Inga djurvaktaruppgifter än"/>
@@ -787,6 +791,7 @@
         <text name="rl_menu_herdsman_section_ai" text="Artificiell insemination"/>
         <text name="rl_menu_herdsman_section_horsecare" text="Hästvård"/>
         <text name="rl_menu_herdsman_section_vaccinate" text="Vaccination"/>
+        <text name="rl_menu_herdsman_section_treat" text="Treatment"/>
         <text name="rl_menu_herdsman_detail_operation" text="Uppgift"/>
         <text name="rl_menu_herdsman_detail_enabled" text="Aktiverad"/>
         <text name="rl_menu_herdsman_detail_convention" text="Namngivningskonvention"/>

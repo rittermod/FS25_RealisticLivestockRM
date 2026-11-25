@@ -85,6 +85,12 @@ local ID_FAMILY = {
         exec = { single = "AI_MANAGER_CULLED_SINGLE", multiple = "AI_MANAGER_CULLED_MULTIPLE", amountField = "amountGained" },
         mark = nil,
     },
+    treat = {
+        -- Count-only: the count is animals given at least one course. The pen tick bills each course's
+        -- fee and the executor the wage, so no amount is reported here.
+        exec = { single = "AI_MANAGER_TREATED_SINGLE", multiple = "AI_MANAGER_TREATED_MULTIPLE" },
+        mark = nil,
+    },
 }
 
 -- =============================================================================

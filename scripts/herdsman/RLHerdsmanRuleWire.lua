@@ -53,6 +53,7 @@ RLHerdsmanRuleWire.NIL_INT_SENTINEL = -1
 ---   ai        -> maxAnimals Int32, mark Bool, semen String
 ---   horseCare -> (no fields; zero bytes both ways)
 ---   vaccinate -> (no fields; zero bytes both ways)
+---   treat     -> (no fields; zero bytes both ways)
 ---
 --- The codec is a transport, not a validator: it round-trips type-correct values verbatim, and
 --- value validation belongs to the picker and the service floor. ONE exception: `move`'s `read`
@@ -196,6 +197,11 @@ local PARAMS_WIRE_CODECS = {
         read = function(_streamId) return {} end,
     },
     vaccinate = {
+        -- ZERO params, exactly as horseCare: no bytes either way, and an EMPTY table read back.
+        write = function(_streamId, _p) end,
+        read = function(_streamId) return {} end,
+    },
+    treat = {
         -- ZERO params, exactly as horseCare: no bytes either way, and an EMPTY table read back.
         write = function(_streamId, _p) end,
         read = function(_streamId) return {} end,

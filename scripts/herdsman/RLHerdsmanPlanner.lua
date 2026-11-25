@@ -21,7 +21,7 @@
 --     farmBalanceByFarmId = { [farmId] = balance },        -- money-ledger seed, farm-scoped
 --     dewarsByFarmId      = { [farmId] = { [animalTypeIndex] = { {animal=<sire>, straws=n, uniqueId=s}, ... } } },
 --     buyMarkup           = number,                        -- active dealer-quality markup
---     diseaseManager      = <real DiseaseManager>,         -- getHerdsmanDosesFor (vaccinate only)
+--     diseaseManager      = <real DiseaseManager>,         -- getHerdsmanDosesFor (vaccinate), diseasesEnabled (treat)
 --   }
 -- `buyMarkup` is a STRUCTURAL dep, deliberately unguarded and undefaulted: any default this module
 -- could pick would be the one wrong number that reading the preset exists to eliminate, so a ctx
@@ -41,6 +41,8 @@
 --   buy  { ruleId, operation="buy",  husbandryId, animals=<price asc>,  amountSpent, wage }
 --   cull { ruleId, operation="cull", husbandryId, animals=<identity-key asc>, wage }
 --        (an OUT op: the culled set leaves the plan pool; no `mark` key, as horseCare)
+--   treat { ruleId, operation="treat", husbandryId, animals=<pool order>, titles, wage }
+--        (`titles[i]` is the array of untreated, treatable titles of `animals[i]`; no `mark` key)
 --   castrate { ruleId, operation="castrate", husbandryId, animals=<survivors>, mark, wage }
 --   naming   { ruleId, operation="naming", husbandryId, animals=<named>, convention, wage,
 --              assignments?, previousOut? } (assignments+previousOut iff alphabetical AND >=1 named)
@@ -53,7 +55,7 @@
 --        (`titles[i]` is the array of disease titles due for `animals[i]`; no `mark` key, as horseCare)
 --
 -- Run order is RLHerdsmanRuleService.OPERATION_ORDER: sell frees herd space and funds buys before
--- buy fills the space and spends the proceeds; cull runs before the operations that treat animals.
+-- buy fills the space and spends the proceeds; cull runs before treat, so a culled animal is never treated.
 --
 -- Which animal types an operation may target is NOT decided here: the declarations and the
 -- predicate live in RLHerdsmanRuleService, shared with the presenter so the editor and the runtime
@@ -101,6 +103,7 @@ RLHerdsmanPlanner.OPERATION_TRAITS = {
     move      = { removesFromPlanPool = true },
     buy       = { sourcesFromDealer = true, addsToHerd = true },
     cull      = { removesFromPlanPool = true },
+    treat     = {},
     castrate  = {},
     naming    = { noFilter = true },
     ai        = {},
@@ -352,8 +355,8 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
     local dewarsByFarmId = type(ctx.dewarsByFarmId) == "table" and ctx.dewarsByFarmId or {}
     -- Read RAW - no coercion, no `or` default. See the structural-dep note in the file header.
     local buyMarkup = ctx.buyMarkup
-    -- Read RAW for the same reason: only the vaccinate arm calls it, and a ctx missing it must
-    -- raise there rather than vaccinate nothing while looking healthy.
+    -- Read RAW for the same reason: the vaccinate and treat arms read it, and a ctx missing it must
+    -- raise there rather than act on nothing while looking healthy.
     local diseaseManager = ctx.diseaseManager
 
     -- The declared animal type NAME -> live index map, resolved ONCE per call through the module
@@ -1063,6 +1066,52 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                             claimAll(claimed, selected)
                             actions[#actions + 1] = { ruleId = rule.id, operation = "cull", husbandryId = uid,
                                 animals = selected, wage = wage }
+                        end
+                    end
+                end
+            end
+
+        elseif op == "treat" then
+            -- The vaccinate arm's shape, narrowed to animals holding a record the dialog would offer
+            -- Start Treatment for (NOT_TREATED: symptomatic, treatable, no course running or paused).
+            if diseaseManager.diseasesEnabled ~= true then
+                Log:debug("%s rule=%s op=treat: diseases are off - nothing selected", LOG_PREFIX, tostring(rule.id))
+            else
+                local NOT_TREATED = RLDiseaseStatus.ROW_GROUP.NOT_TREATED
+                for _, uid in ipairs(targets) do
+                    local h = resolveGatedHusbandry(uid, op, rule.id)
+                    if h ~= nil then
+                        local pool = ownedPool(uid)
+                        local matched = matchFromPool(pool, filter, false, claimed)
+                        local selected, titles, courses = {}, {}, 0
+                        for _, animal in ipairs(matched) do
+                            local untreated = {}
+                            for _, record in ipairs(animal.diseases or {}) do
+                                if RLDiseaseStatus.rowGroup(record, record.model) == NOT_TREATED then
+                                    untreated[#untreated + 1] = record.title
+                                end
+                            end
+                            if #untreated > 0 then
+                                selected[#selected + 1] = animal
+                                titles[#selected] = untreated
+                                courses = courses + #untreated
+                            else
+                                Log:trace("%s rule=%s op=treat husbandry=%s: excluded uniqueId=%s"
+                                    .. " (no untreated, treatable record)",
+                                    LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(animal.uniqueId))
+                            end
+                        end
+                        local n = #selected
+                        -- The horseCare coefficient, charged only on a day a course starts.
+                        local wage = wageFor(h.animalTypeIndex) * 0.15 * n
+                        Log:debug("%s rule=%s op=treat husbandry=%s candidates=%d matched=%d selected=%d"
+                            .. " courses=%d wage=%.2f",
+                            LOG_PREFIX, tostring(rule.id), tostring(uid), #pool, #matched, n, courses, wage)
+                        if n > 0 then
+                            -- Same-op claim; the animals STAY in the owned pool, as vaccination's do.
+                            claimAll(claimed, selected)
+                            actions[#actions + 1] = { ruleId = rule.id, operation = "treat", husbandryId = uid,
+                                animals = selected, titles = titles, wage = wage }
                         end
                     end
                 end

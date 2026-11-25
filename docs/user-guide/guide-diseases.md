@@ -61,6 +61,8 @@ Starting, resuming or stopping a course asks you to confirm first, and Start and
 
 A course that cures ends the illness when it finishes (for the three diseases whose course can fail, see [Treatment that fails](#treatment-that-fails)); it does not protect the animal before then, so an animal can still die while it is being treated. An animal in the hidden phase cannot be treated.
 
+To start treatment on many sick animals without opening the dialog, give the Herdsman a [Treat task](guide-herdsman.md).
+
 ### Treatment that fails
 
 A course for pulpy kidney or colic cures only about half the time, and a course for footrot about 9 times in 10. When a course fails, a message says the treatment ended without a cure, the status goes back to **Not treated** and the red medical bag returns. You can start a new course straight away. For every other treatable disease, a course that runs to the end cures the animal.

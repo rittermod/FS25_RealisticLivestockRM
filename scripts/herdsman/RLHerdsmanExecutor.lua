@@ -3,10 +3,11 @@
 -- mutations. It dispatches AIAnimalSellEvent / AIAnimalBuyEvent / AIAnimalInseminationEvent /
 -- AIAnimalMoveEvent, applies castrate + naming + horse care as direct server-side field writes and
 -- broadcasts the matching per-animal event (caller-mutates-first, no sendLocal) so those writes
--- sync to clients, gives vaccine doses through DiseaseVaccinateEvent.apply and culls through
--- DiseaseCullEvent.apply (both synced by the pen's flush), sets the AI_MANAGER_* mark for mark-mode
--- actions, persists the naming cursor, and books once per farm: the wage (HERDSMAN_WAGES), the
--- vaccine doses (MEDICINE) and the cull salvage (SOLD_ANIMALS).
+-- sync to clients, gives vaccine doses through DiseaseVaccinateEvent.apply, culls through
+-- DiseaseCullEvent.apply and starts treatment courses through DiseaseTreatmentToggleEvent.apply (all
+-- synced by the pen's flush; a course books no money here, the pen tick bills it), sets the
+-- AI_MANAGER_* mark for mark-mode actions, persists the naming cursor, and books once per farm:
+-- the wage (HERDSMAN_WAGES), the vaccine doses (MEDICINE) and the cull salvage (SOLD_ANIMALS).
 --
 -- Membership backstop: before each DIRECT mutation the executor resolves the action's animal in the
 -- husbandry's LIVE cluster by three-field identity - the same check AnimalCastrateEvent:run performs
@@ -384,6 +385,9 @@ function RLHerdsmanExecutor._executeOne(action, ctx, summary, wageFarmOrder)
         chargeWage, dispatched, skipReason, actualCount, skippedCount, extra = RLHerdsmanExecutor._doMove(action, ctx, placeable, farmId, count)
     elseif op == "cull" then
         chargeWage, dispatched, skipReason, actualCount, skippedCount, extra = RLHerdsmanExecutor._doCull(action, ctx, placeable, farmId, count)
+    elseif op == "treat" then
+        chargeWage, dispatched, skipReason, actualCount, skippedCount =
+            RLHerdsmanExecutor._doTreat(action, ctx, placeable, farmId, count)
     elseif op == "horseCare" then
         chargeWage, dispatched, skipReason, actualCount, skippedCount = RLHerdsmanExecutor._doHorseCare(action, ctx, placeable, farmId, count)
     elseif op == "vaccinate" then
@@ -787,6 +791,81 @@ function RLHerdsmanExecutor._doVaccinate(action, ctx, placeable, farmId, count)
         return true, false, "not-in-husbandry", 0, skipped
     end
     return true, true, nil, actual, skipped, { amountSpent = spent }
+end
+
+--- Treat: start each planned course through `apply`, guarded by `getRefusal` plus the NOT_TREATED row group.
+---@param action table the treat action (animals + titles + ruleId / husbandryId)
+---@param ctx table dispatch context (unused by this leg, kept for the leg signature)
+---@param placeable table husbandry placeable owning the animals' cluster system
+---@param farmId number owning farm (wage attribution + log context)
+---@param count number planned animal count (the wage scales actual/planned against it)
+---@return boolean chargeWage
+---@return boolean dispatched
+---@return string|nil skipReason
+---@return number|nil actualCount nil on a bad-data fail-closed; count of animals given a course otherwise
+---@return number|nil skippedCount membership-skip count (nil when actualCount is nil)
+function RLHerdsmanExecutor._doTreat(action, ctx, placeable, farmId, count)
+    if type(action.titles) ~= "table" then
+        Log:warning("%s rule=%s op=treat husbandry=%s farm=%s: no titles table - skipped (no wage)",
+            LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId))
+        return false, false, "bad-data"
+    end
+
+    local clusterAnimals = resolveClusterAnimals(placeable)
+    if clusterAnimals == nil then
+        Log:warning("%s rule=%s op=treat husbandry=%s farm=%s: cluster unavailable (getClusterSystem)"
+            .. " - whole action skipped (no wage)",
+            LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId))
+        return false, false, "bad-data"
+    end
+
+    -- No updateNow: each apply's setDirty schedules the pen flush, and N animals coalesce into one.
+    local NOT_TREATED = RLDiseaseStatus.ROW_GROUP.NOT_TREATED
+    local actual, skipped, courses = 0, 0, 0
+    for i, probe in ipairs(action.animals) do
+        local animal = resolveMember(clusterAnimals, probe, action, farmId)
+        if animal == nil then
+            skipped = skipped + 1
+        else
+            local started = 0
+            for _, title in ipairs(action.titles[i] or {}) do
+                local record = animal:getDisease(title)
+                local refused
+                if record == nil then
+                    refused = "no-record"
+                else
+                    refused = DiseaseTreatmentToggleEvent.getRefusal(record)
+                    if refused == nil and RLDiseaseStatus.rowGroup(record, record.model) ~= NOT_TREATED then
+                        refused = "not-untreated"
+                    end
+                end
+
+                if refused ~= nil then
+                    Log:warning("%s rule=%s op=treat husbandry=%s farm=%s uniqueId=%s title=%s:"
+                        .. " refused at execute (%s) - course not started",
+                        LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId),
+                        tostring(animal.uniqueId), tostring(title), refused)
+                else
+                    DiseaseTreatmentToggleEvent.apply(animal, record, true)
+                    started = started + 1
+                end
+            end
+            if started > 0 then
+                actual = actual + 1
+                courses = courses + started
+            end
+        end
+    end
+
+    Log:debug("%s rule=%s op=treat husbandry=%s farm=%s: treated=%d courses=%d skipped=%d of %d planned",
+        LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId), actual, courses,
+        skipped, count)
+
+    -- Nothing started - every animal left the pen, or every course was refused: the wage scales to 0.
+    if actual == 0 then
+        return true, false, "not-in-husbandry", 0, skipped
+    end
+    return true, true, nil, actual, skipped
 end
 
 --- Cull: re-check and cull each resolved member with the payout deferred, then flush the pen once.
