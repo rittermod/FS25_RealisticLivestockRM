@@ -50,7 +50,10 @@ RLMessageAggregator.AGGREGATABLE = {
     AI_MANAGER_HORSE_CARE_MULTIPLE = "horseCares",
     -- Vaccination (money, like purchases: the dose total; perform-only - no mark family).
     AI_MANAGER_VACCINATED_SINGLE = "vaccinations",
-    AI_MANAGER_VACCINATED_MULTIPLE = "vaccinations"
+    AI_MANAGER_VACCINATED_MULTIPLE = "vaccinations",
+    -- Cull (money, like sales: the salvage; perform-only - no mark family).
+    AI_MANAGER_CULLED_SINGLE = "culls",
+    AI_MANAGER_CULLED_MULTIPLE = "culls"
 }
 
 -- The count-only herdsman summary categories in their FIXED emission order (decision 1b):
@@ -193,7 +196,8 @@ local function queue(husbandry, id, animal, args, date, amount)
             markMoves = { count = 0 },
             horseCares = { count = 0 },
             -- Herdsman vaccination: a money bucket like purchases, not a count-only one above.
-            vaccinations = { count = 0, totalValue = 0 }
+            vaccinations = { count = 0, totalValue = 0 },
+            culls = { count = 0, totalValue = 0 }
         }
         RLMessageAggregator.pending[husbandry] = pending
     end
@@ -253,6 +257,17 @@ local function queue(husbandry, id, animal, args, date, amount)
         pending.vaccinations.count = pending.vaccinations.count + count
         pending.vaccinations.totalValue = pending.vaccinations.totalValue + value
         traceMoney(id, category, value, pending.vaccinations)
+
+    elseif category == "culls" then
+        local count = 1
+        if id == "AI_MANAGER_CULLED_MULTIPLE" then
+            count = (args ~= nil and tonumber(args[1])) or 1
+        end
+        local value = moneyValue(husbandry, id, amount)
+
+        pending.culls.count = pending.culls.count + count
+        pending.culls.totalValue = pending.culls.totalValue + value
+        traceMoney(id, category, value, pending.culls)
 
     elseif RLMessageAggregator.HERDSMAN_SUMMARY_CATEGORY_SET[category] then
         -- Herdsman count-only categories: the _MULTIPLE ids carry the count in args[1], the _SINGLE
@@ -352,6 +367,10 @@ function RLMessageAggregator.consolidateDay()
 
                 if pending.vaccinations.count > 0 then
                     emitMoneySummary(husbandry, husbandryName, "DAILY_VACCINATIONS_SUMMARY", pending.vaccinations)
+                end
+
+                if pending.culls.count > 0 then
+                    emitMoneySummary(husbandry, husbandryName, "DAILY_CULLS_SUMMARY", pending.culls)
                 end
 
                 -- Herdsman count-only summaries: one DAILY_*_SUMMARY per non-empty bucket, args

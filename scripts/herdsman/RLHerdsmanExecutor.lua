@@ -3,10 +3,10 @@
 -- mutations. It dispatches AIAnimalSellEvent / AIAnimalBuyEvent / AIAnimalInseminationEvent /
 -- AIAnimalMoveEvent, applies castrate + naming + horse care as direct server-side field writes and
 -- broadcasts the matching per-animal event (caller-mutates-first, no sendLocal) so those writes
--- sync to clients, gives vaccine doses through DiseaseVaccinateEvent.apply (synced by the pen's
--- flush), sets the AI_MANAGER_* mark for mark-mode actions, persists the naming cursor, and deducts
--- the herdsman wage once per farm via MoneyType.HERDSMAN_WAGES, and the day's vaccine doses once per
--- farm via MoneyType.MEDICINE.
+-- sync to clients, gives vaccine doses through DiseaseVaccinateEvent.apply and culls through
+-- DiseaseCullEvent.apply (both synced by the pen's flush), sets the AI_MANAGER_* mark for mark-mode
+-- actions, persists the naming cursor, and books once per farm: the wage (HERDSMAN_WAGES), the
+-- vaccine doses (MEDICINE) and the cull salvage (SOLD_ANIMALS).
 --
 -- Membership backstop: before each DIRECT mutation the executor resolves the action's animal in the
 -- husbandry's LIVE cluster by three-field identity - the same check AnimalCastrateEvent:run performs
@@ -23,7 +23,7 @@
 -- No g_* reads: the dispatch boundary arrives through `ctx`, so the DECISIONS are dual-run.
 --   ctx = {
 --     server                  = g_server,                        -- broadcastEvent(event, true)
---     mission                 = g_currentMission,                -- addMoney (wage)
+--     mission                 = g_currentMission,                -- addMoney (wage, MEDICINE, SOLD_ANIMALS)
 --     husbandryPlaceablesById = { [uniqueId] = <placeable> },    -- event object, getOwnerFarmId, getNumOfFreeAnimalSlots
 --     ruleService             = <RLHerdsmanRuleService>,         -- setNamingCursor(id, previous)
 --     animalNameSystem        = <real AnimalNameSystem>,         -- getRandomName(gender)
@@ -45,10 +45,11 @@
 --   amountSpent, dispatched, skipReason }. `dispatched` is true iff the broadcast or direct mutation
 --   was applied; `skipReason` is nil when dispatched, else one of "no-space" | "no-money" |
 --   "mark-mode" | "missing-placeable" | "missing-dest" | "bad-data" | "not-in-husbandry" |
---   "defer-failed" | "all-age-ineligible" | "all-sick". The wage follows each leg's chargeWage, not
---   the reason: "missing-dest" and "defer-failed" never charge, "bad-data" and "missing-placeable"
---   charge only where the leg says so (a validate rejection does, a data-skip does not), and every other
---   reason charges. On a guarded direct-mutation leg `count` is the count ACTUALLY mutated or marked and
+--   "defer-failed" | "all-age-ineligible" | "all-sick". A cull row carries its salvage as
+--   `amountGained`. The wage follows each leg's chargeWage, not the reason: "missing-dest" and
+--   "defer-failed" never charge, "bad-data" and "missing-placeable" charge only where the leg says
+--   so (a validate rejection does, a data-skip does not), and every other reason charges.
+--   On a guarded direct-mutation leg `count` is the count ACTUALLY mutated or marked and
 --   `skippedCount` the membership-skip count; the butcher move reports the count delivered and
 --   planned minus delivered, so its wage scales to what was delivered; the other unguarded legs report
 --   the planned count with skippedCount 0. An exec leg whose animals ALL skip membership reports "not-in-husbandry"; a mark
@@ -283,6 +284,23 @@ function RLHerdsmanExecutor.executeActions(plan, ctx)
         end
     end
 
+    -- One SOLD_ANIMALS credit per farm for the day's cull salvage, in the same shape. First-seen order.
+    local cullFarmOrder, salvageByFarm = {}, {}
+    for _, row in ipairs(summary.results) do
+        if row.operation == "cull" and row.farmId ~= nil and isFiniteNumber(row.amountGained) and row.amountGained > 0 then
+            if salvageByFarm[row.farmId] == nil then
+                salvageByFarm[row.farmId] = 0
+                cullFarmOrder[#cullFarmOrder + 1] = row.farmId
+            end
+            salvageByFarm[row.farmId] = salvageByFarm[row.farmId] + row.amountGained
+        end
+    end
+    for _, farmId in ipairs(cullFarmOrder) do
+        local gained = salvageByFarm[farmId]
+        ctx.mission:addMoney(gained, farmId, MoneyType.SOLD_ANIMALS, true, true)
+        Log:debug("%s cull salvage booked farmId=%s amount=%.2f", LOG_PREFIX, tostring(farmId), gained)
+    end
+
     return summary
 end
 
@@ -349,7 +367,7 @@ function RLHerdsmanExecutor._executeOne(action, ctx, summary, wageFarmOrder)
     -- (the count ACTUALLY mutated or marked) and a 5th (its own membership-skip count), both nil from
     -- the unguarded legs. `extra` carries the butcher move's filter counts, a { movedCount, skippedAge,
     -- skippedSick, skippedSpace } table merged onto the row (the move also returns its delivered count
-    -- as actualCount), or the vaccinate leg's { amountSpent }.
+    -- as actualCount), the vaccinate leg's { amountSpent }, or the cull leg's { amountGained }.
     local op = action.operation
     local chargeWage, dispatched, skipReason, actualCount, skippedCount, extra
     if op == "sell" then
@@ -364,6 +382,8 @@ function RLHerdsmanExecutor._executeOne(action, ctx, summary, wageFarmOrder)
         chargeWage, dispatched, skipReason, actualCount, skippedCount = RLHerdsmanExecutor._doAi(action, ctx, placeable, farmId, count)
     elseif op == "move" then
         chargeWage, dispatched, skipReason, actualCount, skippedCount, extra = RLHerdsmanExecutor._doMove(action, ctx, placeable, farmId, count)
+    elseif op == "cull" then
+        chargeWage, dispatched, skipReason, actualCount, skippedCount, extra = RLHerdsmanExecutor._doCull(action, ctx, placeable, farmId, count)
     elseif op == "horseCare" then
         chargeWage, dispatched, skipReason, actualCount, skippedCount = RLHerdsmanExecutor._doHorseCare(action, ctx, placeable, farmId, count)
     elseif op == "vaccinate" then
@@ -393,6 +413,9 @@ function RLHerdsmanExecutor._executeOne(action, ctx, summary, wageFarmOrder)
         result.skippedSick = extra.skippedSick
         if extra.amountSpent ~= nil then
             result.amountSpent = extra.amountSpent
+        end
+        if extra.amountGained ~= nil then
+            result.amountGained = extra.amountGained
         end
         result.skippedSpace = extra.skippedSpace
     end
@@ -764,6 +787,70 @@ function RLHerdsmanExecutor._doVaccinate(action, ctx, placeable, farmId, count)
         return true, false, "not-in-husbandry", 0, skipped
     end
     return true, true, nil, actual, skipped, { amountSpent = spent }
+end
+
+--- Cull: re-check and cull each resolved member with the payout deferred, then flush the pen once.
+---@param action table the cull action (animals + ruleId / husbandryId)
+---@param ctx table dispatch context (unused by this leg, kept for the leg signature)
+---@param placeable table husbandry placeable owning the animals' cluster system
+---@param farmId number owning farm (wage attribution + log context)
+---@param count number planned animal count (the wage scales actual/planned against it)
+---@return boolean chargeWage
+---@return boolean dispatched
+---@return string|nil skipReason
+---@return number|nil actualCount nil on a bad-data fail-closed; count of animals culled otherwise
+---@return number|nil skippedCount membership-skip count (nil when actualCount is nil)
+---@return table|nil extra { amountGained } when at least one animal was culled
+function RLHerdsmanExecutor._doCull(action, ctx, placeable, farmId, count)
+    local clusterAnimals = resolveClusterAnimals(placeable)
+    if clusterAnimals == nil then
+        Log:warning("%s rule=%s op=cull husbandry=%s farm=%s: cluster unavailable (getClusterSystem) - whole action skipped (no wage)",
+            LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId))
+        return false, false, "bad-data"
+    end
+
+    -- Walk the plan's own list: a cull removes animals from the live cluster array.
+    local actual, skipped, salvage = 0, 0, 0
+    for _, probe in ipairs(action.animals) do
+        local animal = resolveMember(clusterAnimals, probe, action, farmId)
+        if animal == nil then
+            skipped = skipped + 1
+        else
+            local ok, reason = RLDiseaseCull.check(animal)
+            if not ok then
+                Log:warning("%s rule=%s op=cull husbandry=%s farm=%s uniqueId=%s: refused at execute (%s) - not culled",
+                    LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId),
+                    tostring(animal.uniqueId), tostring(reason))
+            else
+                local culled, value = DiseaseCullEvent.apply(placeable, animal, true)
+                if culled then
+                    actual = actual + 1
+                    salvage = salvage + (value or 0)
+                    Log:debug("%s rule=%s op=cull husbandry=%s farm=%s: culled uniqueId=%s salvage=%s",
+                        LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId),
+                        tostring(animal.uniqueId), tostring(value))
+                end
+            end
+        end
+    end
+
+    if actual > 0 then
+        -- One whole-pen flush for the action, not one per animal; guarded so a raising flush still
+        -- leaves the row, the wage, the booking and the message to run.
+        RmSafeUtils.safeCall("RLHerdsmanExecutor._doCull flush", function()
+            placeable:getClusterSystem():updateNow()
+        end)
+    end
+
+    Log:debug("%s rule=%s op=cull husbandry=%s farm=%s: culled=%d salvage=%.2f skipped=%d of %d planned",
+        LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId), actual, salvage,
+        skipped, count)
+
+    -- Nothing culled - every animal left the pen, recovered or died first: the wage scales to 0.
+    if actual == 0 then
+        return true, false, "not-in-husbandry", 0, skipped
+    end
+    return true, true, nil, actual, skipped, { amountGained = salvage }
 end
 
 --- Naming: alphabetical writes the planner-assigned names and advances the server-only cursor via

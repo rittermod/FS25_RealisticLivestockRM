@@ -258,6 +258,17 @@ RLMessage = {
 		["title"] = "aiManager",
 		["severity"] = RLConstants.SEVERITY.INFO
 	},
+	-- Herdsman cull op (money: the salvage, booked once per farm as an animal sale). No mark variant.
+	["AI_MANAGER_CULLED_SINGLE"] = {
+		["text"] = "aiManager_culled_single",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.INFO
+	},
+	["AI_MANAGER_CULLED_MULTIPLE"] = {
+		["text"] = "aiManager_culled_multiple",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.INFO
+	},
 	-- Herdsman move age-skip (EPP butcher destinations): animals outside the butcher's
 	-- accepted age window are skipped at delivery. Count-only, INDIVIDUAL (not in
 	-- RLMessageAggregator.AGGREGATABLE) - exceptional + actionable, so it stays out of the daily
@@ -359,6 +370,11 @@ RLMessage = {
 	},
 	["DAILY_VACCINATIONS_SUMMARY"] = {
 		["text"] = "dailyVaccinationsSummary",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.INFO
+	},
+	["DAILY_CULLS_SUMMARY"] = {
+		["text"] = "dailyCullsSummary",
 		["title"] = "aiManager",
 		["severity"] = RLConstants.SEVERITY.INFO
 	}

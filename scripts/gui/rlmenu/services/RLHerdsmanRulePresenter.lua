@@ -43,6 +43,7 @@ local PARAM_VISIBILITY = {
     sell      = { filter = true, maxAnimals = true, mark = true },
     move      = { filter = true, maxAnimals = true, mark = true, destination = true },
     buy       = { filter = true, maxAnimals = true, budget = true },
+    cull      = { filter = true, maxAnimals = true },
     castrate  = { filter = true, mark = true },
     naming    = { convention = true, previous = true },
     ai        = { filter = true, maxAnimals = true, mark = true, semen = true },
@@ -57,6 +58,7 @@ local ALLOWED_USAGES = {
     sell      = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
     move      = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
     buy       = { [RLFilterUsage.ANY] = true, [RLFilterUsage.DEALER] = true },
+    cull      = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
     castrate  = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
     naming    = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
     ai        = { [RLFilterUsage.ANY] = true, [RLFilterUsage.OWNED]  = true },
@@ -241,10 +243,12 @@ function RLHerdsmanRulePresenter.getTooltipDescriptor(operation, field, state, v
     elseif field == "name" then
         key = "rl_menu_herdsman_name_tooltip"
     elseif field == "enabled" then
-        -- Move, horse care and vaccination have no carried-over string family, so they need
+        -- Move, cull, horse care and vaccination have no carried-over string family, so they need
         -- their own branch: falling through would build a key that exists in no locale.
         if operation == "move" then
             key = "rl_menu_herdsman_enabled_move_tooltip"
+        elseif operation == "cull" then
+            key = "rl_menu_herdsman_enabled_cull_tooltip"
         elseif operation == "horseCare" then
             key = "rl_menu_herdsman_enabled_horseCare_tooltip"
         elseif operation == "vaccinate" then
@@ -257,7 +261,7 @@ function RLHerdsmanRulePresenter.getTooltipDescriptor(operation, field, state, v
             return nil
         end
     elseif field == "maxAnimals" then
-        -- Offered for exactly the operations whose maxAnimals row is visible (sell/buy/ai/move).
+        -- Offered for exactly the operations whose maxAnimals row is visible (sell/buy/cull/ai/move).
         local vis = PARAM_VISIBILITY[operation]
         if vis == nil or vis.maxAnimals ~= true then
             Log:trace("RLHerdsmanRulePresenter.getTooltipDescriptor: maxAnimals not shown for operation '%s' -> nil", tostring(operation))
@@ -378,6 +382,8 @@ function RLHerdsmanRulePresenter.defaultParamsForOperation(operation)
         params = { maxAnimals = 5, mark = false }
     elseif operation == "buy" then
         params = { maxAnimals = 5, budget = { type = "fixed", fixed = 5000, percentage = 1 } }
+    elseif operation == "cull" then
+        params = { maxAnimals = 5 }
     elseif operation == "castrate" then
         params = { mark = false }
     elseif operation == "naming" then
@@ -475,6 +481,9 @@ local PARAM_VALIDATORS = {
         { field = "budgetType",       get = function(p) return p.budget and p.budget.type end,       check = isValidBudgetType },
         { field = "budgetFixed",      get = function(p) return p.budget and p.budget.fixed end,      check = isValidBudgetFixed },
         { field = "budgetPercentage", get = function(p) return p.budget and p.budget.percentage end, check = isValidBudgetPercentage },
+    },
+    cull = {
+        { field = "maxAnimals", get = function(p) return p.maxAnimals end, check = isValidMaxAnimals },
     },
     castrate = {
         { field = "mark", get = function(p) return p.mark end, check = isValidMark },

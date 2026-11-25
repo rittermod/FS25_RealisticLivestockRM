@@ -47,6 +47,7 @@ RLHerdsmanRuleWire.NIL_INT_SENTINEL = -1
 ---   sell      -> maxAnimals Int32, mark Bool
 ---   move      -> maxAnimals Int32, mark Bool, hasDest Bool, then (only when hasDest) one dest node-object
 ---   buy       -> maxAnimals Int32; budget.type String, budget.fixed Int32, budget.percentage Float32
+---   cull      -> maxAnimals Int32
 ---   castrate  -> mark Bool
 ---   naming    -> convention String, previous String ("" sentinel for nil cursor)
 ---   ai        -> maxAnimals Int32, mark Bool, semen String
@@ -138,6 +139,15 @@ local PARAMS_WIRE_CODECS = {
                 maxAnimals = maxAnimals,
                 budget = { type = budgetType, fixed = fixed, percentage = percentage },
             }
+        end,
+    },
+    cull = {
+        write = function(streamId, p)
+            streamWriteInt32(streamId, p.maxAnimals)
+        end,
+        read = function(streamId)
+            local maxAnimals = streamReadInt32(streamId)
+            return { maxAnimals = maxAnimals }
         end,
     },
     castrate = {

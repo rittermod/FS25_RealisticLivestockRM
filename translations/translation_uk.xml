@@ -578,6 +578,8 @@
         <text name="rl_message_aiManager_horseCare_multiple" text="Пастух доглянув %s коней"/>
         <text name="rl_message_aiManager_vaccinated_single" text="Пастух вакцинував 1 тварину за %s"/>
         <text name="rl_message_aiManager_vaccinated_multiple" text="Пастух вакцинував %s тварин за %s"/>
+        <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
+        <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
 
 
 
@@ -617,6 +619,7 @@
         <text name="rl_message_dailyMarkMoveSummary" text="Позначено %s тварин для переміщення з %s"/>
         <text name="rl_message_dailyHorseCareSummary" text="Проведено догляд за %s конями у %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Вакциновано %s тварин у %s за %s"/>
+        <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
         <text name="rl_message_dailySalesSummary" text="Продано %s тварин у %s за %s"/>
         <text name="rl_settings_accidentsChance_tooltip_github" text="Змінити ймовірність загибелі тварин через випадкові нещасні випадки"/>
         <text name="rl_settings_deathEnabled_label_github" text="Смерть тварин"/>
@@ -736,6 +739,8 @@
         <text name="rl_menu_herdsman_destination_tooltip" text="Загін, до якого пастух переміщує відповідних тварин."/>
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Чи виконуватиме пастух це завдання з догляду за конями щодня."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Чи виконуватиме пастух це завдання з вакцинації щодня."/>
+        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Чи виконуватиме пастух це завдання з переміщення щодня."/>
         <text name="rl_menu_herdsman_empty" text="Завдання для пастуха ще не створені"/>
         <text name="rl_menu_herdsman_empty_editor" text="Оберіть завдання для редагування"/>

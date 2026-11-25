@@ -11,7 +11,7 @@ A Farming Simulator 25 mod that replaces the default animal cluster system with 
 - **Realistic breeding** - Gestation periods, offspring genetics, breeding age limits, and pregnancy complications
 - **Disease simulation** - Species-specific diseases that make animals sick and cut production and value - most spread through a pen and can be treated
 - **Lifecycle & aging** - Animals age, peak in productivity, grow old, and eventually die
-- **Herd automation** - Set daily tasks that sell, buy, move, castrate, name, or inseminate animals for you
+- **Herd automation** - Set daily tasks that sell, move, buy, cull, vaccinate, castrate, name or inseminate your animals, or look after your horses
 - **Saved filters** - Build reusable searches to find and act on exactly the animals you want
 - **Multiplayer support** - Full server/client synchronization
 

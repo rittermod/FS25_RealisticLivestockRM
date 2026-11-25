@@ -616,6 +616,8 @@
         <text name="rl_message_aiManager_horseCare_multiple" text="Herdsman cared for %s horses"/>
         <text name="rl_message_aiManager_vaccinated_single" text="Lomittaja rokotti 1 eläimen hintaan %s"/>
         <text name="rl_message_aiManager_vaccinated_multiple" text="Lomittaja rokotti %s eläintä hintaan %s"/>
+        <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
+        <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
 
 
 
@@ -655,6 +657,7 @@
         <text name="rl_message_dailyMarkMoveSummary" text="Marked %s animals for moving from %s"/>
         <text name="rl_message_dailyHorseCareSummary" text="Cared for %s horses at %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Rokotettu %s eläintä kohteessa %s hintaan %s"/>
+        <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
         <text name="rl_message_dailySalesSummary" text="Myyty %s eläintä kohteesta %s hintaan %s"/>
         <text name="rl_settings_messageSummary_label" text="Viestilokien yhteenvedot"/>
         <text name="rl_settings_messageSummary_tooltip_1" text="Pois: Yksittäiset viestit jokaisesta tapahtumasta"/>
@@ -759,6 +762,8 @@
         <text name="rl_menu_herdsman_destination_tooltip" text="The husbandry the herdsman moves matching animals into."/>
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Whether the herdsman runs this horse care task each day."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Suorittaako lomittaja tämän rokotustehtävän joka päivä."/>
+        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Whether the herdsman runs this move task each day."/>
         <text name="rl_menu_herdsman_empty" text="No herdsman tasks yet"/>
         <text name="rl_menu_herdsman_empty_editor" text="Select a task to edit"/>

@@ -39,6 +39,8 @@
 --        (an OUT op like sell: the selected set leaves the SOURCE plan pool this tick, and the
 --        destination-side add lands next day - there is no same-day dest-add)
 --   buy  { ruleId, operation="buy",  husbandryId, animals=<price asc>,  amountSpent, wage }
+--   cull { ruleId, operation="cull", husbandryId, animals=<identity-key asc>, wage }
+--        (an OUT op: the culled set leaves the plan pool; no `mark` key, as horseCare)
 --   castrate { ruleId, operation="castrate", husbandryId, animals=<survivors>, mark, wage }
 --   naming   { ruleId, operation="naming", husbandryId, animals=<named>, convention, wage,
 --              assignments?, previousOut? } (assignments+previousOut iff alphabetical AND >=1 named)
@@ -51,7 +53,7 @@
 --        (`titles[i]` is the array of disease titles due for `animals[i]`; no `mark` key, as horseCare)
 --
 -- Run order is RLHerdsmanRuleService.OPERATION_ORDER: sell frees herd space and funds buys before
--- buy fills the space and spends the proceeds.
+-- buy fills the space and spends the proceeds; cull runs before the operations that treat animals.
 --
 -- Which animal types an operation may target is NOT decided here: the declarations and the
 -- predicate live in RLHerdsmanRuleService, shared with the presenter so the editor and the runtime
@@ -85,7 +87,7 @@ local LOG_PREFIX = "[planActions]"
 local SELL_MARKUP = 1.0
 
 --- Per-operation claim traits - how each operation threads state across the sequential rule passes:
----   * `removesFromPlanPool` (sell, move) - an OUT op: a selected animal leaves its SOURCE
+---   * `removesFromPlanPool` (sell, move, cull) - an OUT op: a selected animal leaves its SOURCE
 ---     husbandry's plan pool, so it is absent from every later rule's candidates. The trait NAME is
 ---     declared here; the actual pool removal lives in each op's dispatch branch.
 ---   * `sourcesFromDealer` + `addsToHerd` (buy) - candidates come from the dealer pool, and a bought
@@ -98,6 +100,7 @@ RLHerdsmanPlanner.OPERATION_TRAITS = {
     sell      = { removesFromPlanPool = true },
     move      = { removesFromPlanPool = true },
     buy       = { sourcesFromDealer = true, addsToHerd = true },
+    cull      = { removesFromPlanPool = true },
     castrate  = {},
     naming    = { noFilter = true },
     ai        = {},
@@ -306,6 +309,8 @@ end
 ---     shortlist = filter-match AND affordable at the buy markup; price ASC; consume cheapest until
 ---     the next price exceeds the remaining budget, `maxAnimals`, or the free slots; claim from the
 ---     dealer pool, append to the destination owned pool, debit both ledgers.
+---   * Cull: shortlist = filter-match AND `RLDiseaseCull.check`; identity-key ASC; top `maxAnimals` per
+---     target pen; the set leaves the owned pool; wage `W * 0.5 * n`.
 ---   * Castrate: per survivor hard-skip female / isCastrated / fertility==0 (nil genetics ->
 ---     skip + WARN); `mark` gates only the executor's mutation. Same-op claim, cross-op visible.
 ---   * Naming: no filter, unnamed-only; a convention other than "random" is alphabetical (+WARN);
@@ -316,8 +321,8 @@ end
 ---     the rule's farm/type dewar bucket; genetics-desc sort, greedy best-first straw assignment
 ---     against the planner-wide ledger, cap-then-claim so only the inseminated set commits straws.
 ---
---- Claim mechanics: owned ops draw from a per-husbandry owned pool (a shallow copy); sell and move
---- remove their CAPPED selected set, so capped-out matches stay candidates for a later same-op rule;
+--- Claim mechanics: owned ops draw from a per-husbandry owned pool (a shallow copy); sell, move and
+--- cull remove their CAPPED selected set, so capped-out matches stay candidates for a later same-op rule;
 --- castrate / naming / ai keep selected animals in the pool for cross-op visibility but record the
 --- per-op claim; buy removes its set from the dealer pool and appends it to the destination pool.
 ---
@@ -1013,6 +1018,51 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                     end
                                 end
                             end
+                        end
+                    end
+                end
+            end
+
+        elseif op == "cull" then
+            -- An OUT op like sell: filter-match, then RLDiseaseCull.check (the dialog's own rule) as
+            -- the only qualification gate, ascending identity-key order, capped per target pen.
+            -- No money or slot ledger credit: buy has already run, and the salvage is priced at execute.
+            local maxN = normalizeMaxAnimals(rule, params)
+            if maxN ~= nil then
+                for _, uid in ipairs(targets) do
+                    local h = resolveGatedHusbandry(uid, op, rule.id)
+                    if h ~= nil then
+                        local pool = ownedPool(uid)
+                        local matched = matchFromPool(pool, filter, false, claimed)
+                        local sick = {}
+                        for _, a in ipairs(matched) do
+                            local ok, reason = RLDiseaseCull.check(a)
+                            if ok then
+                                sick[#sick + 1] = { animal = a, key = animalKey(a) }
+                            else
+                                Log:trace("%s rule=%s op=cull husbandry=%s: excluded uniqueId=%s reason=%s",
+                                    LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(a.uniqueId), tostring(reason))
+                            end
+                        end
+                        table.sort(sick, function(x, y) return x.key < y.key end)
+                        local selected, selectedKeys = {}, {}
+                        for i = 1, math.min(maxN, #sick) do
+                            selected[i] = sick[i].animal
+                            selectedKeys[sick[i].key] = true
+                            Log:debug("%s rule=%s op=cull husbandry=%s: selected uniqueId=%s farmId=%s key=%s",
+                                LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(sick[i].animal.uniqueId),
+                                tostring(sick[i].animal.farmId), sick[i].key)
+                        end
+                        local n = #selected
+                        local wage = wageFor(h.animalTypeIndex) * 0.5 * n
+                        Log:debug("%s rule=%s op=cull husbandry=%s candidates=%d matched=%d sick=%d selected=%d wage=%.2f",
+                            LOG_PREFIX, tostring(rule.id), tostring(uid), #pool, #matched, #sick, n, wage)
+                        if n > 0 then
+                            -- The culled set leaves the owned pool, so no later rule plans a dead animal.
+                            remainingByHusbandry[uid] = poolMinus(pool, selectedKeys)
+                            claimAll(claimed, selected)
+                            actions[#actions + 1] = { ruleId = rule.id, operation = "cull", husbandryId = uid,
+                                animals = selected, wage = wage }
                         end
                     end
                 end

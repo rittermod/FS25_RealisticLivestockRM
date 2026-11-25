@@ -618,6 +618,8 @@
         <text name="rl_message_aiManager_horseCare_multiple" text="Herdsman cared for %s horses"/>
         <text name="rl_message_aiManager_vaccinated_single" text="Il mandriano ha vaccinato 1 animale per %s"/>
         <text name="rl_message_aiManager_vaccinated_multiple" text="Il mandriano ha vaccinato %s animali per %s"/>
+        <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
+        <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
 
         <!-- Daily summary messages -->
         <text name="rl_message_dailyBirthsSummary" text="%s animali sono nati presso %s"/>
@@ -635,6 +637,7 @@
         <text name="rl_message_dailyMarkMoveSummary" text="Segnati %s animali per lo spostamento da %s"/>
         <text name="rl_message_dailyHorseCareSummary" text="Cared for %s horses at %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Vaccinati %s animali presso %s per %s"/>
+        <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
 
         <!-- DEATHS -->
 
@@ -750,6 +753,8 @@
         <text name="rl_menu_herdsman_destination_tooltip" text="The husbandry the herdsman moves matching animals into."/>
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Whether the herdsman runs this horse care task each day."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Se il mandriano esegue questa attività di vaccinazione ogni giorno."/>
+        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Whether the herdsman runs this move task each day."/>
         <text name="rl_menu_herdsman_empty" text="Ancora nessuna regola del mandriano"/>
         <text name="rl_menu_herdsman_empty_editor" text="Seleziona una regola da modificare"/>

@@ -8,7 +8,8 @@
     priced on the applying machine.
 
     Tests swap isServer, dispatchToServer, apply and sendEvent, and record the addMoney call that
-    bookSalvage makes. RLDiseaseCull is sourced after this file, so it is read at call time only.
+    bookSalvage makes. apply's deferPayout flag leaves the flush and the booking to a caller that
+    culls many at once. RLDiseaseCull is sourced after this file, so it is read at call time only.
 ]]
 
 DiseaseCullEvent = {}
@@ -179,9 +180,10 @@ end
 --- Apply a cull: kill the animal, flush the pen and book the salvage. Unguarded: callers run check first.
 ---@param object table The pen holding the animal.
 ---@param animal table The live animal to cull.
+---@param deferPayout boolean|nil True hands BOTH the salvage booking and the pen flush to the caller.
 ---@return boolean culled False when a step raised; the step's error is logged.
 ---@return number salvage The salvage priced before the death, 0 when nothing was priced.
-function DiseaseCullEvent.apply(object, animal)
+function DiseaseCullEvent.apply(object, animal, deferPayout)
     local salvage = 0
 
     local culled = RmSafeUtils.safeCall("DiseaseCullEvent.apply", function()
@@ -191,6 +193,14 @@ function DiseaseCullEvent.apply(object, animal)
         local sellPrice = animal:getSellPrice()
 
         animal:die(RLDiseaseCull.DEATH_REASON)
+
+        if deferPayout == true then
+            Log:trace("DiseaseCullEvent.apply: payout deferred to the caller (uniqueId=%s salvage=%s)",
+                tostring(animal.uniqueId), tostring(salvage))
+            Log:debug("CULL: applied, payout deferred farmId=%s uniqueId=%s sellPrice=%s salvage=%s",
+                tostring(animal.farmId), tostring(animal.uniqueId), tostring(sellPrice), tostring(salvage))
+            return
+        end
 
         -- Flush now rather than on the pen's next update: the Info list re-queries in this frame.
         object:getClusterSystem():updateNow()

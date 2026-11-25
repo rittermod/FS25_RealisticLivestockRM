@@ -645,6 +645,8 @@
         <text name="rl_message_aiManager_horseCare_multiple" text="Herdsman cared for %s horses"/>
         <text name="rl_message_aiManager_vaccinated_single" text="Çoban 1 hayvanı %s karşılığında aşıladı"/>
         <text name="rl_message_aiManager_vaccinated_multiple" text="Çoban %s hayvanı %s karşılığında aşıladı"/>
+        <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
+        <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
 
         <!-- Daily summary messages -->
         <text name="rl_message_dailyBirthsSummary" text="%s hayvan doğdu: %s"/>
@@ -799,6 +801,8 @@
         <text name="rl_menu_herdsman_destination_tooltip" text="The husbandry the herdsman moves matching animals into."/>
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Whether the herdsman runs this horse care task each day."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Çobanın bu aşılama görevini her gün yapıp yapmayacağı."/>
+        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
+        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Whether the herdsman runs this move task each day."/>
         <text name="rl_menu_herdsman_empty" text="No herdsman tasks yet"/>
         <text name="rl_menu_herdsman_empty_editor" text="Select a task to edit"/>
@@ -888,6 +892,7 @@
         <text name="rl_message_dailyMarkMoveSummary" text="Marked %s animals for moving from %s"/>
         <text name="rl_message_dailyHorseCareSummary" text="Cared for %s horses at %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="%s hayvan aşılandı (%s), toplam %s"/>
+        <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
         <!-- Filter condition editor (English fallback) -->
         <text name="rl_menu_filters_add_condition" text="Add condition"/>
         <text name="rl_menu_filters_add_group_button" text="Add group"/>

@@ -115,6 +115,17 @@ local PARAMS_CODECS = {
             }
         end,
     },
+    cull = {
+        validate = function(p) return p.maxAnimals ~= nil end,
+        write = function(x, k, p)
+            x:setInt(k .. "#maxAnimals", p.maxAnimals)
+        end,
+        read = function(x, k)
+            local maxAnimals = x:getInt(k .. "#maxAnimals")
+            if maxAnimals == nil then return nil end
+            return { maxAnimals = maxAnimals }
+        end,
+    },
     castrate = {
         validate = function(p) return p.mark ~= nil end,
         write = function(x, k, p)

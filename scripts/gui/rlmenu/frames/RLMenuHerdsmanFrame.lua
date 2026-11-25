@@ -29,6 +29,7 @@ local OPERATION_TITLE_KEY = {
     sell      = "rl_menu_herdsman_section_sell",
     move      = "rl_menu_herdsman_section_move",
     buy       = "rl_menu_herdsman_section_buy",
+    cull      = "rl_ui_cull",
     castrate  = "rl_menu_herdsman_section_castrate",
     naming    = "rl_menu_herdsman_section_naming",
     ai        = "rl_menu_herdsman_section_ai",

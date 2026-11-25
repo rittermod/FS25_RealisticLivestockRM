@@ -233,6 +233,8 @@ next day. It pays a third (33%) of the animal's current sale price, which the di
 lowered; a chicken pays nothing. Culling works whether **Animal Death** is on or off. An animal on a
 trailer has to be unloaded into a pen first.
 
+To cull many sick animals without opening the dialog, give the Herdsman a [Cull task](guide-herdsman.md).
+
 ---
 
 ## Mastitis
