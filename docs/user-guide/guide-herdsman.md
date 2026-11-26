@@ -40,7 +40,7 @@ So selling happens before buying - a "sell old cows, then buy young ones" pair d
 ## The operations
 
 - **Sell** - sells matching animals back to the dealer. It never sells or marks an animal showing symptoms of a disease - treat or cull those yourself.
-- **Move** - moves matching animals to another of your pens, or delivers them to a **butcher** (an Extended Production Point). On a butcher delivery, animals outside the butcher's accepted age range, and sick animals, are skipped and reported. If the butcher has fewer free places than the animals picked, it takes as many as fit and the rest stay in the pen. The wage covers only the animals delivered. A move between your own pens takes them along.
+- **Move** - moves matching animals to another of your pens, or delivers them to a **butcher** (an Extended Production Point). On a butcher delivery the herdsman only picks animals the butcher accepts - inside its age range and not sick - so the rest stay in the pen for your other tasks that day. If the butcher has fewer free places than the animals picked, it takes as many as fit and the rest stay in the pen. The wage covers only the animals delivered. A move between your own pens takes them along.
 - **Buy** - buys animals from the dealer into each chosen pen, up to a daily budget and count per pen.
 - **Cull** - culls matching animals that show symptoms of a disease, the same cull and compensation as the Diseases dialog, up to the daily limit per pen. A filter on Has disease picks which diseases. Animals that are incubating, carriers or immune are never culled. The day's compensation is paid as one animal sale per farm and reported as one message per pen. Without a Has disease filter it culls any animal that shows symptoms, including animals already being treated. Culled animals are also listed among the day's deaths.
 - **Treat** - starts a course of treatment for every disease a matching animal shows symptoms of and has no course for, the same course and fee as Start Treatment in the Diseases dialog. It never resumes a course you stopped, and it skips diseases with no treatment, such as high-pathogenic avian flu, which can only be culled. Course fees are charged day by day as usual, on top of the wage. A filter on Has disease or Needs treatment picks the animals; the task still starts every course a picked animal needs. Nothing is treated while diseases are switched off.
@@ -55,7 +55,7 @@ Sell, Move, Castrate and Artificial Insemination tasks have an **Action** settin
 When more animals match than the daily limit allows, the Herdsman picks them in this order:
 
 - **Sell** - highest price first.
-- **Move** and **Artificial Insemination** - best genetics first, so a capped Move to a butcher sends your best animals first.
+- **Move** and **Artificial Insemination** - best genetics first, so a capped Move to a butcher sends the best animals it accepts first.
 - **Buy** - cheapest first.
 
 ---

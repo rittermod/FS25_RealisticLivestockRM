@@ -20,6 +20,8 @@
 --     farms                  = { farmRecord, ... },                 -- g_farmManager:getFarms() (SPECTATOR skipped in run)
 --     rulesForFarm(farmId)   -> { rule, ... },                      -- ruleService:listForFarm (NOT enabled-filtered; run filters)
 --     husbandriesForFarm(id) -> { placeable, ... },                 -- husbandrySystem:getPlaceablesByFarm(EXPLICIT id)
+--     eppsForFarm(farmId)    -> { placeable, ... }|nil,             -- owner-farm EPP (butcher) placeables
+--                                                                   -- (move destinations, butcher age windows)
 --     rawDealerAnimals(idx)  -> { Animal, ... },                    -- animalSystem:getSaleAnimalsByTypeIndex (live, reserved-INCLUSIVE)
 --     filtersById            = { [filterId] = filter },             -- g_rlFilterService:list keyed by id (farm-independent)
 --     balanceForFarm(farmId) -> number|nil,                         -- g_farmManager:getFarmById(id):getBalance()
@@ -105,6 +107,28 @@ local function indexEPPsByUniqueId(epps)
     return byId
 end
 
+--- Copy each butcher's age window per animal type into plain data for the planner, keyed by the
+--- EPP uniqueId. The EPP keys animalsTypeData by type index, sparsely, so it is walked with pairs.
+---@param eppPlaceablesById table|nil { [uniqueId] = EPP placeable }
+---@return table butcherAgeWindows { [uniqueId] = { [animalTypeIndex] = { minimumAge, maximumAge } } }
+local function buildButcherAgeWindows(eppPlaceablesById)
+    local windows = {}
+    for uid, placeable in pairs(eppPlaceablesById or {}) do
+        local spec = placeable.spec_extendedProductionPoint
+        local pp = spec ~= nil and spec.productionPoint or nil
+        if pp ~= nil and type(pp.animalsTypeData) == "table" then
+            local byType = {}
+            for typeIndex, typeData in pairs(pp.animalsTypeData) do
+                byType[typeIndex] = { minimumAge = typeData.minimumAge, maximumAge = typeData.maximumAge }
+            end
+            windows[uid] = byType
+        else
+            Log:trace("%s butcher uid=%s has no animal input - no age window", LOG_PREFIX, tostring(uid))
+        end
+    end
+    return windows
+end
+
 --- Clear each enabled sell/castrate/ai rule's op mark on EVERY animal of its target husbandries,
 --- BEFORE the executor runs: executeActions re-SETS the mark for mark-mode actions, so clearing
 --- afterwards would wipe a freshly-set one. Each animal cleared also broadcasts AnimalMarkEvent
@@ -149,13 +173,14 @@ end
 
 --- Shape the FROZEN planner ctx for ONE farm: husbandries keyed by uniqueId with their type, live
 --- clusters and free animal-slot count, the reserved-excluded dealer pool, the farm-scoped balance
---- seed, and the materialized dewar pool. filtersById, the service refs and buyMarkup pass straight
---- through from env.
+--- seed, the materialized dewar pool and each butcher's age windows. filtersById, the service refs
+--- and buyMarkup pass straight through from env.
 ---@param farm table the farm record (carries farm.farmId)
 ---@param husbandriesById table { [uniqueId] = placeable } (already deduped by run)
 ---@param env table the run(env) seam
+---@param eppPlaceablesById table|nil { [uniqueId] = EPP placeable }; nil means no butchers
 ---@return table plannerCtx the FROZEN RLHerdsmanPlanner.planActions ctx
-local function buildPlannerCtx(farm, husbandriesById, env)
+local function buildPlannerCtx(farm, husbandriesById, env, eppPlaceablesById)
     local farmId = farm.farmId
     local husbandries = {}
     local dealerAnimalsByType = {}  -- per-farm memo, keyed by animalTypeIndex (fresh table -> per-farm re-read)
@@ -194,6 +219,11 @@ local function buildPlannerCtx(farm, husbandriesById, env)
         end
     end
 
+    local butcherAgeWindows = buildButcherAgeWindows(eppPlaceablesById)
+    local windowCount = 0
+    for _ in pairs(butcherAgeWindows) do windowCount = windowCount + 1 end
+    Log:debug("%s farm=%s: %d butcher(s) with age windows for the planner", LOG_PREFIX, tostring(farmId), windowCount)
+
     return {
         husbandries         = husbandries,
         dealerAnimalsByType = dealerAnimalsByType,
@@ -208,6 +238,7 @@ local function buildPlannerCtx(farm, husbandriesById, env)
         -- Not defaulted either: the vaccinate arm asks it which doses each animal is due, and the
         -- treat arm whether diseases are on.
         diseaseManager      = env.diseaseManager,
+        butcherAgeWindows   = butcherAgeWindows,
     }
 end
 
@@ -308,14 +339,16 @@ function RLHerdsmanDayTick.run(env)
                 -- Clear BEFORE execute: the executor re-sets marks for mark-mode actions.
                 clearStaleMarks(enabledRules, husbandriesById, env.server)
 
-                local plan = RLHerdsmanPlanner.planActions(enabledRules, buildPlannerCtx(farm, husbandriesById, env))
+                -- Indexed before planning: the planner reads the butchers' age windows from it.
+                local eppPlaceablesById = indexEPPsByUniqueId(env.eppsForFarm ~= nil and env.eppsForFarm(farmId) or {})
+
+                local plan = RLHerdsmanPlanner.planActions(enabledRules,
+                    buildPlannerCtx(farm, husbandriesById, env, eppPlaceablesById))
 
                 if #plan == 0 then
                     Log:debug("%s farm=%s: %d enabled rule(s) but empty plan - no-op",
                         LOG_PREFIX, tostring(farmId), #enabledRules)
                 end
-
-                local eppPlaceablesById = indexEPPsByUniqueId(env.eppsForFarm ~= nil and env.eppsForFarm(farmId) or {})
 
                 local execCtx = buildExecutorCtx(husbandriesById, eppPlaceablesById, env)
                 local summary = RLHerdsmanExecutor.executeActions(plan, execCtx)

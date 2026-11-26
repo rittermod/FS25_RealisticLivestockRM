@@ -34,6 +34,7 @@ source(modDirectory .. "scripts/utils/RLCalendar.lua")
 source(modDirectory .. "scripts/utils/RLAnimalTypeSupport.lua")
 source(modDirectory .. "scripts/utils/RLSavedTypeRef.lua")
 source(modDirectory .. "scripts/utils/RLDealerFarmIdCodec.lua")
+source(modDirectory .. "scripts/utils/RLButcherAcceptance.lua")
 
 -- SECTION 2c: Constants
 source(modDirectory .. "scripts/core/RLConstants.lua")

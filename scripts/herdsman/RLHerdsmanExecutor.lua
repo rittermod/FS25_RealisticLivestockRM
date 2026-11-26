@@ -581,8 +581,8 @@ end
 ---
 --- 100 rather than a lower level because every care level has a `daysPerPeriod` above which its
 --- fitness gain floors to zero, and 100 is the only one that survives the season lengths players
---- actually run. At the 0.4 default threshold care merely FREEZES fitness, and below it care
---- actively DECAYS fitness while still billing the wage.
+--- actually run. At the riding threshold care merely FREEZES fitness, and below it care actively
+--- DECAYS fitness while still billing the wage.
 local HORSE_CARE_RIDING = 100
 local HORSE_CARE_DIRT_DELTA = -100
 
@@ -1173,8 +1173,8 @@ end
 --- Move to an EPP (butcher) destination: the player path's age filter, sick filter and part-fill to
 --- free slots, over the shipped delivery primitive, keyed by the EPP PLACEABLE. The order is PINNED:
 ---   1. typeData PRESENCE on the SOURCE pen's type index, before any age read; nil -> "bad-data".
----   2. age filter against typeData.minimumAge/.maximumAge; out-of-window animals are skipped-for-age.
----   2b. sick filter over the age-eligible (RLDiseaseSaleGate); a sick animal is skipped-for-sickness.
+---   2. age filter (RLButcherAcceptance.isInAgeWindow); out-of-window animals are skipped-for-age.
+---   2b. RLButcherAcceptance.check over the age-eligible; a refused (sick) animal is skipped-for-sickness.
 ---   3. none left -> "all-sick" when any was sick, else "all-age-ineligible".
 ---   4. keep the first N eligible in plan order, N = the butcher's free slots; the rest are
 ---      skipped-for-space. Validate on N; N == 0 -> "no-space".
@@ -1212,14 +1212,12 @@ function RLHerdsmanExecutor._doMoveToEPP(action, ctx, placeable, dest, pp, farmI
         return finish(false, "bad-data", 0, 0, 0, 0)
     end
 
-    -- 2. Delivery-time age filter, with the player path's own `or 0` / `or 999` defaults.
-    local minAge = typeData.minimumAge or 0
-    local maxAge = typeData.maximumAge or 999
+    -- 2. Delivery-time age filter through the shared butcher rule, which owns the window defaults.
+    local minAge, maxAge = RLButcherAcceptance.ageWindow(typeData)
     local eligible = {}
     local skippedAge = 0
     for _, animal in ipairs(action.animals) do
-        local age = (type(animal) == "table" and animal.age) or 0
-        if age >= minAge and age <= maxAge then
+        if RLButcherAcceptance.isInAgeWindow(animal, typeData) then
             eligible[#eligible + 1] = animal
         else
             skippedAge = skippedAge + 1
@@ -1228,12 +1226,13 @@ function RLHerdsmanExecutor._doMoveToEPP(action, ctx, placeable, dest, pp, farmI
     Log:info("%s rule=%s op=move husbandry=%s farm=%s: butcher age filter (window %d-%d) -> %d eligible, %d skipped-age of %d",
         LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId), minAge, maxAge, #eligible, skippedAge, count)
 
-    -- 2b. The sick gate over the age-eligible only, so skippedAge stays exactly the age count.
+    -- 2b. The full butcher check over the age-eligible only, so skippedAge stays exactly the age
+    -- count and a refusal here can only be SICK.
     local skippedSick = 0
     if #eligible > 0 then
         local healthy = {}
         for _, animal in ipairs(eligible) do
-            if RLDiseaseSaleGate.check(animal) then
+            if RLButcherAcceptance.check(animal, typeData) then
                 healthy[#healthy + 1] = animal
             else
                 skippedSick = skippedSick + 1

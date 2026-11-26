@@ -22,7 +22,8 @@
 --     dewarsByFarmId      = { [farmId] = { [animalTypeIndex] = { {animal=<sire>, straws=n, uniqueId=s}, ... } } },
 --     buyMarkup           = number,                        -- active dealer-quality markup
 --     diseaseManager      = <real DiseaseManager>,         -- getHerdsmanDosesFor (vaccinate), diseasesEnabled (treat)
---   }
+--     butcherAgeWindows   = { [eppUniqueId] = { [animalTypeIndex] = { minimumAge, maximumAge } } },
+--   }                                                      -- optional; nil or {} plans every move as before
 -- `buyMarkup` is a STRUCTURAL dep, deliberately unguarded and undefaulted: any default this module
 -- could pick would be the one wrong number that reading the preset exists to eliminate, so a ctx
 -- missing it RAISES on the buy arithmetic rather than pricing every automated purchase at a stale
@@ -63,9 +64,10 @@
 -- `resolveGatedHusbandry`, so an operation gaining a declaration needs no planner edit.
 --
 -- SCOPE LIMIT, stated because the obvious reading of the line above is wrong: that covers the
--- SOURCE axis only. `move`'s `params.destinationHusbandry` is never resolved or type-checked here,
--- while the presenter DOES gate the destination - so a declaration added for `move` would be
--- honoured by the editor's destination picker and ignored by the runtime on that axis.
+-- SOURCE axis only. `move`'s `params.destinationHusbandry` is never resolved or type-checked here
+-- (it is only looked up as a key in `butcherAgeWindows`), while the presenter DOES gate the
+-- destination - so a declaration added for `move` would be honoured by the editor's destination
+-- picker and ignored by the runtime on that axis.
 --
 -- Candidate match is RLFilterEvaluator.evaluate: a nil, deleted or invalid (unreadable condition)
 -- filter selects nothing and never raises. Naming reads no filter and selects every remaining
@@ -337,7 +339,7 @@ end
 --- empty target list or selection emits no record.
 ---
 ---@param rules table[] farm-scoped rule records (the planner filters `enabled`)
----@param ctx table { husbandries, dealerAnimalsByType, filtersById, animalSystem, animalNameSystem, farmBalanceByFarmId, dewarsByFarmId, buyMarkup }
+---@param ctx table { husbandries, dealerAnimalsByType, filtersById, animalSystem, animalNameSystem, farmBalanceByFarmId, dewarsByFarmId, buyMarkup, diseaseManager, butcherAgeWindows? }
 ---@return table[] actions ordered action records (see the file header for per-op shapes)
 function RLHerdsmanPlanner.planActions(rules, ctx)
     if rules == nil or ctx == nil then
@@ -353,6 +355,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
     local animalNameSystem = ctx.animalNameSystem
     local farmBalanceByFarmId = type(ctx.farmBalanceByFarmId) == "table" and ctx.farmBalanceByFarmId or {}
     local dewarsByFarmId = type(ctx.dewarsByFarmId) == "table" and ctx.dewarsByFarmId or {}
+    local butcherAgeWindows = type(ctx.butcherAgeWindows) == "table" and ctx.butcherAgeWindows or {}
     -- Read RAW - no coercion, no `or` default. See the structural-dep note in the file header.
     local buyMarkup = ctx.buyMarkup
     -- Read RAW for the same reason: the vaccinate and treat arms read it, and a ctx missing it must
@@ -830,9 +833,26 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                         if h ~= nil then
                             local pool = ownedPool(uid)
                             local candidates = #pool
-                            -- No eligibility step between match and shortlist, unlike sell, so
-                            -- S == #matched. S exists only for the cap and the DEBUG line here.
                             local matched = matchFromPool(pool, filter, false, claimed)
+                            -- A butcher that has a window for this pen's type takes only animals
+                            -- RLButcherAcceptance accepts; refused ones stay unclaimed in the pool for
+                            -- later rules. No window table, or no entry for the type, plans as before.
+                            local destWindows = butcherAgeWindows[dest]
+                            local window = type(destWindows) == "table" and destWindows[h.animalTypeIndex] or nil
+                            if type(window) == "table" then
+                                local accepted = {}
+                                for _, a in ipairs(matched) do
+                                    local ok, reason = RLButcherAcceptance.check(a, window)
+                                    if ok then
+                                        accepted[#accepted + 1] = a
+                                    else
+                                        Log:debug("%s rule=%s op=move husbandry=%s: butcher refuses uniqueId=%s farmId=%s reason=%s",
+                                            LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(a.uniqueId),
+                                            tostring(a.farmId), tostring(reason))
+                                    end
+                                end
+                                matched = accepted
+                            end
                             local shortlist = {}
                             for _, a in ipairs(matched) do
                                 -- Per-field-coerced genetics sum: each field contributes its value
