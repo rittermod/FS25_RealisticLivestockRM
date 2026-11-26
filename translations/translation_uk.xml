@@ -668,9 +668,7 @@
         <text name="input_RL_RENAME" text="Перейменувати"/>
         <text name="input_RL_CYCLE_FILTER" text="Переключити збережений фільтр"/>
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s версії %s не протестовано з версією %s моду Realistic Livestock. Використовується конфігурація '%s'. Якщо ви виявите проблеми з екзотичними тваринами, будь ласка, повідомте про це на %s."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Виявлено конфлікт. Два або більше бриджів/паків замінили конфігурацію для одного й того ж типу тварин. Застосовано конфігурацію з останнього завантаженого моду. Якщо ви продовжите, можливі візуальні баги та 'фантомні' тварини."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_line" text="%s: застосовано %s"/>
         <text name="rl_menu_info_children" text="Потомство"/>
         <text name="rl_menu_info_diseases_header" text="Хвороби"/>

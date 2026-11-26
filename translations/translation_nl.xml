@@ -688,9 +688,7 @@
         <text name="input_RL_RENAME" text="Hernoemen"/>
         <text name="input_RL_CYCLE_FILTER" text="Opgeslagen filter wisselen"/>
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s versie %s is niet getest met versie %s van Realistic Livestock. Configuratie '%s' wordt gebruikt. Meld problemen met exotische dieren op %s."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Conflict gedetecteerd. Twee of meer bruggen/packs hebben de configuratie voor hetzelfde dierentype vervangen. De laatst geladen mod wint. Als je doorgaat, krijg je visuele fouten en spookdieren."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_line" text="%s: toegepast door %s"/>
         <text name="rl_menu_info_children" text="Kinderen"/>
         <text name="rl_menu_info_diseases_header" text="Ziektes"/>

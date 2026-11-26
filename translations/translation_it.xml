@@ -660,9 +660,7 @@
         <!-- BRIDGE -->
 
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: la versione %s di %s non è stata testata con la versione %s di Realistic Livestock. Verrà usata la configurazione '%s'. Se riscontri problemi con animali esotici, segnalali a %s."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: conflitto rilevato. Due o più bridge/pacchetti hanno sostituito la configurazione per lo stesso tipo di animale. Vince l'ultima mod caricata. Se continui, avrai anomalie grafiche e animali fantasma."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_line" text="%s: applicato da %s"/>
 
         <!-- MIGRATION -->

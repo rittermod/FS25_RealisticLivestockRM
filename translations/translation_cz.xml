@@ -705,9 +705,7 @@
         <text name="rm_rl_migration_quit" text="Ukončit"/>
 
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s verze %s nebyla testována s verzí %s modifikace Realistic Livestock. Používá se konfigurace '%s'. Pokud narazíte na problémy s exotickými zvířaty, nahlaste je na %s."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Zjištěn konflikt. Dva nebo více můstků/balíčků nahradily konfiguraci pro stejný druh zvířete. Platí naposledy načtený mód. Pokud budete pokračovat, vyskytnou se vizuální chyby a nezobrazující se zvířata."/>
-        <!-- TODO: localise -->
         <text name="rl_bridge_configoverride_conflict_line" text="%s: použito módem %s"/>
 
 

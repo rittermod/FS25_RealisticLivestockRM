@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.3.0-dev.3:
+- Added a Herdsman Cull task that culls matching sick animals each day, with the same compensation as the Diseases dialog.
+- Added a Herdsman Treat task that starts treatment each day for matching animals with an untreated, treatable disease.
+- Added a supported interface other mods can use to create, list, value and move Realistic Livestock animals.
+- Changed footrot so young calves, lambs and kids can also catch it on their own, not only from a sick pen mate.
+- Fixed a herdsman Move to a butcher picking animals the butcher refuses.
+- Fixed the herdsman Vaccination task and the Needs vaccination filter leaving young calves, lambs and kids out of footrot vaccination.
+- Fixed the herdsman editor's Enabled toggle reading the wrong way round in French and Spanish.
+- Fixed pregnant dealer animals with an unusual pregnancy length always calving two months in.
+
 ## 1.4.3.0-dev.2:
 - Added saved-filter conditions for specific diseases, treatment and vaccination, so you can pick the animals to treat, cull or vaccinate.
 - Added a warning on the Herdsman screen, the Filters screen and the filter chip when a saved filter is invalid.
