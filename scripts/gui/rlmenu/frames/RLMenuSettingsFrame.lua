@@ -1342,6 +1342,42 @@ function RLMenuSettingsFrame:onFilterNameChanged(element, _text)
     end
 end
 
+--- Show the conditions banner: the invalid notice in orange, else the hidden-conditions count, else nothing.
+---@param self table frame instance
+---@param filterId string|nil filter the banner describes, for the log line
+---@param expression table|nil the filter's root group
+---@param preservedCount integer conditions the editor cannot show
+local function applyConditionsBanner(self, filterId, expression, preservedCount)
+    if self.filterConditionsBanner == nil then
+        Log:trace("applyConditionsBanner: id=%s no banner element", tostring(filterId))
+        return
+    end
+    local invalid = RLFilterEvaluator.hasUnreadable(expression)
+    RLFilterChipHelper.setInvalidColour(self.filterConditionsBanner, invalid)
+    if invalid then
+        -- An invalid filter never reads as the hidden-conditions case.
+        self.filterConditionsBanner:setText(g_i18n:getText("rl_menu_filters_invalid_banner"))
+        self.filterConditionsBanner:setVisible(true)
+        Log:trace("applyConditionsBanner: id=%s invalid, banner shows it", tostring(filterId))
+    elseif preservedCount > 0 then
+        -- pcall: a translator-supplied placeholder mismatch would raise
+        -- and abort the render mid-frame.
+        local fmt = g_i18n:getText("rl_menu_filters_preserved_banner")
+        local ok, rendered = pcall(string.format, fmt, preservedCount)
+        if not ok or rendered == nil then
+            Log:warning("applyConditionsBanner: banner string.format failed (fmt='%s' count=%d); "
+                .. "falling back to plain count", tostring(fmt), preservedCount)
+            rendered = tostring(preservedCount)
+        end
+        self.filterConditionsBanner:setText(rendered)
+        self.filterConditionsBanner:setVisible(true)
+        Log:trace("applyConditionsBanner: id=%s shows %d hidden condition(s)", tostring(filterId), preservedCount)
+    else
+        self.filterConditionsBanner:setVisible(false)
+        Log:trace("applyConditionsBanner: id=%s nothing to show, banner hidden", tostring(filterId))
+    end
+end
+
 --- AnimalType selector callback. State 1 is the "Any" row, stored in the
 --- overlay as the ANIMAL_TYPE_ANY sentinel rather than as nil.
 --- @param state number 1-based selector state
@@ -1367,6 +1403,15 @@ function RLMenuSettingsFrame:onAnimalTypeChanged(state, _widget)
     end
     Log:debug("RLMenuSettingsFrame:onAnimalTypeChanged: id=%s state=%d typeIndex=%s",
         tostring(id), state, tostring(entry.typeIndex))
+
+    -- The type cannot change what the banner states, only clear an empty-list refusal left on it.
+    local editState = self.conditionEditState
+    if editState ~= nil and editState.lastRenderedFilterId == id then
+        applyConditionsBanner(self, id, editState.expressionRef, #(editState.preservedChildren or {}))
+    else
+        Log:trace("RLMenuSettingsFrame:onAnimalTypeChanged: id=%s not the rendered filter (%s); banner left as is",
+            tostring(id), tostring(editState and editState.lastRenderedFilterId))
+    end
 end
 
 --- MultiTextOption onClick callback for the AND/OR root op selector.
@@ -1635,30 +1680,7 @@ renderConditionsForFilter = function(self, merged)
         expressionRef         = merged.expression,  -- pinned for divergence detection
     }
 
-    if self.filterConditionsBanner ~= nil then
-        local invalid = RLFilterEvaluator.hasUnreadable(merged.expression)
-        RLFilterChipHelper.setInvalidColour(self.filterConditionsBanner, invalid)
-        if invalid then
-            -- An invalid filter never reads as the hidden-conditions case.
-            self.filterConditionsBanner:setText(g_i18n:getText("rl_menu_filters_invalid_banner"))
-            self.filterConditionsBanner:setVisible(true)
-            Log:trace("renderConditionsForFilter: id=%s invalid, banner shows it", tostring(merged.id))
-        elseif #preserved > 0 then
-            -- pcall: a translator-supplied placeholder mismatch would raise
-            -- and abort the render mid-frame.
-            local fmt = g_i18n:getText("rl_menu_filters_preserved_banner")
-            local ok, rendered = pcall(string.format, fmt, #preserved)
-            if not ok or rendered == nil then
-                Log:warning("renderConditionsForFilter: banner string.format failed (fmt='%s' count=%d); falling back to plain count",
-                    tostring(fmt), #preserved)
-                rendered = tostring(#preserved)
-            end
-            self.filterConditionsBanner:setText(rendered)
-            self.filterConditionsBanner:setVisible(true)
-        else
-            self.filterConditionsBanner:setVisible(false)
-        end
-    end
+    applyConditionsBanner(self, merged.id, merged.expression, #preserved)
 
     if self.filterConditionsList ~= nil then
         self.filterConditionsList:reloadData()
@@ -1853,7 +1875,7 @@ function RLMenuSettingsFrame:openConditionEditDialog(rowIndex)
                 Log:warning("RLMenuSettingsFrame:openConditionEditDialog: refusing edit on rowIndex=%d field=%s (empty enum domain for animalType=%s)",
                     rowIndex, tostring(row.field), tostring(animalType))
                 -- Surface the refusal on the conditions banner. The next
-                -- render overwrites it, so the hint is transient by design.
+                -- render or animal-type change replaces it, so the hint is transient.
                 local refusalKey = "rl_menu_filters_subtypeRequiresAnimalType"
                 if field.multiValue then refusalKey = "rl_menu_filters_diseaseNoneForAnimalType" end
                 Log:trace("RLMenuSettingsFrame:openConditionEditDialog: refusal text key=%s", refusalKey)

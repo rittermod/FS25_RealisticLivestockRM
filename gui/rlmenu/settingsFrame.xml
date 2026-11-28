@@ -314,10 +314,10 @@
                      render a misplaced "scroller" bar; the ScrollingLayout
                      works without a visible thumb. -->
 
-                <!-- Banner above the conditions list. Its text, colour and
-                     visibility are renderConditionsForFilter's;
-                     openConditionEditDialog reuses it for a transient
-                     refusal. -->
+                <!-- Banner above the conditions list. RLMenuSettingsFrame sets
+                     its text, colour and visibility on each render and
+                     animal-type change; openConditionEditDialog reuses it
+                     for a transient refusal. -->
                 <Text profile="rl_filterConditionsBanner" id="filterConditionsBanner"
                       visible="false"/>
 

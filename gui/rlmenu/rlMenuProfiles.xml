@@ -627,13 +627,11 @@
     </Profile>
 
     <!--
-        Polish: preserved-conditions / subType-refuse
-        banner. Anchored above the conditions list so warnings render
+        Conditions banner. Anchored above the conditions list so warnings render
         above the list rows rather than inside them. x=50 aligns the
         banner's left edge with the conditions-row text inset.
-        RLMenuSettingsFrame owns what the element says and in which colour
-        (renderConditionsForFilter, openConditionEditDialog). Every message
-        it carries is an above-list warning.
+        RLMenuSettingsFrame owns what the element says and in which colour.
+        Every message it carries is an above-list warning.
     -->
     <Profile name="rl_filterConditionsBanner" extends="fs25_textDefault" with="anchorTopLeft pivotTopLeft">
         <size value="100% 30px"/>
