@@ -155,11 +155,20 @@ function AnimalAIDialog:getTitleForSectionHeader(list, section)
 end
 
 
+--- Fill one dewar row: the straw animal's identity, straw count, success rate and genetics bands.
+--- @param list table The SmoothList asking
+--- @param section number Section index (single-section list)
+--- @param index number 1-based row index into self.dewars
+--- @param cell table The list cell to fill
 function AnimalAIDialog:populateCellForItemInSection(list, section, index, cell)
 
 	local dewar = self.dewars[index]
 
-    if dewar == nil or dewar.animal == nil then return end
+    if dewar == nil or dewar.animal == nil then
+        Log:trace("AnimalAIDialog:populateCellForItemInSection: index=%s has no dewar animal, row left as is",
+            tostring(index))
+        return
+    end
 
     local animal = dewar.animal
     local subType = g_currentMission.animalSystem:getSubTypeByIndex(animal.subTypeIndex)
@@ -170,7 +179,8 @@ function AnimalAIDialog:populateCellForItemInSection(list, section, index, cell)
     cell:getAttribute("straws"):setText(dewar.straws)
     cell:getAttribute("success"):setText(string.format("%s%%", tostring(math.round(animal.success * 100))))
 
-    cell:getAttribute("productivity"):setText("N/A")
+    -- Productivity is an optional genetic, so an animal without it keeps this dash; cells are recycled across rows.
+    cell:getAttribute("productivity"):setText("-")
 
     for type, value in pairs(animal.genetics) do
 
@@ -195,6 +205,9 @@ function AnimalAIDialog:populateCellForItemInSection(list, section, index, cell)
         cell:getAttribute(type):setText(g_i18n:getText("rl_ui_genetics_" .. valueText))
 
 	end
+
+    Log:trace("AnimalAIDialog:populateCellForItemInSection: index=%s uniqueId=%s productivity=%s", tostring(index),
+        tostring(animal.uniqueId), animal.genetics.productivity ~= nil and "genetic" or "dash")
 
 end
 

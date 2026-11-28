@@ -82,7 +82,7 @@ end
 --- Row schema (contract for the frame layer):
 ---   severity         : RLConstants.SEVERITY value (INFO for an unknown id)
 ---   typeText         : localized rl_messageTitle_<title>
----   animalText       : message.animal or "N/A"
+---   animalText       : message.animal or "-"
 ---   messageText      : localized + token-substituted body
 ---   husbandryName    : placeable:getName() captured by caller (display-only)
 ---   date             : raw message.date string for display
@@ -106,7 +106,7 @@ function RLMessageService.formatMessage(message, husbandry, husbandryIndex, inse
         return {
             severity        = RLConstants.SEVERITY.INFO,
             typeText        = "?",
-            animalText      = message.animal or "N/A",
+            animalText      = message.animal or "-",
             messageText     = string.format(g_i18n:getText("rl_menu_messages_unknown"), tostring(message.id)),
             husbandryName   = husbandryName,
             date            = message.date or "",
@@ -122,7 +122,7 @@ function RLMessageService.formatMessage(message, husbandry, husbandryIndex, inse
     return {
         severity        = baseMessage.severity,
         typeText        = g_i18n:getText("rl_messageTitle_" .. baseMessage.title),
-        animalText      = message.animal or "N/A",
+        animalText      = message.animal or "-",
         messageText     = messageText,
         husbandryName   = husbandryName,
         date            = message.date or "",
