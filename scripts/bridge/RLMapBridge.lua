@@ -57,7 +57,7 @@ RLMapBridge.configOverrideHistory = {}
 
 --- Queued configOverride conflict warning text for InfoDialog in onStartMission (nil = no warning).
 --- Set by _summariseConfigOverrideConflicts when collisions are detected; consumed
---- (atomic capture-and-clear) by RealisticLivestock_FSBaseMission._showStartupDialogs
+--- (atomic capture-and-clear) by _showStartupDialogs in RealisticLivestock_FSBaseMission.lua
 --- under the bridge-conflict queue kind, mirroring pendingVersionWarning's pattern.
 RLMapBridge.pendingConfigOverrideConflictWarning = nil
 

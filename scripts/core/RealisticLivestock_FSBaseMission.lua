@@ -4,20 +4,12 @@ local modSettingsDirectory = g_currentModSettingsDirectory
 local Log = RmLogging.getLogger("RLRM")
 
 
---[[
-    Pure builder for the startup dialog queue: a context table in, an ordered array of
-    {kind, text?} items out. No globals read, no side effects.
-
-    Conflict outranks migration when both are set - doRestart reloads everything anyway -
-    and it carries NO isServer guard, because a joining client with a bad host modlist must
-    fire its own dialog and restart out of the session. Migration is server-only; warn and
-    bridge are suppressed on a dedicated server, which has no GUI to render them.
-
-    @param ctx table {isServer, isDedicatedServer, hasConflict, hasMigration,
-        hasWarn, hasBridgeWarning, bridgeText, hasConfigOverrideConflict,
-        configOverrideConflictText}
-    @return table Ordered array of queue items.
-]]
+-- Conflict outranks migration (the game restarts anyway) and has no isServer guard, so a joining client restarts.
+-- Migration is server-only; a dedicated server skips warn and both bridge kinds: no player sees them.
+--- Build the ordered startup dialog queue; pure, reads no globals.
+---@param ctx table isServer, isDedicatedServer, hasConflict, hasMigration, hasWarn, hasBridgeWarning, bridgeText,
+---    hasConfigOverrideConflict, configOverrideConflictText
+---@return table queue ordered array of { kind, text? } items
 function RealisticLivestock_FSBaseMission._buildStartupQueue(ctx)
     local q = {}
 
@@ -45,14 +37,10 @@ function RealisticLivestock_FSBaseMission._buildStartupQueue(ctx)
 end
 
 
---[[
-    Assemble the queue, log it, and dispatch the first item. Each presenter takes `showNext`
-    as its close callback so the chain advances on dismissal; the conflict path's callback
-    never fires, because doRestart ends the Lua state.
-
-    Each presenter owns its own Timer.createOneshot(100, ...) - the delay stops the
-    loading-to-gameplay transition swallowing the dialog.
-]]
+-- Each presenter takes showNext as its close callback; the conflict one never fires, because the game restarts.
+-- Each presenter owns a 100 ms oneshot so the loading-to-gameplay transition cannot swallow its dialog.
+--- Build the startup dialog queue, log it, and present its items one at a time.
+---@param self table mission instance
 local function _showStartupDialogs(self)
     -- Atomic capture-and-clear of the bridge warning.
     local bridgeText = RLMapBridge.pendingVersionWarning
