@@ -32,7 +32,7 @@ Reproduction requires a male and female of the same species in the same pen. Eac
 
 | Animal | Gestation | Typical Offspring |
 |--------|-----------|-------------------|
-| Cattle | 10 months | 1 calf (twins uncommon) |
+| Cattle | 9 months (Water Buffalo 10) | 1 calf (twins uncommon) |
 | Pigs | 4 months | ~12 piglets (up to 16) |
 | Sheep / Goats | 5 months | 2 lambs (twins usual) |
 | Horses | 11 months | 1 foal |

@@ -14,19 +14,19 @@ Each breed has two rows - one for females, one for males. Gestation and litter s
 
 | Species | Breed | Sex | Breeds from | Breeds until¹ | Gestation | Peak litter (max)² |
 |---------|-------|-----|-------------|---------------|-----------|---------------------|
-| **Cattle** | Swiss Brown | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
+| **Cattle** | Swiss Brown | Female | 12 mo | 132 mo (11 yr) | 9 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |
-| **Cattle** | Holstein    | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
+| **Cattle** | Holstein    | Female | 12 mo | 132 mo (11 yr) | 9 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |
-| **Cattle** | Angus       | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
+| **Cattle** | Angus       | Female | 12 mo | 132 mo (11 yr) | 9 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |
-| **Cattle** | Limousin    | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
+| **Cattle** | Limousin    | Female | 12 mo | 132 mo (11 yr) | 9 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |
-| **Cattle** | Hereford    | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
+| **Cattle** | Hereford    | Female | 12 mo | 132 mo (11 yr) | 9 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |
-| **Cattle** | Highland *(DLC)* | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
+| **Cattle** | Highland *(DLC)* | Female | 12 mo | 132 mo (11 yr) | 9 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |
-| **Cattle** | Brahman *(DLC)* | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
+| **Cattle** | Brahman *(DLC)* | Female | 12 mo | 132 mo (11 yr) | 9 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |
 | **Cattle** | Water Buffalo³ | Female | 12 mo | 132 mo (11 yr) | 10 mo | 1 (max 3) |
 |            |             | Male   | 12 mo | 132 mo (11 yr) | -     | -          |

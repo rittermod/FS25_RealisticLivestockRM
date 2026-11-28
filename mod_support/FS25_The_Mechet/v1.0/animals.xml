@@ -41,12 +41,13 @@
          e. Reproduction modernised to RLRM universal cattle maturity gate
             (minAgeMonth=12) on all four cows + bulls, matching the bundle
             pattern (every RLRM-bundled cattle subtype uses 12m) and the
-            Witcombe precedent. Heritage gestation values from the source
-            ARE preserved (durationMonth: Charolaise 14m, Simmental 9m
-            heritage shorter, Montbeliarde 10m, Vosgienne 10m) so first-calf
-            timing still differentiates the breeds: Charolaise 26m
-            (slowest, heritage-paired), Simmental 21m (fastest, heritage),
-            Montbeliarde and Vosgienne 22m (matches Holstein). Author's
+            Witcombe precedent. Gestation: Charolaise keeps the source's 14m
+            (first calf about 27m, slowest, heritage-paired); Montbeliarde and
+            Vosgienne move from the source's 10m to RLRM's 9m cattle default,
+            and Simmental's source 9m already equals it, so those three calve
+            first at about 22m (matches Holstein). First conception opens at
+            13m, one month after minAgeMonth, because the COW fertility curve
+            steps up at 12. Author's
             minHealthFactor preserved (Charolaise 0.80 heritage health gate,
             others 0.75).
          f. Author's buyPrice/sellPrice curves preserved verbatim - heritage premium
@@ -96,7 +97,7 @@
              reproduction.minAgeMonth modernised to 12 (universal RLRM cattle gate).
              Author signatures preserved: durationMonth=14 (heritage), minHealthFactor=0.80
              (heritage), buy/sell prices, all input curves, manure/liquidManure curves.
-             First-calf timing: 12+14=26m (slowest of the four, heritage-paired).
+             First-calf timing: about 27m (slowest of the four, heritage-paired).
              ====================================================================== -->
         <subType subType="COW_CHAROLAISE" breed="CHAROLAISE">
             <reproduction minAgeMonth="12"/>
@@ -196,15 +197,16 @@
         <!-- ======================================================================
              COW_MONTBELIARDE: PDO Comte dairy breed.
              Author intent: dairy with milk peak 140 (admitted realistic=135, +4% bump).
-             Standard 10m gestation, 18m maturity, 0.75 health gate. Modest pricing.
+             Source: 10m gestation, 18m maturity, 0.75 health gate. Modest pricing.
              RLRM modernisation: 3-stage milk curve (peak 140 -> floor 99, senescence 60),
              transportPrice 40/100/200, reproduction.minAgeMonth modernised to 12
              (universal RLRM cattle gate; author had vanilla 18m, no heritage signal).
-             Author signatures preserved: durationMonth=10, minHealthFactor=0.75,
-             calf/adult inputs verbatim. First-calf timing: 12+10=22m (matches Holstein).
+             Gestation set to RLRM's 9m cattle default (durationMonth=9); author signatures
+             preserved: minHealthFactor=0.75, calf/adult inputs verbatim. First-calf timing:
+             about 22m (matches Holstein).
              ====================================================================== -->
         <subType subType="COW_MONTBELIARDE" breed="MONTBELIARDE">
-            <reproduction minAgeMonth="12"/>
+            <reproduction minAgeMonth="12" durationMonth="9"/>
             <transportPrice>
                 <key ageMonth="0" value="40"/>
                 <key ageMonth="12" value="100"/>
@@ -294,15 +296,15 @@
         </subType>
 
         <!-- ======================================================================
-             COW_SIMMENTAL: dual-purpose Fleckvieh, heritage shorter gestation.
+             COW_SIMMENTAL: dual-purpose Fleckvieh.
              Author intent: dual-purpose with milk peak 100 (admitted realistic=85,
              +18% bump). Faster reproduction 9m duration, 16m maturity (heritage).
              Higher pricing than dairy (meat side).
              RLRM modernisation: 3-stage milk (peak 100 -> floor 71, senescence 43),
              transportPrice 40/100/200, reproduction.minAgeMonth modernised to 12
              (universal RLRM cattle gate). Author signatures preserved: durationMonth=9
-             (heritage shorter gestation), minHealthFactor=0.75, calf/adult inputs
-             verbatim. First-calf timing: 12+9=21m (fastest of the four, heritage signal).
+             (equal to RLRM's cattle default), minHealthFactor=0.75, calf/adult inputs
+             verbatim. First-calf timing: about 22m (matches Holstein).
              ====================================================================== -->
         <subType subType="COW_SIMMENTAL" breed="SIMMENTAL">
             <reproduction minAgeMonth="12"/>
@@ -396,15 +398,16 @@
         <!-- ======================================================================
              COW_VOSGIENNE: small mountain dairy (rare endangered Vosges breed).
              Author intent: smallest of the four, modest pricing, milk peak 85
-             (admitted realistic=73, +16% bump). Standard 10m/18m/0.75 reproduction.
+             (admitted realistic=73, +16% bump). Source reproduction 10m/18m/0.75.
              RLRM modernisation: 3-stage milk (peak 85 -> floor 60, senescence 37),
              transportPrice 40/100/200, reproduction.minAgeMonth modernised to 12
              (universal RLRM cattle gate; author had vanilla 18m, no heritage signal).
-             Author signatures preserved: durationMonth=10, minHealthFactor=0.75,
-             calf/adult inputs verbatim. First-calf timing: 12+10=22m (matches Holstein).
+             Gestation set to RLRM's 9m cattle default (durationMonth=9); author signatures
+             preserved: minHealthFactor=0.75, calf/adult inputs verbatim. First-calf timing:
+             about 22m (matches Holstein).
              ====================================================================== -->
         <subType subType="COW_VOSGIENNE" breed="VOSGIENNE">
-            <reproduction minAgeMonth="12"/>
+            <reproduction minAgeMonth="12" durationMonth="9"/>
             <transportPrice>
                 <key ageMonth="0" value="40"/>
                 <key ageMonth="12" value="100"/>
@@ -551,8 +554,11 @@
              this remap, Highland would render as Charolaise.
              Mechet's 16/17/18 = base-game-aligned Highland baby/kid/adult, so the
              remap restores correct visuals.
+             Gestation: durationMonth=9 (RLRM cattle default) for the map's own Highland row,
+             which registers when the Highland DLC is off.
              ====================================================================== -->
         <subType subType="COW_HIGHLAND_CATTLE">
+            <reproduction durationMonth="9"/>
             <visuals>
                 <visual minAge="0"  visualAnimalIndex="16"/>
                 <visual minAge="6"  visualAnimalIndex="17"/>

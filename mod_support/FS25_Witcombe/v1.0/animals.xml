@@ -62,15 +62,14 @@
            are needed for Highland here.
          ====================================================================== -->
     <animal type="COW">
-        <!-- COW_HEREFORD: leaner heritage beef breed with shorter gestation, premium
-             pricing, and a young-beef sell-curve. RLRM Phase 1 wins on the duplicate
-             subtype name, so map-author character must be re-applied via this override
-             to be reachable in-game.
+        <!-- COW_HEREFORD: leaner heritage beef breed, premium pricing, and a young-beef
+             sell-curve. RLRM Phase 1 wins on the duplicate subtype name, so map-author
+             character must be re-applied via this override to be reachable in-game.
 
              Override applies these adjustments (each preserves the breed signature):
-               reproduction.durationMonth=9 (heritage shorter gestation). Single-attr
-                 override leaves minAgeMonth=12 + minHealthFactor=0.75 intact (universal
-                 cattle maturity gate kept).
+               reproduction.durationMonth=9 (equal to RLRM's cattle default; kept so
+                 the breed stays at 9). Single-attr override leaves minAgeMonth=12 +
+                 minHealthFactor=0.75 intact (universal cattle maturity gate kept).
                buyPrice 300/3000 (heritage premium calf + adult).
                sellPrice 5-key 250/2500/3500/2600/1500 at 0/18/24/36/60m: extra 18m
                  keyframe at 2500 models the young-beef premium market signature.
@@ -142,8 +141,8 @@
         </subType>
 
         <!-- BULL_HEREFORD: leaner heritage beef Hereford bull. The cow side carries
-             the heritage shorter-gestation trait (durationMonth=9) which doesn't
-             apply to the male; the bull contributes only the breeding-age gate
+             durationMonth=9 (RLRM's cattle default), which doesn't apply to the
+             male; the bull contributes only the breeding-age gate
              (minAgeMonth=12) to the pair.
 
              Curve values:
@@ -227,7 +226,7 @@
              these adjustments (each value chosen to preserve breed signature endpoints):
                reproduction.minAgeMonth 12: matches universal cattle maturity gate.
                  Single-attribute override leaves durationMonth=9 + minHealthFactor=0.75
-                 intact (heritage shorter gestation preserved).
+                 intact (equal to RLRM's cattle default).
                transportPrice 40/100/200 at 0m/12m/18m: full curve replace; no
                  transport signature on this breed.
                water 32/75 at 0m/18m: calf 32 derived as 0.577 x donor calf-realism
@@ -242,7 +241,7 @@
                  Peak 160 preserves the small-frame dairy signature.
 
              Witcombe-source signatures preserved (NOT overridden in this block):
-               reproduction.durationMonth=9 (heritage shorter gestation)
+               reproduction.durationMonth=9 (equal to RLRM's cattle default)
                buyPrice 300/2500 (heritage premium)
                sellPrice 250/2000/2800/2200/1200 (young-market peak + fast-aging)
                straw 15/75 (lower bedding need)

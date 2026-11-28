@@ -23,7 +23,7 @@
 		<text name="rl_bridge_bullMontbeliardeKidDesc" text="Un jeune taureau Montbéliard. Les taureaux en bonne santé de plus de 12 mois peuvent se reproduire."/>
 		<text name="rl_bridge_bullMontbeliardeAdultDesc" text="Un taureau Montbéliard adulte. Les taureaux en bonne santé de plus de 12 mois peuvent se reproduire."/>
 
-		<!-- Descriptions visuelles - Taureau Simmental (age standard RLRM : 12 mois, gestation plus courte) -->
+		<!-- Descriptions visuelles - Taureau Simmental (age standard RLRM : 12 mois) -->
 		<text name="rl_bridge_bullSimmentalCalfDesc" text="Un jeune veau mâle Simmental. Les taureaux en bonne santé de plus de 12 mois peuvent se reproduire."/>
 		<text name="rl_bridge_bullSimmentalKidDesc" text="Un jeune taureau Simmental. Les taureaux en bonne santé de plus de 12 mois peuvent se reproduire."/>
 		<text name="rl_bridge_bullSimmentalAdultDesc" text="Un taureau Simmental adulte. Les taureaux en bonne santé de plus de 12 mois peuvent se reproduire."/>

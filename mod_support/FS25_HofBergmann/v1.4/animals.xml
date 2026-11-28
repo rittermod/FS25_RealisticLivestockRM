@@ -667,8 +667,10 @@
                 </pallets>
             </output>
         </subType>
-        <!-- Registers with or without the highlandsFishingPack DLC, so this override always applies. -->
+        <!-- Registers with or without the highlandsFishingPack DLC, so this override always applies. With the DLC
+             off the map's own Highland row (10 months) registers, so the gestation is set here. -->
         <subType subType="COW_HIGHLAND_CATTLE">
+            <reproduction durationMonth="9"/>
             <output>
                 <pallets fillType="MILK">
                     <key ageMonth="0" value="0"/>

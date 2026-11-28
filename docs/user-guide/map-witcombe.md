@@ -63,8 +63,8 @@ Each Witcombe breed has its own personality on the farm - different feed needs, 
 
 | Breed | Distinctive in-game character |
 |---|---|
-| **Jersey** | Heritage dairy breed. Drinks about 60% of the water of a Holstein, eats less feed, and produces less milk at peak (~160 L/month vs ~255 for Swiss Brown). 9-month gestation (one month shorter than other cattle), premium calf and adult prices. Sells best young at 24 months. |
-| **Hereford** | Leaner heritage beef breed. 9-month gestation, premium sell prices while young, and an earlier sell-price peak at 24 months (vs 36 months for other beef breeds). Eats less than a Limousin and still gives more milk at peak (~265 L/month) than a Swiss Brown (~255) or a Jersey (~160). |
+| **Jersey** | Heritage dairy breed. Drinks about 60% of the water of a Holstein, eats less feed, and produces less milk at peak (~160 L/month vs ~255 for Swiss Brown). Premium calf and adult prices. Sells best young at 24 months. |
+| **Hereford** | Leaner heritage beef breed. Premium sell prices while young, and an earlier sell-price peak at 24 months (vs 36 months for other beef breeds). Eats less than a Limousin and still gives more milk at peak (~265 L/month) than a Swiss Brown (~255) or a Jersey (~160). |
 | **Highland** *(DLC)* | Behaves the same as Highland on any other map - the standard RLRM Highland (12-month maturity, standard cattle transport fee, dual-purpose milk). |
 | **Gloucestershire Old Spot** | Heritage slow-grow pig. Reaches breeding age at 8 months instead of 6, grows on a slower curve with a 10-month extension, and commands premium pricing. Won't fatten as fast as a Landrace but sells for more. |
 | **Texel** | Meat sheep. Drinks and eats more than the other Witcombe heritage sheep. A ewe's sell price climbs steadily from about 600 at 8 months to 1,200 at 36 months; a ram's doubles just after 8 months. Lower wool yield than a wool breed (peak ~25), and lambs aren't sheared before 6 months. |
@@ -88,7 +88,6 @@ Hereford exists in RLRM out of the box, but Witcombe ships its own Hereford visu
 
 **Heritage breed character.** On Witcombe, Hereford also feels like a traditional UK heritage breed:
 
-- **9-month gestation** (one month shorter than the standard 10).
 - **Premium sell prices while young.** A calf starts at 250 (vs 210 for RLRM's default Hereford) and a 24-month cow is worth 3,500 (vs 2,200). The dealer's price follows the sale value, so she costs more to buy at those ages too.
 - **Leaner appetite** - lower feed, water, and manure rates than other beef cattle.
 - **Earlier sell-price peak.** Cows hit 2,500 at 18 months and peak at 3,500 at 24 months - one year earlier than other beef breeds, which peak at 36 months. Bulls follow the same shape with bigger numbers (3,000 / 4,200 at 18 / 24 months).

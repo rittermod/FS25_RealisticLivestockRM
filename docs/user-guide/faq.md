@@ -43,7 +43,7 @@ In the mod, breeding two "Extremely High" productivity cows will produce calves 
 
 ### Where you'll notice it first
 
-Chickens cycle through generations much faster than other animals (2-month hatching vs 10-month cattle gestation), so this variation shows up in your chicken flock first. If you're seeing unexpected drops in egg production across generations, this is likely why.
+Chickens cycle through generations much faster than other animals (2-month hatching vs 9-month cattle gestation), so this variation shows up in your chicken flock first. If you're seeing unexpected drops in egg production across generations, this is likely why.
 
 ### The good news - but it takes work
 

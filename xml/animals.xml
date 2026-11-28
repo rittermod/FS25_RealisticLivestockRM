@@ -46,7 +46,7 @@
 					<description>$l10n_rl_descriptionCowReproduction</description>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
@@ -197,7 +197,7 @@
 					<description>$l10n_rl_descriptionCowReproduction</description>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
@@ -349,7 +349,7 @@
 					<description>$l10n_rl_descriptionCowReproduction</description>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="275"/>
@@ -500,7 +500,7 @@
 					<description>$l10n_rl_descriptionCowReproduction</description>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="320"/>
@@ -651,7 +651,7 @@
 					<description>$l10n_rl_descriptionCowReproduction</description>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="225"/>
@@ -802,7 +802,7 @@
 					<description>$l10n_rl_descriptionCowReproduction</description>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
@@ -951,7 +951,7 @@
 					<description>$l10n_rl_descriptionCowReproduction</description>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="300"/>

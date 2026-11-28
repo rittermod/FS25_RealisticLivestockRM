@@ -23,7 +23,7 @@
 		<text name="rl_bridge_bullMontbeliardeKidDesc" text="A young Montbeliarde bull. Bulls that are healthy and older than 12 months can reproduce."/>
 		<text name="rl_bridge_bullMontbeliardeAdultDesc" text="An adult Montbeliarde bull. Bulls that are healthy and older than 12 months can reproduce."/>
 
-		<!-- Bull Simmental visual descriptions (RLRM universal minAgeMonth=12, heritage shorter gestation) -->
+		<!-- Bull Simmental visual descriptions (RLRM universal minAgeMonth=12) -->
 		<text name="rl_bridge_bullSimmentalCalfDesc" text="A young male Simmental calf. Bulls that are healthy and older than 12 months can reproduce."/>
 		<text name="rl_bridge_bullSimmentalKidDesc" text="A young Simmental bull. Bulls that are healthy and older than 12 months can reproduce."/>
 		<text name="rl_bridge_bullSimmentalAdultDesc" text="An adult Simmental bull. Bulls that are healthy and older than 12 months can reproduce."/>

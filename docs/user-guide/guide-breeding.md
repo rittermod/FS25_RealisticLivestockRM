@@ -24,7 +24,7 @@ For reproduction to occur, ALL of the following must be true:
 
 | Species | Female Breeds From | Male Breeds From | Male Breeds Until | Gestation | Female Fertility Ends |
 |---------|-------------------|-----------------|-------------------|-----------|----------------------|
-| **Cattle** | 12 months | 12 months | 132 months (11 yr) | 10 months | 132 months (11 yr) |
+| **Cattle** | 12 months | 12 months | 132 months (11 yr) | 9 months (Water Buffalo 10) | 132 months (11 yr) |
 | **Pigs** | 6 months | 8 months | **48 months (4 yr)** | 4 months | 96 months (8 yr) |
 | **Sheep** | 8 months | 5 months | **72 months (6 yr)** | 5 months | 120 months (10 yr) |
 | **Goats** | 8 months | 5 months | 72 months (6 yr) | 5 months | 120 months (10 yr) |
@@ -296,7 +296,7 @@ Plan your breeding based on gestation periods:
 
 | Species | Breed | Birth | Next Possible Breeding |
 |---------|-------|-------|----------------------|
-| Cattle | Month 0 | Month 10 | ~Month 13 |
+| Cattle | Month 0 | Month 9 | ~Month 12 |
 | Pigs | Month 0 | Month 4 | ~Month 7 |
 | Sheep | Month 0 | Month 5 | ~Month 8 |
 | Goats | Month 0 | Month 5 | ~Month 8 |
@@ -306,7 +306,7 @@ Plan your breeding based on gestation periods:
 
 A pregnancy lasts its gestation length whatever your days per month; the animal gives birth in the due month its info shows, on the first day that reaches the due date or on the month's last day.
 
-*A mother cannot conceive again for 3 months after giving birth. Horses and alpacas have the longest cycle, with cows close behind - a little under one calf or foal per year at best. A sow manages about 1.7 litters, or 20 piglets, a year, making pigs the fastest-reproducing large animal. Chickens have the shortest gestation and the shortest cycle.*
+*A mother cannot conceive again for 3 months after giving birth. Horses and alpacas have the longest cycle, a little under one foal or young per year at best. A cow can calve once a year (a Water Buffalo every 13 months). A sow manages about 1.7 litters, or 20 piglets, a year, making pigs the fastest-reproducing large animal. Chickens have the shortest gestation and the shortest cycle.*
 
 ---
 

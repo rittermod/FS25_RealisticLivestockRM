@@ -25,7 +25,7 @@ Cattle are the most diverse livestock in Realistic Livestock RM, with 8 breeds r
 
 > **Breed-locking:** Water Buffalo bulls can only breed with Water Buffalo cows. All other bull breeds can breed with any non-Water-Buffalo cow.
 
-> **Hereford on Witcombe:** When playing on the [Witcombe](map-witcombe.md) map, Hereford uses a heritage profile with 9-month gestation, premium sell prices, an earlier sell-price peak at 24 months (vs 36 months for other beef breeds), and lower water and straw needs. The values shown above are the standard RLRM Hereford used on every other map.
+> **Hereford on Witcombe:** When playing on the [Witcombe](map-witcombe.md) map, Hereford uses a heritage profile with premium sell prices, an earlier sell-price peak at 24 months (vs 36 months for other beef breeds), and lower water and straw needs. The values shown above are the standard RLRM Hereford used on every other map.
 
 > **Hereford and Brahman on Le Mechet:** When playing on the [Le Mechet](map-le-mechet.md) map, Hereford and Brahman *(DLC)* are hidden from the Animal Dealer (the map ships no Hereford or Brahman 3D model). Le Mechet adds four French breeds in the dealer instead - Charolais, Montbeliarde, Simmental, and Vosgienne - see the map page for their breed character.
 
@@ -198,7 +198,7 @@ Genetics significantly affect how much each animal eats - some are naturally muc
 
 ## Reproduction
 
-All cattle breeds share the same reproduction rules:
+All cattle breeds share these reproduction rules, except where a row notes otherwise:
 
 | Parameter | Value |
 |-----------|-------|
@@ -206,7 +206,7 @@ All cattle breeds share the same reproduction rules:
 | Bull breeding age | 12+ months |
 | Bull retires at | 132 months (11 years) |
 | Cow fertility ends | 132 months (11 years) |
-| Gestation | 10 months |
+| Gestation | 9 months (Water Buffalo: 10 months) |
 | Lactation duration | 10 months after birth |
 
 *See the [Breeding Reference](reference-breeding.md) for a side-by-side table of breeding ages, gestation, and litter sizes across all species.*

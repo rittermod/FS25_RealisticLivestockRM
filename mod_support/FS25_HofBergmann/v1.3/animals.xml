@@ -305,6 +305,14 @@
         </subType>
     </animal>
 
+    <animal type="COW">
+        <!-- With the highlandsFishingPack DLC off the map's own Highland row can register, so its gestation
+             is set to RLRM's 9-month cattle default here. Without such a row the block is skipped. -->
+        <subType subType="COW_HIGHLAND_CATTLE">
+            <reproduction durationMonth="9"/>
+        </subType>
+    </animal>
+
     <!--
         Config overrides: update animalType.configFilename for types where the map's
         3D model config has additional models beyond the base game config.
