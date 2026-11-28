@@ -210,6 +210,8 @@
         <text name="rl_ui_output_pallets_eggs" text="Uova"/>
         <text name="rl_ui_output_pallets_wool" text="Lana"/>
         <text name="rl_ui_output_pallets_goatMilk" text="Latte di capra"/>
+        <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
+        <text name="rl_ui_output_pallets" text="Pallets"/>
         <text name="rl_ui_amountPerDay" text="%s L/giorno" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s/mese" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>

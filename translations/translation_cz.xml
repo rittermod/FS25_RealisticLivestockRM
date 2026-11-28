@@ -215,6 +215,8 @@
         <text name="rl_ui_output_pallets_eggs" text="Vajíčka"/>
         <text name="rl_ui_output_pallets_wool" text="Vlna"/>
         <text name="rl_ui_output_pallets_goatMilk" text="Kozí mléko"/>
+        <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
+        <text name="rl_ui_output_pallets" text="Pallets"/>
         <text name="rl_ui_amountPerDay" text="%s l / den" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s / měsíc" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>
