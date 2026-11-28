@@ -128,8 +128,6 @@ function AnimalPregnancyEvent:run(connection)
         animal.pregnancy = self.pregnancy
         animal.impregnatedBy = self.impregnatedBy
         animal.reproduction = 0
-
-        animal:changeReproduction(animal:getReproductionDelta())
         Log:trace("PregnancyEvent:run applied pregnancy to %s", tostring(animal.uniqueId))
     else
         Log:trace("PregnancyEvent:run animal not found uniqueId=%s", tostring(identifiers.uniqueId))

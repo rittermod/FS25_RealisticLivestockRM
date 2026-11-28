@@ -57,7 +57,12 @@ function RealisticLivestock_AnimalItemStock.new(animal)
 
 	end
 	
-	if subType.supportsReproduction and animal.reproduction > 0 and animal:getAge() >= subType.reproductionMinAgeMonth then
+	-- A pregnancy's meter can read 0 before its start date, so the pregnant flag also counts as pregnant.
+	local isPregnant = animal.isPregnant == true
+	Log:trace("AnimalItemStock.new: animal=%s pregnant=%s reproduction=%s",
+		tostring(animal.uniqueId), tostring(isPregnant), tostring(animal.reproduction))
+
+	if subType.supportsReproduction and (animal.reproduction > 0 or isPregnant) and animal:getAge() >= subType.reproductionMinAgeMonth then
 		local newInfo = {
 			title = g_i18n:getText("infohud_reproductionStatus"),
 			value = string.format("%.f%%", animal:getReproductionFactor() * 100)
@@ -70,7 +75,7 @@ function RealisticLivestock_AnimalItemStock.new(animal)
 		local yes = g_i18n:getText("rl_ui_yes")
 		local no = g_i18n:getText("rl_ui_no")
 
-		if subType.supportsReproduction and animal.reproduction <= 0 then
+		if subType.supportsReproduction and animal.reproduction <= 0 and not isPregnant then
 
 			local valueText = nil
 			local healthFactor = animal:getHealthFactor()

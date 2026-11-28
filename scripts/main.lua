@@ -116,7 +116,9 @@ source(modDirectory .. "scripts/animal/AnimalHorse.lua")
 source(modDirectory .. "scripts/animal/AnimalAlpaca.lua")
 source(modDirectory .. "scripts/animal/RLAnimalTypeModules.lua")
 
--- SECTION 11d: Reproduction Logic (delegate module, sourced before Animal.lua)
+-- SECTION 11d: Reproduction Logic (delegate module, sourced before Animal.lua; the pure gestation
+-- dates first, which reads RLConstants at call time only)
+source(modDirectory .. "scripts/animal/RLGestation.lua")
 source(modDirectory .. "scripts/animal/AnimalReproduction.lua")
 
 -- SECTION 11e: Health/Death Logic (delegate module, sourced before Animal.lua)

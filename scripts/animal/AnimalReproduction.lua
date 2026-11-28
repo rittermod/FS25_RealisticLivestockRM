@@ -41,13 +41,12 @@ local function broadcastInseminationResult(animal, success)
 end
 
 
---- Resolve pending insemination: attempt pregnancy from stored semen, broadcast the result for a pen animal.
---- Always clears animal.insemination regardless of success/fail.
+--- Resolve a pending insemination from stored semen and broadcast the result; always clears it.
 --- @param animal table Animal instance
+--- @param day number Current calendar day
 --- @param month number Current month
 --- @param year number Current year
---- @return nil
-local function resolveInsemination(animal, month, year)
+local function resolveInsemination(animal, day, month, year)
     local insemination = animal.insemination
 
     if insemination == nil or g_server == nil then
@@ -79,7 +78,7 @@ local function resolveInsemination(animal, month, year)
             ["health"] = insemination.genetics.health,
             ["fertility"] = insemination.genetics.fertility,
             ["productivity"] = insemination.genetics.productivity,
-        })
+        }, day)
 
         Log:trace("  insemination success, pregnancy created (fertility=%s)", tostring(fertility))
     else
@@ -93,49 +92,47 @@ local function resolveInsemination(animal, month, year)
 end
 
 
---- Advance pregnancy or attempt natural conception.
---- Handles pregnancy state cleanup, reproduction meter advancement, birth when
---- meter >= 100, and natural conception for eligible non-pregnant females.
---- The orphaned-pregnancy cleanup branch delegates to
---- AnimalReproduction._clearOrphanedPregnancy so the four-field invariant
---- (isPregnant <=> pregnancy ~= nil, plus impregnatedBy + reproduction reset)
---- is restored in one place; no inline cleanup remains here.
+--- Set a pregnancy's meter from its dates and give birth once due, or attempt natural conception.
 --- @param animal table Animal instance
---- @param spec table|nil Husbandry spec (for maxNumAnimals, getNumOfAnimals)
---- @param day number Current day
+--- @param spec table|nil Husbandry spec (for maxNumAnimals, getNumOfAnimals); nil for a pool animal
+--- @param day number Current calendar day
 --- @param month number Current month
 --- @param year number Current year
 --- @param isSaleAnimal boolean Whether this is a sale animal
+--- @param currentDayInPeriod number Today's day within the period
+--- @param daysPerPeriod number Days per period
 --- @return number children Count of offspring born
 --- @return number deadAnimals 1 if parent died during birth, 0 otherwise
 --- @return number childrenSold Count of offspring auto-sold (no space)
 --- @return number childrenSoldAmount Total money from auto-sold offspring
-local function advancePregnancy(animal, spec, day, month, year, isSaleAnimal)
+local function advancePregnancy(animal, spec, day, month, year, isSaleAnimal, currentDayInPeriod, daysPerPeriod)
     local children = 0
     local deadAnimals = 0
     local childrenSold = 0
     local childrenSoldAmount = 0
 
     if not isSaleAnimal and animal.clusterSystem == nil then
+        Log:trace("advancePregnancy: animal=%s detached, skipped", tostring(animal.uniqueId))
         return children, deadAnimals, childrenSold, childrenSoldAmount
     end
 
-    -- Orphaned pregnancy state cleanup: reproduction > 0 but no usable pregnancy data.
-    -- Delegate to the shared helper so the canonical four-field clear runs
-    -- (pregnancy + impregnatedBy + isPregnant + reproduction). orphanReason is
-    -- computed at the call site so the debug log carries which subcondition fired.
-    if animal.reproduction > 0 and (animal.pregnancy == nil or animal.pregnancy.pregnancies == nil) then
+    -- A pregnant flag or a meter with no usable pregnancy data is cleared through the shared
+    -- four-field helper; orphanReason names which subcondition fired.
+    if (animal.reproduction > 0 or animal.isPregnant)
+        and (animal.pregnancy == nil or animal.pregnancy.pregnancies == nil) then
         local orphanReason = (animal.pregnancy == nil) and "pregnancy-nil" or "pregnancies-nil"
         AnimalReproduction._clearOrphanedPregnancy(animal, orphanReason)
     end
 
     if animal.isPregnant then
-        animal:changeReproduction(animal:getReproductionDelta())
+        animal.reproduction = RLGestation.getProgress(animal.pregnancy, day, month, year)
 
-        Log:trace("advancePregnancy: animal=%s pregnant, reproduction=%d",
-            animal.uniqueId or "?", animal.reproduction)
+        Log:trace("advancePregnancy: animal=%s pregnant, reproduction=%.2f (server=%s spec=%s)",
+            tostring(animal.uniqueId), animal.reproduction, tostring(g_server ~= nil), tostring(spec ~= nil))
 
-        if animal.reproduction >= 100 and g_server ~= nil and animal.pregnancy ~= nil and spec ~= nil then
+        if g_server ~= nil and animal.pregnancy ~= nil and spec ~= nil
+            and RLGestation.isDue(animal.pregnancy.expected, day, month, year, currentDayInPeriod, daysPerPeriod)
+        then
             -- Fill in missing impregnatedBy data (defensive)
             if animal.impregnatedBy == nil then
                 animal.impregnatedBy = {
@@ -173,6 +170,8 @@ local function advancePregnancy(animal, spec, day, month, year, isSaleAnimal)
 
             Log:trace("  birth complete: children=%d parentDied=%s sold=%d",
                 children, tostring(parentDied), childrenSold)
+        else
+            Log:trace("advancePregnancy: animal=%s no birth today", tostring(animal.uniqueId))
         end
 
     elseif g_server ~= nil and not isSaleAnimal and animal:getCanReproduce() then
@@ -184,9 +183,13 @@ local function advancePregnancy(animal, spec, day, month, year, isSaleAnimal)
             animal.uniqueId or "?", fertility, childNum)
 
         if math.random() >= (2 - fertility) * 0.5 and childNum > 0 then
-            animal:createPregnancy(childNum, month, year)
+            animal:createPregnancy(childNum, month, year, nil, day)
             Log:trace("  natural conception success")
+        else
+            Log:trace("  natural conception failed (roll missed or no offspring)")
         end
+    else
+        Log:trace("advancePregnancy: animal=%s not pregnant, no conception attempt", tostring(animal.uniqueId))
     end
 
     return children, deadAnimals, childrenSold, childrenSoldAmount
@@ -198,7 +201,7 @@ end
 -- =============================================================================
 
 --- Clear the four pregnancy-state fields on an animal that landed in the
---- orphaned state (reproduction > 0 but no usable pregnancy data).
+--- orphaned state (a pregnant flag or a meter with no usable pregnancy data).
 --- Mirrors the canonical post-birth clear at AnimalBirthEvent's parent-clear
 --- block: pregnancy + impregnatedBy + isPregnant + reproduction reset together.
 ---
@@ -279,36 +282,6 @@ function AnimalReproduction.getSupportsReproduction(animal)
     return animal:getSubType().supportsReproduction
 end
 
---- Change reproduction meter by delta, clamped to 0-100.
---- Minimum effective delta is 1 (math.max).
---- @param animal table Animal instance
---- @param delta number Amount to change reproduction by
-function AnimalReproduction.changeReproduction(animal, delta)
-    animal.reproduction = math.clamp((math.floor((animal.reproduction + math.max(delta, 1)) * 100)/100), 0, 100)
-end
-
---- Calculate the daily reproduction delta based on gestation duration.
---- Uses pregnancy-specific duration if pregnant, otherwise subtype default.
---- Formula: floor((100 / duration) / daysPerPeriod)
---- @param animal table Animal instance
---- @return number delta Daily reproduction delta (0 if duration is 0)
-function AnimalReproduction.getReproductionDelta(animal)
-    local duration
-
-    if animal.pregnancy ~= nil then duration = animal.pregnancy.duration end
-
-    if duration == nil then
-        local subType = animal:getSubType()
-        duration = subType.reproductionDurationMonth
-    end
-
-    if duration > 0 then
-        return math.floor(((100 / duration) / g_currentMission.environment.daysPerPeriod)*100)/100
-    end
-
-    return 0
-end
-
 --- Check if this animal can naturally reproduce.
 --- Requires: female gender, not castrated, sufficient age, health above threshold,
 --- male of compatible type in same pen, and past recovery period.
@@ -355,7 +328,8 @@ end
 ---   of caller, covering both the eligible-father selection branch (where the selected pig/horse male
 ---   has genetics.productivity == nil) and resolveInsemination's explicit-father path (where AI-straw
 ---   semen for pigs/horses has insemination.genetics.productivity == nil) uniformly.
-function AnimalReproduction.createPregnancy(animal, childNum, month, year, father)
+--- @param day number|nil Conception day; the due date is that day, the pregnancy's length on. Nil draws a random day.
+function AnimalReproduction.createPregnancy(animal, childNum, month, year, father, day)
 
     local fertility = animal.genetics.fertility
 
@@ -452,8 +426,6 @@ function AnimalReproduction.createPregnancy(animal, childNum, month, year, fathe
 
     animal.impregnatedBy = father
     animal.reproduction = 0
-
-    animal:changeReproduction(animal:getReproductionDelta())
 
     local genetics = animal.genetics
 
@@ -613,15 +585,24 @@ function AnimalReproduction.createPregnancy(animal, childNum, month, year, fathe
 
     end
 
-    local expectedYear = year + math.floor(reproductionDuration / 12)
-    local expectedMonth = month + (reproductionDuration % 12)
+    local expectedDay, expectedMonth, expectedYear
 
-    while expectedMonth > 12 do
-        expectedMonth = expectedMonth - 12
-        expectedYear = expectedYear + 1
+    if day ~= nil then
+        expectedDay, expectedMonth, expectedYear = RLGestation.getDueDate(day, month, year, reproductionDuration)
+        Log:trace("createPregnancy: animal=%s due date from conception day %s", tostring(animal.uniqueId),
+            tostring(day))
+    else
+        expectedYear = year + math.floor(reproductionDuration / 12)
+        expectedMonth = month + (reproductionDuration % 12)
+
+        while expectedMonth > 12 do
+            expectedMonth = expectedMonth - 12
+            expectedYear = expectedYear + 1
+        end
+
+        expectedDay = math.random(1, RLConstants.DAYS_PER_MONTH[expectedMonth])
+        Log:trace("createPregnancy: animal=%s no conception day, due day drawn", tostring(animal.uniqueId))
     end
-
-    local expectedDay = math.random(1, RLConstants.DAYS_PER_MONTH[expectedMonth])
 
 
     animal.pregnancy = {
@@ -1101,21 +1082,25 @@ end
 --- @param month number Current month
 --- @param year number Current year
 --- @param isSaleAnimal boolean Whether this is a sale animal
+--- @param currentDayInPeriod number Today's day within the period
+--- @param daysPerPeriod number Days per period
 --- @return number children Count of offspring born
 --- @return number deadAnimals 1 if parent died during birth, 0 otherwise
 --- @return number childrenSold Count of offspring auto-sold (no space)
 --- @return number childrenSoldAmount Total money from auto-sold offspring
-function AnimalReproduction.processDaily(animal, spec, day, month, year, isSaleAnimal)
-    Log:trace("processDaily: animal=%s isPregnant=%s insemination=%s",
+function AnimalReproduction.processDaily(animal, spec, day, month, year, isSaleAnimal, currentDayInPeriod,
+                                         daysPerPeriod)
+    Log:trace("processDaily: animal=%s isPregnant=%s insemination=%s day=%s/%s/%s period day %s/%s",
         animal.uniqueId or "?", tostring(animal.isPregnant),
-        animal.insemination ~= nil and "pending" or "none")
+        animal.insemination ~= nil and "pending" or "none", tostring(day), tostring(month), tostring(year),
+        tostring(currentDayInPeriod), tostring(daysPerPeriod))
 
     -- Sub-step 1: Resolve pending insemination (always clears insemination, may create pregnancy)
-    resolveInsemination(animal, month, year)
+    resolveInsemination(animal, day, month, year)
 
     -- Sub-step 2: Advance pregnancy or attempt natural conception (always runs)
     local children, deadAnimals, childrenSold, childrenSoldAmount =
-        advancePregnancy(animal, spec, day, month, year, isSaleAnimal)
+        advancePregnancy(animal, spec, day, month, year, isSaleAnimal, currentDayInPeriod, daysPerPeriod)
 
     return children, deadAnimals, childrenSold, childrenSoldAmount
 end

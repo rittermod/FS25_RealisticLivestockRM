@@ -40,7 +40,7 @@ Geistal keeps its ducks in the chicken barns. The mod adds a **drake**, the male
 - Does have a minimum weight of 0.1 kg, a target weight of 2.5 kg and a maximum of 5 kg. Bucks have a minimum of 0.1 kg, a target of 3 kg and a maximum of 5.5 kg.
 - Does can conceive from 5 months until about 5 years, when a buck of at least 4 months shares the pen.
 - Bucks can sire litters from 4 months.
-- A pregnancy usually lasts half a month to a month, depending on your days per month.
+- A pregnancy usually lasts one month.
 - A litter is usually 4 young and at most 8.
 - Feed is scaled to rabbits.
 - Prices and models are the map's, except that a buck under 6 months looks like a young rabbit instead of a grown buck. Young bucks can be bought from the dealer.

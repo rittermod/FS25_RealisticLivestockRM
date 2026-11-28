@@ -664,13 +664,17 @@ function Animal:addInfos(infos, forceShowAll)
             elseif self.isParent and self.monthsSinceLastBirth <= 2 then
                 reasonText = g_i18n:getText("rl_ui_recoveringLastBirth")
                 thresholdText = g_i18n:formatNumMonth(3 - self.monthsSinceLastBirth)
-            elseif not RealisticLivestock.hasMaleAnimalInPen(self.clusterSystem, subType.name, self) and self.reproduction == 0 then
+            elseif not RealisticLivestock.hasMaleAnimalInPen(self.clusterSystem, subType.name, self) and self.reproduction == 0
+                and not self.isPregnant then
                 reasonText = g_i18n:getText("rl_ui_noMaleAnimal")
                 thresholdText = "0"
             elseif healthFactor < subType.reproductionMinHealth then
                 reasonText = g_i18n:getText("rl_ui_unhealthy")
                 thresholdText = string.format("%d %%", subType.reproductionMinHealth)
             end
+
+            Log:trace("Animal:addInfos: animal=%s cannot reproduce, reason=%s (pregnant=%s reproduction=%s)",
+                tostring(self.uniqueId), tostring(reasonText), tostring(self.isPregnant), tostring(self.reproduction))
 
             if reasonText ~= nil then
                 self.infoReproduction.valueText = string.format("%s (< %s)", reasonText, thresholdText)
@@ -1259,10 +1263,6 @@ function Animal:getReproductionFactor() return AnimalReproduction.getReproductio
 
 function Animal:getSupportsReproduction() return AnimalReproduction.getSupportsReproduction(self) end
 
-function Animal:changeReproduction(delta) AnimalReproduction.changeReproduction(self, delta) end
-
-function Animal:getReproductionDelta() return AnimalReproduction.getReproductionDelta(self) end
-
 function Animal:getCanReproduce() return AnimalReproduction.getCanReproduce(self) end
 
 function Animal:updateHealth(foodFactor) AnimalHealth.updateHealth(self, foodFactor) end
@@ -1615,7 +1615,7 @@ function Animal:onDayChanged(spec, isServer, day, month, year, currentDayInPerio
 
     -- Reproduction: insemination resolution, pregnancy progression, natural conception
     local children, deadAnimals, childrenSold, childrenSoldAmount =
-        AnimalReproduction.processDaily(self, spec, day, month, year, isSaleAnimal)
+        AnimalReproduction.processDaily(self, spec, day, month, year, isSaleAnimal, currentDayInPeriod, daysPerPeriod)
 
     -- Death evaluation: low health -> old age -> random accidents (with AnimalDeathEvent broadcast)
     local lowHealthDeath, oldDeath, randomDeath, randomDeathMoney =
@@ -1649,8 +1649,15 @@ function Animal:getTypeModule()
 end
 
 -- Reproduction delegates -> AnimalReproduction module
-function Animal:createPregnancy(childNum, month, year, father) AnimalReproduction.createPregnancy(self, childNum, month,
-        year, father) end
+--- Make this female pregnant; `day` (the conception day) sets the due day, nil draws one.
+--- @param childNum number offspring count
+--- @param month number calendar month
+--- @param year number calendar year
+--- @param father table|nil father data, nil to pick a male in the pen
+--- @param day number|nil conception day of the month
+function Animal:createPregnancy(childNum, month, year, father, day)
+    AnimalReproduction.createPregnancy(self, childNum, month, year, father, day)
+end
 
 function Animal:generateRandomOffspring() return AnimalReproduction.generateRandomOffspring(self) end
 

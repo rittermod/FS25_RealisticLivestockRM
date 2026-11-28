@@ -96,12 +96,11 @@ local function sumDailyFood(scratch, foodScale)
 end
 
 
---- Per-tick state advance: age, months since last birth, the lactation cutoff, and a
---- pregnant animal's reproduction counter. Age collapses to one increment per simulated
---- game-month.
+--- One month's state advance; a pregnant animal's meter comes from its dates on the 1st of the new month.
 --- @param scratch table
---- @param daysPerPeriod number game-days per game-month (>=1)
-local function tickStateAdvance(scratch, daysPerPeriod)
+--- @param simMonth number calendar month being entered, 1..12
+--- @param simYear number calendar year being entered
+local function tickStateAdvance(scratch, simMonth, simYear)
     for i = 1, #scratch do
         local s = scratch[i]
         s.age = s.age + 1
@@ -110,17 +109,11 @@ local function tickStateAdvance(scratch, daysPerPeriod)
             s.isLactating = false
         end
 
-        -- Advance gestation, clamped at 100. Without it the food formula's gestation
-        -- surge factor stays at its snapshot value and late-term mothers undercount draw.
+        -- The food formula's gestation surge reads this meter, so late-term mothers draw more.
         if s.isPregnant and s.pregnancy ~= nil then
-            local duration = s.pregnancy.duration
-            if duration == nil and s.subTypeRef ~= nil then
-                duration = s.subTypeRef.reproductionDurationMonth
-            end
-            if duration ~= nil and duration > 0 then
-                local perDayDelta = math.floor((100 / duration) / daysPerPeriod)
-                s.reproduction = math.min((s.reproduction or 0) + perDayDelta * daysPerPeriod, 100)
-            end
+            s.reproduction = RLGestation.getProgress(s.pregnancy, 1, simMonth, simYear)
+            Log:trace("RLPenFeedForecast.tickStateAdvance: scratch %d meter %.2f at 1/%d/%d",
+                i, s.reproduction, simMonth, simYear)
         end
     end
 end
@@ -279,14 +272,14 @@ function RLPenFeedForecast.getMonthsRemaining(husbandry, foodTotalLiters)
         liters = liters - drain
         monthsCompleted = m
 
-        tickStateAdvance(scratch, daysPerPeriod)
-
-        -- Advance calendar for next iteration's tickBirths.
+        -- Advance the calendar first: the state advance and next iteration's tickBirths read it.
         simMonth = simMonth + 1
         if simMonth > 12 then
             simMonth = simMonth - 12
             simYear  = simYear + 1
         end
+
+        tickStateAdvance(scratch, simMonth, simYear)
     end
 
     Log:debug("RLPenFeedForecast.getMonthsRemaining: animals=%d foodTotalLiters=%.1f -> monthsRemaining=%d (cap)",

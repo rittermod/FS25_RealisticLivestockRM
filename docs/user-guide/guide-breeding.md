@@ -304,6 +304,8 @@ Plan your breeding based on gestation periods:
 | Chickens | Month 0 | Month 2 | ~Month 5 |
 | Alpacas | Month 0 | Month 11 | ~Month 14 |
 
+A pregnancy lasts its gestation length whatever your days per month; the animal gives birth in the due month its info shows, on the first day that reaches the due date or on the month's last day.
+
 *A mother cannot conceive again for 3 months after giving birth. Horses and alpacas have the longest cycle, with cows close behind - a little under one calf or foal per year at best. A sow manages about 1.7 litters, or 20 piglets, a year, making pigs the fastest-reproducing large animal. Chickens have the shortest gestation and the shortest cycle.*
 
 ---
