@@ -286,6 +286,22 @@ Any alpaca, on Hof Bergmann too, can catch [pulpy kidney](guide-diseases.md#pulp
 
 ---
 
+## Does Realistic Livestock support Hof Bergmann 1.5?
+
+**Short answer:** No. Realistic Livestock supports Hof Bergmann 1.3.0.1 to 1.4.5.0. Version 1.5 is not supported.
+
+Hof Bergmann 1.5 differs too much from the base game and the other maps the mod supports. Supporting it would mean changing how Realistic Livestock works for this one map, which adds complexity and the risk of new bugs for everyone, so it is not planned for now.
+
+The mod still loads on 1.5 with its Hof Bergmann 1.4 configuration, and the "not tested" warning dialog at game start is expected. Some things do not work on 1.5, including:
+
+- bought bulls cannot be placed in any pasture or barn
+- cows in the cowshed cannot be milked
+- sheep cannot be sheared, by hand or automatically
+
+The newest supported version is 1.4.5.0, which still has some known limitations - see [Known Limitations](map-hof-bergmann.md#known-limitations). See [Hof Bergmann Map Support](map-hof-bergmann.md#supported-versions) for the version table.
+
+---
+
 ## Why don't Hof Bergmann pasture bulls breed like cattle?
 
 **Short answer:** Hof Bergmann's pasture bulls are a completely different animal type from cattle. The game engine doesn't allow animals of different types to breed with each other, and this isn't something the mod can work around.

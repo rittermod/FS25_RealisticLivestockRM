@@ -8,20 +8,35 @@ Realistic Livestock RM includes built-in support for the [Hof Bergmann](https://
 
 ## How It Works
 
-The mod checks for Hof Bergmann at game start and reads the map's version number. If the version matches a tested configuration, everything loads seamlessly. If the map has been updated to a version the mod hasn't been tested with yet, you'll see a warning dialog with a link to report any problems.
+The mod checks for Hof Bergmann at game start and reads the map's version number. If the version matches a tested configuration, everything loads seamlessly. If the map has been updated to a version the mod hasn't been tested with yet, you'll see a warning dialog with a link to report any problems. On Hof Bergmann 1.5 this dialog is expected, because 1.5 is not supported - see [Version 1.5 is not supported](#version-15-is-not-supported).
 
 You don't need to do anything - the detection and configuration loading is fully automatic.
 
 ## Supported Versions
 
+Realistic Livestock RM supports Hof Bergmann **1.3.0.1 to 1.4.5.0**. These are the versions it has been tested with.
+
 | Map Version | Config | Status |
 |-------------|--------|--------|
 | 1.3.0.1 up to (not including) 1.4 | v1.3 | Tested |
-| Any 1.4.x (including Beta 1 and Beta 2) | v1.4 | Tested |
+| 1.4 (including Beta 1 and Beta 2) up to 1.4.5.0 | v1.4 | Tested |
+| 1.5 and later | v1.4 (fallback) | Not supported |
 
-The mod accepts a whole range of versions for each configuration, not just the exact numbers above. Only a map version that falls **outside** these ranges triggers the warning dialog.
+The mod accepts a whole range of versions for each tested configuration, not just the exact numbers above. A map version outside the two tested ranges triggers the warning dialog, and that includes 1.5.
 
-If your version isn't covered and you see a warning dialog, please [open an issue](https://github.com/rittermod/FS25_RealisticLivestockRM/issues) so support can be added.
+### Version 1.5 is not supported
+
+Hof Bergmann 1.5 differs too much from the base game and the other maps the mod supports. Supporting it would mean changing how Realistic Livestock works for this one map, which adds complexity and the risk of new bugs for everyone, so it is not planned for now.
+
+The mod still loads on 1.5 with its 1.4 configuration, and the warning dialog at game start is expected. Some things do not work on 1.5, including:
+
+- bought bulls cannot be placed in any pasture or barn
+- cows in the cowshed cannot be milked
+- sheep cannot be sheared, by hand or automatically
+
+Problems on 1.5 are not planned to be fixed, so there is no need to report them. The newest supported version is 1.4.5.0, which still has the limitations listed under [Known Limitations](#known-limitations). See also the [FAQ](faq.md#does-realistic-livestock-support-hof-bergmann-15).
+
+If you see the warning dialog on a map version below 1.5, [open an issue](https://github.com/rittermod/FS25_RealisticLivestockRM/issues) so support can be added.
 
 ---
 
@@ -41,8 +56,8 @@ For each exotic animal type, the mod adds **male subtypes** so that natural bree
 | **Geese** | Gander (male) | Geese and ganders breed naturally |
 | **Cats** | Tomcat (male) | Cats and tomcats breed naturally |
 | **Rabbits** | *(male already exists)* | Breeding age corrected |
-| **Alpacas** *(v1.4+)* | 4 male colour variants | Cross-colour breeding supported |
-| **Quail** *(v1.4+)* | Male quail | Quail breed naturally |
+| **Alpacas** *(v1.4)* | 4 male colour variants | Cross-colour breeding supported |
+| **Quail** *(v1.4)* | Male quail | Quail breed naturally |
 
 All exotic animals can be bought, sold, bred, monitored, and managed through the livestock menu just like base game animals.
 
@@ -62,7 +77,7 @@ The map's default animal data is derived from 3D model dimensions, which sometim
 | **Cats** | Litter size raised to usually 3 kittens, rarely up to 6 | Map default was usually 1, at most 3; real cats have 3-5 per litter |
 | **Geese** | Clutch size set to usually 3 eggs, rarely up to 6 | Map default was usually 1, at most 3 |
 | **Rabbits** | Litter size raised to usually 4 kits, rarely up to 8 | Map default was usually 1, at most 3; real rabbits have 4-8 per litter |
-| **Quail** *(v1.4+)* | Clutch size raised to usually 8 chicks, rarely up to 14 | Map default was usually 1, at most 3; real quail lay 8-12 eggs per clutch |
+| **Quail** *(v1.4)* | Clutch size raised to usually 8 chicks, rarely up to 14 | Map default was usually 1, at most 3; real quail lay 8-12 eggs per clutch |
 
 Exotic females keep the mod's default timing: cats, geese, rabbits and quail first conceive at about 13 months, even though their males can breed earlier.
 
@@ -111,7 +126,7 @@ If your cow building fills a **milk tank** instead of spawning cans (the older f
 
 ### Pasture Bulls Are Not Cattle
 
-*Hof Bergmann v1.4+ only.*
+*Hof Bergmann v1.4 only.*
 
 Hof Bergmann adds a **BULL** animal type for decorative pasture bulls. These are **not the same** as the bull breeds in the cattle system (Holstein Bull, Angus Bull, etc.).
 
@@ -131,7 +146,7 @@ The pasture bull still gets individual tracking, a name, and genetics - it just 
 
 ### Dogs Are Companion Animals
 
-*Hof Bergmann v1.4+ only.*
+*Hof Bergmann v1.4 only.*
 
 Hof Bergmann includes 8 dog breeds (4 Labrador variants, 4 Border Collie variants). In base FS25, dogs are companion animals with special behaviour.
 
