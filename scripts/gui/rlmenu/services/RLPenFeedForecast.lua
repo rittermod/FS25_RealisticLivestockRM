@@ -224,7 +224,8 @@ function RLPenFeedForecast.getMonthsRemaining(husbandry, foodTotalLiters)
     local daysPerPeriod    = (environment ~= nil and environment.daysPerPeriod) or 3
     local foodScale        = (RealisticLivestock_PlaceableHusbandryFood ~= nil)
         and RealisticLivestock_PlaceableHusbandryFood.foodScale or 1
-    local maxNumAnimals    = clusterSystem.maxNumAnimals
+    -- The getter, not the field: a capacity mod may override only getMaxNumOfAnimals.
+    local maxNumAnimals    = clusterSystem:getMaxNumOfAnimals()
 
     -- The start is a calendar date; the loop below advances it a month at a time.
     local simMonth, simYear = 2, 0
@@ -232,7 +233,8 @@ function RLPenFeedForecast.getMonthsRemaining(husbandry, foodTotalLiters)
         simMonth, simYear = RLCalendar.getMonthAndYear(environment)
     end
 
-    Log:trace("RLPenFeedForecast.getMonthsRemaining: projection starts %s/%s", tostring(simMonth), tostring(simYear))
+    Log:trace("RLPenFeedForecast.getMonthsRemaining: projection starts %s/%s, capacity %s",
+        tostring(simMonth), tostring(simYear), tostring(maxNumAnimals))
 
     -- Build scratch state. Live Animal entities are never mutated below.
     local scratch = {}

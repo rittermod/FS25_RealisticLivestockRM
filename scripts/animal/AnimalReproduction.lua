@@ -94,7 +94,7 @@ end
 
 --- Set a pregnancy's meter from its dates and give birth once due, or attempt natural conception.
 --- @param animal table Animal instance
---- @param spec table|nil Husbandry spec (for maxNumAnimals, getNumOfAnimals); nil for a pool animal
+--- @param spec table|nil Husbandry spec (for getMaxNumOfAnimals, getNumOfAnimals); nil for a pool animal
 --- @param day number Current calendar day
 --- @param month number Current month
 --- @param year number Current year
@@ -651,7 +651,7 @@ end
 
 --- Server-side birth: mortality, free slots, auto-sale, farm stats, parent death, the dam's maternal protection.
 --- @param animal table Animal instance (mother)
---- @param spec table Husbandry spec (for maxNumAnimals, getNumOfAnimals, getOwnerFarmId)
+--- @param spec table Husbandry spec (for getMaxNumOfAnimals, getNumOfAnimals, getOwnerFarmId)
 --- @param day number Current day
 --- @param month number Current month
 --- @param year number Current year
@@ -676,16 +676,20 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
         pendingAdds, pendingRemoves, pendingDelta = animal.clusterSystem:getPendingDelta()
     end
 
+    -- Capacity comes from the getter, not the field: a capacity mod may override only getMaxNumOfAnimals.
+    local maxNumAnimals = (not isSaleAnimal) and spec:getMaxNumOfAnimals() or nil
     local freeSlots = isSaleAnimal and 100
-        or (spec.maxNumAnimals - (spec:getNumOfAnimals() + pendingDelta))
+        or (maxNumAnimals - (spec:getNumOfAnimals() + pendingDelta))
     local childNum = #pregnancies
     local animalsToSell = 0
     local subType = animal:getSubType()
     local animalType = animal:getAnimalTypeIndex()
     local parentDied = false
 
-    Log:trace("reproduce freeSlots: maxNum=%d numOf=%d pendingDelta=%d -> freeSlots=%d",
-        spec.maxNumAnimals, spec:getNumOfAnimals(), pendingDelta, freeSlots)
+    if not isSaleAnimal then
+        Log:trace("reproduce freeSlots: maxNum=%s (field=%s) numOf=%d pendingDelta=%d -> freeSlots=%d",
+            tostring(maxNumAnimals), tostring(spec.maxNumAnimals), spec:getNumOfAnimals(), pendingDelta, freeSlots)
+    end
     Log:trace("reproduce: animal=%s childNum=%d freeSlots=%d isSaleAnimal=%s",
         animal.uniqueId or "?", childNum, freeSlots, tostring(isSaleAnimal))
 
@@ -703,7 +707,7 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
     -- prevents further childNum corruption. Gate is cleared at the start of
     -- PlaceableHusbandryAnimals:onDayChanged (spec.rlOvercapWarnedThisTick).
     if not isSaleAnimal
-        and spec:getNumOfAnimals() > spec.maxNumAnimals
+        and spec:getNumOfAnimals() > maxNumAnimals
         and spec.rlOvercapWarnedThisTick ~= true then
         spec.rlOvercapWarnedThisTick = true
         local penName = (animal.clusterSystem ~= nil
@@ -714,8 +718,8 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
             animal.farmId or "?",
             animal.uniqueId or "?",
             (animal.birthday and animal.birthday.country) or "?")
-        Log:warning("reproduce: pen %s entered day-change overcap (numOf=%d > max=%d) mother=%s; preventing further overflow",
-            tostring(penName), spec:getNumOfAnimals(), spec.maxNumAnimals,
+        Log:warning("reproduce: pen %s entered day-change overcap (numOf=%d > max=%s) mother=%s; preventing further overflow",
+            tostring(penName), spec:getNumOfAnimals(), tostring(maxNumAnimals),
             tostring(motherKey))
     end
 
@@ -1077,7 +1081,7 @@ end
 --- progression, and natural conception.
 --- Called from Animal:onDayChanged after aging/horse updates, before death evaluation.
 --- @param animal table Animal instance
---- @param spec table|nil Husbandry spec (for maxNumAnimals, getNumOfAnimals)
+--- @param spec table|nil Husbandry spec (for getMaxNumOfAnimals, getNumOfAnimals)
 --- @param day number Current day
 --- @param month number Current month
 --- @param year number Current year
