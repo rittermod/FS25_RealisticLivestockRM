@@ -1378,6 +1378,21 @@ local function applyConditionsBanner(self, filterId, expression, preservedCount)
     end
 end
 
+--- Re-apply the banner from the last render, when that render drew the selected filter.
+---@param self table frame instance
+---@param caller string calling handler, for the log line
+local function refreshConditionsBanner(self, caller)
+    local id = self.selectedFilterId
+    local editState = self.conditionEditState
+    if editState == nil or editState.lastRenderedFilterId ~= id then
+        Log:trace("refreshConditionsBanner: %s id=%s not the rendered filter (%s); banner left as is",
+            tostring(caller), tostring(id), tostring(editState and editState.lastRenderedFilterId))
+        return
+    end
+    Log:debug("refreshConditionsBanner: %s id=%s re-applying the banner", tostring(caller), tostring(id))
+    applyConditionsBanner(self, id, editState.expressionRef, #(editState.preservedChildren or {}))
+end
+
 --- AnimalType selector callback. State 1 is the "Any" row, stored in the
 --- overlay as the ANIMAL_TYPE_ANY sentinel rather than as nil.
 --- @param state number 1-based selector state
@@ -1405,13 +1420,7 @@ function RLMenuSettingsFrame:onAnimalTypeChanged(state, _widget)
         tostring(id), state, tostring(entry.typeIndex))
 
     -- The type cannot change what the banner states, only clear an empty-list refusal left on it.
-    local editState = self.conditionEditState
-    if editState ~= nil and editState.lastRenderedFilterId == id then
-        applyConditionsBanner(self, id, editState.expressionRef, #(editState.preservedChildren or {}))
-    else
-        Log:trace("RLMenuSettingsFrame:onAnimalTypeChanged: id=%s not the rendered filter (%s); banner left as is",
-            tostring(id), tostring(editState and editState.lastRenderedFilterId))
-    end
+    refreshConditionsBanner(self, "onAnimalTypeChanged")
 end
 
 --- MultiTextOption onClick callback for the AND/OR root op selector.
@@ -1430,6 +1439,8 @@ function RLMenuSettingsFrame:onOpChanged(state, _widget)
     self.pendingChanges[id].op = op
     Log:debug("RLMenuSettingsFrame:onOpChanged: id=%s state=%d op=%s",
         tostring(id), state, op)
+    -- The op re-roots the same children, so it can only clear a refusal left on the banner.
+    refreshConditionsBanner(self, "onOpChanged")
 end
 
 --- Usage scope selector callback: state 1 ANY, 2 OWNED, 3 DEALER.
@@ -1593,6 +1604,8 @@ end
 ---@param self table frame instance
 ---@param preferredIndex number|nil 1-based row index to focus after reload
 local function reloadConditionsList(self, preferredIndex)
+    -- Every condition add, edit and delete ends here; none can change what the banner states, only clear a refusal.
+    refreshConditionsBanner(self, "reloadConditionsList")
     if self.filterConditionsList == nil then return end
 
     -- Rows carry no focusable widgets, and FocusManager treats the list as one
@@ -1874,8 +1887,8 @@ function RLMenuSettingsFrame:openConditionEditDialog(rowIndex)
             if domain == nil or #domain == 0 then
                 Log:warning("RLMenuSettingsFrame:openConditionEditDialog: refusing edit on rowIndex=%d field=%s (empty enum domain for animalType=%s)",
                     rowIndex, tostring(row.field), tostring(animalType))
-                -- Surface the refusal on the conditions banner. The next
-                -- render or animal-type change replaces it, so the hint is transient.
+                -- Surface the refusal on the conditions banner. The next render,
+                -- condition edit or animal-type change replaces it, so the hint is transient.
                 local refusalKey = "rl_menu_filters_subtypeRequiresAnimalType"
                 if field.multiValue then refusalKey = "rl_menu_filters_diseaseNoneForAnimalType" end
                 Log:trace("RLMenuSettingsFrame:openConditionEditDialog: refusal text key=%s", refusalKey)
