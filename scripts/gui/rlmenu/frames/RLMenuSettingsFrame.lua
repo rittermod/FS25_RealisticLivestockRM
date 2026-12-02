@@ -944,6 +944,9 @@ function RLMenuSettingsFrame:onClickNewFilter()
         return
     end
 
+    -- The new row takes the selection, so the edited filter saves now rather than at close.
+    self:autoflushSelectedFilter("onClickNewFilter")
+
     local name = self:computeDefaultFilterName()
     Log:debug("RLMenuSettingsFrame:onClickNewFilter: creating filter name='%s' farmId=%s",
         name, tostring(self.farmId))
@@ -1042,6 +1045,26 @@ deepEqualGroup = function(a, b)
         if not deepEqualNode(ac[i], bc[i]) then return false end
     end
     return true
+end
+
+--- True when two expressions' root children differ in count or content; the root op is not compared.
+---@param origin table|nil expression the pending condition edit was seeded from
+---@param current table|nil expression the filter holds now
+---@return boolean diverged
+local function conditionsDiverged(origin, current)
+    local oc = (origin and origin.children) or {}
+    local cc = (current and current.children) or {}
+    if #oc ~= #cc then
+        Log:trace("conditionsDiverged: child count %d -> %d", #oc, #cc)
+        return true
+    end
+    for i = 1, #oc do
+        if not deepEqualNode(oc[i], cc[i]) then
+            Log:trace("conditionsDiverged: child %d differs", i)
+            return true
+        end
+    end
+    return false
 end
 
 --- Deep-compare a merged snapshot against a stored filter on the fields an
@@ -1655,13 +1678,13 @@ renderConditionsForFilter = function(self, merged)
     self.conditionFieldOptionsCache = nil
     local supported, preserved = partitionChildren(merged.expression)
 
-    -- Remote-update clobber check. Each successful update deep-clones the
-    -- filter, so a new stored record has a distinct expression reference; an
-    -- overlay snapshotted against an older one would destroy the new state.
+    -- Remote-update clobber check: an overlay seeded from conditions storage no
+    -- longer holds would overwrite the newer state. Every read is a fresh clone,
+    -- so the check compares content, never table identity.
     local pending = self.pendingChanges[merged.id]
     if pending ~= nil and pending.conditions ~= nil
        and pending._originExpressionRef ~= nil
-       and pending._originExpressionRef ~= merged.expression then
+       and conditionsDiverged(pending._originExpressionRef, merged.expression) then
         Log:warning("renderConditionsForFilter: id=%s detected storage divergence (remote update or external mutation); discarding %d pending condition(s) + preserved snapshot to avoid clobber",
             tostring(merged.id), #pending.conditions)
         pending.conditions = nil
@@ -1669,6 +1692,9 @@ renderConditionsForFilter = function(self, merged)
         pending._originExpressionRef = nil
         -- Keep any name/animalType/op/usage edits pending still holds.
         pending = self.pendingChanges[merged.id]
+    elseif pending ~= nil and pending.conditions ~= nil then
+        Log:trace("renderConditionsForFilter: id=%s stored conditions unchanged; keeping %d pending row(s)",
+            tostring(merged.id), #pending.conditions)
     end
 
     -- Prefer the in-flight edited array over the partition from storage, so a
@@ -1779,8 +1805,8 @@ local function ensurePendingConditions(self, id)
             Log:trace("ensurePendingConditions: id=%s snapshotted preservedChildren=%d onto overlay",
                 tostring(id), #preservedSnap)
         end
-        -- Pin the expression reference the overlay was seeded against, so the
-        -- next render can detect divergence by reference comparison.
+        -- Pin the expression the overlay was seeded against, so the next render
+        -- can tell whether the stored conditions changed since.
         if self.conditionEditState ~= nil
            and self.conditionEditState.lastRenderedFilterId == id
            and self.conditionEditState.expressionRef ~= nil then
@@ -2347,6 +2373,9 @@ function RLMenuSettingsFrame:onClickDuplicate()
         return
     end
 
+    -- Save first, so the copy carries the edited conditions and the source keeps them.
+    self:autoflushSelectedFilter("onClickDuplicate")
+
     local stored = g_rlFilterService:getById(self.selectedFilterId)
     if stored == nil then
         Log:warning("RLMenuSettingsFrame:onClickDuplicate: getById returned nil for id=%s; aborting",
@@ -2460,6 +2489,23 @@ function RLMenuSettingsFrame:onDeleteConfirmed(yes, id)
     end
 end
 
+--- Flush the selected filter's pending edits before the selection moves; a rejected flush stays for the close pass.
+---@param caller string calling handler, for the log line
+function RLMenuSettingsFrame:autoflushSelectedFilter(caller)
+    local id = self.selectedFilterId
+    if id == nil or self.pendingChanges[id] == nil then
+        Log:trace("RLMenuSettingsFrame:autoflushSelectedFilter: %s id=%s nothing pending",
+            tostring(caller), tostring(id))
+        return
+    end
+    local outcome = self:flushPendingChangesForId(id)
+    if outcome == "updated" or outcome == "skipped" then
+        self.pendingChanges[id] = nil
+    end
+    Log:debug("RLMenuSettingsFrame:autoflushSelectedFilter: %s id=%s outcome=%s",
+        tostring(caller), tostring(id), tostring(outcome))
+end
+
 --- SmoothList row-change delegate, shared by both lists and dispatched by list
 --- reference. The outgoing filter is flushed first, but the advance happens
 --- regardless: a rejected entry waits in pendingChanges for the close pass.
@@ -2486,17 +2532,8 @@ function RLMenuSettingsFrame:onListSelectionChanged(list, _section, index)
         return
     end
 
-    -- Autoflush the outgoing filter; the advance is unconditional so a
-    -- rejected flush cannot strand the user on the dirty filter.
-    local previousId = self.selectedFilterId
-    if previousId ~= nil and self.pendingChanges[previousId] ~= nil then
-        local outcome = self:flushPendingChangesForId(previousId)
-        if outcome == "updated" or outcome == "skipped" then
-            self.pendingChanges[previousId] = nil
-        end
-        Log:debug("RLMenuSettingsFrame:onListSelectionChanged: autoflush previousId=%s outcome=%s",
-            tostring(previousId), tostring(outcome))
-    end
+    -- The advance is unconditional, so a rejected flush cannot strand the user on the dirty filter.
+    self:autoflushSelectedFilter("onListSelectionChanged")
 
     local row = self.rows[index]
     if row == nil then
