@@ -74,6 +74,29 @@ Prices on this page are sale values. The dealer's price is the animal's own sale
 
 Bulls added by the mod mirror the cow of the same breed - see [Breeding Notes](#breeding-notes) below.
 
+### Breed sizes
+
+Each breed weighs and grows like the real breed:
+
+| Breed | Cow birth / adult / maximum | Bull birth / adult / maximum | Fully grown |
+|-------|-----------------------------|------------------------------|-------------|
+| Charolais | 45.85 / 720 / 1,080 kg | 48.9 / 1,150 / 1,725 kg | cow 72 months, bull 54 |
+| Montbeliarde | 41 / 690 / 1,035 kg | 41 / 1,025 / 1,540 kg | cow 60 months, bull 54 |
+| Simmental | 40.2 / 750 / 1,125 kg | 42.5 / 1,150 / 1,725 kg | cow 60 months, bull 54 |
+| Vosgienne | 40.35 / 650 / 975 kg | 42.05 / 850 / 1,400 kg | cow 60 months, bull 54 |
+
+With the Highland DLC off, Le Mechet's own Highland cow weighs and grows like the mod's Highland cow (25 / 475 / 715 kg,
+fully grown at 60 months).
+
+Fully grown ages are for an intact animal of average metabolism. Metabolism also moves each animal's own adult weight and how fast it gets there, and castrated animals grow faster than intact males.
+
+**Older saves:** cows from before this update were all one size; they keep their saved weight and grow toward their
+breed's weight, selling for up to about a sixth less meanwhile (a Vosgienne cow for up to about 6% more, and with the
+Highland DLC off, the map's own Highland cow for up to about an eighth more for a few months) - more than
+a year for the Charolais, Simmental and Montbeliarde. Bulls sell for up to about an eighth less until they catch up,
+about a year (a heavier bull for up to about 6% more for a month or two). Saved filters and herdsman rules with a
+Weight condition may need new values.
+
 ---
 
 ## Map-Native 3D Models

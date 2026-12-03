@@ -10,7 +10,7 @@ Chickens are the cheapest and shortest-lived animals in Realistic Livestock RM. 
 
 | Stat | Hen | Rooster |
 |------|-----|---------|
-| **Target Weight** | 3.25 kg | 4.25 kg |
+| **Target Weight** | 2.4 kg | 2.9 kg |
 | **Egg Range (peak)** | **1 - 9 eggs/month** | - |
 | **Sell Price (adult)** | $1 - $45 | $1 - $45 |
 
@@ -104,9 +104,12 @@ The dealer's price is the bird's own sale value plus a markup that depends on th
 
 | Stat | Hen | Rooster |
 |------|-----|---------|
-| **Birth** | about 0.5 kg | about 0.5 kg |
-| **Target** | 3.25 kg | 4.25 kg |
+| **Birth** | 0.035 kg | 0.035 kg |
+| **Target** | 2.4 kg | 2.9 kg |
 | **Maximum** | 4.5 kg | 5.5 kg |
+| **Fully grown** | 12 months | 12 months |
+
+*Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short.*
 
 ---
 

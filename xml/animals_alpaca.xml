@@ -17,7 +17,7 @@
 			<key ageMonth="180" value="130"/>
 			<key ageMonth="180" value="0"/>
 		</fertility>
-		<subType subType="ALPACA_WHITE" fillTypeName="ALPACA_WHITE" gender="female" minWeight="7.0" targetWeight="60.0" maxWeight="100.0" breed="WHITE">
+		<subType subType="ALPACA_WHITE" fillTypeName="ALPACA_WHITE" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="WHITE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/alpaca/store_alpacaWhiteBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -35,6 +35,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="14" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1" value="0.12"/>
+				<key ageMonth="3" value="0.27"/>
+				<key ageMonth="6" value="0.38"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.95"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceWhite_diffuse.png"/>
@@ -69,7 +79,7 @@
 				</food>
 			</input>
 		</subType>
-		<subType subType="ALPACA_WHITE_MALE" fillTypeName="ALPACA_WHITE_MALE" gender="male" minWeight="7.5" targetWeight="65.0" maxWeight="110.0" breed="WHITE">
+		<subType subType="ALPACA_WHITE_MALE" fillTypeName="ALPACA_WHITE_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="WHITE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/alpaca/store_alpacaWhiteBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -87,6 +97,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.34"/>
+				<key ageMonth="12" value="0.55"/>
+				<key ageMonth="24" value="0.92"/>
+				<key ageMonth="30" value="0.94"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceWhite_diffuse.png"/>
@@ -121,7 +139,7 @@
 				</food>
 			</input>
 		</subType>
-		<subType subType="ALPACA_BROWN" fillTypeName="ALPACA_BROWN" gender="female" minWeight="7.0" targetWeight="60.0" maxWeight="100.0" breed="BROWN">
+		<subType subType="ALPACA_BROWN" fillTypeName="ALPACA_BROWN" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="BROWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/alpaca/store_alpacaBrownBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -139,6 +157,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="14" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1" value="0.12"/>
+				<key ageMonth="3" value="0.27"/>
+				<key ageMonth="6" value="0.38"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.95"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceBrown_diffuse.png"/>
@@ -173,7 +201,7 @@
 				</food>
 			</input>
 		</subType>
-		<subType subType="ALPACA_BROWN_MALE" fillTypeName="ALPACA_BROWN_MALE" gender="male" minWeight="7.5" targetWeight="65.0" maxWeight="110.0" breed="BROWN">
+		<subType subType="ALPACA_BROWN_MALE" fillTypeName="ALPACA_BROWN_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="BROWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/alpaca/store_alpacaBrownBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -191,6 +219,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.34"/>
+				<key ageMonth="12" value="0.55"/>
+				<key ageMonth="24" value="0.92"/>
+				<key ageMonth="30" value="0.94"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceBrown_diffuse.png"/>
@@ -225,7 +261,7 @@
 				</food>
 			</input>
 		</subType>
-		<subType subType="ALPACA_GREY" fillTypeName="ALPACA_GREY" gender="female" minWeight="7.0" targetWeight="60.0" maxWeight="100.0" breed="GREY">
+		<subType subType="ALPACA_GREY" fillTypeName="ALPACA_GREY" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="GREY">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="9" image="$dataS/character/animals/domesticated/alpaca/store_alpacaGreyBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -243,6 +279,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="14" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1" value="0.12"/>
+				<key ageMonth="3" value="0.27"/>
+				<key ageMonth="6" value="0.38"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.95"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceGray_diffuse.png"/>
@@ -277,7 +323,7 @@
 				</food>
 			</input>
 		</subType>
-		<subType subType="ALPACA_GREY_MALE" fillTypeName="ALPACA_GREY_MALE" gender="male" minWeight="7.5" targetWeight="65.0" maxWeight="110.0" breed="GREY">
+		<subType subType="ALPACA_GREY_MALE" fillTypeName="ALPACA_GREY_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="GREY">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="9" image="$dataS/character/animals/domesticated/alpaca/store_alpacaGreyBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -295,6 +341,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.34"/>
+				<key ageMonth="12" value="0.55"/>
+				<key ageMonth="24" value="0.92"/>
+				<key ageMonth="30" value="0.94"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceGray_diffuse.png"/>
@@ -329,7 +383,7 @@
 				</food>
 			</input>
 		</subType>
-		<subType subType="ALPACA_FAWN" fillTypeName="ALPACA_FAWN" gender="female" minWeight="7.0" targetWeight="60.0" maxWeight="100.0" breed="FAWN">
+		<subType subType="ALPACA_FAWN" fillTypeName="ALPACA_FAWN" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="FAWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/alpaca/store_alpacaFawnBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -347,6 +401,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="14" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1" value="0.12"/>
+				<key ageMonth="3" value="0.27"/>
+				<key ageMonth="6" value="0.38"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.95"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceBeige_diffuse.png"/>
@@ -381,7 +445,7 @@
 				</food>
 			</input>
 		</subType>
-		<subType subType="ALPACA_FAWN_MALE" fillTypeName="ALPACA_FAWN_MALE" gender="male" minWeight="7.5" targetWeight="65.0" maxWeight="110.0" breed="FAWN">
+		<subType subType="ALPACA_FAWN_MALE" fillTypeName="ALPACA_FAWN_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="FAWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/alpaca/store_alpacaFawnBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -399,6 +463,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.34"/>
+				<key ageMonth="12" value="0.55"/>
+				<key ageMonth="24" value="0.92"/>
+				<key ageMonth="30" value="0.94"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<leading filename="animals/alpaca/alpaca.xml" dailyHikingTimeMinutes="5"/>
 			<fleeceParticle diffuse="effects/fleece/particle/fleeceBeige_diffuse.png"/>

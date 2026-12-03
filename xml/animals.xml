@@ -16,7 +16,7 @@
 			<key ageMonth="132" value="540"/>
 			<key ageMonth="132" value="0"/>
 		</fertility>
-        <subType subType="COW_SWISS_BROWN" fillTypeName="COW_SWISS_BROWN" gender="female" minWeight="40.0" targetWeight="650.0" maxWeight="1200.0" breed="SWISS_BROWN">
+        <subType subType="COW_SWISS_BROWN" fillTypeName="COW_SWISS_BROWN" gender="female" minWeight="39.5" targetWeight="690.0" maxWeight="1200.0" breed="SWISS_BROWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/cow/store_cowSwissBrownBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowMilk</description>
@@ -47,6 +47,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2" value="0.07"/>
+				<key ageMonth="6" value="0.22"/>
+				<key ageMonth="9" value="0.32"/>
+				<key ageMonth="12" value="0.42"/>
+				<key ageMonth="18" value="0.6"/>
+				<key ageMonth="24" value="0.75"/>
+				<key ageMonth="55" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
@@ -98,7 +108,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_SWISS_BROWN" fillTypeName="BULL_SWISS_BROWN" gender="male" minWeight="40.0" targetWeight="850.0" maxWeight="1400.0" breed="SWISS_BROWN">
+		<subType subType="BULL_SWISS_BROWN" fillTypeName="BULL_SWISS_BROWN" gender="male" minWeight="45.0" targetWeight="1075.0" maxWeight="1615.0" breed="SWISS_BROWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/cow/store_cowSwissBrownBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -125,6 +135,15 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="12"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2.5" value="0.07"/>
+				<key ageMonth="4.8" value="0.15"/>
+				<key ageMonth="14.4" value="0.51"/>
+				<key ageMonth="18.1" value="0.65"/>
+				<key ageMonth="20.7" value="0.67"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="250"/>
@@ -167,7 +186,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="COW_HOLSTEIN" fillTypeName="COW_HOLSTEIN" gender="female" minWeight="42.0" targetWeight="575.0" maxWeight="1200.0" breed="HOLSTEIN">
+		<subType subType="COW_HOLSTEIN" fillTypeName="COW_HOLSTEIN" gender="female" minWeight="40.0" targetWeight="700.0" maxWeight="1200.0" breed="HOLSTEIN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/cow/store_cowHolsteinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowMilk</description>
@@ -198,6 +217,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2" value="0.05"/>
+				<key ageMonth="6" value="0.19"/>
+				<key ageMonth="12" value="0.4"/>
+				<key ageMonth="18" value="0.59"/>
+				<key ageMonth="24" value="0.73"/>
+				<key ageMonth="38" value="0.92"/>
+				<key ageMonth="49" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
@@ -249,7 +278,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_HOLSTEIN" fillTypeName="BULL_HOLSTEIN" gender="male" minWeight="45.0" targetWeight="650.0" maxWeight="1400.0" breed="HOLSTEIN">
+		<subType subType="BULL_HOLSTEIN" fillTypeName="BULL_HOLSTEIN" gender="male" minWeight="43.5" targetWeight="1100.0" maxWeight="1650.0" breed="HOLSTEIN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/cow/store_cowHolsteinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -276,6 +305,15 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="12"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.17"/>
+				<key ageMonth="14.5" value="0.49"/>
+				<key ageMonth="18" value="0.59"/>
+				<key ageMonth="19.5" value="0.62"/>
+				<key ageMonth="36" value="0.81"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="235"/>
@@ -319,7 +357,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="COW_ANGUS" fillTypeName="COW_ANGUS" gender="female" minWeight="32.0" targetWeight="700.0" maxWeight="1200.0" breed="ANGUS">
+		<subType subType="COW_ANGUS" fillTypeName="COW_ANGUS" gender="female" minWeight="35.0" targetWeight="625.0" maxWeight="1200.0" breed="ANGUS">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowAngusBaby.png" monitor="0|0|0|0|0|0|0|0|0|1|0|1" canBeBought="true" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -350,6 +388,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="7" value="0.46"/>
+				<key ageMonth="13.2" value="0.55"/>
+				<key ageMonth="15.5" value="0.58"/>
+				<key ageMonth="36" value="0.81"/>
+				<key ageMonth="60" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="275"/>
@@ -401,7 +447,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_ANGUS" fillTypeName="BULL_ANGUS" gender="male" minWeight="35.0" targetWeight="900.0" maxWeight="1400.0" breed="ANGUS">
+		<subType subType="BULL_ANGUS" fillTypeName="BULL_ANGUS" gender="male" minWeight="37.5" targetWeight="925.0" maxWeight="1400.0" breed="ANGUS">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowAngusBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -428,6 +474,14 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="12"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="7" value="0.3"/>
+				<key ageMonth="13.2" value="0.5"/>
+				<key ageMonth="16" value="0.57"/>
+				<key ageMonth="24" value="0.72"/>
+				<key ageMonth="48" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
@@ -470,7 +524,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="COW_LIMOUSIN" fillTypeName="COW_LIMOUSIN" gender="female" minWeight="36.0" targetWeight="630.0" maxWeight="1200.0" breed="LIMOUSIN">
+		<subType subType="COW_LIMOUSIN" fillTypeName="COW_LIMOUSIN" gender="female" minWeight="40.75" targetWeight="725.0" maxWeight="1200.0" breed="LIMOUSIN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -501,6 +555,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="7" value="0.32"/>
+				<key ageMonth="13.5" value="0.46"/>
+				<key ageMonth="21" value="0.62"/>
+				<key ageMonth="31" value="0.82"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="320"/>
@@ -552,7 +614,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_LIMOUSIN" fillTypeName="BULL_LIMOUSIN" gender="male" minWeight="39.0" targetWeight="675.0" maxWeight="1400.0" breed="LIMOUSIN">
+		<subType subType="BULL_LIMOUSIN" fillTypeName="BULL_LIMOUSIN" gender="male" minWeight="43.5" targetWeight="1100.0" maxWeight="1650.0" breed="LIMOUSIN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -579,6 +641,14 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="12"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="7" value="0.23"/>
+				<key ageMonth="13.2" value="0.45"/>
+				<key ageMonth="16" value="0.56"/>
+				<key ageMonth="24" value="0.74"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="350"/>
@@ -621,7 +691,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="COW_HEREFORD" fillTypeName="COW_HEREFORD" gender="female" minWeight="33.0" targetWeight="675.0" maxWeight="1200.0" breed="HEREFORD">
+		<subType subType="COW_HEREFORD" fillTypeName="COW_HEREFORD" gender="female" minWeight="38.0" targetWeight="675.0" maxWeight="1200.0" breed="HEREFORD">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="18" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" monitor="0|0|0|0|0|0|0|0|0|1|0|1" canBeBought="true" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -652,6 +722,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="7" value="0.3"/>
+				<key ageMonth="13.2" value="0.51"/>
+				<key ageMonth="16" value="0.58"/>
+				<key ageMonth="25.5" value="0.8"/>
+				<key ageMonth="55" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="225"/>
@@ -703,7 +781,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_HEREFORD" fillTypeName="BULL_HEREFORD" gender="male" minWeight="35.0" targetWeight="750.0" maxWeight="1400.0" breed="HEREFORD">
+		<subType subType="BULL_HEREFORD" fillTypeName="BULL_HEREFORD" gender="male" minWeight="39.0" targetWeight="975.0" maxWeight="1465.0" breed="HEREFORD">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="18" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -730,6 +808,13 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="12"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6.6" value="0.22"/>
+				<key ageMonth="13.2" value="0.47"/>
+				<key ageMonth="24" value="0.74"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="250"/>
@@ -772,7 +857,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="COW_HIGHLAND_CATTLE" fillTypeName="COW_HIGHLAND_CATTLE" gender="female" minWeight="35.0" targetWeight="725.0" maxWeight="1200.0" statsBreeding="breedCowsCount" breed="HIGHLAND" requiredDLC="highlandsFishingPack">
+		<subType subType="COW_HIGHLAND_CATTLE" fillTypeName="COW_HIGHLAND_CATTLE" gender="female" minWeight="25.0" targetWeight="475.0" maxWeight="715.0" statsBreeding="breedCowsCount" breed="HIGHLAND" requiredDLC="highlandsFishingPack">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_highlandCattleBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -803,6 +888,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="7" value="0.3"/>
+				<key ageMonth="12" value="0.42"/>
+				<key ageMonth="24" value="0.63"/>
+				<key ageMonth="30" value="0.72"/>
+				<key ageMonth="60" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
@@ -853,7 +946,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_HIGHLAND_CATTLE" fillTypeName="BULL_HIGHLAND_CATTLE" gender="male" minWeight="35.0" targetWeight="950.0" maxWeight="1600.0" statsBreeding="breedCowsCount" breed="HIGHLAND" requiredDLC="highlandsFishingPack">
+		<subType subType="BULL_HIGHLAND_CATTLE" fillTypeName="BULL_HIGHLAND_CATTLE" gender="male" minWeight="27.0" targetWeight="750.0" maxWeight="1125.0" statsBreeding="breedCowsCount" breed="HIGHLAND" requiredDLC="highlandsFishingPack">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_highlandCattleBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -880,6 +973,13 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="12"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="7" value="0.22"/>
+				<key ageMonth="12" value="0.33"/>
+				<key ageMonth="36" value="0.83"/>
+				<key ageMonth="60" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="350"/>
@@ -921,7 +1021,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="COW_BRAHMAN" fillTypeName="COW_BRAHMAN" gender="female" minWeight="35.0" targetWeight="725.0" maxWeight="1200.0" statsBreeding="breedCowsCount" breed="BRAHMAN" requiredDLC="beansAndAlpacasPack">
+		<subType subType="COW_BRAHMAN" fillTypeName="COW_BRAHMAN" gender="female" minWeight="31.0" targetWeight="550.0" maxWeight="825.0" statsBreeding="breedCowsCount" breed="BRAHMAN" requiredDLC="beansAndAlpacasPack">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowBrahmanBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -952,6 +1052,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6.7" value="0.3"/>
+				<key ageMonth="12" value="0.42"/>
+				<key ageMonth="18" value="0.51"/>
+				<key ageMonth="22" value="0.57"/>
+				<key ageMonth="36" value="0.88"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
@@ -1002,7 +1111,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_BRAHMAN" fillTypeName="BULL_BRAHMAN" gender="male" minWeight="35.0" targetWeight="950.0" maxWeight="1600.0" statsBreeding="breedCowsCount" breed="BRAHMAN" requiredDLC="beansAndAlpacasPack">
+		<subType subType="BULL_BRAHMAN" fillTypeName="BULL_BRAHMAN" gender="male" minWeight="33.0" targetWeight="850.0" maxWeight="1600.0" statsBreeding="breedCowsCount" breed="BRAHMAN" requiredDLC="beansAndAlpacasPack">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowBrahmanBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -1029,6 +1138,15 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="12"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6.7" value="0.21"/>
+				<key ageMonth="12" value="0.33"/>
+				<key ageMonth="18" value="0.46"/>
+				<key ageMonth="24" value="0.57"/>
+				<key ageMonth="36" value="0.72"/>
+				<key ageMonth="60" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="350"/>
@@ -1070,7 +1188,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="COW_WATERBUFFALO" fillTypeName="COW_WATERBUFFALO" gender="female" statsBreeding="breedWaterBuffaloCount" minWeight="35.0" targetWeight="425.0" maxWeight="1200.0" breed="WATER_BUFFALO">
+		<subType subType="COW_WATERBUFFALO" fillTypeName="COW_WATERBUFFALO" gender="female" statsBreeding="breedWaterBuffaloCount" minWeight="33.0" targetWeight="625.0" maxWeight="1200.0" breed="WATER_BUFFALO">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/waterBuffalo/store_waterBuffaloBaby.png" monitor="0|0|0|0|0|0|0|0|0|1|0|1" canBeBought="true" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBuffaloMilk</description>
@@ -1101,6 +1219,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="3.5" value="0.11"/>
+				<key ageMonth="6" value="0.16"/>
+				<key ageMonth="12" value="0.35"/>
+				<key ageMonth="18" value="0.47"/>
+				<key ageMonth="24" value="0.62"/>
+				<key ageMonth="45.6" value="0.79"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
@@ -1147,7 +1275,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BULL_WATERBUFFALO" fillTypeName="BULL_WATERBUFFALO" gender="male" statsBreeding="breedWaterBuffaloCount" minWeight="36.0" targetWeight="500.0" maxWeight="1400.0" breed="WATER_BUFFALO">
+		<subType subType="BULL_WATERBUFFALO" fillTypeName="BULL_WATERBUFFALO" gender="male" statsBreeding="breedWaterBuffaloCount" minWeight="37.0" targetWeight="800.0" maxWeight="1400.0" breed="WATER_BUFFALO">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/waterBuffalo/store_waterBuffaloBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBuffaloFeed</description>
@@ -1174,6 +1302,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="12" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4.6" value="0.15"/>
+				<key ageMonth="6.5" value="0.22"/>
+				<key ageMonth="12" value="0.41"/>
+				<key ageMonth="15.5" value="0.52"/>
+				<key ageMonth="30" value="0.76"/>
+				<key ageMonth="42" value="0.85"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="250"/>
@@ -1232,7 +1370,7 @@
 			<key ageMonth="96" value="540"/>
 			<key ageMonth="96" value="0"/>
 		</fertility>
-		<subType subType="PIG_LANDRACE" fillTypeName="PIG_LANDRACE" gender="female" minWeight="1.36" targetWeight="165.0" maxWeight="1050.0" breed="LANDRACE">
+		<subType subType="PIG_LANDRACE" fillTypeName="PIG_LANDRACE" gender="female" minWeight="1.45" targetWeight="272.5" maxWeight="410.0" breed="LANDRACE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/pig/store_pigLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionPigProfit</description>
@@ -1257,6 +1395,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="0.9" value="0.02"/>
+				<key ageMonth="6" value="0.44"/>
+				<key ageMonth="7.4" value="0.55"/>
+				<key ageMonth="12.5" value="0.77"/>
+				<key ageMonth="17.5" value="0.9"/>
+				<key ageMonth="22.5" value="0.98"/>
+				<key ageMonth="39" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="55"/>
@@ -1299,7 +1447,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_LANDRACE" fillTypeName="BOAR_LANDRACE" gender="male" minWeight="1.4" targetWeight="205.0" maxWeight="1200.0" breed="LANDRACE">
+		<subType subType="BOAR_LANDRACE" fillTypeName="BOAR_LANDRACE" gender="male" minWeight="1.45" targetWeight="321.0" maxWeight="485.0" breed="LANDRACE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/pig/store_pigLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionBoarFeed</description>
@@ -1321,6 +1469,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="0.9" value="0.02"/>
+				<key ageMonth="5.3" value="0.36"/>
+				<key ageMonth="7.5" value="0.46"/>
+				<key ageMonth="12" value="0.68"/>
+				<key ageMonth="18" value="0.82"/>
+				<key ageMonth="24" value="0.94"/>
+				<key ageMonth="32" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="65"/>
@@ -1363,7 +1521,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="PIG_BLACK_PIED" fillTypeName="PIG_BLACK_PIED" gender="female" minWeight="1.65" targetWeight="180.0" maxWeight="1050.0" breed="BLACK_PIED">
+		<subType subType="PIG_BLACK_PIED" fillTypeName="PIG_BLACK_PIED" gender="female" minWeight="1.35" targetWeight="180.0" maxWeight="270.0" breed="BLACK_PIED">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/pig/store_pigBlackPiedBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionPigProfit</description>
@@ -1388,6 +1546,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2" value="0.12"/>
+				<key ageMonth="6.8" value="0.55"/>
+				<key ageMonth="9" value="0.61"/>
+				<key ageMonth="24" value="0.9"/>
+				<key ageMonth="33" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="45"/>
@@ -1430,7 +1596,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_BLACK_PIED" fillTypeName="BOAR_BLACK_PIED" gender="male" minWeight="1.75" targetWeight="250.0" maxWeight="1200.0" breed="BLACK_PIED">
+		<subType subType="BOAR_BLACK_PIED" fillTypeName="BOAR_BLACK_PIED" gender="male" minWeight="1.35" targetWeight="250.0" maxWeight="375.0" breed="BLACK_PIED">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/pig/store_pigBlackPiedBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionBoarFeed</description>
@@ -1452,6 +1618,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2" value="0.09"/>
+				<key ageMonth="12" value="0.71"/>
+				<key ageMonth="30" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="55"/>
@@ -1494,7 +1666,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="PIG_BERKSHIRE" fillTypeName="PIG_BERKSHIRE" gender="female" minWeight="1.6" targetWeight="140.0" maxWeight="1050.0" breed="BERKSHIRE">
+		<subType subType="PIG_BERKSHIRE" fillTypeName="PIG_BERKSHIRE" gender="female" minWeight="1.6" targetWeight="210.0" maxWeight="315.0" breed="BERKSHIRE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/pig/store_pigBerkshireBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionPigProfit</description>
@@ -1519,6 +1691,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="0.9" value="0.03"/>
+				<key ageMonth="4" value="0.29"/>
+				<key ageMonth="6" value="0.48"/>
+				<key ageMonth="7.8" value="0.54"/>
+				<key ageMonth="12" value="0.71"/>
+				<key ageMonth="24" value="0.9"/>
+				<key ageMonth="33" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="65"/>
@@ -1561,7 +1743,7 @@
 				</liquidManure>
 			</output>
 		</subType>
-		<subType subType="BOAR_BERKSHIRE" fillTypeName="BOAR_BERKSHIRE" gender="male" minWeight="1.7" targetWeight="180.0" maxWeight="1200.0" breed="BERKSHIRE">
+		<subType subType="BOAR_BERKSHIRE" fillTypeName="BOAR_BERKSHIRE" gender="male" minWeight="1.6" targetWeight="265.0" maxWeight="400.0" breed="BERKSHIRE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/pig/store_pigBerkshireBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionBoarFeed</description>
@@ -1583,6 +1765,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2" value="0.06"/>
+				<key ageMonth="4" value="0.23"/>
+				<key ageMonth="6" value="0.38"/>
+				<key ageMonth="12" value="0.71"/>
+				<key ageMonth="30" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="75"/>
@@ -1642,7 +1832,7 @@
 			<key ageMonth="120" value="130"/>
 			<key ageMonth="120" value="0"/>
 		</fertility>
-		<subType subType="SHEEP_LANDRACE" fillTypeName="SHEEP_LANDRACE" gender="female" minWeight="4.4" targetWeight="45.0" maxWeight="135.0" breed="LANDRACE">
+		<subType subType="SHEEP_LANDRACE" fillTypeName="SHEEP_LANDRACE" gender="female" minWeight="4.5" targetWeight="65.0" maxWeight="97.5" breed="LANDRACE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/sheep/store_sheepLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -1667,6 +1857,13 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1.8" value="0.3"/>
+				<key ageMonth="4.8" value="0.58"/>
+				<key ageMonth="18" value="0.83"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="50"/>
@@ -1711,7 +1908,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_LANDRACE" fillTypeName="RAM_LANDRACE" gender="male" minWeight="4.7" targetWeight="60.0" maxWeight="150.0" breed="LANDRACE">
+		<subType subType="RAM_LANDRACE" fillTypeName="RAM_LANDRACE" gender="male" minWeight="4.5" targetWeight="90.0" maxWeight="150.0" breed="LANDRACE">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/sheep/store_sheepLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -1733,6 +1930,13 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1.8" value="0.21"/>
+				<key ageMonth="4.5" value="0.41"/>
+				<key ageMonth="18" value="0.82"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="60"/>
@@ -1777,7 +1981,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="SHEEP_STEINSCHAF" fillTypeName="SHEEP_STEINSCHAF" gender="female" minWeight="4.8" targetWeight="50.0" maxWeight="135.0" breed="STEINSCHAF">
+		<subType subType="SHEEP_STEINSCHAF" fillTypeName="SHEEP_STEINSCHAF" gender="female" minWeight="3.5" targetWeight="52.0" maxWeight="78.0" breed="STEINSCHAF">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/sheep/store_sheepSteinschafBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -1802,6 +2006,13 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1.8" value="0.39"/>
+				<key ageMonth="7" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="90"/>
@@ -1846,7 +2057,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_STEINSCHAF" fillTypeName="RAM_STEINSCHAF" gender="male" minWeight="5.3" targetWeight="67.5" maxWeight="150.0" breed="STEINSCHAF">
+		<subType subType="RAM_STEINSCHAF" fillTypeName="RAM_STEINSCHAF" gender="male" minWeight="3.5" targetWeight="67.0" maxWeight="100.5" breed="STEINSCHAF">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/sheep/store_sheepSteinschafBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -1868,6 +2079,13 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2.6" value="0.28"/>
+				<key ageMonth="4.5" value="0.58"/>
+				<key ageMonth="18" value="0.73"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="125"/>
@@ -1912,7 +2130,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="SHEEP_SWISS_MOUNTAIN" fillTypeName="SHEEP_SWISS_MOUNTAIN" gender="female" minWeight="5.8" targetWeight="80.0" maxWeight="135.0" breed="SWISS_MOUNTAIN">
+		<subType subType="SHEEP_SWISS_MOUNTAIN" fillTypeName="SHEEP_SWISS_MOUNTAIN" gender="female" minWeight="4.5" targetWeight="80.0" maxWeight="135.0" breed="SWISS_MOUNTAIN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/sheep/store_sheepSwissMountainBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -1937,6 +2155,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1.8" value="0.24"/>
+				<key ageMonth="4.6" value="0.5"/>
+				<key ageMonth="19" value="0.79"/>
+				<key ageMonth="24" value="0.89"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="115"/>
@@ -1981,7 +2207,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_SWISS_MOUNTAIN" fillTypeName="RAM_SWISS_MOUNTAIN" gender="male" minWeight="6.5" targetWeight="105.0" maxWeight="150.0" breed="SWISS_MOUNTAIN">
+		<subType subType="RAM_SWISS_MOUNTAIN" fillTypeName="RAM_SWISS_MOUNTAIN" gender="male" minWeight="4.5" targetWeight="105.0" maxWeight="160.0" breed="SWISS_MOUNTAIN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/sheep/store_sheepSwissMountainBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -2003,6 +2229,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1.8" value="0.24"/>
+				<key ageMonth="4.6" value="0.5"/>
+				<key ageMonth="19" value="0.79"/>
+				<key ageMonth="24" value="0.89"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="145"/>
@@ -2047,7 +2281,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="SHEEP_BLACK_WELSH" fillTypeName="SHEEP_BLACK_WELSH" gender="female" minWeight="4.2" targetWeight="42.0" maxWeight="135.0" breed="BLACK_WELSH">
+		<subType subType="SHEEP_BLACK_WELSH" fillTypeName="SHEEP_BLACK_WELSH" gender="female" minWeight="3.2" targetWeight="45.0" maxWeight="67.5" breed="BLACK_WELSH">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="$dataS/character/animals/domesticated/sheep/store_sheepBlackWelshBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -2072,6 +2306,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1.9" value="0.25"/>
+				<key ageMonth="4.2" value="0.56"/>
+				<key ageMonth="18" value="0.78"/>
+				<key ageMonth="24" value="0.89"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="45"/>
@@ -2116,7 +2358,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_BLACK_WELSH" fillTypeName="RAM_BLACK_WELSH" gender="male" minWeight="4.6" targetWeight="57.5" maxWeight="150.0" breed="BLACK_WELSH">
+		<subType subType="RAM_BLACK_WELSH" fillTypeName="RAM_BLACK_WELSH" gender="male" minWeight="3.4" targetWeight="62.0" maxWeight="93.0" breed="BLACK_WELSH">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="$dataS/character/animals/domesticated/sheep/store_sheepBlackWelshBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -2138,6 +2380,14 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1.9" value="0.25"/>
+				<key ageMonth="4.2" value="0.56"/>
+				<key ageMonth="18" value="0.78"/>
+				<key ageMonth="24" value="0.89"/>
+				<key ageMonth="36" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="55"/>
@@ -2182,7 +2432,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="GOAT" fillTypeName="GOAT" statsBreeding="breedGoatsCount" gender="female" minWeight="3.75" targetWeight="30.0" maxWeight="90.0" breed="GOAT">
+		<subType subType="GOAT" fillTypeName="GOAT" statsBreeding="breedGoatsCount" gender="female" minWeight="3.4" targetWeight="65.0" maxWeight="97.5" breed="GOAT">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/goat/store_goatBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionGoatProfit</description>
@@ -2207,6 +2457,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="8" durationMonth="5" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="1" value="0.07"/>
+				<key ageMonth="2" value="0.19"/>
+				<key ageMonth="3" value="0.24"/>
+				<key ageMonth="4" value="0.32"/>
+				<key ageMonth="8" value="0.51"/>
+				<key ageMonth="12" value="0.65"/>
+				<key ageMonth="30" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
@@ -2249,7 +2509,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="RAM_GOAT" fillTypeName="RAM_GOAT" statsBreeding="breedGoatsCount" gender="male" minWeight="4.0" targetWeight="35.0" maxWeight="115.0" breed="GOAT">
+		<subType subType="RAM_GOAT" fillTypeName="RAM_GOAT" statsBreeding="breedGoatsCount" gender="male" minWeight="3.6" targetWeight="85.0" maxWeight="127.5" breed="GOAT">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/goat/store_goatBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -2271,6 +2531,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="5" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="2.5" value="0.13"/>
+				<key ageMonth="10" value="0.45"/>
+				<key ageMonth="30" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="225"/>
@@ -2324,7 +2590,7 @@
 			<key ageMonth="264" value="150"/>
 			<key ageMonth="264" value="0"/>
 		</fertility>
-		<subType subType="HORSE_GRAY" fillTypeName="HORSE_GRAY" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="GRAY">
+		<subType subType="HORSE_GRAY" fillTypeName="HORSE_GRAY" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="GRAY">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/horse/store_horseGray.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2335,6 +2601,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2371,7 +2647,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_GRAY" fillTypeName="STALLION_GRAY" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="GRAY">
+		<subType subType="STALLION_GRAY" fillTypeName="STALLION_GRAY" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="GRAY">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/horse/store_horseGray.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2382,6 +2658,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2418,7 +2703,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="HORSE_PINTO" fillTypeName="HORSE_PINTO" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="PINTO">
+		<subType subType="HORSE_PINTO" fillTypeName="HORSE_PINTO" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="PINTO">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="2" image="$dataS/character/animals/domesticated/horse/store_horsePinto.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2429,6 +2714,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2465,7 +2760,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_PINTO" fillTypeName="STALLION_PINTO" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="PINTO">
+		<subType subType="STALLION_PINTO" fillTypeName="STALLION_PINTO" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="PINTO">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="2" image="$dataS/character/animals/domesticated/horse/store_horsePinto.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2476,6 +2771,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2512,7 +2816,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="HORSE_PALOMINO" fillTypeName="HORSE_PALOMINO" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="PALOMINO">
+		<subType subType="HORSE_PALOMINO" fillTypeName="HORSE_PALOMINO" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="PALOMINO">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/horse/store_horsePalomino.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2523,6 +2827,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2559,7 +2873,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_PALOMINO" fillTypeName="STALLION_PALOMINO" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="PALOMINO">
+		<subType subType="STALLION_PALOMINO" fillTypeName="STALLION_PALOMINO" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="PALOMINO">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/horse/store_horsePalomino.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2570,6 +2884,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2606,7 +2929,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="HORSE_CHESTNUT" fillTypeName="HORSE_CHESTNUT" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="CHESTNUT">
+		<subType subType="HORSE_CHESTNUT" fillTypeName="HORSE_CHESTNUT" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="CHESTNUT">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/horse/store_horseChestnut.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2617,6 +2940,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2653,7 +2986,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_CHESTNUT" fillTypeName="STALLION_CHESTNUT" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="CHESTNUT">
+		<subType subType="STALLION_CHESTNUT" fillTypeName="STALLION_CHESTNUT" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="CHESTNUT">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/horse/store_horseChestnut.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2664,6 +2997,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2700,7 +3042,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="HORSE_BAY" fillTypeName="HORSE_BAY" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="BAY">
+		<subType subType="HORSE_BAY" fillTypeName="HORSE_BAY" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="BAY">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/horse/store_horseBay.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2711,6 +3053,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2747,7 +3099,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_BAY" fillTypeName="STALLION_BAY" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="BAY">
+		<subType subType="STALLION_BAY" fillTypeName="STALLION_BAY" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="BAY">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/horse/store_horseBay.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2758,6 +3110,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2794,7 +3155,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="HORSE_BLACK" fillTypeName="HORSE_BLACK" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="BLACK">
+		<subType subType="HORSE_BLACK" fillTypeName="HORSE_BLACK" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="BLACK">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/horse/store_horseBlack.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2805,6 +3166,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2841,7 +3212,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_BLACK" fillTypeName="STALLION_BLACK" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="BLACK">
+		<subType subType="STALLION_BLACK" fillTypeName="STALLION_BLACK" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="BLACK">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/horse/store_horseBlack.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2852,6 +3223,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2888,7 +3268,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="HORSE_SEAL_BROWN" fillTypeName="HORSE_SEAL_BROWN" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="SEAL_BROWN">
+		<subType subType="HORSE_SEAL_BROWN" fillTypeName="HORSE_SEAL_BROWN" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="SEAL_BROWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/horse/store_horseSealBrown.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2899,6 +3279,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2935,7 +3325,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_SEAL_BROWN" fillTypeName="STALLION_SEAL_BROWN" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="SEAL_BROWN">
+		<subType subType="STALLION_SEAL_BROWN" fillTypeName="STALLION_SEAL_BROWN" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="SEAL_BROWN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/horse/store_horseSealBrown.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2946,6 +3336,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -2982,7 +3381,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="HORSE_DUN" fillTypeName="HORSE_DUN" gender="female" minWeight="45" targetWeight="500.0" maxWeight="900.0" breed="DUN">
+		<subType subType="HORSE_DUN" fillTypeName="HORSE_DUN" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="DUN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" image="$dataS/character/animals/domesticated/horse/store_horseDun.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2993,6 +3392,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="4" value="0.26"/>
+				<key ageMonth="6" value="0.39"/>
+				<key ageMonth="12" value="0.61"/>
+				<key ageMonth="18" value="0.76"/>
+				<key ageMonth="24" value="0.88"/>
+				<key ageMonth="36" value="0.96"/>
+				<key ageMonth="54" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -3029,7 +3438,7 @@
 				</manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_DUN" fillTypeName="STALLION_DUN" gender="male" minWeight="48" targetWeight="575.0" maxWeight="1000.0" breed="DUN">
+		<subType subType="STALLION_DUN" fillTypeName="STALLION_DUN" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="DUN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" image="$dataS/character/animals/domesticated/horse/store_horseDun.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -3040,6 +3449,15 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="6" value="0.37"/>
+				<key ageMonth="12" value="0.6"/>
+				<key ageMonth="18" value="0.75"/>
+				<key ageMonth="24" value="0.86"/>
+				<key ageMonth="36" value="0.94"/>
+				<key ageMonth="66" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
 			<buyPrice>
@@ -3093,7 +3511,7 @@
 			<key ageMonth="60" value="100"/>
 			<key ageMonth="60" value="0"/>
 		</fertility>
-		<subType subType="CHICKEN" fillTypeName="CHICKEN" gender="female" minWeight="0.04" targetWeight="3.25" maxWeight="4.5" breed="CHICKEN">
+		<subType subType="CHICKEN" fillTypeName="CHICKEN" gender="female" minWeight="0.035" targetWeight="2.4" maxWeight="4.5" breed="CHICKEN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/chicken/store_chickenChick.png" canBeBought="true">
 					<description>$l10n_animal_descriptionChickenProfit</description>
@@ -3109,6 +3527,16 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="6" durationMonth="2" minHealthFactor="0.75"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="0.9" value="0.05"/>
+				<key ageMonth="1.8" value="0.21"/>
+				<key ageMonth="2.8" value="0.4"/>
+				<key ageMonth="3.7" value="0.56"/>
+				<key ageMonth="5" value="0.68"/>
+				<key ageMonth="6.4" value="0.76"/>
+				<key ageMonth="12" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="3"/>
@@ -3151,7 +3579,7 @@
 				</pallets>
 			</output>
 		</subType>
-		<subType subType="CHICKEN_ROOSTER" fillTypeName="CHICKEN_ROOSTER" gender="male" minWeight="0.045" targetWeight="4.25" maxWeight="5.5" breed="CHICKEN">
+		<subType subType="CHICKEN_ROOSTER" fillTypeName="CHICKEN_ROOSTER" gender="male" minWeight="0.035" targetWeight="2.9" maxWeight="5.5" breed="CHICKEN">
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/chicken/store_chickenChick.png" canBeBought="true">
 					<description>$l10n_animal_descriptionChickenRooster</description>
@@ -3164,6 +3592,16 @@
 				</visual>
 			</visuals>
 			<reproduction supported="false" minAgeMonth="6"/>
+			<growth>
+				<key ageMonth="0" value="0"/>
+				<key ageMonth="0.9" value="0.06"/>
+				<key ageMonth="1.8" value="0.2"/>
+				<key ageMonth="2.8" value="0.39"/>
+				<key ageMonth="3.7" value="0.56"/>
+				<key ageMonth="4.6" value="0.73"/>
+				<key ageMonth="5.5" value="0.79"/>
+				<key ageMonth="12" value="1"/>
+			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="3"/>

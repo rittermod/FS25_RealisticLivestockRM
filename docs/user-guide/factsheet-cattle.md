@@ -10,14 +10,14 @@ Cattle are the most diverse livestock in Realistic Livestock RM, with 8 breeds r
 
 | Breed | Type | Target Weight | Milk Range (peak, lactating) | Sell Value |
 |-------|------|--------------|------------------------------|------------|
-| **Holstein** | Dairy | 575 / 650 kg | 65 - 750 L/month | Moderate |
-| **Hereford** | Dual | 675 / 750 kg | 55 - 600 L/month | Above average |
-| **Swiss Brown** (Brown-Swiss in game) | Dual | 650 / 850 kg | 50 - 580 L/month | Above average |
-| **Angus** | Beef | 700 / 900 kg | 30 - 365 L/month | High |
-| **Highland** (Highland Cattle in game) *(DLC)* | Beef | 725 / 950 kg | 30 - 365 L/month | High, retains value in old age |
-| **Brahman** *(DLC)* | Beef | 725 / 950 kg | 30 - 365 L/month | High, retains value in old age |
-| **Limousin** | Beef | 630 / 675 kg | 30 - 320 L/month | Highest |
-| **Water Buffalo** | Special | 425 / 500 kg | 5 - 70 L/month | Low |
+| **Holstein** | Dairy | 700 / 1,100 kg | 65 - 750 L/month | Moderate |
+| **Hereford** | Dual | 675 / 975 kg | 55 - 600 L/month | Above average |
+| **Swiss Brown** (Brown-Swiss in game) | Dual | 690 / 1,075 kg | 50 - 580 L/month | Above average |
+| **Angus** | Beef | 625 / 925 kg | 30 - 365 L/month | High |
+| **Highland** (Highland Cattle in game) *(DLC)* | Beef | 475 / 750 kg | 30 - 365 L/month | High, retains value in old age |
+| **Brahman** *(DLC)* | Beef | 550 / 850 kg | 30 - 365 L/month | High, retains value in old age |
+| **Limousin** | Beef | 725 / 1,100 kg | 30 - 320 L/month | Highest |
+| **Water Buffalo** | Special | 625 / 800 kg | 5 - 70 L/month | Low |
 
 *Target weights shown as cow / bull. Milk range shows the full span from poor to excellent genetics. All cows produce milk when lactating - beef breeds just produce less. Highland cattle require the Highlands Fishing Expansion, and Brahman cattle require the Beans & Alpacas Expansion.*
 
@@ -173,26 +173,26 @@ Genetics significantly affect how much each animal eats - some are naturally muc
 
 ## Weights by Breed
 
-| Breed | | Birth | Target | Maximum |
-|-------|---|-------|--------|---------|
-| **Swiss Brown** | Cow | 40 kg | 650 kg | 1,200 kg |
-| | Bull | 40 kg | 850 kg | 1,400 kg |
-| **Holstein** | Cow | 42 kg | 575 kg | 1,200 kg |
-| | Bull | 45 kg | 650 kg | 1,400 kg |
-| **Angus** | Cow | 32 kg | 700 kg | 1,200 kg |
-| | Bull | 35 kg | 900 kg | 1,400 kg |
-| **Limousin** | Cow | 36 kg | 630 kg | 1,200 kg |
-| | Bull | 39 kg | 675 kg | 1,400 kg |
-| **Hereford** | Cow | 33 kg | 675 kg | 1,200 kg |
-| | Bull | 35 kg | 750 kg | 1,400 kg |
-| **Highland** | Cow | 35 kg | 725 kg | 1,200 kg |
-| | Bull | 35 kg | 950 kg | 1,600 kg |
-| **Brahman** | Cow | 35 kg | 725 kg | 1,200 kg |
-| | Bull | 35 kg | 950 kg | 1,600 kg |
-| **Water Buffalo** | Cow | 35 kg | 425 kg | 1,200 kg |
-| | Bull | 36 kg | 500 kg | 1,400 kg |
+| Breed | | Birth | Target | Maximum | Fully grown |
+|-------|---|-------|--------|---------|-------------|
+| **Swiss Brown** | Cow | 39.5 kg | 690 kg | 1,200 kg | 55 months |
+| | Bull | 45 kg | 1,075 kg | 1,615 kg | 54 months |
+| **Holstein** | Cow | 40 kg | 700 kg | 1,200 kg | 49 months |
+| | Bull | 43.5 kg | 1,100 kg | 1,650 kg | 66 months |
+| **Angus** | Cow | 35 kg | 625 kg | 1,200 kg | 60 months |
+| | Bull | 37.5 kg | 925 kg | 1,400 kg | 48 months |
+| **Limousin** | Cow | 40.75 kg | 725 kg | 1,200 kg | 54 months |
+| | Bull | 43.5 kg | 1,100 kg | 1,650 kg | 54 months |
+| **Hereford** | Cow | 38 kg | 675 kg | 1,200 kg | 55 months |
+| | Bull | 39 kg | 975 kg | 1,465 kg | 54 months |
+| **Highland** | Cow | 25 kg | 475 kg | 715 kg | 60 months |
+| | Bull | 27 kg | 750 kg | 1,125 kg | 60 months |
+| **Brahman** | Cow | 31 kg | 550 kg | 825 kg | 54 months |
+| | Bull | 33 kg | 850 kg | 1,600 kg | 60 months |
+| **Water Buffalo** | Cow | 33 kg | 625 kg | 1,200 kg | 66 months |
+| | Bull | 37 kg | 800 kg | 1,400 kg | 66 months |
 
-*Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it. Castrated animals grow faster than intact males.*
+*Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it. Castrated animals grow faster than intact males. Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short.*
 
 ---
 

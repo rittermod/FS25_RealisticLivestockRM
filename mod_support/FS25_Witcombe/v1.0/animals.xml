@@ -246,8 +246,18 @@
                sellPrice 250/2000/2800/2200/1200 (young-market peak + fast-aging)
                straw 15/75 (lower bedding need)
                manure 25/150, liquidManure 40/130 -->
-        <subType subType="COW_JERSEY" breed="JERSEY">
+        <subType subType="COW_JERSEY" breed="JERSEY" minWeight="26.5" targetWeight="450.0" maxWeight="675.0">
             <reproduction minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="2" value="0.07"/>
+                <key ageMonth="6" value="0.23"/>
+                <key ageMonth="12" value="0.44"/>
+                <key ageMonth="18" value="0.62"/>
+                <key ageMonth="24" value="0.79"/>
+                <key ageMonth="41.5" value="0.95"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="40"/>
                 <key ageMonth="12" value="100"/>
@@ -297,7 +307,7 @@
                (no milk produced - bulls do not lactate) -->
         <subType subType="BULL_JERSEY" fillTypeName="BULL_JERSEY"
                  gender="male" breed="JERSEY"
-                 minWeight="35.0" targetWeight="700.0" maxWeight="1200.0">
+                 minWeight="26.5" targetWeight="650.0" maxWeight="1200.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="5" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/cow/store_cowSwissBrownBaby.png"
@@ -321,6 +331,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.4" value="0.02"/>
+                <key ageMonth="5" value="0.16"/>
+                <key ageMonth="8.2" value="0.32"/>
+                <key ageMonth="13" value="0.59"/>
+                <key ageMonth="18" value="0.69"/>
+                <key ageMonth="24" value="0.74"/>
+                <key ageMonth="48" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="375"/>
                 <key ageMonth="24" value="2800"/>
@@ -395,7 +415,16 @@
                buyPrice 250/1500 (heritage premium calf + base-vintage adult ceiling)
                sellPrice 125/2500 (heritage premium calf + base-vintage adult)
                straw 5/25 at 0m/8m (slow-grow extension + higher end-value signatures) -->
-        <subType subType="PIG_GLOUCESTERSHIRE_OLD_SPOT" breed="GLOUCESTERSHIRE_OLD_SPOT">
+        <subType subType="PIG_GLOUCESTERSHIRE_OLD_SPOT" breed="GLOUCESTERSHIRE_OLD_SPOT" minWeight="1.5" targetWeight="253.5" maxWeight="385.0">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.06"/>
+                <key ageMonth="5.9" value="0.31"/>
+                <key ageMonth="9.3" value="0.44"/>
+                <key ageMonth="18" value="0.8"/>
+                <key ageMonth="24" value="0.88"/>
+                <key ageMonth="32" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="6" value="50"/>
@@ -452,7 +481,7 @@
                (no milk produced - this species does not lactate in any source) -->
         <subType subType="BOAR_GLOUCESTERSHIRE_OLD_SPOT" fillTypeName="BOAR_GLOUCESTERSHIRE_OLD_SPOT"
                  gender="male" breed="GLOUCESTERSHIRE_OLD_SPOT"
-                 minWeight="1.75" targetWeight="250.0" maxWeight="1200.0">
+                 minWeight="1.5" targetWeight="311.0" maxWeight="470.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="4" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/pig/store_pigBlackPiedBaby.png"
@@ -471,6 +500,15 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="8"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.05"/>
+                <key ageMonth="5.9" value="0.25"/>
+                <key ageMonth="12" value="0.68"/>
+                <key ageMonth="18" value="0.8"/>
+                <key ageMonth="24" value="0.88"/>
+                <key ageMonth="33" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="295"/>
                 <key ageMonth="12" value="1900"/>
@@ -538,7 +576,15 @@
                wool 0/0/10/25 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism: production stays at zero before 6m. Peak 25 is the
                  meat-breed-low-wool signature.) -->
-        <subType subType="SHEEP_TEXEL" breed="TEXEL">
+        <subType subType="SHEEP_TEXEL" breed="TEXEL" minWeight="4.9" targetWeight="85.0" maxWeight="127.5">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.25"/>
+                <key ageMonth="3.9" value="0.53"/>
+                <key ageMonth="6" value="0.63"/>
+                <key ageMonth="18" value="0.94"/>
+                <key ageMonth="30" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="8" value="50"/>
@@ -576,7 +622,15 @@
                food 8/70 at 0m/6m (same reasoning as water)
                wool 0/0/8/35 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism; peak 35 is the meat-breed signature) -->
-        <subType subType="SHEEP_SUFFOLK" breed="SUFFOLK">
+        <subType subType="SHEEP_SUFFOLK" breed="SUFFOLK" minWeight="4.9" targetWeight="85.0" maxWeight="127.5">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="3.2" value="0.34"/>
+                <key ageMonth="6" value="0.63"/>
+                <key ageMonth="18" value="0.79"/>
+                <key ageMonth="24" value="0.89"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="8" value="50"/>
@@ -618,7 +672,14 @@
                  efficiency signature - lower than the genus baseline)
                wool 0/0/6/30 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism; peak 30 is the dual-purpose-leaning signature) -->
-        <subType subType="SHEEP_BLUE_FACED_LEICESTER" breed="BLUE_FACED_LEICESTER">
+        <subType subType="SHEEP_BLUE_FACED_LEICESTER" breed="BLUE_FACED_LEICESTER" minWeight="4.5" targetWeight="80.0" maxWeight="120.0">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.58"/>
+                <key ageMonth="18" value="0.79"/>
+                <key ageMonth="24" value="0.89"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="8" value="50"/>
@@ -660,7 +721,7 @@
                  this breed -->
         <subType subType="RAM_TEXEL" fillTypeName="RAM_TEXEL"
                  gender="male" breed="TEXEL"
-                 minWeight="5.5" targetWeight="75.0" maxWeight="150.0">
+                 minWeight="4.9" targetWeight="120.0" maxWeight="180.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/sheep/store_sheepLandraceBaby.png"
@@ -679,6 +740,14 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="5"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.17"/>
+                <key ageMonth="3.9" value="0.37"/>
+                <key ageMonth="6" value="0.5"/>
+                <key ageMonth="18" value="0.91"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="300"/>
                 <key ageMonth="36" value="2400"/>
@@ -743,7 +812,7 @@
                  shared by both sexes of this breed -->
         <subType subType="RAM_SUFFOLK" fillTypeName="RAM_SUFFOLK"
                  gender="male" breed="SUFFOLK"
-                 minWeight="5.0" targetWeight="70.0" maxWeight="150.0">
+                 minWeight="4.9" targetWeight="136.5" maxWeight="205.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="4" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/sheep/store_sheepSteinschafBaby.png"
@@ -762,6 +831,13 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="5"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="3.2" value="0.2"/>
+                <key ageMonth="6" value="0.49"/>
+                <key ageMonth="18" value="0.76"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="265"/>
                 <key ageMonth="36" value="2125"/>
@@ -827,7 +903,7 @@
                  signature shared by both sexes of this breed -->
         <subType subType="RAM_BLUE_FACED_LEICESTER" fillTypeName="RAM_BLUE_FACED_LEICESTER"
                  gender="male" breed="BLUE_FACED_LEICESTER"
-                 minWeight="4.5" targetWeight="55.0" maxWeight="150.0">
+                 minWeight="4.5" targetWeight="115.0" maxWeight="175.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" name="$l10n_animal_visual_baby"
                         image="map/config/sheep/store_sheepBlueFacedLeicesterBaby.png"
@@ -846,6 +922,13 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="5"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.58"/>
+                <key ageMonth="18" value="0.79"/>
+                <key ageMonth="24" value="0.89"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="360"/>
                 <key ageMonth="36" value="3325"/>
@@ -957,7 +1040,17 @@
         <!-- Override: fix existing RABBIT (female) weights, breed, and consumption rates.
              Witcombe map's original input is sheep-scaled (16.5 L water/day, 15 L food/day adult)
              which collapses doe Health to 0% within hours. Mirror the buck's rabbit-scale rates. -->
-        <subType subType="RABBIT" breed="RABBIT" minWeight="0.1" targetWeight="2.5" maxWeight="5.0">
+        <subType subType="RABBIT" breed="RABBIT" minWeight="0.055" targetWeight="4.75" maxWeight="7.15">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.02"/>
+                <key ageMonth="0.9" value="0.12"/>
+                <key ageMonth="1.4" value="0.24"/>
+                <key ageMonth="1.9" value="0.34"/>
+                <key ageMonth="2.5" value="0.46"/>
+                <key ageMonth="5.5" value="0.8"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
             <input>
                 <water>
                     <key ageMonth="0" value="0.1"/>
@@ -973,7 +1066,7 @@
         <!-- New: RABBIT_MALE -->
         <subType subType="RABBIT_MALE" fillTypeName="RABBIT_MALE"
                  gender="male" breed="RABBIT"
-                 minWeight="0.1" targetWeight="3.0" maxWeight="5.5">
+                 minWeight="0.055" targetWeight="4.5" maxWeight="6.75">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="2" name="$l10n_animal_visual_baby"
                         image="map/config/rabbits/store_baby_rabbit.png"
@@ -987,6 +1080,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="4"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.03"/>
+                <key ageMonth="0.9" value="0.13"/>
+                <key ageMonth="1.4" value="0.26"/>
+                <key ageMonth="1.9" value="0.36"/>
+                <key ageMonth="2.8" value="0.46"/>
+                <key ageMonth="4.6" value="0.65"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="18"/>
                 <key ageMonth="36" value="70"/>

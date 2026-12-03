@@ -21,13 +21,24 @@
          ====================================================================== -->
     <animal type="CHICKEN">
 
-        <subType subType="DUCK" breed="DUCK" minWeight="0.2" targetWeight="3.5" maxWeight="5.5"/>
+        <subType subType="DUCK" breed="DUCK" minWeight="0.055" targetWeight="3.4" maxWeight="5.5">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.7" value="0.12"/>
+                <key ageMonth="1.8" value="0.6"/>
+                <key ageMonth="2.8" value="0.68"/>
+                <key ageMonth="3.7" value="0.75"/>
+                <key ageMonth="4.6" value="0.79"/>
+                <key ageMonth="6" value="0.87"/>
+                <key ageMonth="9" value="1"/>
+            </growth>
+        </subType>
 
         <!-- New: DUCK_MALE. Price, transport, input and manure curves are the map DUCK's;
              no egg output. Models 4 (duckling) and 5 (duck) are the map's duck rows. -->
         <subType subType="DUCK_MALE" fillTypeName="DUCK_MALE"
                  gender="male" breed="DUCK"
-                 minWeight="0.2" targetWeight="3.5" maxWeight="5.5">
+                 minWeight="0.058" targetWeight="4.0" maxWeight="6.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="4"
                         image="mapGT/animals/domesticated/duck/store_duckling.png"
@@ -41,6 +52,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="6"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.7" value="0.11"/>
+                <key ageMonth="1.8" value="0.56"/>
+                <key ageMonth="2.8" value="0.64"/>
+                <key ageMonth="3.7" value="0.72"/>
+                <key ageMonth="4.6" value="0.78"/>
+                <key ageMonth="6" value="0.85"/>
+                <key ageMonth="9" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="15"/>
                 <key ageMonth="3" value="300"/>
@@ -104,13 +125,23 @@
             <key ageMonth="60" value="0"/>
         </fertility>
 
-        <subType subType="RABBIT" breed="RABBIT" minWeight="0.1" targetWeight="2.5" maxWeight="5.0">
+        <subType subType="RABBIT" breed="RABBIT" minWeight="0.055" targetWeight="4.75" maxWeight="7.15">
             <visuals>
                 <visual minAge="0" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Does can conceive from 5 months until about 5 years if a buck of at least 4 months shares the pen. The animals also need a well-being level of at least 75 percent."/>
                 <visual minAge="4" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Does can conceive from 5 months until about 5 years if a buck of at least 4 months shares the pen. The animals also need a well-being level of at least 75 percent."/>
                 <visual minAge="8" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Does can conceive from 5 months until about 5 years if a buck of at least 4 months shares the pen. The animals also need a well-being level of at least 75 percent."/>
             </visuals>
             <reproduction minAgeMonth="4" durationMonth="1"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.02"/>
+                <key ageMonth="0.9" value="0.12"/>
+                <key ageMonth="1.4" value="0.24"/>
+                <key ageMonth="1.9" value="0.34"/>
+                <key ageMonth="2.5" value="0.46"/>
+                <key ageMonth="5.5" value="0.8"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
             <input>
                 <food>
                     <key ageMonth="0" value="0.2"/>
@@ -123,13 +154,23 @@
             </input>
         </subType>
 
-        <subType subType="RABBIT_MALE" breed="RABBIT" minWeight="0.1" targetWeight="3.0" maxWeight="5.5">
+        <subType subType="RABBIT_MALE" breed="RABBIT" minWeight="0.055" targetWeight="4.5" maxWeight="6.75">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" image="mapGT/animals/domesticated/rabbit/store_rabbit_bunny.png" canBeBought="true" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Bucks can sire litters from 4 months. An average buck stops at 10 years, and one with low fertility sooner."/>
                 <visual minAge="4" visualAnimalIndex="2" image="mapGT/animals/domesticated/rabbit/store_rabbit_young.png" canBeBought="true" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Bucks can sire litters from 4 months. An average buck stops at 10 years, and one with low fertility sooner."/>
                 <visual minAge="6" description="Rabbits eat dried clover and alfalfa, and they also like carrots. Bucks can sire litters from 4 months. An average buck stops at 10 years, and one with low fertility sooner."/>
             </visuals>
             <reproduction minAgeMonth="4"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.03"/>
+                <key ageMonth="0.9" value="0.13"/>
+                <key ageMonth="1.4" value="0.26"/>
+                <key ageMonth="1.9" value="0.36"/>
+                <key ageMonth="2.8" value="0.46"/>
+                <key ageMonth="4.6" value="0.65"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
             <input>
                 <food>
                     <key ageMonth="0" value="0.2"/>

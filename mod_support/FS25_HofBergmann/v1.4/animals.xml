@@ -42,10 +42,24 @@
             </visuals>
         </subType>
 
+        <!-- DUCK: the map's own duck carries no authored weights, so they and its growth are set here -->
+        <subType subType="DUCK" minWeight="0.055" targetWeight="3.4" maxWeight="5.1">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.7" value="0.12"/>
+                <key ageMonth="1.8" value="0.6"/>
+                <key ageMonth="2.8" value="0.68"/>
+                <key ageMonth="3.7" value="0.75"/>
+                <key ageMonth="4.6" value="0.79"/>
+                <key ageMonth="6" value="0.87"/>
+                <key ageMonth="9" value="1"/>
+            </growth>
+        </subType>
+
         <!-- DUCK_MALE: male variant for DUCK subtype -->
         <!-- DUCK uses visualAnimalIndex 5 (duckling) and 6 (adult) in HB 1.4's chicken config -->
         <subType subType="DUCK_MALE" fillTypeName="DUCK_MALE" gender="male" breed="DUCK"
-                 minWeight="1.0" targetWeight="3.5" maxWeight="5.5">
+                 minWeight="0.058" targetWeight="4.0" maxWeight="6.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="5" image="character/animals/domesticated/chicken/store_duckling.png" name="$l10n_rl_bridge_drakeDuckling" canBeBought="false">
                     <description>$l10n_rl_bridge_drakeDucklingDesc</description>
@@ -55,6 +69,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="6"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.7" value="0.11"/>
+                <key ageMonth="1.8" value="0.56"/>
+                <key ageMonth="2.8" value="0.64"/>
+                <key ageMonth="3.7" value="0.72"/>
+                <key ageMonth="4.6" value="0.78"/>
+                <key ageMonth="6" value="0.85"/>
+                <key ageMonth="9" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="6" value="65"/>
@@ -91,11 +115,22 @@
         <pregnancy average="3" max="6"/>
 
         <!-- Override: fix existing GOOSE (female) weights from navMesh-derived values -->
-        <subType subType="GOOSE" minWeight="0.5" targetWeight="5.0" maxWeight="8.0"/>
+        <subType subType="GOOSE" minWeight="0.11" targetWeight="7.0" maxWeight="10.5">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.11"/>
+                <key ageMonth="0.9" value="0.32"/>
+                <key ageMonth="1.8" value="0.61"/>
+                <key ageMonth="2.3" value="0.74"/>
+                <key ageMonth="3" value="0.85"/>
+                <key ageMonth="3.7" value="0.91"/>
+                <key ageMonth="9" value="1"/>
+            </growth>
+        </subType>
 
         <!-- New: GOOSE_MALE -->
         <subType subType="GOOSE_MALE" fillTypeName="GOOSE_MALE" gender="male" breed="GOOSE"
-                 minWeight="0.5" targetWeight="6.5" maxWeight="11.0">
+                 minWeight="0.11" targetWeight="8.0" maxWeight="12.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" image="character/animals/domesticated/goose/store_gooseYoung.png" name="$l10n_rl_bridge_ganderYoung" canBeBought="false">
                     <description>$l10n_rl_bridge_ganderYoungDesc</description>
@@ -105,6 +140,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="10"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.11"/>
+                <key ageMonth="0.9" value="0.29"/>
+                <key ageMonth="1.4" value="0.5"/>
+                <key ageMonth="2.3" value="0.73"/>
+                <key ageMonth="3.7" value="0.86"/>
+                <key ageMonth="6.9" value="0.94"/>
+                <key ageMonth="9" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="25"/>
                 <key ageMonth="12" value="55"/>
@@ -185,11 +230,32 @@
         <pregnancy average="4" max="8"/>
 
         <!-- Override: fix RABBIT weights (navMesh h=0.1, r=0.1 gives max=7.5 - refine) -->
-        <subType subType="RABBIT" minWeight="0.1" targetWeight="2.5" maxWeight="5.0"/>
+        <subType subType="RABBIT" minWeight="0.055" targetWeight="4.75" maxWeight="7.15">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.02"/>
+                <key ageMonth="0.9" value="0.12"/>
+                <key ageMonth="1.4" value="0.24"/>
+                <key ageMonth="1.9" value="0.34"/>
+                <key ageMonth="2.5" value="0.46"/>
+                <key ageMonth="5.5" value="0.8"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
+        </subType>
 
         <!-- Override: fix RABBIT_MALE reproduction age from default 18 -> 6 months -->
-        <subType subType="RABBIT_MALE" minWeight="0.1" targetWeight="3.0" maxWeight="5.5">
+        <subType subType="RABBIT_MALE" minWeight="0.055" targetWeight="4.5" maxWeight="6.75">
             <reproduction minAgeMonth="6"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.03"/>
+                <key ageMonth="0.9" value="0.13"/>
+                <key ageMonth="1.4" value="0.26"/>
+                <key ageMonth="1.9" value="0.36"/>
+                <key ageMonth="2.8" value="0.46"/>
+                <key ageMonth="4.6" value="0.65"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
         </subType>
     </animal>
 
@@ -197,15 +263,59 @@
     <!-- Real alpacas: 60-90 kg male, 55-65 kg female -->
     <!-- Cross-color breeding: all ALPACA subtypes share breed="ALPACA" -->
     <animal type="ALPACA">
-        <!-- Override: breed for breeding group compatibility, and adult female weights HB does not declare -->
-        <subType subType="ALPACA_WHITE" breed="ALPACA" minWeight="7.0" targetWeight="60.0" maxWeight="100.0"/>
-        <subType subType="ALPACA_BROWN" breed="ALPACA" minWeight="7.0" targetWeight="60.0" maxWeight="100.0"/>
-        <subType subType="ALPACA_BLACK" breed="ALPACA" minWeight="7.0" targetWeight="60.0" maxWeight="100.0"/>
-        <subType subType="ALPACA_GREY" breed="ALPACA" minWeight="7.0" targetWeight="60.0" maxWeight="100.0"/>
+        <!-- Override: breed for breeding group compatibility, and the female weights and growth curve HB does not declare -->
+        <subType subType="ALPACA_WHITE" breed="ALPACA" minWeight="7.0" targetWeight="62.0" maxWeight="100.0">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1" value="0.12"/>
+                <key ageMonth="3" value="0.27"/>
+                <key ageMonth="6" value="0.38"/>
+                <key ageMonth="12" value="0.6"/>
+                <key ageMonth="18" value="0.75"/>
+                <key ageMonth="24" value="0.95"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
+        </subType>
+        <subType subType="ALPACA_BROWN" breed="ALPACA" minWeight="7.0" targetWeight="62.0" maxWeight="100.0">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1" value="0.12"/>
+                <key ageMonth="3" value="0.27"/>
+                <key ageMonth="6" value="0.38"/>
+                <key ageMonth="12" value="0.6"/>
+                <key ageMonth="18" value="0.75"/>
+                <key ageMonth="24" value="0.95"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
+        </subType>
+        <subType subType="ALPACA_BLACK" breed="ALPACA" minWeight="7.0" targetWeight="62.0" maxWeight="100.0">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1" value="0.12"/>
+                <key ageMonth="3" value="0.27"/>
+                <key ageMonth="6" value="0.38"/>
+                <key ageMonth="12" value="0.6"/>
+                <key ageMonth="18" value="0.75"/>
+                <key ageMonth="24" value="0.95"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
+        </subType>
+        <subType subType="ALPACA_GREY" breed="ALPACA" minWeight="7.0" targetWeight="62.0" maxWeight="100.0">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1" value="0.12"/>
+                <key ageMonth="3" value="0.27"/>
+                <key ageMonth="6" value="0.38"/>
+                <key ageMonth="12" value="0.6"/>
+                <key ageMonth="18" value="0.75"/>
+                <key ageMonth="24" value="0.95"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
+        </subType>
 
         <!-- New: ALPACA_WHITE_MALE -->
         <subType subType="ALPACA_WHITE_MALE" fillTypeName="ALPACA_WHITE_MALE" gender="male" breed="ALPACA"
-                 minWeight="5.0" targetWeight="75.0" maxWeight="90.0">
+                 minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungWhite.png"
@@ -224,6 +334,14 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="8"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6" value="0.34"/>
+                <key ageMonth="12" value="0.55"/>
+                <key ageMonth="24" value="0.92"/>
+                <key ageMonth="30" value="0.94"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -260,7 +378,7 @@
 
         <!-- New: ALPACA_BROWN_MALE -->
         <subType subType="ALPACA_BROWN_MALE" fillTypeName="ALPACA_BROWN_MALE" gender="male" breed="ALPACA"
-                 minWeight="5.0" targetWeight="75.0" maxWeight="90.0">
+                 minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="3"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungBrown.png"
@@ -279,6 +397,14 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="8"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6" value="0.34"/>
+                <key ageMonth="12" value="0.55"/>
+                <key ageMonth="24" value="0.92"/>
+                <key ageMonth="30" value="0.94"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -315,7 +441,7 @@
 
         <!-- New: ALPACA_BLACK_MALE -->
         <subType subType="ALPACA_BLACK_MALE" fillTypeName="ALPACA_BLACK_MALE" gender="male" breed="ALPACA"
-                 minWeight="5.0" targetWeight="75.0" maxWeight="90.0">
+                 minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="5"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungBlack.png"
@@ -334,6 +460,14 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="8"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6" value="0.34"/>
+                <key ageMonth="12" value="0.55"/>
+                <key ageMonth="24" value="0.92"/>
+                <key ageMonth="30" value="0.94"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -370,7 +504,7 @@
 
         <!-- New: ALPACA_GREY_MALE -->
         <subType subType="ALPACA_GREY_MALE" fillTypeName="ALPACA_GREY_MALE" gender="male" breed="ALPACA"
-                 minWeight="5.0" targetWeight="75.0" maxWeight="90.0">
+                 minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="7"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungGrey.png"
@@ -389,6 +523,14 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="8"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6" value="0.34"/>
+                <key ageMonth="12" value="0.55"/>
+                <key ageMonth="24" value="0.92"/>
+                <key ageMonth="30" value="0.94"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -425,17 +567,28 @@
     </animal>
 
     <!-- QUAIL: new male subtype + pregnancy override -->
-    <!-- Real quail: 120-180g male, slightly smaller than female -->
+    <!-- Real quail (Japanese, medium line): about 190 g male, slightly smaller than the 220 g female -->
     <!-- Default pregnancy avg=1, max=3 - real quail lay 8-12 eggs per clutch -->
     <animal type="QUAIL">
         <pregnancy average="8" max="14"/>
 
         <!-- Override: set breed on existing female for breeding group compatibility -->
-        <subType subType="QUAIL" breed="QUAIL"/>
+        <subType subType="QUAIL" breed="QUAIL" minWeight="0.008" targetWeight="0.22" maxWeight="0.35">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.2" value="0.09"/>
+                <key ageMonth="0.5" value="0.23"/>
+                <key ageMonth="0.7" value="0.42"/>
+                <key ageMonth="0.9" value="0.61"/>
+                <key ageMonth="1.1" value="0.76"/>
+                <key ageMonth="1.4" value="0.91"/>
+                <key ageMonth="2" value="1"/>
+            </growth>
+        </subType>
 
         <!-- New: QUAIL_MALE -->
         <subType subType="QUAIL_MALE" fillTypeName="QUAIL_MALE" gender="male" breed="QUAIL"
-                 minWeight="0.05" targetWeight="0.15" maxWeight="0.2">
+                 minWeight="0.008" targetWeight="0.19" maxWeight="0.3">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1"
                         image="character/animals/domesticated/chicken/store_quail.png"
@@ -449,6 +602,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="6"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.2" value="0.09"/>
+                <key ageMonth="0.5" value="0.24"/>
+                <key ageMonth="0.7" value="0.44"/>
+                <key ageMonth="0.9" value="0.65"/>
+                <key ageMonth="1.1" value="0.75"/>
+                <key ageMonth="1.4" value="0.84"/>
+                <key ageMonth="2" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="6"/>
                 <key ageMonth="6" value="12"/>
@@ -474,11 +637,18 @@
     <!-- Wild ducks use the same duck visual config as DUCK -->
     <animal type="DUCKWILD">
         <!-- Override: set breed on existing female for breeding group compatibility -->
-        <subType subType="DUCKWILD" breed="DUCKWILD"/>
+        <subType subType="DUCKWILD" breed="DUCKWILD" minWeight="0.035" targetWeight="1.08" maxWeight="1.65">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.7" value="0.23"/>
+                <key ageMonth="1.4" value="0.58"/>
+                <key ageMonth="6" value="1"/>
+            </growth>
+        </subType>
 
         <!-- New: DUCKWILD_MALE -->
         <subType subType="DUCKWILD_MALE" fillTypeName="DUCKWILD_MALE" gender="male" breed="DUCKWILD"
-                 minWeight="1.0" targetWeight="3.5" maxWeight="5.5">
+                 minWeight="0.035" targetWeight="1.24" maxWeight="1.9">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1"
                         image="character/animals/domesticated/chicken/store_duckling.png"
@@ -492,6 +662,12 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="6"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.7" value="0.2"/>
+                <key ageMonth="1.4" value="0.51"/>
+                <key ageMonth="6" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="6" value="65"/>
@@ -669,8 +845,16 @@
         </subType>
         <!-- Registers with or without the highlandsFishingPack DLC, so this override always applies. With the DLC
              off the map's own Highland row (10 months) registers, so the gestation is set here. -->
-        <subType subType="COW_HIGHLAND_CATTLE">
+        <subType subType="COW_HIGHLAND_CATTLE" minWeight="25.0" targetWeight="475.0" maxWeight="715.0">
             <reproduction durationMonth="9"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.3"/>
+                <key ageMonth="12" value="0.42"/>
+                <key ageMonth="24" value="0.63"/>
+                <key ageMonth="30" value="0.72"/>
+                <key ageMonth="60" value="1"/>
+            </growth>
             <output>
                 <pallets fillType="MILK">
                     <key ageMonth="0" value="0"/>

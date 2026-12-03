@@ -16,7 +16,7 @@ All horse breeds share identical stats. The only difference is appearance:
 
 | Stat | Mare | Stallion |
 |------|------|----------|
-| **Target Weight** | 500 kg | 575 kg |
+| **Target Weight** | 500 kg | 530 kg |
 | **Sell Price (peak, average genetics)** | $2,000 - $10,000+ | $2,500 - $12,000+ |
 | **Sell Price (peak, any genetics)** | A few hundred to $25,000+ | A few hundred to $25,000+ |
 
@@ -60,7 +60,7 @@ Horse sell prices use a unique system heavily influenced by genetics and the ani
 | **Riding** | Very important | Only today's ride counts: riding resets at day change, so ride a horse on the day you sell it |
 | **Fitness** | Important | Regular riding builds fitness, and fitness carries over from day to day |
 | **Dirt** | Penalty | Dirty horses lose value |
-| Weight | Multiplier | Over/underweight affects price |
+| Weight | Multiplier | The whole price follows weight against the normal weight for the horse's age, so a young horse is not worth extra just for being young |
 | Castrated | Small | Small price bonus |
 | Diseases | Blocks sale | A sick horse cannot be sold at the dealer until it recovers |
 
@@ -98,9 +98,12 @@ All breeds and both genders consume the same amount.
 
 | Stat | Mare | Stallion |
 |------|------|----------|
-| **Birth** | 45 kg | 48 kg |
-| **Target** | 500 kg | 575 kg |
+| **Birth** | 49 kg | 50 kg |
+| **Target** | 500 kg | 530 kg |
 | **Maximum** | 900 kg | 1,000 kg |
+| **Fully grown** | 54 months | 66 months |
+
+*On a full diet a mare reaches her target weight at about 54 months and a stallion at about 66. Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short.*
 
 ---
 

@@ -99,8 +99,18 @@
              (heritage), buy/sell prices, all input curves, manure/liquidManure curves.
              First-calf timing: about 27m (slowest of the four, heritage-paired).
              ====================================================================== -->
-        <subType subType="COW_CHAROLAISE" breed="CHAROLAISE">
+        <subType subType="COW_CHAROLAISE" breed="CHAROLAISE" minWeight="45.85" targetWeight="720.0" maxWeight="1080.0">
             <reproduction minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6.8" value="0.33"/>
+                <key ageMonth="12.5" value="0.5"/>
+                <key ageMonth="18.9" value="0.58"/>
+                <key ageMonth="24.5" value="0.65"/>
+                <key ageMonth="36" value="0.84"/>
+                <key ageMonth="48" value="0.91"/>
+                <key ageMonth="72" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="40"/>
                 <key ageMonth="12" value="100"/>
@@ -128,7 +138,7 @@
              mirror cow exactly per Witcombe BULL_HEREFORD pattern. -->
         <subType subType="BULL_CHAROLAISE" fillTypeName="BULL_CHAROLAISE"
                  gender="male" breed="CHAROLAISE"
-                 minWeight="45.0" targetWeight="750.0" maxWeight="1400.0">
+                 minWeight="48.9" targetWeight="1150.0" maxWeight="1725.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="19" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowCharolaiseBaby.png"
@@ -152,6 +162,15 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6.8" value="0.23"/>
+                <key ageMonth="9" value="0.32"/>
+                <key ageMonth="12" value="0.41"/>
+                <key ageMonth="17" value="0.59"/>
+                <key ageMonth="24" value="0.74"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="375"/>
                 <key ageMonth="24" value="8250"/>
@@ -205,8 +224,16 @@
              preserved: minHealthFactor=0.75, calf/adult inputs verbatim. First-calf timing:
              about 22m (matches Holstein).
              ====================================================================== -->
-        <subType subType="COW_MONTBELIARDE" breed="MONTBELIARDE">
+        <subType subType="COW_MONTBELIARDE" breed="MONTBELIARDE" minWeight="41.0" targetWeight="690.0" maxWeight="1035.0">
             <reproduction minAgeMonth="12" durationMonth="9"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="3" value="0.11"/>
+                <key ageMonth="6" value="0.24"/>
+                <key ageMonth="15.5" value="0.55"/>
+                <key ageMonth="33.5" value="0.86"/>
+                <key ageMonth="60" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="40"/>
                 <key ageMonth="12" value="100"/>
@@ -230,7 +257,7 @@
              Pricing 1.25x cow buy. Adult input bumps; calf values mirror cow. -->
         <subType subType="BULL_MONTBELIARDE" fillTypeName="BULL_MONTBELIARDE"
                  gender="male" breed="MONTBELIARDE"
-                 minWeight="45.0" targetWeight="700.0" maxWeight="1400.0">
+                 minWeight="41.0" targetWeight="1025.0" maxWeight="1540.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="22" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowMontbeliardeBaby.png"
@@ -254,6 +281,13 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="14.5" value="0.49"/>
+                <key ageMonth="20.5" value="0.66"/>
+                <key ageMonth="24" value="0.74"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="250"/>
                 <key ageMonth="24" value="1812"/>
@@ -306,8 +340,17 @@
              (equal to RLRM's cattle default), minHealthFactor=0.75, calf/adult inputs
              verbatim. First-calf timing: about 22m (matches Holstein).
              ====================================================================== -->
-        <subType subType="COW_SIMMENTAL" breed="SIMMENTAL">
+        <subType subType="COW_SIMMENTAL" breed="SIMMENTAL" minWeight="40.2" targetWeight="750.0" maxWeight="1125.0">
             <reproduction minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="2.8" value="0.12"/>
+                <key ageMonth="6" value="0.21"/>
+                <key ageMonth="12" value="0.45"/>
+                <key ageMonth="24" value="0.83"/>
+                <key ageMonth="29.5" value="0.95"/>
+                <key ageMonth="60" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="40"/>
                 <key ageMonth="12" value="100"/>
@@ -330,7 +373,7 @@
              Reproduction gate matches RLRM universal cattle maturity (minAgeMonth=12). -->
         <subType subType="BULL_SIMMENTAL" fillTypeName="BULL_SIMMENTAL"
                  gender="male" breed="SIMMENTAL"
-                 minWeight="45.0" targetWeight="750.0" maxWeight="1400.0">
+                 minWeight="42.5" targetWeight="1150.0" maxWeight="1725.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="25" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowSimmentalBaby.png"
@@ -354,6 +397,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.2" value="0.04"/>
+                <key ageMonth="4.5" value="0.13"/>
+                <key ageMonth="5.2" value="0.17"/>
+                <key ageMonth="10" value="0.37"/>
+                <key ageMonth="17.5" value="0.59"/>
+                <key ageMonth="24" value="0.74"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="250"/>
                 <key ageMonth="24" value="2562"/>
@@ -406,8 +459,15 @@
              preserved: minHealthFactor=0.75, calf/adult inputs verbatim. First-calf timing:
              about 22m (matches Holstein).
              ====================================================================== -->
-        <subType subType="COW_VOSGIENNE" breed="VOSGIENNE">
+        <subType subType="COW_VOSGIENNE" breed="VOSGIENNE" minWeight="40.35" targetWeight="650.0" maxWeight="975.0">
             <reproduction minAgeMonth="12" durationMonth="9"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.29"/>
+                <key ageMonth="18" value="0.54"/>
+                <key ageMonth="32" value="0.91"/>
+                <key ageMonth="60" value="1"/>
+            </growth>
             <transportPrice>
                 <key ageMonth="0" value="40"/>
                 <key ageMonth="12" value="100"/>
@@ -430,7 +490,7 @@
              Reproduction gate matches RLRM universal cattle maturity (minAgeMonth=12). -->
         <subType subType="BULL_VOSGIENNE" fillTypeName="BULL_VOSGIENNE"
                  gender="male" breed="VOSGIENNE"
-                 minWeight="40.0" targetWeight="600.0" maxWeight="1400.0">
+                 minWeight="42.05" targetWeight="850.0" maxWeight="1400.0">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="28" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowVosgienneBaby.png"
@@ -454,6 +514,13 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.22"/>
+                <key ageMonth="18" value="0.68"/>
+                <key ageMonth="24" value="0.74"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <buyPrice>
                 <key ageMonth="0" value="237"/>
                 <key ageMonth="24" value="2375"/>
@@ -557,8 +624,16 @@
              Gestation: durationMonth=9 (RLRM cattle default) for the map's own Highland row,
              which registers when the Highland DLC is off.
              ====================================================================== -->
-        <subType subType="COW_HIGHLAND_CATTLE">
+        <subType subType="COW_HIGHLAND_CATTLE" minWeight="25.0" targetWeight="475.0" maxWeight="715.0">
             <reproduction durationMonth="9"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.3"/>
+                <key ageMonth="12" value="0.42"/>
+                <key ageMonth="24" value="0.63"/>
+                <key ageMonth="30" value="0.72"/>
+                <key ageMonth="60" value="1"/>
+            </growth>
             <visuals>
                 <visual minAge="0"  visualAnimalIndex="16"/>
                 <visual minAge="6"  visualAnimalIndex="17"/>

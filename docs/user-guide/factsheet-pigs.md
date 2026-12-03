@@ -10,9 +10,9 @@ Pigs are the most prolific breeders in Realistic Livestock RM, with litters of u
 
 | Breed | Type | Target Weight (sow / boar) | Sell Value | Character |
 |-------|------|---------------------------|------------|-----------|
-| **Berkshire** | Premium | 140 / 180 kg | Highest | Most valuable per head |
-| **Landrace** (German Landrace in game) | Standard | 165 / 205 kg | Moderate | Balanced mid-range |
-| **Black Pied** (Bentheim Black Pied in game) | Economy | 180 / 250 kg | Lowest | Cheapest, heaviest boars |
+| **Berkshire** | Premium | 210 / 265 kg | Highest | Most valuable per head |
+| **Landrace** (German Landrace in game) | Standard | 272.5 / 321 kg | Moderate | Balanced mid-range |
+| **Black Pied** (Bentheim Black Pied in game) | Economy | 180 / 250 kg | Lowest | Cheapest per head |
 
 *Boars are heavier than sows and sell for more. Berkshire pigs eat the most but command the highest prices.*
 
@@ -42,12 +42,12 @@ Pig prices peak at 24 months and stay at that level for older animals (unlike ca
 
 | Breed | | Newborn | 6 mo | 24 mo (peak) |
 |-------|---|---------|------|--------------|
-| **Berkshire** | Sow | 28 | 356 | 1,600 |
-| | Boar | 38 | 525 | 1,850 |
-| **Landrace** | Sow | 25 | 316 | 1,400 |
-| | Boar | 31 | 475 | 1,650 |
-| **Black Pied** | Sow | 22 | 296 | 1,200 |
-| | Boar | 28 | 450 | 1,500 |
+| **Berkshire** | Sow | 44 | 439 | 1,560 |
+| | Boar | 58 | 512 | 1,804 |
+| **Landrace** | Sow | 39 | 390 | 1,365 |
+| | Boar | 49 | 463 | 1,609 |
+| **Black Pied** | Sow | 34 | 366 | 1,170 |
+| | Boar | 44 | 439 | 1,462 |
 
 *These are typical prices for an average, healthy animal. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
 
@@ -111,16 +111,16 @@ Genetics significantly affect how much each animal eats - some are naturally muc
 
 ## Weights by Breed
 
-| Breed | | Birth | Target | Maximum |
-|-------|---|-------|--------|---------|
-| **Berkshire** | Sow | 1.6 kg | 140 kg | 1,050 kg |
-| | Boar | 1.7 kg | 180 kg | 1,200 kg |
-| **Landrace** | Sow | 1.36 kg | 165 kg | 1,050 kg |
-| | Boar | 1.4 kg | 205 kg | 1,200 kg |
-| **Black Pied** | Sow | 1.65 kg | 180 kg | 1,050 kg |
-| | Boar | 1.75 kg | 250 kg | 1,200 kg |
+| Breed | | Birth | Target | Maximum | Fully grown |
+|-------|---|-------|--------|---------|-------------|
+| **Berkshire** | Sow | 1.6 kg | 210 kg | 315 kg | 33 months |
+| | Boar | 1.6 kg | 265 kg | 400 kg | 30 months |
+| **Landrace** | Sow | 1.45 kg | 272.5 kg | 410 kg | 39 months |
+| | Boar | 1.45 kg | 321 kg | 485 kg | 32 months |
+| **Black Pied** | Sow | 1.35 kg | 180 kg | 270 kg | 33 months |
+| | Boar | 1.35 kg | 250 kg | 375 kg | 30 months |
 
-*Black Pied boars have the highest target weight at 250 kg. Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it. Castrated pigs gain weight faster than intact males.*
+*Landrace boars have the highest target weight at 321 kg. Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it. Castrated pigs gain weight faster than intact males. Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short.*
 
 ---
 

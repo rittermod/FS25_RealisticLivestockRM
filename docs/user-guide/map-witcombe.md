@@ -66,7 +66,7 @@ Each Witcombe breed has its own personality on the farm - different feed needs, 
 | **Jersey** | Heritage dairy breed. Drinks about 60% of the water of a Holstein, eats less feed, and produces less milk at peak (~160 L/month vs ~255 for Swiss Brown). Premium calf and adult prices. Sells best young at 24 months. |
 | **Hereford** | Leaner heritage beef breed. Premium sell prices while young, and an earlier sell-price peak at 24 months (vs 36 months for other beef breeds). Eats less than a Limousin and still gives more milk at peak (~265 L/month) than a Swiss Brown (~255) or a Jersey (~160). |
 | **Highland** *(DLC)* | Behaves the same as Highland on any other map - the standard RLRM Highland (12-month maturity, standard cattle transport fee, dual-purpose milk). |
-| **Gloucestershire Old Spot** | Heritage slow-grow pig. Reaches breeding age at 8 months instead of 6, grows on a slower curve with a 10-month extension, and commands premium pricing. Won't fatten as fast as a Landrace but sells for more. |
+| **Gloucestershire Old Spot** | Heritage slow-grow pig. Reaches breeding age at 8 months instead of 6, grows slowly, reaching its adult weight at about 32 months (boars 33), and commands premium pricing. Won't fatten as fast as a Landrace but sells for more. |
 | **Texel** | Meat sheep. Drinks and eats more than the other Witcombe heritage sheep. A ewe's sell price climbs steadily from about 600 at 8 months to 1,200 at 36 months; a ram's doubles just after 8 months. Lower wool yield than a wool breed (peak ~25), and lambs aren't sheared before 6 months. |
 | **Suffolk** | Meat sheep with mid-range feed needs among the Witcombe sheep. Sell price climbs quickly to about 550 at 6 months, then keeps rising to 1,100 at 36 months. Wool peak ~35 (between Texel and base-game). |
 | **Blue Faced Leicester** | Breeding-stock sheep with modest sell prices (peaks at 700 at 36 months) - buy for breeding, not for the meat market. Feed-efficient. Shorter 4-month gestation, unique among Witcombe sheep. |
@@ -77,6 +77,27 @@ Each Witcombe breed has its own personality on the farm - different feed needs, 
 Prices on this page are sale values. The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal, so a breed that sells high also costs more to buy. Buying into a trailer at the dealer has no transport fee.
 
 Bulls, boars, and rams added by the mod mirror the female of the same breed - see [Breeding Notes](#breeding-notes) below.
+
+### Breed sizes
+
+Each breed weighs and grows like the real breed:
+
+| Breed | Female birth / adult / maximum | Male birth / adult / maximum | Fully grown |
+|-------|--------------------------------|------------------------------|-------------|
+| Jersey | 26.5 / 450 / 675 kg | 26.5 / 650 / 1,200 kg | cow 54 months, bull 48 |
+| Gloucestershire Old Spot | 1.5 / 253.5 / 385 kg | 1.5 / 311 / 470 kg | sow 32 months, boar 33 |
+| Texel | 4.9 / 85 / 127.5 kg | 4.9 / 120 / 180 kg | ewe 30 months, ram 36 |
+| Suffolk | 4.9 / 85 / 127.5 kg | 4.9 / 136.5 / 205 kg | 36 months |
+| Blue Faced Leicester | 4.5 / 80 / 120 kg | 4.5 / 115 / 175 kg | 36 months |
+| Rabbit | 0.055 / 4.75 / 7.15 kg | 0.055 / 4.5 / 6.75 kg | 7 months |
+
+Fully grown ages are for an intact animal of average metabolism. Metabolism also moves each animal's own adult weight and how fast it gets there, and castrated animals grow faster than intact males.
+
+**Older saves:** animals from before this update keep their saved weight and move to the new weights over the
+coming months. Until then, Texel, Suffolk and Blue Faced Leicester ewes sell for about twice to nearly three times
+their value for about half a year, Jersey and Old Spot animals for up to about a quarter more or a tenth less, and
+rams, rabbits and bucks for up to about a fifth less (a Texel ram for up to about 4% more) - rams take up to about a year to catch up. Saved filters and
+herdsman rules with a Weight condition may need new values.
 
 ---
 
@@ -124,9 +145,9 @@ The map's default rabbit data is derived from 3D model dimensions, which produce
 
 | What's Corrected | Why |
 |------------------|-----|
-| Female weight to 0.1 / 2.5 / 5.0 kg (min/target/max) | Map derived weight from navigation mesh size, not real rabbit weight |
+| Female weight to 0.055 / 4.75 / 7.15 kg (min/target/max), fully grown at about 7 months | Map derived weight from navigation mesh size, not real rabbit weight |
 | Doe water and food consumption to rabbit-scale rates (0.1-0.5 L water, 0.2-1.5 L food per month) | Map's source values were sheep-scaled and would crash doe Health to 0% within hours of placement |
-| Male weight to 0.1 / 3.0 / 5.5 kg | Same weight correction for the new male subtype |
+| Male weight to 0.055 / 4.5 / 6.75 kg | Same weight correction for the new male subtype; New Zealand White does are the heavier sex |
 | Litter size to usually 4 kits per pregnancy, rarely up to 8 | Map default was usually 1, at most 3; real rabbits have 4-8 per litter |
 | Male breeding age set to 4 months | Real rabbits mature at 3-4 months |
 | Fertility curve added for rabbits (breeding from about 5 months, ending around 5 years) | Without it, does would not conceive until about 13 months |
@@ -146,7 +167,7 @@ Witcombe does not enforce any "Jersey-only" or "UK-only" mating rule - its new b
 
 If you want strict same-breed reproduction, keep one breed per husbandry. The sire is picked at random among the eligible males in the pen, so with mixed breeds you can't count on same-breed pairings.
 
-**Males mirror their female of the same breed.** Bulls, boars, and rams added by the mod take on the heritage pricing and the feed and water needs of their breed - a Jersey bull is priced like a heritage Jersey rather than a generic dairy bull, a Texel ram is the heaviest of the three rams, a Blue Faced Leicester ram is the lightest and feed-efficient. Rams use the same wool curve as the ewe of the same breed, including the delay before lambs are old enough to shear.
+**Males mirror their female of the same breed.** Bulls, boars, and rams added by the mod take on the heritage pricing and the feed and water needs of their breed - a Jersey bull is priced like a heritage Jersey rather than a generic dairy bull, a Suffolk ram is the heaviest of the three rams, a Blue Faced Leicester ram is the lightest and feed-efficient. Rams use the same wool curve as the ewe of the same breed, including the delay before lambs are old enough to shear.
 
 ---
 

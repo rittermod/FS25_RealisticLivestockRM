@@ -12,9 +12,9 @@ Sheep and goats share a husbandry but have different production types. Sheep pro
 
 | Breed | Target Weight (ewe / ram) | Wool Range (peak) | Sell Value |
 |-------|--------------------------|-------------------|------------|
-| **Black Welsh** (Black Welsh Mountain in game) | 42 / 57.5 kg | 24 - 166 | Lowest |
-| **Landrace** (Landrace of Bentheim in game) | 45 / 60 kg | 21 - 149 | Below average |
-| **Steinschaf** | 50 / 67.5 kg | 18 - 123 | Above average |
+| **Black Welsh** (Black Welsh Mountain in game) | 45 / 62 kg | 24 - 166 | Lowest |
+| **Landrace** (Landrace of Bentheim in game) | 65 / 90 kg | 21 - 149 | Below average |
+| **Steinschaf** | 52 / 67 kg | 18 - 123 | Above average |
 | **Swiss Mountain** (Swiss Black-Brown Mountain in game) | 80 / 105 kg | 14 - 96 | Highest |
 
 *Black Welsh produce the most wool, but Swiss Mountain sell for double the price. Wool range shows the full span from poor to excellent genetics.*
@@ -25,7 +25,7 @@ Sheep and goats share a husbandry but have different production types. Sheep pro
 
 | Breed | Target Weight (doe / ram) | Goat Milk Range (peak, lactating) | Sell Value |
 |-------|--------------------------|----------------------------------|------------|
-| **Goat** (ram: Goat Ram in game) | 30 / 35 kg | 5 - 57 L/month | High |
+| **Goat** (ram: Goat Ram in game) | 65 / 85 kg | 5 - 57 L/month | High |
 
 *Rams are heavier than ewes/does.*
 
@@ -141,20 +141,20 @@ Genetics significantly affect how much each animal eats - some are naturally muc
 
 ## Weights by Breed
 
-| Breed | | Birth | Target | Maximum |
-|-------|---|-------|--------|---------|
-| **Black Welsh** | Ewe | 4.2 kg | 42 kg | 135 kg |
-| | Ram | 4.6 kg | 57.5 kg | 150 kg |
-| **Landrace** | Ewe | 4.4 kg | 45 kg | 135 kg |
-| | Ram | 4.7 kg | 60 kg | 150 kg |
-| **Steinschaf** | Ewe | 4.8 kg | 50 kg | 135 kg |
-| | Ram | 5.3 kg | 67.5 kg | 150 kg |
-| **Swiss Mountain** | Ewe | 5.8 kg | 80 kg | 135 kg |
-| | Ram | 6.5 kg | 105 kg | 150 kg |
-| **Goat** | Doe | 3.75 kg | 30 kg | 90 kg |
-| | Ram Goat | 4.0 kg | 35 kg | 115 kg |
+| Breed | | Birth | Target | Maximum | Fully grown |
+|-------|---|-------|--------|---------|-------------|
+| **Black Welsh** | Ewe | 3.2 kg | 45 kg | 67.5 kg | 36 months |
+| | Ram | 3.4 kg | 62 kg | 93 kg | 36 months |
+| **Landrace** | Ewe | 4.5 kg | 65 kg | 97.5 kg | 36 months |
+| | Ram | 4.5 kg | 90 kg | 150 kg | 36 months |
+| **Steinschaf** | Ewe | 3.5 kg | 52 kg | 78 kg | 36 months |
+| | Ram | 3.5 kg | 67 kg | 100.5 kg | 36 months |
+| **Swiss Mountain** | Ewe | 4.5 kg | 80 kg | 135 kg | 36 months |
+| | Ram | 4.5 kg | 105 kg | 160 kg | 36 months |
+| **Goat** | Doe | 3.4 kg | 65 kg | 97.5 kg | 30 months |
+| | Ram Goat | 3.6 kg | 85 kg | 127.5 kg | 30 months |
 
-*Swiss Mountain sheep are nearly double the weight of Black Welsh. Goats are the lightest. Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it.*
+*Swiss Mountain sheep weigh nearly twice as much as Black Welsh, and goats sit between the two. Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it. Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short.*
 
 ---
 
