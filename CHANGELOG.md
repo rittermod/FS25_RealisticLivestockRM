@@ -1,54 +1,60 @@
 # Changelog
 
-## 1.4.3.0-dev.3:
-- Added a Herdsman Cull task that culls matching sick animals each day, with the same compensation as the Diseases dialog.
-- Added a Herdsman Treat task that starts treatment each day for matching animals with an untreated, treatable disease.
-- Added a supported interface other mods can use to create, list, value and move Realistic Livestock animals.
-- Changed footrot so young calves, lambs and kids can also catch it on their own, not only from a sick pen mate.
-- Fixed a herdsman Move to a butcher picking animals the butcher refuses.
-- Fixed the herdsman Vaccination task and the Needs vaccination filter leaving young calves, lambs and kids out of footrot vaccination.
-- Fixed the herdsman editor's Enabled toggle reading the wrong way round in French and Spanish.
-- Fixed pregnant dealer animals with an unusual pregnancy length always calving two months in.
-
-## 1.4.3.0-dev.2:
-- Added saved-filter conditions for specific diseases, treatment and vaccination, so you can pick the animals to treat, cull or vaccinate.
-- Added a warning on the Herdsman screen, the Filters screen and the filter chip when a saved filter is invalid.
-- Added Geistal map support, with drakes, earlier rabbit breeding with larger litters, and realistic duck and rabbit weights.
-- Changed ducks in existing Geistal saves to need a drake for natural breeding.
-- Fixed taking a straw from a dewar with E doing nothing when some mods are installed or another farm's vehicle is nearby.
-- Fixed saved filters matching too many animals, up to all of them, when one of their conditions could not be loaded.
-- Fixed ducks on Geistal breeding naturally with roosters and hatching chickens.
-- Documented the disease filter conditions in the user guide.
-- Documented invalid saved filters in the user guide.
-- Documented Geistal map support in the user guide.
-
-## 1.4.3.0-dev.1:
+## 1.4.3.0:
 
 ### Added
 - Added a Herdsman Vaccination task that gives matching cattle, sheep, pigs and alpacas the vaccines they are due (contributed by foketina).
+- Added a Herdsman Cull task that culls matching sick animals each day, with the same compensation as the Diseases dialog.
+- Added a Herdsman Treat task that starts treatment each day for matching animals with an untreated, treatable disease.
+- Added saved-filter conditions for specific diseases, treatment and vaccination, so you can pick the animals to treat, cull or vaccinate.
+- Added a warning on the Herdsman screen, the Filters screen and the filter chip when a saved filter is invalid.
+- Added Geistal map support, with drakes, earlier rabbit breeding with larger litters, and realistic duck and rabbit weights.
+- Added a supported interface other mods can use to create, list, value and move Realistic Livestock animals.
 
 ### Changed
+- Changed new cattle pregnancies from 10 to 9 months, except Water Buffalo and Le Mechet's Charolais.
+- Changed footrot so young calves, lambs and kids can also catch it on their own, not only from a sick pen mate.
+- Changed ducks in existing Geistal saves to need a drake for natural breeding.
 - Shortened the Can reproduce line in the animal look-at box to just the reason, so more of its label stays readable.
 
 ### Fixed
-- Fixed goats the dealer sells as recent mothers giving no milk until they kid again.
+- Fixed pregnancies ending early or late depending on your days per month.
+- Fixed pregnant dealer animals with an unusual pregnancy length always calving two months in.
 - Fixed boars and rams past their breeding age keeping a pen conceiving when no younger male was there.
-- Fixed a future Hof Bergmann update loading the oldest map config instead of the newest.
 - Fixed castrated and infertile males showing how many females they could impregnate.
-- Fixed animals without food or water collapsing to a few kg, so they now lose weight steadily and stop at half their normal weight.
-- Fixed overweight animals slimming down too fast on longer months, so fed adults settle at the same weight whatever the month length.
-- Fixed long filter conditions cutting off well before the end of their row.
+- Fixed goats the dealer sells as recent mothers giving no milk until they kid again.
+- Fixed stillborn newborns throwing off a pen's birth and sale counts.
+- Fixed newborns being sold as overcrowding in pens whose capacity another mod raised, such as 64-horse pens.
 - Fixed goat and water buffalo births counting toward the sheep and cow breeding achievements.
 - Fixed births in animal pens some maps leave without an owner logging an error.
-- Fixed a pen's animal visuals stopping with an error when the game had no room to show one more animal.
-- Fixed the animal rename dialog cutting names longer than 20 characters the first time it opened in a session.
-- Fixed quail on Hof Bergmann usually having a single chick per clutch.
-- Fixed stillborn newborns throwing off a pen's birth and sale counts.
+- Fixed animals without food or water collapsing to a few kg, so they now lose weight steadily and stop at half their normal weight.
+- Fixed overweight animals slimming down too fast on longer months, so fed adults settle at the same weight whatever the month length.
 - Fixed herdsman moves to a butcher sending nothing when the butcher had fewer free places than the animals picked.
+- Fixed a herdsman Move to a butcher picking animals the butcher refuses.
 - Fixed the herdsman skipping some animals on farms with several animal types when two rules of the same task covered different pens.
+- Fixed the herdsman editor's Enabled toggle reading the wrong way round in French and Spanish.
+- Fixed saved filters matching too many animals, up to all of them, when one of their conditions could not be loaded.
+- Fixed the Filters screen keeping the message that a condition has nothing to pick after you change the filter's animal type or edit its conditions.
+- Fixed the Filters screen losing an edited condition when you create or duplicate a filter and then go back to the edited one.
+- Fixed long filter conditions cutting off well before the end of their row.
+- Fixed the Messages page table header showing faint icon fragments behind the column titles.
+- Fixed the AI dialog's Productivity column and the Messages page's Animal column showing "N/A" instead of a dash when empty.
+- Fixed the milk pallets output of cows showing "Missing" as its name in the animal info and monitor.
+- Fixed the animal rename dialog cutting names longer than 20 characters the first time it opened in a session.
+- Fixed a pen's animal visuals stopping with an error when the game had no room to show one more animal.
+- Fixed taking a straw from a dewar with E doing nothing when some mods are installed or another farm's vehicle is nearby.
+- Fixed ducks on Geistal breeding naturally with roosters and hatching chickens.
+- Fixed quail on Hof Bergmann usually having a single chick per clutch.
+- Fixed a future Hof Bergmann update loading the oldest map config instead of the newest.
 
 ### Translations
 - Updated the Russian translation (contributed by frezer89).
+
+### Documentation
+- Documented the disease filter conditions in the user guide.
+- Documented invalid saved filters in the user guide.
+- Documented Geistal map support in the user guide.
+- Documented which Hof Bergmann versions are supported, and that 1.5 is not.
 
 ## 1.4.2.0:
 

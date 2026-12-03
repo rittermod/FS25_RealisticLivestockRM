@@ -12,6 +12,7 @@ Community packs built for RLRM:
 
 - [Cow Breeds Pack for RLRM](https://github.com/ConGan98/FS25_CowBreedsRLRM) by ConGan98 - additional cattle breeds
 - [Sheep Breeds Pack for RLRM](https://github.com/ConGan98/FS25_SheepBreedsRLRM) by ConGan98 - additional sheep breeds
+- [Horse Breeds Pack for RLRM](https://github.com/ConGan98/FS25_HorseBreedsRLRM) by ConGan98 - additional horse breeds
 
 RLRM doesn't verify or endorse third-party packs - see [Before You Install](#before-you-install).
 

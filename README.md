@@ -23,7 +23,7 @@ This is a maintained version of the original mod by Arrow-kb, who has discontinu
 - Weight system tied to genetics and feeding
 - Animal marking and castration
 - RL Menu: a standalone tabbed menu (default Right Shift + O, also opened from pens, dealers, and trailers) covering all animal management - animal browsing with pedigree/genetics/disease detail, moving, selling, buying, AI straw purchases, messages, and trailer loading/unloading
-- Saveable animal filters: build reusable filters in-game (age, gender, pregnancy, genetics, weight, health, and more) and cycle them with F across the menu tabs
+- Saveable animal filters: build reusable filters in-game (age, gender, pregnancy, genetics, weight, health, diseases, treatment, vaccination, and more) and cycle them with F across the menu tabs
 - Herdsman automation: named daily tasks (sell, move, buy, cull, treat, vaccinate, castrate, naming, AI insemination, horse care) driven by saved filters, with per-task caps, budgets, and a herdsman wage
 - Animal Country of Origin setting: choose the country new animals are registered in (ear tags, identifiers)
 - Dealer controls: choose which animals and age groups the dealer offers, and whether it stocks Budget, Standard or Premium quality animals
@@ -32,9 +32,11 @@ This is a maintained version of the original mod by Arrow-kb, who has discontinu
 - Beans and Alpacas DLC support: Brahman cattle, and alpacas as a full animal type with fleece, happiness, leading on the leash and shearing, by hand or by the animal worker
 - Highland cattle support, with ear tags, monitors and bull nose rings
 - Animal pack system: third-party mods can add new breeds or adjust animal balance
-- Map support: Hof Bergmann (ducks, geese, cats, rabbits, alpacas, quail) with automatic version-aware compatibility
+- Mod interface: other mods can create, list, value and move Realistic Livestock animals through a supported interface
+- Map support: Hof Bergmann 1.3.0.1 to 1.4.5.0 (ducks, geese, cats, rabbits, alpacas, quail) with automatic version-aware compatibility; 1.5 is not supported
 - Map support: Witcombe (UK breeds - Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester, plus Hereford heritage profile) with automatic version-aware compatibility
 - Map support: Le Mechet (French breeds - Charolais, Montbeliarde, Simmental, Vosgienne) with automatic version-aware compatibility
+- Map support: Geistal (drakes for its ducks, and rabbits with earlier breeding and larger litters) with automatic version-aware compatibility
 - Simple support for butchers using Extended Production Point (EPP) mod
 - Mod compatibility checks at startup: hard-block dialog for incompatible mods, plus a dismissible warning tier for mods known to degrade gameplay
 - In-game warning when two map bridges or animal packs replace the same animal type's husbandry config (last-loaded wins; first one's animals can render as ghosts)
@@ -46,13 +48,15 @@ This is a maintained version of the original mod by Arrow-kb, who has discontinu
 RLRM works on virtually any map out of the box. It does not need to be on a list. The maps below are special only because they add their own custom animal types or breeds, which need built-in support for those extras to get the full RLRM treatment (genetics, breeding, reproduction). On any other map, the standard animals just work.
 
 **Maps:**
-- [Hof Bergmann](https://www.lsfarming-mods.com/) - ducks, geese, cats, rabbits, alpacas, quail with full breeding support
+- [Hof Bergmann](https://www.lsfarming-mods.com/) 1.3.0.1 to 1.4.5.0 - ducks, geese, cats, rabbits, alpacas, quail with full breeding support; version 1.5 is not supported
 - [Witcombe](https://oxygendavid.itch.io/witcombe-park-farm) - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) with full breeding support; Hereford heritage profile
 - [Le Mechet](https://farming-simulator.com/mod.php?mod_id=357964) - French breeds (Charolais, Montbeliarde, Simmental, Vosgienne) with full breeding support
+- Geistal - drakes for its ducks, and rabbits with earlier breeding and larger litters
 
 **Animal Packs:**
 - [Cow Breeds Pack for RLRM](https://github.com/ConGan98/FS25_CowBreedsRLRM) by ConGan98 - additional cattle breeds
 - [Sheep Breeds Pack for RLRM](https://github.com/ConGan98/FS25_SheepBreedsRLRM) by ConGan98 - additional sheep breeds
+- [Horse Breeds Pack for RLRM](https://github.com/ConGan98/FS25_HorseBreedsRLRM) by ConGan98 - additional horse breeds
 
 ## Notes
 
