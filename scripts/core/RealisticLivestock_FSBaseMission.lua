@@ -190,7 +190,7 @@ local function fixInGameMenu(frame, pageName, uvs, position, predicateFunc)
 end
 
 
---- Mission start: re-bind the AnimalScreen GUI, read the visual-animal cap and register every RLRM dialog.
+--- Mission start: re-bind the AnimalScreen GUI, read the visual-animal cap, report load fixes, register RLRM dialogs.
 function RealisticLivestock_FSBaseMission:onStartMission()
 
     -- Reload the screen so the redirect takes effect; without it the redirect silently never
@@ -279,6 +279,16 @@ function RealisticLivestock_FSBaseMission:onStartMission()
 
     if fallbackRepairCount > 0 then
         Log:info("onStartMission: repaired %d animal(s) with fallback IDs (load-order race)", fallbackRepairCount)
+    end
+
+    if isServer then
+        local capCount = AnimalPersistence.loadWeightCapCount
+        if capCount > 0 then
+            Log:info("onStartMission: capped %d animal(s) loaded above their subtype maxWeight", capCount)
+        else
+            Log:trace("onStartMission: no loaded weight was above its subtype maxWeight")
+        end
+        AnimalPersistence.loadWeightCapCount = 0
     end
 
     local guiOk, guiErr = pcall(function()

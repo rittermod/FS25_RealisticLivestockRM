@@ -54,7 +54,7 @@ Animals born on your farm get German ear tags, as do most dealer animals, unless
 
 - **Ducks need a drake.** They no longer breed naturally with roosters, so buy a drake for each flock.
 - Chickens already born to or conceived by ducks stay chickens.
-- Existing ducks and drakes keep their old weight, so their prices can be far off for some months until they reach the new breed weights.
+- Existing ducks and drakes keep their old weight, up to their breed's new maximum, so their prices can be far off for some months until they reach the new breed weights.
 - Rabbit does of 60 months and older no longer conceive.
 - Rabbit values change with the new weights and breeding ages, so prices can be off for some months until they catch up.
 - Saved filters and herdsman rules with a Weight condition may need new values.

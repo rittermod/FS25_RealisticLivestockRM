@@ -88,11 +88,11 @@ Exotic females keep the mod's default timing: cats, geese, rabbits and quail fir
 
 Fully grown ages are for an intact animal of average metabolism. Metabolism also moves each animal's own adult weight and how fast it gets there, and castrated animals grow faster than intact males.
 
-**Older saves:** female ducks, female wild ducks and quail hens from before this update keep their old weight, which is
-far above the new maximum, so they sell for several times their value - quail for far more - for up to about 9 months
-while the weight comes down; wild drakes, also above their new maximum, sell for up to about three quarters more for a
-few months. Drakes, alpaca males and Highland cows sell for up to about an eighth less or a third more for up to about half a
-year. Geese, ganders, rabbits and quail cocks sell for up to about 30% less until they catch up, and lose health while
+**Older saves:** female ducks, wild ducks of both sexes and quail hens from before this update load at no more than
+their new maximum weight, so they sell above their value until the weight comes down - within about five months in a
+pen, while dealer animals keep the weight they loaded with until they are sold or replaced. Drakes, alpaca males and
+Highland cows can sell above or below their value until they reach their new weights. Geese, ganders, rabbits and
+quail cocks, lighter than their new weights, sell below their value until they catch up, and can lose health while
 they are far behind. Saved filters and herdsman rules with a Weight condition may need new values: a
 quail hen is now 0.22 kg, not 36 kg.
 

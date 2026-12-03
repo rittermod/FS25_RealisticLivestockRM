@@ -18,6 +18,9 @@ AnimalPersistence = {}
 
 local Log = RmLogging.getLogger("RLRM")
 
+-- Animals whose saved weight loaded above their subtype maxWeight since the last mission start.
+AnimalPersistence.loadWeightCapCount = 0
+
 
 -- =============================================================================
 -- XML PERSISTENCE FUNCTIONS (delegated from Animal)
@@ -426,6 +429,21 @@ function AnimalPersistence.loadFromXMLFile(xmlFile, key, clusterSystem, isLegacy
 
     end
 
+
+    -- Cap an old save's weight at the subtype maximum; read the subtype at the index Animal.new is built with.
+    local loadSubType = g_currentMission.animalSystem:getSubTypeByIndex(subTypeIndex)
+    if loadSubType ~= nil then
+        local savedWeight = weight
+        local capped
+        weight, capped = RLWeightCurve.capLoadedWeight(weight, loadSubType.maxWeight)
+        if capped then
+            AnimalPersistence.loadWeightCapCount = AnimalPersistence.loadWeightCapCount + 1
+            Log:debug("loadAnimal: weight cap %s farmId=%s id=%s saved %s kg -> %s kg", tostring(loadSubType.name),
+                tostring(farmId), tostring(id), tostring(savedWeight), tostring(weight))
+        end
+    else
+        Log:trace("loadAnimal: no subtype at index %s, weight %s kept", tostring(subTypeIndex), tostring(weight))
+    end
 
 
     local animal = Animal.new({

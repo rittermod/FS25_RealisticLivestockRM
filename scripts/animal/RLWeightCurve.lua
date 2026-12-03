@@ -3,7 +3,8 @@
     The one home of an animal's weight for its age on full feed: birth weight at age 0 to its own
     metabolism-scaled target at its fully grown age, flat after. A subtype's optional growth curve gives the
     share of the way at each age; without one the curve is a straight line. Growth, the sale price, the
-    starvation floor, the health trim, dealer animals and newborns all read it. Pure: no XML, no `g_*`.
+    starvation floor, the health trim, dealer animals, newborns and the load-time weight cap all read it.
+    Pure: no XML, no `g_*`.
 ]]
 
 RLWeightCurve = {}
@@ -24,6 +25,9 @@ RLWeightCurve.HEALTH_TRIM_FACTOR = 0.4
 RLWeightCurve.PRICE_WEIGHT_FACTOR = 1.25
 -- Fully grown age without a growth curve: this times reproductionMinAgeMonth.
 RLWeightCurve.FALLBACK_AGE_FACTOR = 1.5
+-- kg a loaded weight may sit above maxWeight uncapped; sized across the savegame codec (%.6f text, float32
+-- read), not in memory, so a capped weight is not capped again on the next load.
+RLWeightCurve.LOAD_CAP_TOLERANCE = 0.001
 
 
 --- How fast the animal moves along the curve's age axis.
@@ -294,6 +298,27 @@ function RLWeightCurve.priceWeightFactor(weight, curveWeight)
     end
 
     return RLWeightCurve.PRICE_WEIGHT_FACTOR * (weight / curveWeight)
+end
+
+
+--- Cap a weight read from a savegame at the subtype maximum; a weight within the tolerance is kept.
+---@param weight number|nil the saved weight, nil when the save holds none
+---@param maxWeight number the subtype maxWeight
+---@return number|nil weight the weight to build the animal with
+---@return boolean capped true when the saved weight was above maxWeight plus LOAD_CAP_TOLERANCE
+function RLWeightCurve.capLoadedWeight(weight, maxWeight)
+    if weight == nil then
+        Log:trace("RLWeightCurve.capLoadedWeight: no saved weight")
+        return nil, false
+    end
+
+    if weight > maxWeight + RLWeightCurve.LOAD_CAP_TOLERANCE then
+        Log:trace("RLWeightCurve.capLoadedWeight: %s above max %s, capped", tostring(weight), tostring(maxWeight))
+        return maxWeight, true
+    end
+
+    Log:trace("RLWeightCurve.capLoadedWeight: %s within max %s", tostring(weight), tostring(maxWeight))
+    return weight, false
 end
 
 

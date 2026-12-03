@@ -90,12 +90,10 @@ fully grown at 60 months).
 
 Fully grown ages are for an intact animal of average metabolism. Metabolism also moves each animal's own adult weight and how fast it gets there, and castrated animals grow faster than intact males.
 
-**Older saves:** cows from before this update were all one size; they keep their saved weight and grow toward their
-breed's weight, selling for up to about a sixth less meanwhile (a Vosgienne cow for up to about 6% more, and with the
-Highland DLC off, the map's own Highland cow for up to about an eighth more for a few months) - more than
-a year for the Charolais, Simmental and Montbeliarde. Bulls sell for up to about an eighth less until they catch up,
-about a year (a heavier bull for up to about 6% more for a month or two). Saved filters and herdsman rules with a
-Weight condition may need new values.
+**Older saves:** cows from before this update were all one size; they keep their saved weight (never more than their
+breed's new maximum) and move toward their breed's weight, selling above or below their value meanwhile - for many
+months for the larger breeds. Bulls likewise sell above or below their value until they reach their new weights. Saved
+filters and herdsman rules with a Weight condition may need new values.
 
 ---
 

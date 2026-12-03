@@ -155,7 +155,7 @@ Override specific properties on existing breeds. Only the properties you specify
 | Birth weight | `subType#minWeight` | kg (float) |
 | Target weight | `subType#targetWeight` | kg (float) |
 | Growth curve | `<growth>` | Keys of age in months and the share of the way from birth weight to target weight, rising to 1 at the last key, which is the age a normally fed animal reaches its target. Every Realistic Livestock subtype ships with one; a pack's `<growth>` replaces it, and a pack row that sets only weights keeps the shipped curve's shape. A subtype with no curve anywhere grows in a straight line to the target at the `<reproduction>` `minAgeMonth` x 1.5. A curve with fewer than two keys, a first key other than age 0 value 0, ages that do not rise, a falling value or a last value other than 1 is ignored with a warning |
-| Maximum weight | `subType#maxWeight` | kg (float) |
+| Maximum weight | `subType#maxWeight` | kg (float). Also the most a saved animal weighs when a save loads, so keep it at least 1.5x the target weight |
 | Reproduction | `<reproduction>` | `supported`, `minAgeMonth`, `durationMonth`, `minHealthFactor` |
 | Health rates | `<health>` | `increasePerHour`, `decreasePerHour` (0-100) |
 | Buy price curve | `<buyPrice>` | AnimCurve. No effect on what the dealer charges - see the note below |

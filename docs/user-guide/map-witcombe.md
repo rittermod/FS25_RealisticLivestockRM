@@ -93,11 +93,13 @@ Each breed weighs and grows like the real breed:
 
 Fully grown ages are for an intact animal of average metabolism. Metabolism also moves each animal's own adult weight and how fast it gets there, and castrated animals grow faster than intact males.
 
-**Older saves:** animals from before this update keep their saved weight and move to the new weights over the
-coming months. Until then, Texel, Suffolk and Blue Faced Leicester ewes sell for about twice to nearly three times
-their value for about half a year, Jersey and Old Spot animals for up to about a quarter more or a tenth less, and
-rams, rabbits and bucks for up to about a fifth less (a Texel ram for up to about 4% more) - rams take up to about a year to catch up. Saved filters and
-herdsman rules with a Weight condition may need new values.
+**Older saves:** an animal from before this update that weighs more than its breed's new maximum loads at that
+maximum, as most Texel, Suffolk and Blue Faced Leicester ewes do. Animals in your pens then move to the new weights
+over the coming months - a heavier one is back on its breed's weight within about five months - while dealer animals
+keep the weight they loaded with until they are sold or replaced, so heavier ones sell above their value until then.
+Jersey and Old Spot animals can sell above or below their value until they reach their new weights, and rams, rabbits
+and bucks, lighter than their new weights, catch up over the coming months and sell below their value meanwhile.
+Saved filters and herdsman rules with a Weight condition may need new values.
 
 ---
 
