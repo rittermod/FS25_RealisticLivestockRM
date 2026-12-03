@@ -802,6 +802,14 @@ function RealisticLivestock_AnimalSystem.applyHealthDefaults(subType, declaresDe
 end
 
 
+--- Load a subtype through the base loader, then RLRM's gender, weights, optional growth curve and visuals.
+---@param superFunc function the base loadSubType
+---@param animalType table the subtype's animal type
+---@param subType table the subtype being loaded
+---@param xmlFile table the animals XML
+---@param key string the subtype's XML key
+---@param directory string the loading mod's directory
+---@return boolean ok the base loader's result
 function RealisticLivestock_AnimalSystem:loadSubType(superFunc, animalType, subType, xmlFile, key, directory)
 
     local returnValue = superFunc(self, animalType, subType, xmlFile, key, directory)
@@ -825,6 +833,10 @@ function RealisticLivestock_AnimalSystem:loadSubType(superFunc, animalType, subT
     subType.maxWeight = xmlFile:getFloat(key .. "#maxWeight", height * radius * 750)
     subType.targetWeight = xmlFile:getFloat(key .. "#targetWeight", height * radius * 300)
     subType.minWeight = xmlFile:getFloat(key .. "#minWeight", height * radius * 50)
+
+    subType.growth = RLAnimCurveLoader.loadGrowth(xmlFile, key .. ".growth", subType.name)
+    Log:trace("loadSubType: '%s' growth curve %s", tostring(subType.name),
+        subType.growth ~= nil and "set" or "none (straight line)")
 
     for _, visual in pairs(subType.visuals) do
 

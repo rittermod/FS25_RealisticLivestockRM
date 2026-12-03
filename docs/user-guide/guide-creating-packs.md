@@ -135,6 +135,12 @@ Override specific properties on existing breeds. Only the properties you specify
     <animal type="PIG">
         <subType subType="PIG_LANDRACE">
             <reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.8"/>
+            <!-- Half the way to the target weight by 6 months, the target at 24 -->
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6" value="0.5"/>
+                <key ageMonth="24" value="1"/>
+            </growth>
         </subType>
     </animal>
 </animals>
@@ -148,6 +154,7 @@ Override specific properties on existing breeds. Only the properties you specify
 | Breed | `subType#breed` | Breed name string (uppercase) |
 | Birth weight | `subType#minWeight` | kg (float) |
 | Target weight | `subType#targetWeight` | kg (float) |
+| Growth curve | `<growth>` | Keys of age in months and the share of the way from birth weight to target weight, rising to 1 at the last key, which is the age a normally fed animal reaches its target. Every Realistic Livestock subtype ships with one; a pack's `<growth>` replaces it, and a pack row that sets only weights keeps the shipped curve's shape. A subtype with no curve anywhere grows in a straight line to the target at the `<reproduction>` `minAgeMonth` x 1.5. A curve with fewer than two keys, a first key other than age 0 value 0, ages that do not rise, a falling value or a last value other than 1 is ignored with a warning |
 | Maximum weight | `subType#maxWeight` | kg (float) |
 | Reproduction | `<reproduction>` | `supported`, `minAgeMonth`, `durationMonth`, `minHealthFactor` |
 | Health rates | `<health>` | `increasePerHour`, `decreasePerHour` (0-100) |
@@ -182,7 +189,7 @@ These are set on the `<animal type="...">` element and affect all breeds of that
 
 Price, production, and consumption curves use age-based keyframes. The game linearly interpolates between keyframes.
 
-Consumption curves (`<input>`: food, water, straw) accept decimal values such as `0.2`. Every other curve reads whole numbers only - a decimal there is cut down to its whole part (`2.9` becomes `2`).
+Consumption curves (`<input>`: food, water, straw) and the growth curve accept decimal values such as `0.2` and decimal ages such as `1.5`. Every other curve reads whole numbers only - a decimal there is cut down to its whole part (`2.9` becomes `2`).
 
 ```xml
 <sellPrice>

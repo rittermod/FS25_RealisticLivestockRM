@@ -11,20 +11,21 @@ local Log = RmLogging.getLogger("RLRM")
 
 
 --- The pre-disease price: the age curve value adjusted for meat quality, weight and castration.
---- @param subType table the animal's subtype (sellPrice curve, minWeight, targetWeight, reproductionMinAgeMonth)
---- @param age number age in months; an age below 0 reads the curve at 0
+--- @param subType table the animal's subtype (sellPrice curve, minWeight, targetWeight, weight-curve inputs)
+--- @param age number whole age in months; an age below 0 reads the price curve at 0
 --- @param weight number current weight
 --- @param targetWeight number the animal's own metabolism-scaled target weight
 --- @param quality number the meat quality genetic
 --- @param isCastrated boolean|nil whether the animal is castrated
+--- @param metabolism number|nil the metabolism genetic; nil reads 1
+--- @param curveAge number|nil the age the weight curve reads, fractional for a live animal; nil reads `age`
 --- @return number sellPrice the price before diseases and the final mix
---- @return number weightFactor current weight over the target weight for this age
-function RLSellPrice.basePrice(subType, age, weight, targetWeight, quality, isCastrated)
+--- @return number weightFactor the weight factor: PRICE_WEIGHT_FACTOR at the weight-for-age curve
+function RLSellPrice.basePrice(subType, age, weight, targetWeight, quality, isCastrated, metabolism, curveAge)
     local curveValue = subType.sellPrice:get(age < 0 and 0 or age)
 
-    local targetWeightForAge = ((targetWeight - subType.minWeight) / (subType.reproductionMinAgeMonth * 1.5)) *
-        math.min(age + 1.5, subType.reproductionMinAgeMonth * 1.5) * 0.85
-    local weightFactor = 1 + ((weight - targetWeightForAge) / targetWeightForAge)
+    local curveWeight = RLWeightCurve.weightAt(subType, targetWeight, curveAge or age, metabolism or 1, isCastrated)
+    local weightFactor = RLWeightCurve.priceWeightFactor(weight, curveWeight)
 
     local meatTerm = curveValue * 0.25 * (quality - 1)
     local sellPrice = curveValue + meatTerm
@@ -36,9 +37,9 @@ function RLSellPrice.basePrice(subType, age, weight, targetWeight, quality, isCa
 
     if isCastrated then sellPrice = sellPrice + sellPrice * 0.15 end
 
-    Log:trace("RLSellPrice.basePrice: curve=%.4f targetForAge=%.4f weightFactor=%.4f quality=%.4f meatTerm=%.4f "
-        .. "weightTerm=%.4f castrated=%d -> %.4f", curveValue, targetWeightForAge, weightFactor, quality, meatTerm,
-        weightTerm, isCastrated and 1 or 0, sellPrice)
+    Log:trace("RLSellPrice.basePrice: curve=%.4f curveWeight=%s weightFactor=%s quality=%.4f meatTerm=%.4f "
+        .. "weightTerm=%.4f castrated=%d -> %.4f", curveValue, tostring(curveWeight), tostring(weightFactor), quality,
+        meatTerm, weightTerm, isCastrated and 1 or 0, sellPrice)
 
     return sellPrice, weightFactor
 end

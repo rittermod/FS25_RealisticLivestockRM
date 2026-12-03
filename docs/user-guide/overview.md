@@ -20,7 +20,7 @@ Every animal is born with genetic traits rated from Extremely Low to Extremely H
 - **Fertility** - Breeding success rate
 - **Productivity** - Milk, egg, wool, and fleece output (cows, sheep, goats, chickens, alpacas only)
 - **Quality** - Sell price and meat value
-- **Metabolism** - Food consumption and weight gain
+- **Metabolism** - Food consumption, weight gain and target weight. Too little or too poor a feed slows growth, growth stops while food is at or below the level where health starts to fall, and below that level animals lose weight, more the further their food falls short
 
 Offspring inherit traits from their parents, so selective breeding pays off over time. Dealer animals vary widely, and occasionally you'll find an exceptional one - or a dud.
 
@@ -51,7 +51,7 @@ Individual animals can be monitored, marked, and castrated:
 
 - **Monitoring** - Put a monitor on an animal to see its health, weight, food, water and straw use, and production. Without one, these stay hidden on the Manage tab, on the HUD and in the CSV export. A monitor costs a monthly fee per animal (cow $21.60, pig $9, sheep $15.75, horse $30, chicken $1.80, alpaca $15.30). A removed monitor comes off at the start of the next month, and that month is still billed. The **Monitor** page in the ESC menu lists your pens with their monitored animals, fees and totals, and can apply or remove monitors for a whole pen.
 - **Marking** - Mark animals for visual identification in your herd
-- **Castration** - Castrate males for a small sell price bonus. Castrated animals grow faster but cannot breed. They keep their genetics; only their fertility reads Infertile. Roosters cannot be castrated.
+- **Castration** - Castrate males for a small sell price bonus. Castrated animals grow faster but cannot breed; castrating a young male lowers its price for a few months while it catches up to its faster growth. They keep their genetics; only their fertility reads Infertile. Roosters cannot be castrated.
 - **HUD boxes** - Look at an animal in a pen to see its details on the HUD, with a **Genetics** box, a **Diseases** box if it is showing symptoms, and a **Monitor** box if it has a monitor.
 
 In multiplayer you need the **trade animals** farm permission to monitor, mark, rename or castrate an animal, or to treat, vaccinate or cull it.

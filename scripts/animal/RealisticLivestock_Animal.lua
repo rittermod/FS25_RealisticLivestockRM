@@ -185,17 +185,15 @@ function Animal.new(config)
     end
 
 
+    self.targetWeight = RLWeightCurve.targetWeight(targetWeight, self.genetics.metabolism)
+
     if self.weight == nil then
-        local minWeight = subType.minWeight
-        local maxWeight = subType.maxWeight
-
-        local weightPerMonth = (targetWeight - minWeight) / (subType.reproductionMinAgeMonth * 1.5)
-        self.weight = math.clamp(
-        (minWeight + (weightPerMonth * math.clamp(self.age, 0, 20))) * (math.random(85, 115) / 100), minWeight, maxWeight)
+        local curveWeight = RLWeightCurve.weightAt(subType, self.targetWeight, self.age, self.genetics.metabolism,
+            self.isCastrated)
+        self.weight = math.clamp(curveWeight * (math.random(85, 115) / 100), subType.minWeight, subType.maxWeight)
+        Log:trace("Animal.new: age=%s curve weight=%s -> weight=%s (target=%s)", tostring(self.age),
+            tostring(curveWeight), tostring(self.weight), tostring(self.targetWeight))
     end
-
-
-    self.targetWeight = targetWeight + (((targetWeight * self.genetics.metabolism) - targetWeight) / 2.5)
 
     local farmId = cfg.farmId
     self.farmId = farmId or nil
@@ -1267,84 +1265,68 @@ function Animal:getCanReproduce() return AnimalReproduction.getCanReproduce(self
 
 function Animal:updateHealth(foodFactor) AnimalHealth.updateHealth(self, foodFactor) end
 
--- The disease multiplier scales positive growth only: an age-driven loss and the decrease terms
--- stay exactly as a healthy animal's.
---- Advance this animal's weight by one hour of growth, overweight regression and starvation.
----@param foodFactor number The pen's 0..1 food factor
----@return nil
+-- The disease multiplier scales positive gain only; the correction and starvation loss are never scaled.
+--- One hour toward the weight-for-age curve, losing weight below the health threshold; then the health trim.
+---@param foodFactor number The pen's raw 0..1 food factor
 function Animal:updateWeight(foodFactor)
     local subType = self:getSubType()
-    local minWeight = subType.minWeight
-    local targetWeight = self.targetWeight
-    local weight = self.weight
-    local metabolism = self.genetics.metabolism
-    local adultMonth = subType.reproductionMinAgeMonth * 1.5
-    local daysPerPeriod = g_currentMission.environment.daysPerPeriod
+    local environment = g_currentMission.environment
+    local age = self.age + RLCalendar.getMonthFraction(environment, self.birthday)
 
-    local baseIncrease = ((targetWeight - minWeight) / adultMonth) / (24 * daysPerPeriod)
-    local increase = baseIncrease * (self.gender == "female" and 0.6 or 1.0) * (1 + ((adultMonth - self.age) / 75)) *
-    math.min(foodFactor * 1.25, 1)
+    local inMilkPen = self.clusterSystem ~= nil and self.clusterSystem.owner ~= nil
+        and self.clusterSystem.owner.spec_husbandryMilk ~= nil
+    local lactation = (inMilkPen and self.isLactating) and 0.75 or 1
 
-    if increase < 0 then
-        metabolism = 1 + (1 - metabolism)
-
-        Log:trace("updateWeight: animal=%s/%s age-driven loss (age=%s adultMonth=%s), metabolism inverted to %s",
-            tostring(self.farmId), tostring(self.uniqueId), tostring(self.age), tostring(adultMonth),
-            tostring(metabolism))
-    end
-
-    increase = increase * metabolism
-
-    if self.isCastrated then increase = increase * 1.15 end
-
-    if self.clusterSystem ~= nil and self.clusterSystem.owner ~= nil and self.clusterSystem.owner.spec_husbandryMilk ~= nil and self.isLactating then increase =
-        increase * 0.75 end
-
-    if increase > 0 then
+    local weight, detail = RLWeightCurve.stepHour({
+        subType = subType, targetWeight = self.targetWeight, weight = self.weight, age = age,
+        metabolism = self.genetics.metabolism, isCastrated = self.isCastrated, food = foodFactor,
+        daysPerPeriod = environment.daysPerPeriod, lactation = lactation,
+    }, function()
         local multipliers, contributors = self:getDiseaseMultipliers("updateWeight")
-
-        if multipliers ~= nil then
-            local healthyIncrease = increase
-            increase = increase * multipliers.weightGain
-
-            if contributors > 0 then
-                Log:trace("updateWeight: animal=%s/%s disease weightGain=%s increase %s -> %s (contributors=%s)",
-                    tostring(self.farmId), tostring(self.uniqueId), tostring(multipliers.weightGain),
-                    tostring(healthyIncrease), tostring(increase), tostring(contributors))
-            end
+        if multipliers == nil then return nil end
+        if contributors > 0 then
+            Log:trace("updateWeight: animal=%s/%s disease weightGain=%s (contributors=%s)", tostring(self.farmId),
+                tostring(self.uniqueId), tostring(multipliers.weightGain), tostring(contributors))
         end
+        return multipliers.weightGain
+    end)
+
+    if detail.gain > 0 then
+        Log:trace("updateWeight: animal=%s/%s gain=%s (slope=%s catchUp=%s pace=%s food=%s->%s lactation=%s) curve=%s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(detail.gain), tostring(detail.slope),
+            tostring(detail.catchUp), tostring(detail.pace), tostring(foodFactor), tostring(detail.foodScale),
+            tostring(lactation), tostring(detail.curve))
+    else
+        Log:trace("updateWeight: animal=%s/%s no gain (slope=%s catchUp=%s pace=%s food=%s->%s) curve=%s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(detail.slope), tostring(detail.catchUp),
+            tostring(detail.pace), tostring(foodFactor), tostring(detail.foodScale), tostring(detail.curve))
     end
 
-    local decrease = 0
-    if weight > targetWeight then decrease = (weight - targetWeight) / (metabolism * 25 * daysPerPeriod) end
-
-    if foodFactor == 0 then
-        local weightForAge = minWeight +
-            ((targetWeight - minWeight) / adultMonth) * math.clamp(self.age, 0, adultMonth)
-        local starvationFloor = weightForAge * RLConstants.STARVATION_WEIGHT_FLOOR_FACTOR
-        local starvationLoss = baseIncrease * metabolism
-        local headroom = math.max(weight - starvationFloor, 0)
-        local outcome = "full"
-        if headroom <= 0 then
-            outcome = "under-floor"
-        elseif headroom < starvationLoss then
-            outcome = "capped"
-        end
-
-        Log:trace("updateWeight: animal=%s/%s/%s typeIndex=%s starving (%s), weight=%s targetWeight=%s"
-            .. " loss=%s floor=%s",
-            tostring(self.farmId), tostring(self.uniqueId), tostring(self.birthday.country),
-            tostring(self.animalTypeIndex), outcome, tostring(weight), tostring(targetWeight),
-            tostring(starvationLoss), tostring(starvationFloor))
-
-        decrease = decrease + math.min(starvationLoss, headroom)
+    if detail.correction > 0 then
+        Log:trace("updateWeight: animal=%s/%s over curve, correction=%s (weight=%s curve=%s)",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(detail.correction), tostring(self.weight),
+            tostring(detail.curve))
     end
 
-    self.weight = math.max(self.weight + increase - decrease, 0.001)
+    if detail.share > 0 then
+        Log:trace("updateWeight: animal=%s/%s/%s typeIndex=%s starving (%s), food=%s threshold=%s share=%s"
+            .. " weight=%s targetWeight=%s pace=%s loss=%s floor=%s", tostring(self.farmId), tostring(self.uniqueId),
+            tostring(self.birthday.country), tostring(self.animalTypeIndex), detail.starvationOutcome,
+            tostring(foodFactor), tostring(detail.threshold), tostring(detail.share), tostring(self.weight),
+            tostring(self.targetWeight), tostring(detail.pace), tostring(detail.starvation),
+            tostring(RLWeightCurve.starvationFloor(detail.curve)))
+    end
 
-    local minWeightForAge = minWeight * (math.min(self.age, subType.reproductionMinAgeMonth * 1.5) + 0.5) * 0.5
-    if self.weight < minWeightForAge then self.health = math.clamp(
-        self.health - (((minWeightForAge - self.weight) / minWeightForAge) * 0.2), 0, 100) end
+    self.weight = weight
+
+    local trim = RLWeightCurve.healthTrim(self.weight, detail.curve)
+    if trim > 0 then
+        local healthBefore = self.health
+        self.health = math.clamp(self.health - trim, 0, 100)
+        Log:trace("updateWeight: animal=%s/%s under the trim weight %s, health %s -> %s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(RLWeightCurve.healthTrimWeight(detail.curve)),
+            tostring(healthBefore), tostring(self.health))
+    end
 end
 
 --- Advance post-birth recovery by one period: bump monthsSinceLastBirth and,
@@ -1798,8 +1780,9 @@ function Animal:setFleeceState(state) AnimalAlpaca.setFleeceState(self, state) e
 --- @return number price
 function Animal:getSellPrice()
     local meatFactor = self.genetics.quality
+    local curveAge = self.age + RLCalendar.getMonthFraction(g_currentMission.environment, self.birthday)
     local sellPrice, weightFactor = RLSellPrice.basePrice(self:getSubType(), self.age, self.weight, self.targetWeight,
-        meatFactor, self.isCastrated)
+        meatFactor, self.isCastrated, self.genetics.metabolism, curveAge)
 
     for _, disease in pairs(self.diseases) do sellPrice = disease:modifyValue(sellPrice) end
 

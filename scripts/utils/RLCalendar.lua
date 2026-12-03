@@ -28,6 +28,15 @@ function RLCalendar.getMonthAndYear(environment)
     return month, year
 end
 
+--- The calendar day a period day falls on: the one projection getDate and the age clock share.
+---@param month number calendar month, 1..12
+---@param dayInPeriod number day of the period, 1..daysPerPeriod
+---@param daysPerPeriod number days per period
+---@return number day day of the month
+local function calendarDay(month, dayInPeriod, daysPerPeriod)
+    return 1 + math.floor((dayInPeriod - 1) * (RLConstants.DAYS_PER_MONTH[month] / daysPerPeriod))
+end
+
 --- Project the environment's calendar position onto a calendar day, month and year.
 ---@param environment table engine environment; also reads currentDayInPeriod and daysPerPeriod
 ---@return number day day of the month
@@ -37,7 +46,7 @@ function RLCalendar.getDate(environment)
     local month, year = RLCalendar.getMonthAndYear(environment)
     local currentDayInPeriod = environment.currentDayInPeriod
     local daysPerPeriod = environment.daysPerPeriod
-    local day = 1 + math.floor((currentDayInPeriod - 1) * (RLConstants.DAYS_PER_MONTH[month] / daysPerPeriod))
+    local day = calendarDay(month, currentDayInPeriod, daysPerPeriod)
 
     Log:trace("RLCalendar.getDate: dayInPeriod=%s/%s -> %s/%s/%s",
         tostring(currentDayInPeriod), tostring(daysPerPeriod), tostring(day), tostring(month), tostring(year))
@@ -60,6 +69,46 @@ function RLCalendar.subtractMonths(month, year, months)
         tostring(month), tostring(year), tostring(months), tostring(resultMonth), tostring(resultYear))
 
     return resultMonth, resultYear
+end
+
+--- The first period day whose calendar day reaches a birthday day in a month, else the period's last day.
+---@param month number calendar month, 1..12
+---@param birthdayDay number the birthday's day of the month
+---@param daysPerPeriod number days per period
+---@return number dayInPeriod
+local function tickDay(month, birthdayDay, daysPerPeriod)
+    for dayInPeriod = 1, daysPerPeriod do
+        if calendarDay(month, dayInPeriod, daysPerPeriod) >= birthdayDay then return dayInPeriod end
+    end
+    return daysPerPeriod
+end
+
+--- The share of a month since an animal's last age tick, in [0, 0.999].
+---@param environment table engine environment; reads the period, currentDayInPeriod, currentHour, daysPerPeriod
+---@param birthday table the animal's birthday; reads day and lastAgeMonth
+---@return number fraction
+function RLCalendar.getMonthFraction(environment, birthday)
+    local daysPerPeriod = environment.daysPerPeriod
+    local month = RLCalendar.getMonthAndYear(environment)
+    local now = (environment.currentDayInPeriod - 1) + environment.currentHour / 24
+
+    local fraction
+    if birthday.lastAgeMonth == month then
+        fraction = (now - (tickDay(month, birthday.day, daysPerPeriod) - 1)) / daysPerPeriod
+    else
+        local previous = month == 1 and 12 or month - 1
+        fraction = (now + daysPerPeriod - (tickDay(previous, birthday.day, daysPerPeriod) - 1)) / daysPerPeriod
+    end
+
+    local raw = fraction
+    if not (fraction > 0) then fraction = 0 end
+    if not (fraction < 0.999) then fraction = 0.999 end
+
+    Log:trace("RLCalendar.getMonthFraction: month=%s lastAgeMonth=%s birthdayDay=%s now=%s raw=%s -> %s",
+        tostring(month), tostring(birthday.lastAgeMonth), tostring(birthday.day), tostring(now), tostring(raw),
+        tostring(fraction))
+
+    return fraction
 end
 
 Log:debug("RLCalendar: loaded")

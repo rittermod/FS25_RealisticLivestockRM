@@ -35,6 +35,7 @@ source(modDirectory .. "scripts/utils/RLAnimalTypeSupport.lua")
 source(modDirectory .. "scripts/utils/RLSavedTypeRef.lua")
 source(modDirectory .. "scripts/utils/RLDealerFarmIdCodec.lua")
 source(modDirectory .. "scripts/utils/RLButcherAcceptance.lua")
+source(modDirectory .. "scripts/utils/RLAnimCurveLoader.lua")
 
 -- SECTION 2c: Constants
 source(modDirectory .. "scripts/core/RLConstants.lua")
@@ -124,7 +125,8 @@ source(modDirectory .. "scripts/animal/AnimalReproduction.lua")
 -- SECTION 11e: Health/Death Logic (delegate module, sourced before Animal.lua)
 source(modDirectory .. "scripts/animal/AnimalHealth.lua")
 
--- SECTION 11e2: The shared sale-price formula (pure, sourced before Animal.lua)
+-- SECTION 11e2: The shared weight-for-age curve and the sale-price formula (pure, sourced before Animal.lua)
+source(modDirectory .. "scripts/animal/RLWeightCurve.lua")
 source(modDirectory .. "scripts/animal/RLSellPrice.lua")
 
 -- SECTION 11f: Persistence & Serialization (delegate modules, sourced before Animal.lua)

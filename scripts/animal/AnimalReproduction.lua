@@ -816,8 +816,10 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
 
         local genetics = child.genetics
         local weightChance = math.random() * genetics.metabolism
-        local minWeight = child:getSubType().minWeight
-        local weight = minWeight + 0.5
+        local childSubType = child:getSubType()
+        local minWeight = childSubType.minWeight
+        local weight = RLWeightCurve.weightAt(childSubType, child.targetWeight, 0, genetics.metabolism,
+            child.isCastrated)
 
         if weightChance < 0.05 then
             weight = weight * (math.random(70, 90) / 100)
@@ -826,6 +828,9 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
         else
             weight = weight * (math.random(110, 130) / 100)
         end
+
+        Log:trace("  child %d birth weight %s (birth weight %s, chance %s)", i, tostring(weight), tostring(minWeight),
+            tostring(weightChance))
 
         if animal.deathEnabled and math.random() >= genetics.health * (weight / minWeight) * 1.15 then
 

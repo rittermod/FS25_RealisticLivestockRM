@@ -85,8 +85,8 @@ Fertility has one additional rating:
 
 - Affects both food consumption and weight gain
 - **Double-edged trait:**
-  - High metabolism: Eats significantly more, grows faster, reaches target weight sooner
-  - Low metabolism: Eats much less, grows slower, cheaper to maintain long-term
+  - High metabolism: Eats significantly more, grows faster, reaches target weight sooner, and loses weight faster on too little or too poor a feed
+  - Low metabolism: Eats much less, grows slower, loses weight more slowly on too little or too poor a feed, cheaper to maintain long-term
 - It also moves each animal's own target weight: noticeably higher with high metabolism, noticeably lower with low metabolism
 - The large food consumption ranges shown in each factsheet are primarily driven by this trait
 - **Impact:** Determines how expensive an animal is to feed
