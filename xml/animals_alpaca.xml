@@ -61,12 +61,30 @@
 				<key ageMonth="36" value="6000"/>
 			</buyPrice>
 			<sellPrice>
-				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="0" value="200"/>
+				<key ageMonth="6" value="1200"/>
+				<key ageMonth="24" value="2300"/>
+				<key ageMonth="36" value="2800"/>
+				<key ageMonth="96" value="2800"/>
+				<key ageMonth="120" value="2000"/>
+				<key ageMonth="144" value="1400"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="0" value="53"/>
+				<key ageMonth="6" value="69"/>
+				<key ageMonth="8" value="65"/>
+				<key ageMonth="11" value="55"/>
+				<key ageMonth="14" value="50"/>
+				<key ageMonth="18" value="45"/>
+				<key ageMonth="30" value="37"/>
+				<key ageMonth="36" value="34"/>
+				<key ageMonth="96" value="34"/>
+				<key ageMonth="120" value="24"/>
+				<key ageMonth="144" value="17"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>
@@ -122,11 +140,37 @@
 			</buyPrice>
 			<sellPrice>
 				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="6" value="500"/>
+				<key ageMonth="24" value="900"/>
+				<key ageMonth="36" value="1300"/>
+				<key ageMonth="48" value="1500"/>
+				<key ageMonth="96" value="1500"/>
+				<key ageMonth="120" value="1100"/>
+				<key ageMonth="144" value="800"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="1" value="31"/>
+				<key ageMonth="2" value="29"/>
+				<key ageMonth="3" value="28"/>
+				<key ageMonth="4" value="28"/>
+				<key ageMonth="6" value="29"/>
+				<key ageMonth="8" value="27"/>
+				<key ageMonth="9" value="25"/>
+				<key ageMonth="10" value="24"/>
+				<key ageMonth="11" value="22"/>
+				<key ageMonth="14" value="20"/>
+				<key ageMonth="18" value="18"/>
+				<key ageMonth="24" value="16"/>
+				<key ageMonth="36" value="16"/>
+				<key ageMonth="48" value="18"/>
+				<key ageMonth="96" value="18"/>
+				<key ageMonth="120" value="13"/>
+				<key ageMonth="144" value="10"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>
@@ -183,12 +227,30 @@
 				<key ageMonth="36" value="6000"/>
 			</buyPrice>
 			<sellPrice>
-				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="0" value="200"/>
+				<key ageMonth="6" value="1200"/>
+				<key ageMonth="24" value="2300"/>
+				<key ageMonth="36" value="2800"/>
+				<key ageMonth="96" value="2800"/>
+				<key ageMonth="120" value="2000"/>
+				<key ageMonth="144" value="1400"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="0" value="53"/>
+				<key ageMonth="6" value="69"/>
+				<key ageMonth="8" value="65"/>
+				<key ageMonth="11" value="55"/>
+				<key ageMonth="14" value="50"/>
+				<key ageMonth="18" value="45"/>
+				<key ageMonth="30" value="37"/>
+				<key ageMonth="36" value="34"/>
+				<key ageMonth="96" value="34"/>
+				<key ageMonth="120" value="24"/>
+				<key ageMonth="144" value="17"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>
@@ -244,11 +306,37 @@
 			</buyPrice>
 			<sellPrice>
 				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="6" value="500"/>
+				<key ageMonth="24" value="900"/>
+				<key ageMonth="36" value="1300"/>
+				<key ageMonth="48" value="1500"/>
+				<key ageMonth="96" value="1500"/>
+				<key ageMonth="120" value="1100"/>
+				<key ageMonth="144" value="800"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="1" value="31"/>
+				<key ageMonth="2" value="29"/>
+				<key ageMonth="3" value="28"/>
+				<key ageMonth="4" value="28"/>
+				<key ageMonth="6" value="29"/>
+				<key ageMonth="8" value="27"/>
+				<key ageMonth="9" value="25"/>
+				<key ageMonth="10" value="24"/>
+				<key ageMonth="11" value="22"/>
+				<key ageMonth="14" value="20"/>
+				<key ageMonth="18" value="18"/>
+				<key ageMonth="24" value="16"/>
+				<key ageMonth="36" value="16"/>
+				<key ageMonth="48" value="18"/>
+				<key ageMonth="96" value="18"/>
+				<key ageMonth="120" value="13"/>
+				<key ageMonth="144" value="10"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>
@@ -305,12 +393,30 @@
 				<key ageMonth="36" value="6000"/>
 			</buyPrice>
 			<sellPrice>
-				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="0" value="200"/>
+				<key ageMonth="6" value="1200"/>
+				<key ageMonth="24" value="2300"/>
+				<key ageMonth="36" value="2800"/>
+				<key ageMonth="96" value="2800"/>
+				<key ageMonth="120" value="2000"/>
+				<key ageMonth="144" value="1400"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="0" value="53"/>
+				<key ageMonth="6" value="69"/>
+				<key ageMonth="8" value="65"/>
+				<key ageMonth="11" value="55"/>
+				<key ageMonth="14" value="50"/>
+				<key ageMonth="18" value="45"/>
+				<key ageMonth="30" value="37"/>
+				<key ageMonth="36" value="34"/>
+				<key ageMonth="96" value="34"/>
+				<key ageMonth="120" value="24"/>
+				<key ageMonth="144" value="17"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>
@@ -366,11 +472,37 @@
 			</buyPrice>
 			<sellPrice>
 				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="6" value="500"/>
+				<key ageMonth="24" value="900"/>
+				<key ageMonth="36" value="1300"/>
+				<key ageMonth="48" value="1500"/>
+				<key ageMonth="96" value="1500"/>
+				<key ageMonth="120" value="1100"/>
+				<key ageMonth="144" value="800"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="1" value="31"/>
+				<key ageMonth="2" value="29"/>
+				<key ageMonth="3" value="28"/>
+				<key ageMonth="4" value="28"/>
+				<key ageMonth="6" value="29"/>
+				<key ageMonth="8" value="27"/>
+				<key ageMonth="9" value="25"/>
+				<key ageMonth="10" value="24"/>
+				<key ageMonth="11" value="22"/>
+				<key ageMonth="14" value="20"/>
+				<key ageMonth="18" value="18"/>
+				<key ageMonth="24" value="16"/>
+				<key ageMonth="36" value="16"/>
+				<key ageMonth="48" value="18"/>
+				<key ageMonth="96" value="18"/>
+				<key ageMonth="120" value="13"/>
+				<key ageMonth="144" value="10"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>
@@ -427,12 +559,30 @@
 				<key ageMonth="36" value="6000"/>
 			</buyPrice>
 			<sellPrice>
-				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="0" value="200"/>
+				<key ageMonth="6" value="1200"/>
+				<key ageMonth="24" value="2300"/>
+				<key ageMonth="36" value="2800"/>
+				<key ageMonth="96" value="2800"/>
+				<key ageMonth="120" value="2000"/>
+				<key ageMonth="144" value="1400"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="0" value="53"/>
+				<key ageMonth="6" value="69"/>
+				<key ageMonth="8" value="65"/>
+				<key ageMonth="11" value="55"/>
+				<key ageMonth="14" value="50"/>
+				<key ageMonth="18" value="45"/>
+				<key ageMonth="30" value="37"/>
+				<key ageMonth="36" value="34"/>
+				<key ageMonth="96" value="34"/>
+				<key ageMonth="120" value="24"/>
+				<key ageMonth="144" value="17"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>
@@ -488,11 +638,37 @@
 			</buyPrice>
 			<sellPrice>
 				<key ageMonth="0" value="150"/>
-				<key ageMonth="36" value="5000"/>
+				<key ageMonth="6" value="500"/>
+				<key ageMonth="24" value="900"/>
+				<key ageMonth="36" value="1300"/>
+				<key ageMonth="48" value="1500"/>
+				<key ageMonth="96" value="1500"/>
+				<key ageMonth="120" value="1100"/>
+				<key ageMonth="144" value="800"/>
+				<key ageMonth="180" value="600"/>
+				<key ageMonth="216" value="400"/>
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="40"/>
-				<key ageMonth="8" value="60"/>
+				<key ageMonth="1" value="31"/>
+				<key ageMonth="2" value="29"/>
+				<key ageMonth="3" value="28"/>
+				<key ageMonth="4" value="28"/>
+				<key ageMonth="6" value="29"/>
+				<key ageMonth="8" value="27"/>
+				<key ageMonth="9" value="25"/>
+				<key ageMonth="10" value="24"/>
+				<key ageMonth="11" value="22"/>
+				<key ageMonth="14" value="20"/>
+				<key ageMonth="18" value="18"/>
+				<key ageMonth="24" value="16"/>
+				<key ageMonth="36" value="16"/>
+				<key ageMonth="48" value="18"/>
+				<key ageMonth="96" value="18"/>
+				<key ageMonth="120" value="13"/>
+				<key ageMonth="144" value="10"/>
+				<key ageMonth="180" value="7"/>
+				<key ageMonth="216" value="5"/>
 			</transportPrice>
 			<input>
 				<water>

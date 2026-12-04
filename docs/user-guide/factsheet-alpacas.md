@@ -10,7 +10,7 @@ The alpacas on this page need the **Beans & Alpacas Expansion**. They produce fl
 
 | Coat Colour | Target Weight (female / male) | Fleece Range (full coat) | Typical Sell Price (peak) |
 |-------------|-------------------------------|--------------------------|---------------------------|
-| **White, Brown, Grey, Fawn** | 62 / 67 kg | 125 - 875 L | 5,000 - 6,250 |
+| **White, Brown, Grey, Fawn** | 62 / 67 kg | 125 - 875 L | 2,800 - 3,500 (female), 1,500 - 1,880 (male) |
 
 *Fleece range shows the full span from poor to excellent genetics.*
 
@@ -58,18 +58,21 @@ A message the day before shearing reminds you to have your alpacas inside the sh
 
 ## Sell Prices
 
-Alpaca prices climb steadily up to 36 months and stay at that level for older animals. All four colours, females and males alike, sell for the same.
+Alpaca prices climb to about 3 years for females and 4 years for males, hold until about 8 years and then fall as the alpaca ages. Females are worth more than males until about 15 years; all four colours sell for the same.
 
 ### Typical Sell Prices ($)
 
-| Age | Female or Male |
-|-----|----------------|
-| Newborn | 150 |
-| 12 mo | 1,770 |
-| 24 mo | 3,380 - 4,230 |
-| 36+ mo (peak) | **5,000 - 6,250** |
+| Age | Female | Male |
+|-----|--------|------|
+| Newborn | 200 | 150 |
+| 12 mo | 1,570 | 630 |
+| 24 mo | 2,300 - 2,880 | 900 - 1,130 |
+| 36 mo | 2,800 - 3,500 | 1,300 - 1,630 |
+| 4-8 yr | 2,800 - 3,500 | 1,500 - 1,880 |
+| 10 yr | 2,000 - 2,500 | 1,100 - 1,380 |
+| 15 yr | 600 - 750 | 600 - 750 |
 
-*These are typical prices for a healthy alpaca with average genetics, raised on hay, at the normal weight for its age. From 24 months the two figures run from no happiness to full happiness; the younger prices are for no happiness. Actual prices vary widely: at 36+ months a healthy, fully happy alpaca sells for under $1,000 with the poorest quality genetics and about $19,000 with the best, and a sick animal cannot be sold at the dealer until it recovers.*
+*These are typical prices for a healthy alpaca with average genetics, raised on hay, at the normal weight for its age. From 24 months the two figures run from no happiness to full happiness; the younger prices are for no happiness. Actual prices vary widely: at 3 to 8 years a healthy, fully happy female sells for under $600 with the poorest quality genetics and about $10,600 with the best (a male from 4 to 8 years: under $300 and about $5,700), and a sick animal cannot be sold at the dealer until it recovers.*
 
 ### What Affects Sell Price
 
