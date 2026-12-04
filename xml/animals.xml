@@ -69,9 +69,12 @@
 				<key ageMonth="60" value="1400"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="50"/>
+				<key ageMonth="12" value="104"/>
+				<key ageMonth="18" value="132"/>
+				<key ageMonth="24" value="133"/>
+				<key ageMonth="36" value="160"/>
+				<key ageMonth="60" value="140"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -156,9 +159,12 @@
 				<key ageMonth="60" value="1800"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="73"/>
+				<key ageMonth="12" value="127"/>
+				<key ageMonth="18" value="160"/>
+				<key ageMonth="24" value="160"/>
+				<key ageMonth="36" value="187"/>
+				<key ageMonth="60" value="180"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -239,9 +245,12 @@
 				<key ageMonth="60" value="1100"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="45"/>
+				<key ageMonth="12" value="99"/>
+				<key ageMonth="18" value="125"/>
+				<key ageMonth="24" value="127"/>
+				<key ageMonth="36" value="133"/>
+				<key ageMonth="60" value="110"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -326,9 +335,12 @@
 				<key ageMonth="60" value="1500"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="67"/>
+				<key ageMonth="12" value="119"/>
+				<key ageMonth="18" value="149"/>
+				<key ageMonth="24" value="150"/>
+				<key ageMonth="36" value="173"/>
+				<key ageMonth="60" value="150"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -408,9 +420,12 @@
 				<key ageMonth="60" value="2000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="43"/>
+				<key ageMonth="12" value="74"/>
+				<key ageMonth="18" value="93"/>
+				<key ageMonth="24" value="93"/>
+				<key ageMonth="36" value="109"/>
+				<key ageMonth="60" value="80"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -494,9 +509,12 @@
 				<key ageMonth="60" value="2300"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="53"/>
+				<key ageMonth="12" value="85"/>
+				<key ageMonth="18" value="107"/>
+				<key ageMonth="24" value="107"/>
+				<key ageMonth="36" value="117"/>
+				<key ageMonth="60" value="92"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -575,9 +593,12 @@
 				<key ageMonth="60" value="2200"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="49"/>
+				<key ageMonth="12" value="79"/>
+				<key ageMonth="18" value="98"/>
+				<key ageMonth="24" value="98"/>
+				<key ageMonth="36" value="114"/>
+				<key ageMonth="60" value="88"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -661,9 +682,12 @@
 				<key ageMonth="60" value="2550"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="60"/>
+				<key ageMonth="12" value="92"/>
+				<key ageMonth="18" value="115"/>
+				<key ageMonth="24" value="115"/>
+				<key ageMonth="36" value="126"/>
+				<key ageMonth="60" value="102"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -742,9 +766,14 @@
 				<key ageMonth="60" value="1600"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="46"/>
+				<key ageMonth="1" value="45"/>
+				<key ageMonth="3" value="46"/>
+				<key ageMonth="12" value="60"/>
+				<key ageMonth="18" value="74"/>
+				<key ageMonth="24" value="73"/>
+				<key ageMonth="36" value="80"/>
+				<key ageMonth="60" value="64"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -827,9 +856,14 @@
 				<key ageMonth="60" value="1800"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="49"/>
+				<key ageMonth="1" value="48"/>
+				<key ageMonth="3" value="50"/>
+				<key ageMonth="12" value="65"/>
+				<key ageMonth="18" value="80"/>
+				<key ageMonth="24" value="80"/>
+				<key ageMonth="36" value="86"/>
+				<key ageMonth="60" value="72"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -908,9 +942,9 @@
 				<key ageMonth="60" value="2500"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="50"/>
+				<key ageMonth="12" value="80"/>
+				<key ageMonth="18" value="100"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -992,9 +1026,12 @@
 				<key ageMonth="60" value="3000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="61"/>
+				<key ageMonth="12" value="94"/>
+				<key ageMonth="18" value="117"/>
+				<key ageMonth="24" value="117"/>
+				<key ageMonth="36" value="114"/>
+				<key ageMonth="60" value="120"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1073,9 +1110,9 @@
 				<key ageMonth="60" value="2500"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="50"/>
+				<key ageMonth="12" value="80"/>
+				<key ageMonth="18" value="100"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1159,9 +1196,12 @@
 				<key ageMonth="60" value="3000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="61"/>
+				<key ageMonth="12" value="94"/>
+				<key ageMonth="18" value="117"/>
+				<key ageMonth="24" value="117"/>
+				<key ageMonth="36" value="114"/>
+				<key ageMonth="60" value="120"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1241,9 +1281,9 @@
 				<key ageMonth="60" value="1000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="100"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="50"/>
+				<key ageMonth="12" value="80"/>
+				<key ageMonth="18" value="100"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1324,9 +1364,13 @@
 				<key ageMonth="60" value="1250"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="12" value="150"/>
-				<key ageMonth="18" value="500"/>
+				<key ageMonth="0" value="67"/>
+				<key ageMonth="4" value="73"/>
+				<key ageMonth="12" value="95"/>
+				<key ageMonth="18" value="117"/>
+				<key ageMonth="24" value="117"/>
+				<key ageMonth="36" value="133"/>
+				<key ageMonth="60" value="125"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1416,9 +1460,9 @@
 				<key ageMonth="24" value="1400"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="6" value="100"/>
-				<key ageMonth="12" value="150"/>
+				<key ageMonth="0" value="12"/>
+				<key ageMonth="6" value="29"/>
+				<key ageMonth="24" value="28"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1490,9 +1534,9 @@
 				<key ageMonth="24" value="1650"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="6" value="125"/>
-				<key ageMonth="12" value="250"/>
+				<key ageMonth="0" value="15"/>
+				<key ageMonth="6" value="34"/>
+				<key ageMonth="24" value="33"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1565,9 +1609,10 @@
 				<key ageMonth="24" value="1200"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="6" value="100"/>
-				<key ageMonth="12" value="150"/>
+				<key ageMonth="0" value="10"/>
+				<key ageMonth="6" value="27"/>
+				<key ageMonth="12" value="25"/>
+				<key ageMonth="24" value="24"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1635,9 +1680,9 @@
 				<key ageMonth="24" value="1500"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="6" value="125"/>
-				<key ageMonth="12" value="250"/>
+				<key ageMonth="0" value="14"/>
+				<key ageMonth="6" value="32"/>
+				<key ageMonth="24" value="30"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1712,9 +1757,8 @@
 				<key ageMonth="24" value="1600"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="6" value="100"/>
-				<key ageMonth="12" value="150"/>
+				<key ageMonth="0" value="14"/>
+				<key ageMonth="6" value="32"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1784,9 +1828,9 @@
 				<key ageMonth="24" value="1850"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="40"/>
-				<key ageMonth="6" value="125"/>
-				<key ageMonth="12" value="250"/>
+				<key ageMonth="0" value="18"/>
+				<key ageMonth="6" value="38"/>
+				<key ageMonth="24" value="37"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1874,9 +1918,9 @@
 				<key ageMonth="36" value="550"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="100"/>
-				<key ageMonth="18" value="150"/>
+				<key ageMonth="0" value="12"/>
+				<key ageMonth="8" value="26"/>
+				<key ageMonth="36" value="28"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -1947,9 +1991,9 @@
 				<key ageMonth="36" value="675"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="125"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="15"/>
+				<key ageMonth="8" value="31"/>
+				<key ageMonth="36" value="34"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2023,9 +2067,9 @@
 				<key ageMonth="36" value="900"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="100"/>
-				<key ageMonth="18" value="150"/>
+				<key ageMonth="0" value="24"/>
+				<key ageMonth="8" value="44"/>
+				<key ageMonth="36" value="45"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2096,9 +2140,8 @@
 				<key ageMonth="36" value="1050"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="125"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="30"/>
+				<key ageMonth="8" value="52"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2173,9 +2216,8 @@
 				<key ageMonth="36" value="1050"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="100"/>
-				<key ageMonth="18" value="150"/>
+				<key ageMonth="0" value="30"/>
+				<key ageMonth="8" value="52"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2247,9 +2289,8 @@
 				<key ageMonth="36" value="1200"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="125"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="36"/>
+				<key ageMonth="8" value="60"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2324,9 +2365,9 @@
 				<key ageMonth="36" value="520"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="100"/>
-				<key ageMonth="18" value="150"/>
+				<key ageMonth="0" value="10"/>
+				<key ageMonth="8" value="24"/>
+				<key ageMonth="36" value="26"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2398,9 +2439,9 @@
 				<key ageMonth="36" value="600"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="50"/>
-				<key ageMonth="8" value="125"/>
-				<key ageMonth="18" value="200"/>
+				<key ageMonth="0" value="14"/>
+				<key ageMonth="8" value="28"/>
+				<key ageMonth="36" value="30"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2547,8 +2588,8 @@
 				<key ageMonth="36" value="1500"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="30"/>
-				<key ageMonth="8" value="125"/>
+				<key ageMonth="0" value="45"/>
+				<key ageMonth="8" value="75"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2624,7 +2665,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2679,8 +2721,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2737,7 +2782,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2792,8 +2838,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2850,7 +2899,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2905,8 +2955,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -2963,7 +3016,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3018,8 +3072,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3076,7 +3133,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3131,8 +3189,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3189,7 +3250,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3244,8 +3306,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3302,7 +3367,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3357,8 +3423,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3415,7 +3484,8 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="36" value="300"/>
+				<key ageMonth="60" value="330"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3470,8 +3540,11 @@
 				<key ageMonth="60" value="6000"/>
 			</sellPrice>
 			<transportPrice>
-				<key ageMonth="0" value="300"/>
-				<key ageMonth="12" value="600"/>
+				<key ageMonth="0" value="375"/>
+				<key ageMonth="3" value="348"/>
+				<key ageMonth="8" value="335"/>
+				<key ageMonth="36" value="324"/>
+				<key ageMonth="60" value="360"/>
 			</transportPrice>
 			<input>
 				<straw>
@@ -3613,6 +3686,7 @@
 			</sellPrice>
 			<transportPrice>
 				<key ageMonth="0" value="1"/>
+				<key ageMonth="6" value="5"/>
 			</transportPrice>
 			<input>
 				<straw>

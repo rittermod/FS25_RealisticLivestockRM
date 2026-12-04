@@ -30,8 +30,8 @@
             Author admitted in source comments (`valeur realiste = X` at lines 651/735/
             819) that milk peaks are bumped above realism for game balance; we keep
             those peaks and apply RLRM's 3-stage modernisation.
-         b. RLRM universal cattle transportPrice 40/100/200 (vs Mechet's 50/80/100
-            signature) - cattle modernisation consistency.
+         b. No transportPrice override: Mechet's own cow fee stands, and the bulls
+            take their fee share from it (RLRM's fee rule for bridge rows).
          c. Charolaise gets RLRM's modest beef-breed milk curve 0/0/190/190/265/265/125
             even though source has none - per project_rl_beef_cattle_milk_intentional
             memory and Witcombe Hereford precedent.
@@ -93,7 +93,7 @@
              longer 14m gestation, earlier 15m maturity, higher 0.80 health gate,
              heavy inputs, big outputs.
              RLRM modernisation: milk curve added per beef-breed convention
-             (0/0/190/190/265/265/125), transportPrice modernised to 40/100/200,
+             (0/0/190/190/265/265/125), Mechet's own transportPrice kept (RLRM's fee rule),
              reproduction.minAgeMonth modernised to 12 (universal RLRM cattle gate).
              Author signatures preserved: durationMonth=14 (heritage), minHealthFactor=0.80
              (heritage), buy/sell prices, all input curves, manure/liquidManure curves.
@@ -111,11 +111,6 @@
                 <key ageMonth="48" value="0.91"/>
                 <key ageMonth="72" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="100"/>
-                <key ageMonth="18" value="200"/>
-            </transportPrice>
             <output>
                 <milk fillType="MILK">
                     <key ageMonth="0"   value="0"/>
@@ -133,7 +128,7 @@
              Reproduction gate matches RLRM universal cattle maturity (minAgeMonth=12).
              Pricing 1.25x cow buy ratio (heritage premium). Sell shape 5-key with
              18m young-beef premium and 36m peak typical for heritage beef bulls.
-             Transport: heavy-livestock 40/150/500. Adult input/output keyframes
+             Transport: the cow's fee share of the sale price. Adult input/output keyframes
              include small bull-side bumps (~+5-10%) over cow side; calf values
              mirror cow exactly per Witcombe BULL_HEREFORD pattern. -->
         <subType subType="BULL_CHAROLAISE" fillTypeName="BULL_CHAROLAISE"
@@ -183,9 +178,15 @@
                 <key ageMonth="60" value="3500"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="63"/>
+                <key ageMonth="12" value="130"/>
+                <key ageMonth="18" value="164"/>
+                <key ageMonth="24" value="216"/>
+                <key ageMonth="26" value="183"/>
+                <key ageMonth="29" value="145"/>
+                <key ageMonth="32" value="117"/>
+                <key ageMonth="36" value="88"/>
+                <key ageMonth="60" value="64"/>
             </transportPrice>
             <input>
                 <straw>
@@ -218,7 +219,7 @@
              Author intent: dairy with milk peak 140 (admitted realistic=135, +4% bump).
              Source: 10m gestation, 18m maturity, 0.75 health gate. Modest pricing.
              RLRM modernisation: 3-stage milk curve (peak 140 -> floor 99, senescence 60),
-             transportPrice 40/100/200, reproduction.minAgeMonth modernised to 12
+             Mechet's own transportPrice kept, reproduction.minAgeMonth modernised to 12
              (universal RLRM cattle gate; author had vanilla 18m, no heritage signal).
              Gestation set to RLRM's 9m cattle default (durationMonth=9); author signatures
              preserved: minHealthFactor=0.75, calf/adult inputs verbatim. First-calf timing:
@@ -234,11 +235,6 @@
                 <key ageMonth="33.5" value="0.86"/>
                 <key ageMonth="60" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="100"/>
-                <key ageMonth="18" value="200"/>
-            </transportPrice>
             <output>
                 <milk fillType="MILK">
                     <key ageMonth="0"   value="0"/>
@@ -299,9 +295,9 @@
                 <key ageMonth="60" value="1250"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="62"/>
+                <key ageMonth="12" value="100"/>
+                <key ageMonth="18" value="125"/>
             </transportPrice>
             <input>
                 <straw>
@@ -335,7 +331,7 @@
              +18% bump). Faster reproduction 9m duration, 16m maturity (heritage).
              Higher pricing than dairy (meat side).
              RLRM modernisation: 3-stage milk (peak 100 -> floor 71, senescence 43),
-             transportPrice 40/100/200, reproduction.minAgeMonth modernised to 12
+             Mechet's own transportPrice kept, reproduction.minAgeMonth modernised to 12
              (universal RLRM cattle gate). Author signatures preserved: durationMonth=9
              (equal to RLRM's cattle default), minHealthFactor=0.75, calf/adult inputs
              verbatim. First-calf timing: about 22m (matches Holstein).
@@ -351,11 +347,6 @@
                 <key ageMonth="29.5" value="0.95"/>
                 <key ageMonth="60" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="100"/>
-                <key ageMonth="18" value="200"/>
-            </transportPrice>
             <output>
                 <milk fillType="MILK">
                     <key ageMonth="0"   value="0"/>
@@ -418,9 +409,9 @@
                 <key ageMonth="60" value="2500"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="62"/>
+                <key ageMonth="12" value="100"/>
+                <key ageMonth="18" value="125"/>
             </transportPrice>
             <input>
                 <straw>
@@ -453,7 +444,7 @@
              Author intent: smallest of the four, modest pricing, milk peak 85
              (admitted realistic=73, +16% bump). Source reproduction 10m/18m/0.75.
              RLRM modernisation: 3-stage milk (peak 85 -> floor 60, senescence 37),
-             transportPrice 40/100/200, reproduction.minAgeMonth modernised to 12
+             Mechet's own transportPrice kept, reproduction.minAgeMonth modernised to 12
              (universal RLRM cattle gate; author had vanilla 18m, no heritage signal).
              Gestation set to RLRM's 9m cattle default (durationMonth=9); author signatures
              preserved: minHealthFactor=0.75, calf/adult inputs verbatim. First-calf timing:
@@ -468,11 +459,6 @@
                 <key ageMonth="32" value="0.91"/>
                 <key ageMonth="60" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="100"/>
-                <key ageMonth="18" value="200"/>
-            </transportPrice>
             <output>
                 <milk fillType="MILK">
                     <key ageMonth="0"   value="0"/>
@@ -532,9 +518,9 @@
                 <key ageMonth="60" value="2125"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="62"/>
+                <key ageMonth="12" value="100"/>
+                <key ageMonth="18" value="125"/>
             </transportPrice>
             <input>
                 <straw>

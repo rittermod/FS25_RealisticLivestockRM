@@ -81,10 +81,10 @@
                  distinct from the RLRM-bundle's anomalously lower calf=65 for this
                  breed). 12m midpoint 280 matches the donor curve since the breed
                  adult/donor adult ratio = 1.0. Adult 380 agreed by both sources.
+               transportPrice: the map cow's fee share of the sale price at each age.
 
              RL universal modernisation kept (NOT overridden in this block):
                reproduction.minAgeMonth=12 (universal cattle maturity gate)
-               transportPrice 40/100/200 (universal RLRM cattle modernisation)
                milk 0/0/190/190/265/265/125 dual-purpose curve (intentional uniform
                  RLRM design for beef breeds; not removed)
 
@@ -113,6 +113,11 @@
                 <key ageMonth="36" value="2600"/>
                 <key ageMonth="60" value="1500"/>
             </sellPrice>
+            <transportPrice>
+                <key ageMonth="0" value="50"/>
+                <key ageMonth="12" value="80"/>
+                <key ageMonth="18" value="100"/>
+            </transportPrice>
             <input>
                 <straw>
                     <key ageMonth="0" value="15"/>
@@ -151,7 +156,7 @@
                sellPrice 5-key 365/3000/4200/3035/1930 at 0/18/24/36/60m:
                  young-beef shape with 18m premium and a 36m peak typical for
                  heritage beef bulls
-               transportPrice 40/150/500: heavy-livestock transport rates
+               transportPrice: the map cow's fee share of the bull's sale price at each age
                straw 15/100: leaner adult bedding consistent with the leaner-frame
                  heritage signature
                water 40/100: leaner adult demand. Calf 40 reflects calf-stage demand
@@ -183,9 +188,14 @@
                 <key ageMonth="60" value="1930"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="73"/>
+                <key ageMonth="1" value="72"/>
+                <key ageMonth="3" value="74"/>
+                <key ageMonth="12" value="97"/>
+                <key ageMonth="18" value="120"/>
+                <key ageMonth="24" value="120"/>
+                <key ageMonth="36" value="117"/>
+                <key ageMonth="60" value="129"/>
             </transportPrice>
             <input>
                 <straw>
@@ -227,8 +237,8 @@
                reproduction.minAgeMonth 12: matches universal cattle maturity gate.
                  Single-attribute override leaves durationMonth=9 + minHealthFactor=0.75
                  intact (equal to RLRM's cattle default).
-               transportPrice 40/100/200 at 0m/12m/18m: full curve replace; no
-                 transport signature on this breed.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                water 32/75 at 0m/18m: calf 32 derived as 0.577 x donor calf-realism
                  value 55, where 0.577 = breed adult 75 / donor adult 130. Adult 75
                  preserves the drought-efficiency signature.
@@ -258,11 +268,6 @@
                 <key ageMonth="41.5" value="0.95"/>
                 <key ageMonth="54" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="100"/>
-                <key ageMonth="18" value="200"/>
-            </transportPrice>
             <input>
                 <water>
                     <key ageMonth="0" value="32"/>
@@ -294,7 +299,7 @@
                buyPrice 375/2800: heritage-premium pricing for breeding-stock bull
                sellPrice 5-key 365/2400/3360/2570/1540 at 0/18/24/36/60m:
                  young-market shape with 18m early-sale premium
-               transportPrice 40/150/500: heavy-livestock transport rates
+               transportPrice: the map cow's fee share of the bull's sale price at each age
                straw 15/75: low bedding need
                water 32/75: drought-efficient adult. Calf 32 = (75/130) x 55,
                  scaling species-typical calf-stage demand to the breed's
@@ -353,9 +358,14 @@
                 <key ageMonth="60" value="1540"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="73"/>
+                <key ageMonth="2" value="73"/>
+                <key ageMonth="4" value="77"/>
+                <key ageMonth="12" value="97"/>
+                <key ageMonth="18" value="120"/>
+                <key ageMonth="24" value="120"/>
+                <key ageMonth="36" value="117"/>
+                <key ageMonth="60" value="128"/>
             </transportPrice>
             <input>
                 <straw>
@@ -392,8 +402,8 @@
     <animal type="PIG">
         <!-- PIG_GLOUCESTERSHIRE_OLD_SPOT: heritage slow-breeder, slow-grow, premium-priced
              pig. Override applies these adjustments (each preserves the breed signature):
-               transportPrice 30/50/150 at 0m/6m/12m: 12m endpoint added; 0m/6m
-                 preserved as authored. No transport signature on this breed.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                water 3/15 at 0m/8m: calf 3 derived as 0.429 x donor calf-realism
                  value 8, where 0.429 = breed adult 15 / donor adult 35. Adult 15
                  and stop-at-8m end-age preserved (slow-grow signature).
@@ -425,11 +435,6 @@
                 <key ageMonth="24" value="0.88"/>
                 <key ageMonth="32" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="6" value="50"/>
-                <key ageMonth="12" value="150"/>
-            </transportPrice>
             <input>
                 <water>
                     <key ageMonth="0" value="3"/>
@@ -462,11 +467,7 @@
                buyPrice 295/1900: heritage-premium pricing for breeding-stock boar
                sellPrice 155/2950 at 0m/24m: heritage-premium 2-key sell shape
                  (no 6m midpoint - matches the sow's authored 2-key structure)
-               transportPrice 40/125/250 at 0m/6m/12m: heavy-livestock transport
-                 rates applied across the whole curve (the sow side preserved
-                 lower BASE-vintage rates at 0m/6m for breed-character reasons;
-                 the bull side uses the modernised rates for all three keyframes
-                 since transport is shape-agnostic)
+               transportPrice: the map sow's fee share of the boar's sale price at each age
                straw 5/25 at 0m/8m: slow-grow age extension preserved on the male
                  side; same 8m end-age as the sow
                water 3/15 at 0m/8m: heritage-frame demand. Calf 3 reflects
@@ -518,9 +519,8 @@
                 <key ageMonth="24" value="2950"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="6" value="125"/>
-                <key ageMonth="12" value="250"/>
+                <key ageMonth="0" value="37"/>
+                <key ageMonth="6" value="59"/>
             </transportPrice>
             <input>
                 <straw>
@@ -558,8 +558,8 @@
         <!-- SHEEP_TEXEL: heavier-frame meat sheep with early-market lamb peak,
              stops-at-8m maturity-aligned input curves, and low wool peak. Override
              adds the universal sheep field-additions scoped to the breed's 8m maturity:
-               transportPrice 30/50/150 at 0m/8m/18m: 18m endpoint added; 0m/8m
-                 preserved as authored.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                straw added: 3/20 at 0m/8m. End-age 8m matches the breed's other input
                  curves; do not extend to 18m senescence (would break stop-at-8m
                  consistency).
@@ -585,11 +585,6 @@
                 <key ageMonth="18" value="0.94"/>
                 <key ageMonth="30" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="50"/>
-                <key ageMonth="18" value="150"/>
-            </transportPrice>
             <input>
                 <straw>
                     <key ageMonth="0" value="3"/>
@@ -607,8 +602,8 @@
         <!-- SHEEP_SUFFOLK: fast-breeder (minAgeMonth=6) medium-frame meat sheep with
              early-market lamb peak. Override adds the universal sheep field-additions
              scoped to the breed's 6m maturity:
-               transportPrice 30/50/150 at 0m/8m/18m: 18m endpoint added; 0m/8m
-                 preserved as authored.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                straw added: 3/20 at 0m/6m. End-age 6m matches the breed's other input
                  curves (do not extend to 18m senescence).
                manure added: 5/16 at 0m/6m. Same end-age scoping as straw.
@@ -631,11 +626,6 @@
                 <key ageMonth="24" value="0.89"/>
                 <key ageMonth="36" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="50"/>
-                <key ageMonth="18" value="150"/>
-            </transportPrice>
             <input>
                 <straw>
                     <key ageMonth="0" value="3"/>
@@ -654,8 +644,8 @@
              buy-high-sell-low economic signature, shorter gestation, and light-frame
              inputs. Override adds the universal sheep field-additions scoped to the
              breed's 6m maturity:
-               transportPrice 30/50/150 at 0m/8m/18m: 18m endpoint added; 0m/8m
-                 preserved as authored.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                straw added: 3/20 at 0m/6m. End-age 6m matches the breed's other input
                  curves (do not extend to 18m senescence).
                manure added: 5/16 at 0m/6m. Same end-age scoping as straw.
@@ -680,11 +670,6 @@
                 <key ageMonth="24" value="0.89"/>
                 <key ageMonth="36" value="1"/>
             </growth>
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="50"/>
-                <key ageMonth="18" value="150"/>
-            </transportPrice>
             <input>
                 <straw>
                     <key ageMonth="0" value="3"/>
@@ -706,8 +691,7 @@
                buyPrice 300/2400: heritage-premium pricing for breeding-stock ram
                sellPrice 5-key 150/720/1440 at 0m/8m/8m: early-market lamb peak
                  with step-jump from 720 to 1440 at 8m maturity
-               transportPrice 30/65/200 at 0m/8m/18m: 0m matches the breed's
-                 baseline; mid + end include small bull-side raises
+               transportPrice: the map ewe's fee share of the ram's sale price at each age
                straw 3/20 at 0m/8m: end-age 8m matches the breed's other input
                  curves (slow-grow signature preserved on the male side)
                water 5/33 at 0m/8m: heavier-frame adult; small bull-side raise
@@ -758,9 +742,13 @@
                 <key ageMonth="8" value="1440"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="65"/>
-                <key ageMonth="18" value="200"/>
+                <key ageMonth="0" value="38"/>
+                <key ageMonth="7" value="57"/>
+                <key ageMonth="8" value="120"/>
+                <key ageMonth="13" value="102"/>
+                <key ageMonth="20" value="84"/>
+                <key ageMonth="27" value="71"/>
+                <key ageMonth="36" value="60"/>
             </transportPrice>
             <input>
                 <straw>
@@ -798,8 +786,7 @@
                  stock ram
                sellPrice 3-key 140/660/1330 at 0m/6m/36m: early-market 6m peak
                  shape with 36m senescence
-               transportPrice 30/65/200 at 0m/8m/18m: 0m matches breed baseline;
-                 mid + end include small bull-side raises
+               transportPrice: the map ewe's fee share of the ram's sale price at each age
                straw 3/20 at 0m/6m: end-age 6m matches the breed's stops-at-6m
                  input signature
                water 4/31 at 0m/6m: medium-frame adult; small bull-side raise
@@ -848,9 +835,9 @@
                 <key ageMonth="36" value="1330"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="65"/>
-                <key ageMonth="18" value="200"/>
+                <key ageMonth="0" value="38"/>
+                <key ageMonth="6" value="54"/>
+                <key ageMonth="8" value="60"/>
             </transportPrice>
             <input>
                 <straw>
@@ -890,8 +877,7 @@
                  sheep group (breeding-stock acquisition)
                sellPrice 3-key 125/300/860 at 0m/6m/36m: modest sell despite
                  premium acquisition (breeding-stock economics)
-               transportPrice 30/65/200 at 0m/8m/18m: 0m matches breed baseline;
-                 mid + end include small bull-side raises
+               transportPrice: the map ewe's fee share of the ram's sale price at each age
                straw 3/20 at 0m/6m: end-age 6m matches the breed's stops-at-6m
                  input signature
                water 3/22 at 0m/6m: light-frame adult with small bull-side raise
@@ -939,9 +925,10 @@
                 <key ageMonth="36" value="860"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="65"/>
-                <key ageMonth="18" value="200"/>
+                <key ageMonth="0" value="38"/>
+                <key ageMonth="6" value="54"/>
+                <key ageMonth="8" value="60"/>
+                <key ageMonth="36" value="61"/>
             </transportPrice>
             <input>
                 <straw>

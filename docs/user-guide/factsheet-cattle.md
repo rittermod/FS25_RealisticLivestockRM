@@ -108,7 +108,7 @@ Bulls consistently sell for more than cows at all ages. Beef breeds (Angus, Limo
 
 The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. Buying into a trailer at the dealer has no transport fee.
 
-The transport fee grows with age, from $40 for a newborn to $200 for a cow or $500 for a bull at 18 months and older. It also comes off the price when you sell.
+The transport fee follows the breed's usual value at each age. You pay it when you sell too, unless you bring the animals to the dealer in a trailer.
 
 ---
 

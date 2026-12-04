@@ -65,7 +65,7 @@ Each Witcombe breed has its own personality on the farm - different feed needs, 
 |---|---|
 | **Jersey** | Heritage dairy breed. Drinks about 60% of the water of a Holstein, eats less feed, and produces less milk at peak (~160 L/month vs ~255 for Swiss Brown). Premium calf and adult prices. Sells best young at 24 months. |
 | **Hereford** | Leaner heritage beef breed. Premium sell prices while young, and an earlier sell-price peak at 24 months (vs 36 months for other beef breeds). Eats less than a Limousin and still gives more milk at peak (~265 L/month) than a Swiss Brown (~255) or a Jersey (~160). |
-| **Highland** *(DLC)* | Behaves the same as Highland on any other map - the standard RLRM Highland (12-month maturity, standard cattle transport fee, dual-purpose milk). |
+| **Highland** *(DLC)* | Behaves the same as Highland on any other map - the standard RLRM Highland (12-month maturity, a transport fee that follows the animal's value, dual-purpose milk). |
 | **Gloucestershire Old Spot** | Heritage slow-grow pig. Reaches breeding age at 8 months instead of 6, grows slowly, reaching its adult weight at about 32 months (boars 33), and commands premium pricing. Won't fatten as fast as a Landrace but sells for more. |
 | **Texel** | Meat sheep. Drinks and eats more than the other Witcombe heritage sheep. A ewe's sell price climbs steadily from about 600 at 8 months to 1,200 at 36 months; a ram's doubles just after 8 months. Lower wool yield than a wool breed (peak ~25), and lambs aren't sheared before 6 months. |
 | **Suffolk** | Meat sheep with mid-range feed needs among the Witcombe sheep. Sell price climbs quickly to about 550 at 6 months, then keeps rising to 1,100 at 36 months. Wool peak ~35 (between Texel and base-game). |
@@ -115,7 +115,7 @@ Hereford exists in RLRM out of the box, but Witcombe ships its own Hereford visu
 - **Leaner appetite** - lower feed, water, and manure rates than other beef cattle.
 - **Earlier sell-price peak.** Cows hit 2,500 at 18 months and peak at 3,500 at 24 months - one year earlier than other beef breeds, which peak at 36 months. Bulls follow the same shape with bigger numbers (3,000 / 4,200 at 18 / 24 months).
 
-The bull mirrors the cow's heritage pricing and lean efficiency. RLRM's standard cattle behaviour also applies on top - 12-month breeding age, the standard cattle transport fee, and RLRM's dual-purpose milk, which peaks at about 265 L/month for this breed.
+The bull mirrors the cow's heritage pricing and lean efficiency. RLRM's standard cattle behaviour also applies on top - 12-month breeding age, a transport fee that follows the animal's value, and RLRM's dual-purpose milk, which peaks at about 265 L/month for this breed.
 
 You don't need to do anything - both the visual fix and the heritage profile are applied automatically.
 
