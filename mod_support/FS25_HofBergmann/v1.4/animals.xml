@@ -855,6 +855,17 @@
                 <key ageMonth="30" value="0.72"/>
                 <key ageMonth="60" value="1"/>
             </growth>
+            <input>
+                <food>
+                    <key ageMonth="0" value="62"/>
+                    <key ageMonth="1" value="68"/>
+                    <key ageMonth="4" value="98"/>
+                    <key ageMonth="7" value="132"/>
+                    <key ageMonth="10" value="180"/>
+                    <key ageMonth="15" value="267"/>
+                    <key ageMonth="18" value="323"/>
+                </food>
+            </input>
             <output>
                 <pallets fillType="MILK">
                     <key ageMonth="0" value="0"/>

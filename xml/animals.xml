@@ -956,8 +956,13 @@
 					<key ageMonth="18" value="140"/>
 				</water>
 				<food>
-					<key ageMonth="0" value="80"/>
-					<key ageMonth="18" value="550"/>
+					<key ageMonth="0" value="62"/>
+					<key ageMonth="1" value="68"/>
+					<key ageMonth="4" value="98"/>
+					<key ageMonth="7" value="132"/>
+					<key ageMonth="10" value="180"/>
+					<key ageMonth="15" value="267"/>
+					<key ageMonth="18" value="323"/>
 				</food>
 			</input>
 			<output>
@@ -1043,8 +1048,11 @@
 					<key ageMonth="18" value="140"/>
 				</water>
 				<food>
-					<key ageMonth="0" value="80"/>
-					<key ageMonth="18" value="575"/>
+					<key ageMonth="0" value="63"/>
+					<key ageMonth="1" value="73"/>
+					<key ageMonth="13" value="230"/>
+					<key ageMonth="16" value="277"/>
+					<key ageMonth="18" value="313"/>
 				</food>
 			</input>
 			<output>
@@ -1124,8 +1132,13 @@
 					<key ageMonth="18" value="140"/>
 				</water>
 				<food>
-					<key ageMonth="0" value="80"/>
-					<key ageMonth="18" value="550"/>
+					<key ageMonth="0" value="66"/>
+					<key ageMonth="1" value="71"/>
+					<key ageMonth="3" value="91"/>
+					<key ageMonth="7" value="135"/>
+					<key ageMonth="10" value="183"/>
+					<key ageMonth="15" value="266"/>
+					<key ageMonth="18" value="319"/>
 				</food>
 			</input>
 			<output>
@@ -1213,8 +1226,12 @@
 					<key ageMonth="18" value="140"/>
 				</water>
 				<food>
-					<key ageMonth="0" value="80"/>
-					<key ageMonth="18" value="575"/>
+					<key ageMonth="0" value="65"/>
+					<key ageMonth="1" value="74"/>
+					<key ageMonth="12" value="215"/>
+					<key ageMonth="15" value="260"/>
+					<key ageMonth="16" value="276"/>
+					<key ageMonth="18" value="313"/>
 				</food>
 			</input>
 			<output>

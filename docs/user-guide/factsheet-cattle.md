@@ -130,14 +130,14 @@ Genetics significantly affect how much each animal eats - some are naturally muc
 | | Bull | 20 - 150 | 125 - 860 |
 | **Hereford** | Cow | 16 - 114 | 95 - 665 |
 | | Bull | 18 - 123 | 105 - 735 |
-| **Highland** | Cow | 20 - 140 | 140 - 960 |
-| | Bull | 20 - 140 | 145 - 1,005 |
-| **Brahman** | Cow | 20 - 140 | 140 - 960 |
-| | Bull | 20 - 140 | 145 - 1,005 |
+| **Highland** | Cow | 15 - 110 | 80 - 565 |
+| | Bull | 15 - 110 | 80 - 550 |
+| **Brahman** | Cow | 15 - 115 | 80 - 560 |
+| | Bull | 15 - 115 | 80 - 550 |
 | **Water Buffalo** | Cow | 10 - 70 | 90 - 615 |
 | | Bull | 10 - 80 | 95 - 655 |
 
-*Highland, Brahman and Limousin are the most expensive breeds to feed. Ranges show the span from the most efficient to the hungriest animals. Most animals eat near the middle of these ranges.*
+*Limousin is the most expensive breed to feed. Highland and Brahman eat the least as adults. Ranges show the span from the most efficient to the hungriest animals. Most animals eat near the middle of these ranges.*
 
 ### Water Consumption (L/month, newborn -> adult)
 
