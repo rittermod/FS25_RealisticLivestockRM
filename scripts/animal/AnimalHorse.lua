@@ -235,16 +235,12 @@ end
 --- @param weightFactor number Weight deviation factor
 --- @return number finalPrice Horse sell price (minimum 5% of base)
 function AnimalHorse.getHorseSellPrice(animal, sellPrice, meatFactor, weightFactor)
-    local price = math.max(
-        sellPrice * meatFactor * weightFactor * (
-            0.3
-            + 0.5 * animal:getHealthFactor()
-            + 0.3 * AnimalHorse.getRidingFactor(animal)
-            + 0.2 * AnimalHorse.getFitnessFactor(animal)
-            - 0.2 * AnimalHorse.getDirtFactor(animal)
-        ),
-        sellPrice * 0.05
-    )
+    -- The term order is the price's evaluation order: a reorder can move a price by an ulp.
+    local price = RLAnimalValue.getCareValue(sellPrice, meatFactor, weightFactor, animal:getHealthFactor(), {
+        { 0.3, AnimalHorse.getRidingFactor(animal) },
+        { 0.2, AnimalHorse.getFitnessFactor(animal) },
+        { -0.2, AnimalHorse.getDirtFactor(animal) }
+    })
     Log:trace("AnimalHorse.getHorseSellPrice: base=%.1f meat=%.2f weight=%.2f -> %.1f",
         sellPrice, meatFactor, weightFactor, price)
     return price

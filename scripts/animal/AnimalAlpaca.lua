@@ -389,10 +389,8 @@ function AnimalAlpaca.getSellPrice(animal, sellPrice, meatFactor, weightFactor)
             tostring(animal.farmId), tostring(animal.uniqueId))
         return nil
     end
-    local price = math.max(
-        sellPrice * meatFactor * weightFactor
-            * (0.3 + 0.5 * animal:getHealthFactor() + 0.2 * animal:getHappinessFactor()),
-        sellPrice * 0.05)
+    local price = RLAnimalValue.getCareValue(sellPrice, meatFactor, weightFactor, animal:getHealthFactor(),
+        { { 0.2, animal:getHappinessFactor() } })
     Log:trace("AnimalAlpaca.getSellPrice: farmId=%s uniqueId=%s base=%.1f meat=%.2f weight=%.2f -> %.1f",
         tostring(animal.farmId), tostring(animal.uniqueId), sellPrice, meatFactor, weightFactor, price)
     return price
