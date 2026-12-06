@@ -16,7 +16,29 @@
 			<key ageMonth="132" value="540"/>
 			<key ageMonth="132" value="0"/>
 		</fertility>
+        <!-- Value data for the meat and herd values: finish, cull classes, old age, herd curves, genetics-index weights. -->
+        <valueMeat finishAgeMonth="18" youngExponent="0.8" meatAnchorShare="1" family="beef"/>
+        <valueClass mode="status" primeEndMonth="30" cullFromMonth="42" female="0.85" male="0.90" intactYoung="0.97" bullFromMonth="24">
+        	<key ageMonth="0" value="1"/><key ageMonth="30" value="1"/><key ageMonth="30" value="0.982"/><key ageMonth="36" value="0.982"/><key ageMonth="36" value="0.97"/>
+        </valueClass>
+        <valueClass family="dairy" female="0.70"/>
+        <valueOldAge mode="step" fromMonth="120" factor="0.875"/>
+        <valueHerd anchorAgeMonth="48" premium="1.43" openFromMonth="15" openYoung="0.85" openCowFromMonth="30" openCow="0.55" openNoBidMonth="96" youngAtFootMonths="4" youngAtFoot="1.06" upliftFromMonth="6" dairyMale="0.5"/>
+        <valueHerdCurve sex="female" family="beef" reference="0.92">
+        	<key ageMonth="0" value="0.15"/><key ageMonth="6" value="0.45"/><key ageMonth="12" value="0.6"/><key ageMonth="15" value="0.8"/><key ageMonth="22" value="1"/><key ageMonth="48" value="1"/><key ageMonth="78" value="0.86"/><key ageMonth="108" value="0.73"/>
+        </valueHerdCurve>
+        <valueHerdCurve sex="female" family="dairy" reference="1.20">
+        	<key ageMonth="0" value="0.15"/><key ageMonth="6" value="0.45"/><key ageMonth="12" value="0.6"/><key ageMonth="15" value="0.8"/><key ageMonth="22" value="1"/><key ageMonth="36" value="0.92"/><key ageMonth="48" value="0.87"/><key ageMonth="78" value="0.75"/><key ageMonth="108" value="0.64"/>
+        </valueHerdCurve>
+        <valueHerdCurve sex="male" reference="2.20">
+        	<key ageMonth="0" value="0.45"/><key ageMonth="12" value="0.7"/><key ageMonth="15" value="1"/><key ageMonth="18" value="1"/><key ageMonth="30" value="0.6"/><key ageMonth="48" value="0.45"/><key ageMonth="72" value="0.35"/>
+        </valueHerdCurve>
+        <valueIndex family="beef" quality="0.35" fertility="0.25" health="0.20" metabolism="0.20"/>
+        <valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+
         <subType subType="COW_SWISS_BROWN" fillTypeName="COW_SWISS_BROWN" gender="female" minWeight="39.5" targetWeight="690.0" maxWeight="1200.0" breed="SWISS_BROWN">
+			<valueMeat family="dairy"/>
+			<valueAnchor meat="1749" herd="2608"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/cow/store_cowSwissBrownBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowMilk</description>
@@ -58,6 +80,7 @@
 				<key ageMonth="55" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="24" value="2400"/>
@@ -112,6 +135,8 @@
 			</output>
 		</subType>
 		<subType subType="BULL_SWISS_BROWN" fillTypeName="BULL_SWISS_BROWN" gender="male" minWeight="45.0" targetWeight="1075.0" maxWeight="1615.0" breed="SWISS_BROWN">
+			<valueMeat family="dairy"/>
+			<valueAnchor meat="2322"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/cow/store_cowSwissBrownBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -148,6 +173,7 @@
 				<key ageMonth="54" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="250"/>
 				<key ageMonth="24" value="2700"/>
@@ -193,6 +219,8 @@
 			</output>
 		</subType>
 		<subType subType="COW_HOLSTEIN" fillTypeName="COW_HOLSTEIN" gender="female" minWeight="40.0" targetWeight="700.0" maxWeight="1200.0" breed="HOLSTEIN">
+			<valueMeat family="dairy"/>
+			<valueAnchor meat="1768" herd="2514"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/cow/store_cowHolsteinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowMilk</description>
@@ -234,6 +262,7 @@
 				<key ageMonth="49" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="24" value="2200"/>
@@ -288,6 +317,8 @@
 			</output>
 		</subType>
 		<subType subType="BULL_HOLSTEIN" fillTypeName="BULL_HOLSTEIN" gender="male" minWeight="43.5" targetWeight="1100.0" maxWeight="1650.0" breed="HOLSTEIN">
+			<valueMeat family="dairy"/>
+			<valueAnchor meat="2258"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/cow/store_cowHolsteinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -324,6 +355,7 @@
 				<key ageMonth="66" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="235"/>
 				<key ageMonth="24" value="2500"/>
@@ -370,6 +402,7 @@
 			</output>
 		</subType>
 		<subType subType="COW_ANGUS" fillTypeName="COW_ANGUS" gender="female" minWeight="35.0" targetWeight="625.0" maxWeight="1200.0" breed="ANGUS">
+			<valueAnchor meat="2041" herd="3007"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowAngusBaby.png" monitor="0|0|0|0|0|0|0|0|0|1|0|1" canBeBought="true" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -409,6 +442,7 @@
 				<key ageMonth="60" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="275"/>
 				<key ageMonth="24" value="3200"/>
@@ -463,6 +497,7 @@
 			</output>
 		</subType>
 		<subType subType="BULL_ANGUS" fillTypeName="BULL_ANGUS" gender="male" minWeight="37.5" targetWeight="925.0" maxWeight="1400.0" breed="ANGUS">
+			<valueAnchor meat="2637"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowAngusBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -498,6 +533,7 @@
 				<key ageMonth="48" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
 				<key ageMonth="24" value="3200"/>
@@ -543,6 +579,7 @@
 			</output>
 		</subType>
 		<subType subType="COW_LIMOUSIN" fillTypeName="COW_LIMOUSIN" gender="female" minWeight="40.75" targetWeight="725.0" maxWeight="1200.0" breed="LIMOUSIN">
+			<valueAnchor meat="2128" herd="3058"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -582,6 +619,7 @@
 				<key ageMonth="54" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="320"/>
 				<key ageMonth="24" value="3400"/>
@@ -636,6 +674,7 @@
 			</output>
 		</subType>
 		<subType subType="BULL_LIMOUSIN" fillTypeName="BULL_LIMOUSIN" gender="male" minWeight="43.5" targetWeight="1100.0" maxWeight="1650.0" breed="LIMOUSIN">
+			<valueAnchor meat="3091"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -671,6 +710,7 @@
 				<key ageMonth="54" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="350"/>
 				<key ageMonth="24" value="3750"/>
@@ -716,6 +756,7 @@
 			</output>
 		</subType>
 		<subType subType="COW_HEREFORD" fillTypeName="COW_HEREFORD" gender="female" minWeight="38.0" targetWeight="675.0" maxWeight="1200.0" breed="HEREFORD">
+			<valueAnchor meat="2244" herd="3132"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="18" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" monitor="0|0|0|0|0|0|0|0|0|1|0|1" canBeBought="true" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -755,6 +796,7 @@
 				<key ageMonth="55" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="225"/>
 				<key ageMonth="24" value="2400"/>
@@ -811,6 +853,7 @@
 			</output>
 		</subType>
 		<subType subType="BULL_HEREFORD" fillTypeName="BULL_HEREFORD" gender="male" minWeight="39.0" targetWeight="975.0" maxWeight="1465.0" breed="HEREFORD">
+			<valueAnchor meat="2647"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="18" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowLimousinBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -845,6 +888,7 @@
 				<key ageMonth="54" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="250"/>
 				<key ageMonth="24" value="2500"/>
@@ -892,6 +936,8 @@
 			</output>
 		</subType>
 		<subType subType="COW_HIGHLAND_CATTLE" fillTypeName="COW_HIGHLAND_CATTLE" gender="female" minWeight="25.0" targetWeight="475.0" maxWeight="715.0" statsBreeding="breedCowsCount" breed="HIGHLAND" requiredDLC="highlandsFishingPack">
+			<valueMeat finishAgeMonth="24"/>
+			<valueAnchor meat="1859" herd="2697"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_highlandCattleBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -931,6 +977,7 @@
 				<key ageMonth="60" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
 				<key ageMonth="24" value="3000"/>
@@ -986,6 +1033,8 @@
 			</output>
 		</subType>
 		<subType subType="BULL_HIGHLAND_CATTLE" fillTypeName="BULL_HIGHLAND_CATTLE" gender="male" minWeight="27.0" targetWeight="750.0" maxWeight="1125.0" statsBreeding="breedCowsCount" breed="HIGHLAND" requiredDLC="highlandsFishingPack">
+			<valueMeat finishAgeMonth="24"/>
+			<valueAnchor meat="2420"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="19" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_highlandCattleBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -1020,6 +1069,7 @@
 				<key ageMonth="60" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="350"/>
 				<key ageMonth="24" value="3500"/>
@@ -1067,6 +1117,8 @@
 			</output>
 		</subType>
 		<subType subType="COW_BRAHMAN" fillTypeName="COW_BRAHMAN" gender="female" minWeight="31.0" targetWeight="550.0" maxWeight="825.0" statsBreeding="breedCowsCount" breed="BRAHMAN" requiredDLC="beansAndAlpacasPack">
+			<valueMeat finishAgeMonth="25"/>
+			<valueAnchor meat="1886" herd="2724"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowBrahmanBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionCowProfit</description>
@@ -1107,6 +1159,7 @@
 				<key ageMonth="54" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
 				<key ageMonth="24" value="3000"/>
@@ -1162,6 +1215,8 @@
 			</output>
 		</subType>
 		<subType subType="BULL_BRAHMAN" fillTypeName="BULL_BRAHMAN" gender="male" minWeight="33.0" targetWeight="850.0" maxWeight="1600.0" statsBreeding="breedCowsCount" breed="BRAHMAN" requiredDLC="beansAndAlpacasPack">
+			<valueMeat finishAgeMonth="25"/>
+			<valueAnchor meat="2430"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="22" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/cow/store_cowBrahmanBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionBullFeed</description>
@@ -1198,6 +1253,7 @@
 				<key ageMonth="60" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="350"/>
 				<key ageMonth="24" value="3500"/>
@@ -1246,6 +1302,8 @@
 			</output>
 		</subType>
 		<subType subType="COW_WATERBUFFALO" fillTypeName="COW_WATERBUFFALO" gender="female" statsBreeding="breedWaterBuffaloCount" minWeight="33.0" targetWeight="625.0" maxWeight="1200.0" breed="WATER_BUFFALO">
+			<valueMeat family="dairy"/>
+			<valueAnchor meat="1098" herd="1592"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/waterBuffalo/store_waterBuffaloBaby.png" monitor="0|0|0|0|0|0|0|0|0|1|0|1" canBeBought="true" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBuffaloMilk</description>
@@ -1287,6 +1345,7 @@
 				<key ageMonth="66" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="24" value="1500"/>
@@ -1333,6 +1392,8 @@
 			</output>
 		</subType>
 		<subType subType="BULL_WATERBUFFALO" fillTypeName="BULL_WATERBUFFALO" gender="male" statsBreeding="breedWaterBuffaloCount" minWeight="37.0" targetWeight="800.0" maxWeight="1400.0" breed="WATER_BUFFALO">
+			<valueMeat family="dairy"/>
+			<valueAnchor meat="1459"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" name="$l10n_animal_visual_baby" image="$dataS/character/animals/domesticated/waterBuffalo/store_waterBuffaloBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|4">
 					<description>$l10n_animal_descriptionBuffaloFeed</description>
@@ -1370,6 +1431,7 @@
 				<key ageMonth="66" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="250"/>
 				<key ageMonth="24" value="1800"/>
@@ -1431,7 +1493,21 @@
 			<key ageMonth="96" value="540"/>
 			<key ageMonth="96" value="0"/>
 		</fertility>
+		<!-- Value data for the meat and herd values: finish, cull classes, old age, herd curves, genetics-index weights. -->
+		<valueMeat finishAgeMonth="6" youngExponent="0.5" meatAnchorShare="1" family="pig"/>
+		<valueClass mode="slide" primeEndMonth="7" cullFromMonth="10" female="0.75" male="0.50" intactYoung="0.90"/>
+		<valueOldAge mode="window" startMonth="180" endMonth="240" floor="0.35"/>
+		<valueHerd anchorAgeMonth="24" premium="4.5" openFromMonth="10" openYoung="0.80" openCowFromMonth="18" openCow="0.50" openNoBidMonth="36" youngAtFootMonths="1" youngAtFoot="1.0" upliftFromMonth="6"/>
+		<valueHerdCurve sex="female" reference="1.35">
+			<key ageMonth="0" value="0.15"/><key ageMonth="6" value="1"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.85"/><key ageMonth="36" value="0.6"/><key ageMonth="60" value="0.5"/>
+		</valueHerdCurve>
+		<valueHerdCurve sex="male" reference="3.00">
+			<key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.7"/><key ageMonth="8" value="1"/><key ageMonth="12" value="1"/><key ageMonth="30" value="0.37"/><key ageMonth="48" value="0.3"/>
+		</valueHerdCurve>
+		<valueIndex family="pig" quality="0.35" fertility="0.35" health="0.15" metabolism="0.15"/>
+
 		<subType subType="PIG_LANDRACE" fillTypeName="PIG_LANDRACE" gender="female" minWeight="1.45" targetWeight="272.5" maxWeight="410.0" breed="LANDRACE">
+			<valueAnchor meat="432" herd="1946"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/pig/store_pigLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionPigProfit</description>
@@ -1467,6 +1543,7 @@
 				<key ageMonth="39" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="55"/>
 				<key ageMonth="12" value="1100"/>
@@ -1509,6 +1586,7 @@
 			</output>
 		</subType>
 		<subType subType="BOAR_LANDRACE" fillTypeName="BOAR_LANDRACE" gender="male" minWeight="1.45" targetWeight="321.0" maxWeight="485.0" breed="LANDRACE">
+			<valueAnchor meat="616"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/pig/store_pigLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionBoarFeed</description>
@@ -1541,6 +1619,7 @@
 				<key ageMonth="32" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="65"/>
 				<key ageMonth="12" value="1400"/>
@@ -1583,6 +1662,8 @@
 			</output>
 		</subType>
 		<subType subType="PIG_BLACK_PIED" fillTypeName="PIG_BLACK_PIED" gender="female" minWeight="1.35" targetWeight="180.0" maxWeight="270.0" breed="BLACK_PIED">
+			<valueMeat finishAgeMonth="9"/>
+			<valueAnchor meat="422" herd="1900"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/pig/store_pigBlackPiedBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionPigProfit</description>
@@ -1616,6 +1697,7 @@
 				<key ageMonth="33" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="45"/>
 				<key ageMonth="12" value="1000"/>
@@ -1659,6 +1741,8 @@
 			</output>
 		</subType>
 		<subType subType="BOAR_BLACK_PIED" fillTypeName="BOAR_BLACK_PIED" gender="male" minWeight="1.35" targetWeight="250.0" maxWeight="375.0" breed="BLACK_PIED">
+			<valueMeat finishAgeMonth="9"/>
+			<valueAnchor meat="680"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/pig/store_pigBlackPiedBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionBoarFeed</description>
@@ -1687,6 +1771,7 @@
 				<key ageMonth="30" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="55"/>
 				<key ageMonth="12" value="1200"/>
@@ -1729,6 +1814,7 @@
 			</output>
 		</subType>
 		<subType subType="PIG_BERKSHIRE" fillTypeName="PIG_BERKSHIRE" gender="female" minWeight="1.6" targetWeight="210.0" maxWeight="315.0" breed="BERKSHIRE">
+			<valueAnchor meat="409" herd="1844"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/pig/store_pigBerkshireBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionPigProfit</description>
@@ -1764,6 +1850,7 @@
 				<key ageMonth="33" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="65"/>
 				<key ageMonth="12" value="1200"/>
@@ -1805,6 +1892,7 @@
 			</output>
 		</subType>
 		<subType subType="BOAR_BERKSHIRE" fillTypeName="BOAR_BERKSHIRE" gender="male" minWeight="1.6" targetWeight="265.0" maxWeight="400.0" breed="BERKSHIRE">
+			<valueAnchor meat="571"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/pig/store_pigBerkshireBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionBoarFeed</description>
@@ -1835,6 +1923,7 @@
 				<key ageMonth="30" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="75"/>
 				<key ageMonth="12" value="1500"/>
@@ -1893,7 +1982,21 @@
 			<key ageMonth="120" value="130"/>
 			<key ageMonth="120" value="0"/>
 		</fertility>
+		<!-- Value data for the meat and herd values: finish, cull classes, old age, herd curves, genetics-index weights. -->
+		<valueMeat finishAgeMonth="6" youngExponent="0.8" meatAnchorShare="1" family="wool"/>
+		<valueClass mode="slide" primeEndMonth="12" cullFromMonth="24" female="0.45" male="0.30" intactYoung="0.95"/>
+		<valueOldAge mode="window" startMonth="120" endMonth="144" floor="0.35"/>
+		<valueHerd anchorAgeMonth="36" premium="5.3" openFromMonth="18" openYoung="0.85" openCowFromMonth="30" openCow="0.60" openNoBidMonth="84" youngAtFootMonths="4" youngAtFoot="1.05" upliftFromMonth="6"/>
+		<valueHerdCurve sex="female" reference="1.30">
+			<key ageMonth="0" value="0.15"/><key ageMonth="6" value="0.61"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.95"/><key ageMonth="48" value="0.85"/><key ageMonth="72" value="0.75"/><key ageMonth="96" value="0.5"/>
+		</valueHerdCurve>
+		<valueHerdCurve sex="male" reference="2.10">
+			<key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.52"/><key ageMonth="12" value="0.8"/><key ageMonth="18" value="1"/><key ageMonth="30" value="0.6"/><key ageMonth="42" value="0.13"/>
+		</valueHerdCurve>
+		<valueIndex family="wool" productivity="0.225" fertility="0.30" health="0.25" quality="0.20"/>
+
 		<subType subType="SHEEP_LANDRACE" fillTypeName="SHEEP_LANDRACE" gender="female" minWeight="4.5" targetWeight="65.0" maxWeight="97.5" breed="LANDRACE">
+			<valueAnchor meat="205" herd="1121"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/sheep/store_sheepLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -1926,6 +2029,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="50"/>
 				<key ageMonth="36" value="600"/>
@@ -1970,6 +2074,7 @@
 			</output>
 		</subType>
 		<subType subType="RAM_LANDRACE" fillTypeName="RAM_LANDRACE" gender="male" minWeight="4.5" targetWeight="90.0" maxWeight="150.0" breed="LANDRACE">
+			<valueAnchor meat="219"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/sheep/store_sheepLandraceBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -1999,6 +2104,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="60"/>
 				<key ageMonth="36" value="800"/>
@@ -2043,6 +2149,7 @@
 			</output>
 		</subType>
 		<subType subType="SHEEP_STEINSCHAF" fillTypeName="SHEEP_STEINSCHAF" gender="female" minWeight="3.5" targetWeight="52.0" maxWeight="78.0" breed="STEINSCHAF">
+			<valueAnchor meat="152" herd="777"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/sheep/store_sheepSteinschafBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -2075,6 +2182,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="90"/>
 				<key ageMonth="36" value="950"/>
@@ -2119,6 +2227,7 @@
 			</output>
 		</subType>
 		<subType subType="RAM_STEINSCHAF" fillTypeName="RAM_STEINSCHAF" gender="male" minWeight="3.5" targetWeight="67.0" maxWeight="100.5" breed="STEINSCHAF">
+			<valueAnchor meat="207"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/sheep/store_sheepSteinschafBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -2148,6 +2257,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="125"/>
 				<key ageMonth="36" value="1200"/>
@@ -2191,6 +2301,7 @@
 			</output>
 		</subType>
 		<subType subType="SHEEP_SWISS_MOUNTAIN" fillTypeName="SHEEP_SWISS_MOUNTAIN" gender="female" minWeight="4.5" targetWeight="80.0" maxWeight="135.0" breed="SWISS_MOUNTAIN">
+			<valueAnchor meat="225" herd="1206"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/sheep/store_sheepSwissMountainBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -2224,6 +2335,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="115"/>
 				<key ageMonth="36" value="1100"/>
@@ -2267,6 +2379,7 @@
 			</output>
 		</subType>
 		<subType subType="RAM_SWISS_MOUNTAIN" fillTypeName="RAM_SWISS_MOUNTAIN" gender="male" minWeight="4.5" targetWeight="105.0" maxWeight="160.0" breed="SWISS_MOUNTAIN">
+			<valueAnchor meat="292"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/sheep/store_sheepSwissMountainBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -2297,6 +2410,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="145"/>
 				<key ageMonth="36" value="1350"/>
@@ -2340,6 +2454,7 @@
 			</output>
 		</subType>
 		<subType subType="SHEEP_BLACK_WELSH" fillTypeName="SHEEP_BLACK_WELSH" gender="female" minWeight="3.2" targetWeight="45.0" maxWeight="67.5" breed="BLACK_WELSH">
+			<valueAnchor meat="130" herd="681"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="$dataS/character/animals/domesticated/sheep/store_sheepBlackWelshBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionSheepProfit</description>
@@ -2373,6 +2488,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="45"/>
 				<key ageMonth="36" value="575"/>
@@ -2417,6 +2533,7 @@
 			</output>
 		</subType>
 		<subType subType="RAM_BLACK_WELSH" fillTypeName="RAM_BLACK_WELSH" gender="male" minWeight="3.4" targetWeight="62.0" maxWeight="93.0" breed="BLACK_WELSH">
+			<valueAnchor meat="174"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="10" image="$dataS/character/animals/domesticated/sheep/store_sheepBlackWelshBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -2447,6 +2564,7 @@
 				<key ageMonth="36" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="55"/>
 				<key ageMonth="36" value="650"/>
@@ -2491,6 +2609,11 @@
 			</output>
 		</subType>
 		<subType subType="GOAT" fillTypeName="GOAT" statsBreeding="breedGoatsCount" gender="female" minWeight="3.4" targetWeight="65.0" maxWeight="97.5" breed="GOAT">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="165" herd="1436"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/goat/store_goatBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionGoatProfit</description>
@@ -2526,6 +2649,7 @@
 				<key ageMonth="30" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="36" value="1500"/>
@@ -2568,6 +2692,14 @@
 			</output>
 		</subType>
 		<subType subType="RAM_GOAT" fillTypeName="RAM_GOAT" statsBreeding="breedGoatsCount" gender="male" minWeight="3.6" targetWeight="85.0" maxWeight="127.5" breed="GOAT">
+			<valueMeat finishAgeMonth="3" family="dairy"/>
+			<valueClass mode="slide" primeEndMonth="4" cullFromMonth="12" female="0.40" male="0.40" intactYoung="1.0"/>
+			<valueHerd premium="8.5"/>
+			<valueHerdCurve sex="male" reference="2.00">
+				<key ageMonth="0" value="0.45"/><key ageMonth="6" value="0.8"/><key ageMonth="12" value="1"/><key ageMonth="24" value="0.8"/><key ageMonth="48" value="0.63"/>
+			</valueHerdCurve>
+			<valueIndex family="dairy" productivity="0.225" fertility="0.25" health="0.20" quality="0.10"/>
+			<valueAnchor meat="280"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/goat/store_goatBaby.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0">
 					<description>$l10n_animal_descriptionRamFeed</description>
@@ -2596,6 +2728,7 @@
 				<key ageMonth="30" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="225"/>
 				<key ageMonth="36" value="1750"/>
@@ -2648,7 +2781,10 @@
 			<key ageMonth="264" value="150"/>
 			<key ageMonth="264" value="0"/>
 		</fertility>
+		<!-- Value data: the meat value only; the herd value is the care value (RLAnimalValue). -->
+		<valueMeat finishAgeMonth="54"/>
 		<subType subType="HORSE_GRAY" fillTypeName="HORSE_GRAY" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="GRAY">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/horse/store_horseGray.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2671,6 +2807,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -2707,6 +2844,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_GRAY" fillTypeName="STALLION_GRAY" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="GRAY">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/horse/store_horseGray.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2728,6 +2867,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -2766,6 +2906,7 @@
 			</output>
 		</subType>
 		<subType subType="HORSE_PINTO" fillTypeName="HORSE_PINTO" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="PINTO">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="2" image="$dataS/character/animals/domesticated/horse/store_horsePinto.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2788,6 +2929,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -2824,6 +2966,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_PINTO" fillTypeName="STALLION_PINTO" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="PINTO">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="2" image="$dataS/character/animals/domesticated/horse/store_horsePinto.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2845,6 +2989,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -2883,6 +3028,7 @@
 			</output>
 		</subType>
 		<subType subType="HORSE_PALOMINO" fillTypeName="HORSE_PALOMINO" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="PALOMINO">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/horse/store_horsePalomino.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -2905,6 +3051,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -2941,6 +3088,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_PALOMINO" fillTypeName="STALLION_PALOMINO" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="PALOMINO">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/horse/store_horsePalomino.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -2962,6 +3111,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -3000,6 +3150,7 @@
 			</output>
 		</subType>
 		<subType subType="HORSE_CHESTNUT" fillTypeName="HORSE_CHESTNUT" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="CHESTNUT">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/horse/store_horseChestnut.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -3022,6 +3173,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -3058,6 +3210,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_CHESTNUT" fillTypeName="STALLION_CHESTNUT" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="CHESTNUT">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="4" image="$dataS/character/animals/domesticated/horse/store_horseChestnut.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -3079,6 +3233,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -3117,6 +3272,7 @@
 			</output>
 		</subType>
 		<subType subType="HORSE_BAY" fillTypeName="HORSE_BAY" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="BAY">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/horse/store_horseBay.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -3139,6 +3295,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -3175,6 +3332,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_BAY" fillTypeName="STALLION_BAY" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="BAY">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/horse/store_horseBay.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -3196,6 +3355,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -3234,6 +3394,7 @@
 			</output>
 		</subType>
 		<subType subType="HORSE_BLACK" fillTypeName="HORSE_BLACK" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="BLACK">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/horse/store_horseBlack.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -3256,6 +3417,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -3292,6 +3454,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_BLACK" fillTypeName="STALLION_BLACK" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="BLACK">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="6" image="$dataS/character/animals/domesticated/horse/store_horseBlack.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -3313,6 +3477,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -3351,6 +3516,7 @@
 			</output>
 		</subType>
 		<subType subType="HORSE_SEAL_BROWN" fillTypeName="HORSE_SEAL_BROWN" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="SEAL_BROWN">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/horse/store_horseSealBrown.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -3373,6 +3539,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -3409,6 +3576,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_SEAL_BROWN" fillTypeName="STALLION_SEAL_BROWN" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="SEAL_BROWN">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="7" image="$dataS/character/animals/domesticated/horse/store_horseSealBrown.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -3430,6 +3599,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -3468,6 +3638,7 @@
 			</output>
 		</subType>
 		<subType subType="HORSE_DUN" fillTypeName="HORSE_DUN" gender="female" minWeight="49.0" targetWeight="500.0" maxWeight="900.0" breed="DUN">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" image="$dataS/character/animals/domesticated/horse/store_horseDun.png" canBeBought="true">
 					<description>$l10n_animal_descriptionHorseProfit</description>
@@ -3490,6 +3661,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="5000"/>
@@ -3526,6 +3698,8 @@
 			</output>
 		</subType>
 		<subType subType="STALLION_DUN" fillTypeName="STALLION_DUN" gender="male" minWeight="50.0" targetWeight="530.0" maxWeight="1000.0" breed="DUN">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1853"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="8" image="$dataS/character/animals/domesticated/horse/store_horseDun.png" canBeBought="true">
 					<description>$l10n_animal_descriptionStallionProfit</description>
@@ -3547,6 +3721,7 @@
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45"/>
 			<rideable filename="$dataS/character/animals/domesticated/horse/horse.xml"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="650"/>
 				<key ageMonth="36" value="6000"/>
@@ -3601,7 +3776,21 @@
 			<key ageMonth="60" value="100"/>
 			<key ageMonth="60" value="0"/>
 		</fertility>
+		<!-- Value data for the meat and herd values: finish, cull classes, old age, herd curves, genetics-index weights. -->
+		<valueMeat finishAgeMonth="6" youngExponent="0.8" meatAnchorShare="0.10" family="layer"/>
+		<valueClass mode="slide" primeEndMonth="6" cullFromMonth="18" female="0.50" male="0.50" intactYoung="1.0"/>
+		<valueOldAge mode="window" startMonth="60" endMonth="96" floor="0.35"/>
+		<valueHerd anchorAgeMonth="12" premium="17" uplift="full" layingEndMonth="72" producerShare="0.505"/>
+		<valueHerdCurve sex="female" reference="1.0">
+			<key ageMonth="0" value="0.15"/><key ageMonth="2" value="0.25"/><key ageMonth="6" value="1"/><key ageMonth="36" value="0.85"/><key ageMonth="48" value="0.6"/><key ageMonth="60" value="0.3"/>
+		</valueHerdCurve>
+		<valueHerdCurve sex="male" reference="1.0">
+			<key ageMonth="0" value="0.45"/><key ageMonth="6" value="1"/><key ageMonth="9" value="1"/><key ageMonth="15" value="0.5"/><key ageMonth="24" value="0.25"/>
+		</valueHerdCurve>
+		<valueIndex family="layer" productivity="0.225" fertility="0.25" health="0.30" metabolism="0.20"/>
+
 		<subType subType="CHICKEN" fillTypeName="CHICKEN" gender="female" minWeight="0.035" targetWeight="2.4" maxWeight="4.5" breed="CHICKEN">
+			<valueAnchor meat="2" herd="34"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/chicken/store_chickenChick.png" canBeBought="true">
 					<description>$l10n_animal_descriptionChickenProfit</description>
@@ -3628,6 +3817,7 @@
 				<key ageMonth="12" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="3"/>
 				<key ageMonth="6" value="30"/>
@@ -3670,6 +3860,8 @@
 			</output>
 		</subType>
 		<subType subType="CHICKEN_ROOSTER" fillTypeName="CHICKEN_ROOSTER" gender="male" minWeight="0.035" targetWeight="2.9" maxWeight="5.5" breed="CHICKEN">
+			<valueHerd maleHerdScale="34.53"/>
+			<valueAnchor meat="3"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="3" image="$dataS/character/animals/domesticated/chicken/store_chickenChick.png" canBeBought="true">
 					<description>$l10n_animal_descriptionChickenRooster</description>
@@ -3693,6 +3885,7 @@
 				<key ageMonth="12" value="1"/>
 			</growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="3"/>
 				<key ageMonth="6" value="30"/>

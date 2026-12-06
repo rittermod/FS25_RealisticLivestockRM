@@ -62,6 +62,7 @@
                 <key ageMonth="6" value="0.85"/>
                 <key ageMonth="9" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="15"/>
                 <key ageMonth="3" value="300"/>

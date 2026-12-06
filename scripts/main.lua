@@ -36,6 +36,7 @@ source(modDirectory .. "scripts/utils/RLSavedTypeRef.lua")
 source(modDirectory .. "scripts/utils/RLDealerFarmIdCodec.lua")
 source(modDirectory .. "scripts/utils/RLButcherAcceptance.lua")
 source(modDirectory .. "scripts/utils/RLAnimCurveLoader.lua")
+source(modDirectory .. "scripts/animal/RLValueData.lua")
 
 -- SECTION 2c: Constants
 source(modDirectory .. "scripts/core/RLConstants.lua")

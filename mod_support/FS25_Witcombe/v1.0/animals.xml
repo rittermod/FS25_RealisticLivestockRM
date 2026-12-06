@@ -91,6 +91,7 @@
              BULL_HEREFORD has its own per-block override below (see comment
              at the BULL_HEREFORD subType element). -->
         <subType subType="COW_HEREFORD">
+            <valueAnchor meat="2244" herd="3132"/>
             <!-- visualAnimalIndex intentionally omitted - keeps RLRM Phase-1 indices
                  18/17/16/16 (Angus mesh + Hereford texture tile + node-hiding) which
                  produce the correct white-face Hereford appearance. Image attributes
@@ -102,6 +103,7 @@
                 <visual minAge="18" image="map/config/cows/store_cowHereford.png"/>
             </visuals>
             <reproduction durationMonth="9"/>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="300"/>
                 <key ageMonth="24" value="3000"/>
@@ -168,6 +170,7 @@
                  cow-equivalent values
                (no milk produced - bulls do not lactate) -->
         <subType subType="BULL_HEREFORD">
+            <valueAnchor meat="2647"/>
             <!-- visualAnimalIndex intentionally omitted - same rationale as COW_HEREFORD. -->
             <visuals>
                 <visual minAge="0" image="map/config/cows/store_cowHerefordBaby.png"/>
@@ -176,6 +179,7 @@
                 <visual minAge="18" image="map/config/cows/store_cowHereford.png"/>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="375"/>
                 <key ageMonth="24" value="3375"/>
@@ -257,6 +261,8 @@
                straw 15/75 (lower bedding need)
                manure 25/150, liquidManure 40/130 -->
         <subType subType="COW_JERSEY" breed="JERSEY" minWeight="26.5" targetWeight="450.0" maxWeight="675.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="1432" herd="2113"/>
             <reproduction minAgeMonth="12"/>
             <growth>
                 <key ageMonth="0" value="0"/>
@@ -313,6 +319,8 @@
         <subType subType="BULL_JERSEY" fillTypeName="BULL_JERSEY"
                  gender="male" breed="JERSEY"
                  minWeight="26.5" targetWeight="650.0" maxWeight="1200.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="1911"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="5" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/cow/store_cowSwissBrownBaby.png"
@@ -346,6 +354,7 @@
                 <key ageMonth="24" value="0.74"/>
                 <key ageMonth="48" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="375"/>
                 <key ageMonth="24" value="2800"/>
@@ -426,6 +435,7 @@
                sellPrice 125/2500 (heritage premium calf + base-vintage adult)
                straw 5/25 at 0m/8m (slow-grow extension + higher end-value signatures) -->
         <subType subType="PIG_GLOUCESTERSHIRE_OLD_SPOT" breed="GLOUCESTERSHIRE_OLD_SPOT" minWeight="1.5" targetWeight="253.5" maxWeight="385.0">
+            <valueAnchor meat="374" herd="1686"/>
             <growth>
                 <key ageMonth="0" value="0"/>
                 <key ageMonth="1.8" value="0.06"/>
@@ -483,6 +493,7 @@
         <subType subType="BOAR_GLOUCESTERSHIRE_OLD_SPOT" fillTypeName="BOAR_GLOUCESTERSHIRE_OLD_SPOT"
                  gender="male" breed="GLOUCESTERSHIRE_OLD_SPOT"
                  minWeight="1.5" targetWeight="311.0" maxWeight="470.0">
+            <valueAnchor meat="544"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="4" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/pig/store_pigBlackPiedBaby.png"
@@ -510,6 +521,7 @@
                 <key ageMonth="24" value="0.88"/>
                 <key ageMonth="33" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="295"/>
                 <key ageMonth="12" value="1900"/>
@@ -552,7 +564,7 @@
 
     <!-- ======================================================================
          SHEEP: New male subtypes + breed overrides for map-specific breeds
-         Texel uses Steinschaf models (4/5/6), Suffolk and BFL use Landrace models (1/2/3)
+         Suffolk uses Steinschaf models (4/5/6), Texel and BFL use Landrace models (1/2/3)
          ====================================================================== -->
     <animal type="SHEEP">
         <!-- SHEEP_TEXEL: heavier-frame meat sheep with early-market lamb peak,
@@ -568,8 +580,8 @@
              Witcombe-source signatures preserved (NOT overridden in this block):
                reproduction 8/5/0.75
                buyPrice 250/1800 (heritage premium)
-               sellPrice 120/600/1200 at 0m/8m/8m (early-market lamb 5-key shape:
-                 step-jump from 600 to 1200 at 8m maturity)
+               sellPrice 120/600/1200 at 0m/8m/36m (rises from 600 at 8m to 1200 at 36m;
+                 no step - only the ram jumps at 8m)
                water 5/30 at 0m/8m (heavier-frame adult; calf already above the
                  universal calf-realism baseline, no scaled raise needed)
                food 10/75 at 0m/8m (same reasoning as water)
@@ -577,6 +589,7 @@
                  onset realism: production stays at zero before 6m. Peak 25 is the
                  meat-breed-low-wool signature.) -->
         <subType subType="SHEEP_TEXEL" breed="TEXEL" minWeight="4.9" targetWeight="85.0" maxWeight="127.5">
+            <valueAnchor meat="280" herd="1483"/>
             <growth>
                 <key ageMonth="0" value="0"/>
                 <key ageMonth="1.8" value="0.25"/>
@@ -618,6 +631,7 @@
                wool 0/0/8/35 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism; peak 35 is the meat-breed signature) -->
         <subType subType="SHEEP_SUFFOLK" breed="SUFFOLK" minWeight="4.9" targetWeight="85.0" maxWeight="127.5">
+            <valueAnchor meat="272" herd="1454"/>
             <growth>
                 <key ageMonth="0" value="0"/>
                 <key ageMonth="3.2" value="0.34"/>
@@ -663,6 +677,7 @@
                wool 0/0/6/30 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism; peak 30 is the dual-purpose-leaning signature) -->
         <subType subType="SHEEP_BLUE_FACED_LEICESTER" breed="BLUE_FACED_LEICESTER" minWeight="4.5" targetWeight="80.0" maxWeight="120.0">
+            <valueAnchor meat="208" herd="1120"/>
             <growth>
                 <key ageMonth="0" value="0"/>
                 <key ageMonth="7" value="0.58"/>
@@ -706,6 +721,7 @@
         <subType subType="RAM_TEXEL" fillTypeName="RAM_TEXEL"
                  gender="male" breed="TEXEL"
                  minWeight="4.9" targetWeight="120.0" maxWeight="180.0">
+            <valueAnchor meat="321"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/sheep/store_sheepLandraceBaby.png"
@@ -732,6 +748,7 @@
                 <key ageMonth="18" value="0.91"/>
                 <key ageMonth="36" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="300"/>
                 <key ageMonth="36" value="2400"/>
@@ -800,6 +817,7 @@
         <subType subType="RAM_SUFFOLK" fillTypeName="RAM_SUFFOLK"
                  gender="male" breed="SUFFOLK"
                  minWeight="4.9" targetWeight="136.5" maxWeight="205.0">
+            <valueAnchor meat="353"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="4" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/sheep/store_sheepSteinschafBaby.png"
@@ -825,6 +843,7 @@
                 <key ageMonth="18" value="0.76"/>
                 <key ageMonth="36" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="265"/>
                 <key ageMonth="36" value="2125"/>
@@ -890,6 +909,7 @@
         <subType subType="RAM_BLUE_FACED_LEICESTER" fillTypeName="RAM_BLUE_FACED_LEICESTER"
                  gender="male" breed="BLUE_FACED_LEICESTER"
                  minWeight="4.5" targetWeight="115.0" maxWeight="175.0">
+            <valueAnchor meat="334"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" name="$l10n_animal_visual_baby"
                         image="map/config/sheep/store_sheepBlueFacedLeicesterBaby.png"
@@ -915,6 +935,7 @@
                 <key ageMonth="24" value="0.89"/>
                 <key ageMonth="36" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="360"/>
                 <key ageMonth="36" value="3325"/>
@@ -997,8 +1018,8 @@
         <!-- Type-level fertility curve. Witcombe's map/config/animals.xml defines no
              <fertility> block for the RABBIT type, and RLRM's bundle xml/animals.xml
              only ships curves for COW / PIG / SHEEP / HORSE / CHICKEN, so without this
-             override animalType.fertility:get(age) returns 0 and natural conception
-             never produces childNum > 0 (no does ever get pregnant).
+             override the type takes the loader's default fertility curve, and does first
+             conceive at about 13 months, far later than real rabbits.
 
              Curve derived from real domestic-rabbit husbandry references:
                - USU Extension (Basic Rabbit Selection and Breeding Considerations):
@@ -1077,6 +1098,7 @@
                 <key ageMonth="4.6" value="0.65"/>
                 <key ageMonth="7" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="18"/>
                 <key ageMonth="36" value="70"/>

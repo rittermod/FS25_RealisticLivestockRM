@@ -79,6 +79,7 @@
                 <key ageMonth="6" value="0.85"/>
                 <key ageMonth="9" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="6" value="65"/>
@@ -150,6 +151,7 @@
                 <key ageMonth="6.9" value="0.94"/>
                 <key ageMonth="9" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="25"/>
                 <key ageMonth="12" value="55"/>
@@ -197,6 +199,7 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="8"/>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="8" value="100"/>
@@ -289,6 +292,7 @@
             </growth>
         </subType>
         <subType subType="ALPACA_BLACK" breed="ALPACA" minWeight="7.0" targetWeight="62.0" maxWeight="100.0">
+            <valueAnchor meat="216.8"/>
             <growth>
                 <key ageMonth="0" value="0"/>
                 <key ageMonth="1" value="0.12"/>
@@ -316,6 +320,7 @@
         <!-- New: ALPACA_WHITE_MALE -->
         <subType subType="ALPACA_WHITE_MALE" fillTypeName="ALPACA_WHITE_MALE" gender="male" breed="ALPACA"
                  minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
+            <valueAnchor meat="234.2"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungWhite.png"
@@ -342,6 +347,7 @@
                 <key ageMonth="30" value="0.94"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -379,6 +385,7 @@
         <!-- New: ALPACA_BROWN_MALE -->
         <subType subType="ALPACA_BROWN_MALE" fillTypeName="ALPACA_BROWN_MALE" gender="male" breed="ALPACA"
                  minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
+            <valueAnchor meat="234.2"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="3"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungBrown.png"
@@ -405,6 +412,7 @@
                 <key ageMonth="30" value="0.94"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -442,6 +450,8 @@
         <!-- New: ALPACA_BLACK_MALE -->
         <subType subType="ALPACA_BLACK_MALE" fillTypeName="ALPACA_BLACK_MALE" gender="male" breed="ALPACA"
                  minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
+            <valueMeat finishAgeMonth="54"/>
+            <valueAnchor meat="234.2"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="5"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungBlack.png"
@@ -468,6 +478,7 @@
                 <key ageMonth="30" value="0.94"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -505,6 +516,7 @@
         <!-- New: ALPACA_GREY_MALE -->
         <subType subType="ALPACA_GREY_MALE" fillTypeName="ALPACA_GREY_MALE" gender="male" breed="ALPACA"
                  minWeight="7.2" targetWeight="67.0" maxWeight="110.0">
+            <valueAnchor meat="234.2"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="7"
                         image="character/animals/domesticated/alpaca/store_alpacaYoungGrey.png"
@@ -531,6 +543,7 @@
                 <key ageMonth="30" value="0.94"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="3000"/>
                 <key ageMonth="3" value="3000"/>
@@ -612,6 +625,7 @@
                 <key ageMonth="1.4" value="0.84"/>
                 <key ageMonth="2" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="6"/>
                 <key ageMonth="6" value="12"/>
@@ -668,6 +682,7 @@
                 <key ageMonth="1.4" value="0.51"/>
                 <key ageMonth="6" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="30"/>
                 <key ageMonth="6" value="65"/>
@@ -846,6 +861,8 @@
         <!-- Registers with or without the highlandsFishingPack DLC, so this override always applies. With the DLC
              off the map's own Highland row (10 months) registers, so the gestation is set here. -->
         <subType subType="COW_HIGHLAND_CATTLE" minWeight="25.0" targetWeight="475.0" maxWeight="715.0">
+            <valueMeat finishAgeMonth="24"/>
+            <valueAnchor meat="1859" herd="2697"/>
             <reproduction durationMonth="9"/>
             <growth>
                 <key ageMonth="0" value="0"/>
@@ -880,6 +897,8 @@
         </subType>
         <!-- Brahman copies Highland's milk curve. -->
         <subType subType="COW_BRAHMAN">
+            <valueMeat finishAgeMonth="25"/>
+            <valueAnchor meat="1886" herd="2724"/>
             <output>
                 <pallets fillType="MILK">
                     <key ageMonth="0" value="0"/>

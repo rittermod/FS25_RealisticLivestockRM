@@ -100,6 +100,7 @@
              First-calf timing: about 27m (slowest of the four, heritage-paired).
              ====================================================================== -->
         <subType subType="COW_CHAROLAISE" breed="CHAROLAISE" minWeight="45.85" targetWeight="720.0" maxWeight="1080.0">
+            <valueAnchor meat="2186" herd="3219"/>
             <reproduction minAgeMonth="12"/>
             <growth>
                 <key ageMonth="0" value="0"/>
@@ -134,6 +135,7 @@
         <subType subType="BULL_CHAROLAISE" fillTypeName="BULL_CHAROLAISE"
                  gender="male" breed="CHAROLAISE"
                  minWeight="48.9" targetWeight="1150.0" maxWeight="1725.0">
+            <valueAnchor meat="3147"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="19" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowCharolaiseBaby.png"
@@ -166,6 +168,7 @@
                 <key ageMonth="24" value="0.74"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="375"/>
                 <key ageMonth="24" value="8250"/>
@@ -226,6 +229,8 @@
              about 22m (matches Holstein).
              ====================================================================== -->
         <subType subType="COW_MONTBELIARDE" breed="MONTBELIARDE" minWeight="41.0" targetWeight="690.0" maxWeight="1035.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="1699" herd="2427"/>
             <reproduction minAgeMonth="12" durationMonth="9"/>
             <growth>
                 <key ageMonth="0" value="0"/>
@@ -254,6 +259,8 @@
         <subType subType="BULL_MONTBELIARDE" fillTypeName="BULL_MONTBELIARDE"
                  gender="male" breed="MONTBELIARDE"
                  minWeight="41.0" targetWeight="1025.0" maxWeight="1540.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="2260"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="22" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowMontbeliardeBaby.png"
@@ -284,6 +291,7 @@
                 <key ageMonth="24" value="0.74"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="250"/>
                 <key ageMonth="24" value="1812"/>
@@ -337,6 +345,7 @@
              verbatim. First-calf timing: about 22m (matches Holstein).
              ====================================================================== -->
         <subType subType="COW_SIMMENTAL" breed="SIMMENTAL" minWeight="40.2" targetWeight="750.0" maxWeight="1125.0">
+            <valueAnchor meat="2546" herd="3634"/>
             <reproduction minAgeMonth="12"/>
             <growth>
                 <key ageMonth="0" value="0"/>
@@ -365,6 +374,7 @@
         <subType subType="BULL_SIMMENTAL" fillTypeName="BULL_SIMMENTAL"
                  gender="male" breed="SIMMENTAL"
                  minWeight="42.5" targetWeight="1150.0" maxWeight="1725.0">
+            <valueAnchor meat="3103"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="25" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowSimmentalBaby.png"
@@ -398,6 +408,7 @@
                 <key ageMonth="24" value="0.74"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="250"/>
                 <key ageMonth="24" value="2562"/>
@@ -451,6 +462,8 @@
              about 22m (matches Holstein).
              ====================================================================== -->
         <subType subType="COW_VOSGIENNE" breed="VOSGIENNE" minWeight="40.35" targetWeight="650.0" maxWeight="975.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="1583" herd="2242"/>
             <reproduction minAgeMonth="12" durationMonth="9"/>
             <growth>
                 <key ageMonth="0" value="0"/>
@@ -477,6 +490,8 @@
         <subType subType="BULL_VOSGIENNE" fillTypeName="BULL_VOSGIENNE"
                  gender="male" breed="VOSGIENNE"
                  minWeight="42.05" targetWeight="850.0" maxWeight="1400.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="2111"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="28" name="$l10n_animal_visual_baby"
                         image="maps/animals/cow/store_cowVosgienneBaby.png"
@@ -507,6 +522,7 @@
                 <key ageMonth="24" value="0.74"/>
                 <key ageMonth="54" value="1"/>
             </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="237"/>
                 <key ageMonth="24" value="2375"/>
@@ -582,6 +598,8 @@
              no Brahman models, so RLRM's indices 22-24 land on unrelated Mechet rows.
              visualAnimalIndex intentionally NOT touched, as for Hereford. -->
         <subType subType="COW_BRAHMAN">
+            <valueMeat finishAgeMonth="25"/>
+            <valueAnchor meat="1886" herd="2724"/>
             <visuals>
                 <visual minAge="0"  canBeBought="false"/>
                 <visual minAge="6"  canBeBought="false"/>
@@ -591,6 +609,8 @@
         </subType>
 
         <subType subType="BULL_BRAHMAN">
+            <valueMeat finishAgeMonth="25"/>
+            <valueAnchor meat="2430"/>
             <visuals>
                 <visual minAge="0"  canBeBought="false"/>
                 <visual minAge="6"  canBeBought="false"/>
@@ -611,6 +631,8 @@
              which registers when the Highland DLC is off.
              ====================================================================== -->
         <subType subType="COW_HIGHLAND_CATTLE" minWeight="25.0" targetWeight="475.0" maxWeight="715.0">
+            <valueMeat finishAgeMonth="24"/>
+            <valueAnchor meat="1859" herd="2697"/>
             <reproduction durationMonth="9"/>
             <growth>
                 <key ageMonth="0" value="0"/>
@@ -640,6 +662,8 @@
         </subType>
 
         <subType subType="BULL_HIGHLAND_CATTLE">
+            <valueMeat finishAgeMonth="24"/>
+            <valueAnchor meat="2420"/>
             <visuals>
                 <visual minAge="0"  visualAnimalIndex="16"/>
                 <visual minAge="6"  visualAnimalIndex="17"/>

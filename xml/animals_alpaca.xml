@@ -17,7 +17,11 @@
 			<key ageMonth="180" value="130"/>
 			<key ageMonth="180" value="0"/>
 		</fertility>
+		<!-- Value data: the meat value, and the fleece share of the herd value (RLAnimalValue). -->
+		<valueMeat finishAgeMonth="36"/>
+		<valueHerd producerShare="1.609"/>
 		<subType subType="ALPACA_WHITE" fillTypeName="ALPACA_WHITE" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="WHITE">
+			<valueAnchor meat="216.8"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/alpaca/store_alpacaWhiteBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -56,6 +60,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>
@@ -98,6 +103,8 @@
 			</input>
 		</subType>
 		<subType subType="ALPACA_WHITE_MALE" fillTypeName="ALPACA_WHITE_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="WHITE">
+			<valueMeat finishAgeMonth="54"/>
+			<valueAnchor meat="234.2"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="1" image="$dataS/character/animals/domesticated/alpaca/store_alpacaWhiteBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -134,6 +141,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>
@@ -184,6 +192,7 @@
 			</input>
 		</subType>
 		<subType subType="ALPACA_BROWN" fillTypeName="ALPACA_BROWN" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="BROWN">
+			<valueAnchor meat="216.8"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/alpaca/store_alpacaBrownBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -222,6 +231,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>
@@ -264,6 +274,8 @@
 			</input>
 		</subType>
 		<subType subType="ALPACA_BROWN_MALE" fillTypeName="ALPACA_BROWN_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="BROWN">
+			<valueMeat finishAgeMonth="54"/>
+			<valueAnchor meat="234.2"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="5" image="$dataS/character/animals/domesticated/alpaca/store_alpacaBrownBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -300,6 +312,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>
@@ -350,6 +363,7 @@
 			</input>
 		</subType>
 		<subType subType="ALPACA_GREY" fillTypeName="ALPACA_GREY" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="GREY">
+			<valueAnchor meat="216.8"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="9" image="$dataS/character/animals/domesticated/alpaca/store_alpacaGreyBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -388,6 +402,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>
@@ -430,6 +445,8 @@
 			</input>
 		</subType>
 		<subType subType="ALPACA_GREY_MALE" fillTypeName="ALPACA_GREY_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="GREY">
+			<valueMeat finishAgeMonth="54"/>
+			<valueAnchor meat="234.2"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="9" image="$dataS/character/animals/domesticated/alpaca/store_alpacaGreyBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -466,6 +483,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>
@@ -516,6 +534,7 @@
 			</input>
 		</subType>
 		<subType subType="ALPACA_FAWN" fillTypeName="ALPACA_FAWN" gender="female" minWeight="7.0" targetWeight="62.0" maxWeight="100.0" breed="FAWN">
+			<valueAnchor meat="216.8"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/alpaca/store_alpacaFawnBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -554,6 +573,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>
@@ -596,6 +616,8 @@
 			</input>
 		</subType>
 		<subType subType="ALPACA_FAWN_MALE" fillTypeName="ALPACA_FAWN_MALE" gender="male" minWeight="7.2" targetWeight="67.0" maxWeight="110.0" breed="FAWN">
+			<valueMeat finishAgeMonth="54"/>
+			<valueAnchor meat="234.2"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="$dataS/character/animals/domesticated/alpaca/store_alpacaFawnBaby.png" canBeBought="true">
 					<description>$l10n_animal_descriptionAlpacaYoung</description>
@@ -632,6 +654,7 @@
 					<key ageMonth="24" value="500"/>
 				</fleeceAmount>
 			</fleece>
+			<!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
 			<buyPrice>
 				<key ageMonth="0" value="500"/>
 				<key ageMonth="36" value="6000"/>

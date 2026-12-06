@@ -187,7 +187,7 @@ function RealisticLivestock_AnimalSystem.loadDlcBundleAnimals(animalSystem)
 end
 
 
---- Load RLRM's bundle, the map's animals and the bridge animals, then apply the saved ear-tag colours.
+--- Load the bundle, map and bridge animals, resolve their value data, then apply the saved ear-tag colours.
 ---@param _ function Overwritten-function predecessor (unused; replaced wholesale)
 ---@param mapXml number The map XML handle.
 ---@param mission table The mission whose map is loading.
@@ -299,6 +299,8 @@ function RealisticLivestock_AnimalSystem:loadMapData(_, mapXml, mission, baseDir
             Log:info("    |--- SubType (%s): %s (%s)", i, self.subTypes[subTypeIndex].name, self.subTypes[subTypeIndex].gender)
         end
     end
+
+    RLValueData.resolveAll(self)
 
     local coloursResult = self:loadColourConfigurations()
     self.colourConfigurationsLoaded = true
@@ -525,7 +527,8 @@ function RealisticLivestock_AnimalSystem:loadAnimals(_, xmlFile, directory, cust
                 },
                 ["fertility"] = fertility,
                 ["breeds"] = {},
-                ["isRLBundled"] = self.isLoadingRLBundle == true
+                ["isRLBundled"] = self.isLoadingRLBundle == true,
+                ["valueData"] = RLValueData.readType(xmlFile, key, {}, xmlFile:getFilename())
 		    }
 
             Log:debug("loadAnimals: new type '%s' (typeIndex=%d, config='%s', isRLBundled=%s, clusterClass='%s', classReason=%s)",
@@ -802,7 +805,7 @@ function RealisticLivestock_AnimalSystem.applyHealthDefaults(subType, declaresDe
 end
 
 
---- Load a subtype through the base loader, then RLRM's gender, weights, optional growth curve and visuals.
+--- Load a subtype through the base loader, then RLRM's gender, weights, growth curve, value data and visuals.
 ---@param superFunc function the base loadSubType
 ---@param animalType table the subtype's animal type
 ---@param subType table the subtype being loaded
@@ -837,6 +840,14 @@ function RealisticLivestock_AnimalSystem:loadSubType(superFunc, animalType, subT
     subType.growth = RLAnimCurveLoader.loadGrowth(xmlFile, key .. ".growth", subType.name)
     Log:trace("loadSubType: '%s' growth curve %s", tostring(subType.name),
         subType.growth ~= nil and "set" or "none (straight line)")
+
+    -- A bridge or pack subtype is read by applySubTypeOverrides right after, so a refused value warns once.
+    if self.isLoadingBridgeSubTypes then
+        subType.valueData = subType.valueData or {}
+        Log:trace("loadSubType: '%s' value data left to the bridge override pass", tostring(subType.name))
+    else
+        subType.valueData = RLValueData.readSubType(xmlFile, key, subType.valueData, xmlFile:getFilename())
+    end
 
     for _, visual in pairs(subType.visuals) do
 

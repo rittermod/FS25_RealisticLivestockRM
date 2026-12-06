@@ -68,6 +68,15 @@ RLMapBridge.breedingGroupBySubType = {}
 RLMapBridge.maxFertilityAgeByGroup = {}
 
 
+--- The layer name the value data reader logs for a bridge or pack block: its name and its file.
+---@param xmlFile table XMLFile handle
+---@param bridgeName string|nil Bridge or pack name
+---@return string layer like "FS25_Witcombe (/path/animals.xml)"
+local function valueLayerName(xmlFile, bridgeName)
+    return string.format("%s (%s)", bridgeName or "bridge", tostring(xmlFile:getFilename()))
+end
+
+
 
 --- Resolve which bridge config to use for a detected map version.
 --- Four-step algorithm:
@@ -662,7 +671,10 @@ function RLMapBridge.loadBridgeAnimals(animalSystem)
 
                     -- A block with no fillTypeName only overrides properties, so a subtype that never
                     -- registered (its DLC is off, the map's animals were skipped) has nothing to apply to.
+                    -- Scope flag: loadSubType leaves value data to applySubTypeOverrides, which reads the same block.
+                    animalSystem.isLoadingBridgeSubTypes = true
                     local success, skippedHere = animalSystem:loadSubTypes(animalType, xmlFile, key, mapModDir, true)
+                    animalSystem.isLoadingBridgeSubTypes = false
                     overrideOnlySkipped = overrideOnlySkipped + (skippedHere or 0)
 
                     local afterCount = #animalSystem.subTypes
@@ -1059,7 +1071,7 @@ function RLMapBridge.applyPropertyOverrides(animalSystem, xmlFile, bridgeName, m
         end
 
         -- Type-level property overrides
-        if RLMapBridge.applyTypeOverrides(animalType, animalSystem, xmlFile, key, typeName) then
+        if RLMapBridge.applyTypeOverrides(animalType, animalSystem, xmlFile, key, typeName, bridgeName) then
             typeOverrideCount = typeOverrideCount + 1
         end
 
@@ -1077,7 +1089,8 @@ function RLMapBridge.applyPropertyOverrides(animalSystem, xmlFile, bridgeName, m
                 continue
             end
 
-            if RLMapBridge.applySubTypeOverrides(subType, animalSystem, xmlFile, subTypeKey, name, mapModDir) then
+            if RLMapBridge.applySubTypeOverrides(subType, animalSystem, xmlFile, subTypeKey, name, mapModDir,
+                bridgeName) then
                 subTypeOverrideCount = subTypeOverrideCount + 1
             end
         end
@@ -1108,9 +1121,14 @@ end
 ---@param xmlFile table XMLFile handle
 ---@param key string XML key for this animal entry
 ---@param typeName string Type name for logging
+---@param bridgeName string|nil Bridge or pack name for the value data log lines
 ---@return boolean patched Whether any properties were overridden
-function RLMapBridge.applyTypeOverrides(animalType, animalSystem, xmlFile, key, typeName)
+function RLMapBridge.applyTypeOverrides(animalType, animalSystem, xmlFile, key, typeName, bridgeName)
     local patches = {}
+
+    -- Value data merges onto the type's own and adds nothing to patches; the reader logs what it applied.
+    animalType.valueData = RLValueData.readType(xmlFile, key, animalType.valueData,
+        valueLayerName(xmlFile, bridgeName))
 
     -- Pregnancy (average and max children)
     local avgChildren = xmlFile:getInt(key .. ".pregnancy#average")
@@ -1167,9 +1185,13 @@ end
 ---@param key string XML key for this subType entry
 ---@param subTypeName string SubType name for logging
 ---@param mapModDir string Map mod directory for resolving image paths in visual overrides
+---@param bridgeName string|nil Bridge or pack name for the value data log lines
 ---@return boolean patched Whether any properties were overridden
-function RLMapBridge.applySubTypeOverrides(subType, animalSystem, xmlFile, key, subTypeName, mapModDir)
+function RLMapBridge.applySubTypeOverrides(subType, animalSystem, xmlFile, key, subTypeName, mapModDir, bridgeName)
     local patches = {}
+
+    -- Value data and anchors merge onto the subtype's own and add nothing to patches.
+    subType.valueData = RLValueData.readSubType(xmlFile, key, subType.valueData, valueLayerName(xmlFile, bridgeName))
 
     -- Gender
     local gender = xmlFile:getString(key .. "#gender")
