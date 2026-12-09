@@ -1199,16 +1199,17 @@ function Animal:showMonitorInfo(box)
     box:addLine(g_i18n:getText("rl_ui_valuePerKilo"),
         g_i18n:formatMoney(self:getSellPrice() / self.weight, 2, true, true))
 
+    local litreUnit = g_i18n:getVolumeUnit()
     for fillType, amount in pairs(self.input) do
         box:addLine(g_i18n:getText("rl_ui_input_" .. fillType),
-            RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth))
+            RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, litreUnit))
     end
 
+    local subType = self:getSubType()
     for fillType, amount in pairs(self.output) do
         local title
 
         if fillType == "pallets" then
-            local subType = self:getSubType()
             local pallets = subType ~= nil and subType.output ~= nil and subType.output.pallets or nil
             local fillTypeTitle = nil
             if pallets ~= nil and pallets.fillType ~= nil then
@@ -1221,7 +1222,10 @@ function Animal:showMonitorInfo(box)
             title = g_i18n:getText("rl_ui_output_" .. fillType)
         end
 
-        box:addLine(title, RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth))
+        local unit = RLAnimalDisplayHelper.getOutputUnit(subType, fillType)
+        Log:trace("Animal:showMonitorInfo: uniqueId=%s output=%s unit='%s'",
+            tostring(self.uniqueId), tostring(fillType), tostring(unit))
+        box:addLine(title, RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, unit))
     end
 end
 

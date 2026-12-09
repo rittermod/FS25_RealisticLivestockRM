@@ -71,6 +71,7 @@ function RealisticLivestockFrame:onFrameClose()
 end
 
 
+--- Rebuild one row per owned pen: monitored animals' per-hour inputs and outputs summed, and the product's unit.
 function RealisticLivestockFrame:updateContent()
 
 	self.currentBalanceText:setText(g_i18n:formatMoney(g_currentMission:getMoney(), 2, true, true))
@@ -126,6 +127,11 @@ function RealisticLivestockFrame:updateContent()
 
 				data[target] = data[target] + amount
 
+				-- The row shows one product unit: the first summed animal's.
+				if target == "product" and data.productUnit == nil then
+					data.productUnit = RLAnimalDisplayHelper.getOutputUnit(animal:getSubType(), fillType)
+				end
+
 			end
 
 			data.fee = data.fee + animal.monitor.fee
@@ -134,6 +140,9 @@ function RealisticLivestockFrame:updateContent()
 
 		data.totalMonitored = numMonitored
 		data.percentMonitored = numAnimals == 0 and 0 or (numMonitored / numAnimals)
+
+		Log:trace("RealisticLivestockFrame:updateContent: pen '%s' monitored=%d product unit='%s'",
+			tostring(data.name), numMonitored, tostring(data.productUnit))
 
 		table.insert(self.data, data)
 
@@ -251,14 +260,19 @@ function RealisticLivestockFrame:populateCellForItemInSection(list, section, ind
 	cell:getAttribute("fee"):setText(string.format(g_i18n:getText("rl_ui_feePerMonth"), g_i18n:formatMoney(item.fee, 2, true, true)))
 
 	local daysPerMonth = g_currentMission.environment.daysPerPeriod
-	
-	cell:getAttribute("food"):setText(RLAnimalDisplayHelper.formatAmountPerDay((item.food * 24) / daysPerMonth))
-	cell:getAttribute("water"):setText(RLAnimalDisplayHelper.formatAmountPerDay((item.water * 24) / daysPerMonth))
-	cell:getAttribute("straw"):setText(RLAnimalDisplayHelper.formatAmountPerDay((item.straw * 24) / daysPerMonth))
-	
-	cell:getAttribute("product"):setText(RLAnimalDisplayHelper.formatAmountPerDay((item.product * 24) / daysPerMonth))
-	cell:getAttribute("manure"):setText(RLAnimalDisplayHelper.formatAmountPerDay((item.manure * 24) / daysPerMonth))
-	cell:getAttribute("liquidManure"):setText(RLAnimalDisplayHelper.formatAmountPerDay((item.liquidManure * 24) / daysPerMonth))
+	local litreUnit = g_i18n:getVolumeUnit()
+	local format = RLAnimalDisplayHelper.formatAmountPerDay
+
+	cell:getAttribute("food"):setText(format((item.food * 24) / daysPerMonth, litreUnit))
+	cell:getAttribute("water"):setText(format((item.water * 24) / daysPerMonth, litreUnit))
+	cell:getAttribute("straw"):setText(format((item.straw * 24) / daysPerMonth, litreUnit))
+
+	cell:getAttribute("product"):setText(format((item.product * 24) / daysPerMonth, item.productUnit))
+	cell:getAttribute("manure"):setText(format((item.manure * 24) / daysPerMonth, litreUnit))
+	cell:getAttribute("liquidManure"):setText(format((item.liquidManure * 24) / daysPerMonth, litreUnit))
+
+	Log:trace("RealisticLivestockFrame:populateCellForItemInSection: row %d pen '%s' product unit='%s'",
+		index, tostring(item.name), tostring(item.productUnit))
 	
 	-- Pooled cells outlive a reload, so the hook goes on once per cell, not once per populate.
 	if not cell.rlFrameSelectHooked then
@@ -362,6 +376,7 @@ function RealisticLivestockFrame:onClickChangeMonitors()
 
 	selectedRow.food, selectedRow.water, selectedRow.straw, selectedRow.product, selectedRow.manure, selectedRow.liquidManure, selectedRow.fee, selectedRow.totalMonitored = 0, 0, 0, 0, 0, 0, 0, 0
 	selectedRow.hasActiveMonitors = false
+	selectedRow.productUnit = nil
 
 	for _, animal in pairs(animals) do
 
@@ -383,6 +398,10 @@ function RealisticLivestockFrame:onClickChangeMonitors()
 
 			selectedRow[target] = selectedRow[target] + amount
 
+			if target == "product" and selectedRow.productUnit == nil then
+				selectedRow.productUnit = RLAnimalDisplayHelper.getOutputUnit(animal:getSubType(), fillType)
+			end
+
 		end
 
 		selectedRow.fee = selectedRow.fee + animal.monitor.fee
@@ -390,6 +409,9 @@ function RealisticLivestockFrame:onClickChangeMonitors()
 	end
 
 	selectedRow.percentMonitored = selectedRow.totalAnimals == 0 and 0 or (selectedRow.totalMonitored / selectedRow.totalAnimals)
+
+	Log:trace("RealisticLivestockFrame:onClickChangeMonitors: pen '%s' monitored=%d product unit='%s'",
+		tostring(selectedRow.name), selectedRow.totalMonitored, tostring(selectedRow.productUnit))
 
 	self.husbandryList:reloadData()
 	self:updateMenuButtons()

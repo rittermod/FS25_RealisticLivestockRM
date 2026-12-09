@@ -63,9 +63,10 @@ local function buildInputRows(animal)
     local rows = {}
     if animal == nil or type(animal.input) ~= "table" then return rows end
     local daysPerMonth = g_currentMission.environment.daysPerPeriod
+    local litreUnit = g_i18n:getVolumeUnit()
     for fillType, amount in pairs(animal.input) do
         local title = g_i18n:getText("rl_ui_input_" .. fillType)
-        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth)
+        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, litreUnit)
         table.insert(rows, { title = title, valueText = valueText })
     end
     return rows
@@ -96,6 +97,7 @@ local function buildOutputRows(animal)
     local rows = {}
     if animal == nil or type(animal.output) ~= "table" then return rows end
     local daysPerMonth = g_currentMission.environment.daysPerPeriod
+    local subType = animal.getSubType ~= nil and animal:getSubType() or nil
     for fillType, amount in pairs(animal.output) do
         local title
         if fillType == "pallets" then
@@ -103,7 +105,8 @@ local function buildOutputRows(animal)
         else
             title = g_i18n:getText("rl_ui_output_" .. fillType)
         end
-        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth)
+        local unit = RLAnimalDisplayHelper.getOutputUnit(subType, fillType)
+        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, unit)
         table.insert(rows, { title = title, valueText = valueText })
     end
     return rows
@@ -444,17 +447,22 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
     facts.showsLactation = canLactate and age > 12
     facts.isLactating = animal.isLactating == true
     local milk = output.milk
+    local milkKey = "milk"
     if milk == nil and palletsAreMilk then
         Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s milk from the pallets output",
             tostring(animal.uniqueId))
         milk = output.pallets
+        milkKey = "pallets"
     end
     if milk ~= nil then
-        facts.milkPerDayText = RLAnimalDisplayHelper.formatAmountPerDay((milk * 24) / daysPerPeriod)
+        local milkUnit = RLAnimalDisplayHelper.getOutputUnit(subType, milkKey)
+        facts.milkPerDayText = RLAnimalDisplayHelper.formatAmountPerDay((milk * 24) / daysPerPeriod, milkUnit)
     end
     if output.pallets ~= nil and not palletsAreMilk then
+        local palletsUnit = RLAnimalDisplayHelper.getOutputUnit(subType, "pallets")
         facts.outputLabel = getPalletsTitle(animal)
-        facts.outputPerDayText = RLAnimalDisplayHelper.formatAmountPerDay((output.pallets * 24) / daysPerPeriod)
+        facts.outputPerDayText = RLAnimalDisplayHelper.formatAmountPerDay((output.pallets * 24) / daysPerPeriod,
+            palletsUnit)
     end
 
     if facts.diseasesEnabled then

@@ -104,25 +104,69 @@ function RLAnimalDisplayHelper.sortAnimals(a, b)
 
 end
 
---- Decimals for a per-day amount: one below 1 L/day so small rates do not read as 0, else none.
----@param litresPerDay number per-day amount
+--- Decimals for a per-day amount: one below 1 a day so small rates do not read as 0, else none.
+---@param amountPerDay number per-day amount
 ---@return number precision 1 or 0
-function RLAnimalDisplayHelper.amountPerDayPrecision(litresPerDay)
-    if litresPerDay > 0 and litresPerDay < 1 then return 1 end
+function RLAnimalDisplayHelper.amountPerDayPrecision(amountPerDay)
+    if amountPerDay > 0 and amountPerDay < 1 then return 1 end
     return 0
 end
 
---- A per-day amount rendered with the translated `rl_ui_amountPerDay` label, such as "0.2L / day".
----@param litresPerDay number per-day amount
+--- A per-day amount in the translated `rl_ui_amountPerDay` label, such as "0.2 l / day", or "12 / day" with no unit.
+---@param amountPerDay number per-day amount
+---@param unitText string|nil short unit shown after the number; nil or "" shows the number alone
 ---@return string text localised amount
-function RLAnimalDisplayHelper.formatAmountPerDay(litresPerDay)
-    local precision = RLAnimalDisplayHelper.amountPerDayPrecision(litresPerDay)
+function RLAnimalDisplayHelper.formatAmountPerDay(amountPerDay, unitText)
+    local precision = RLAnimalDisplayHelper.amountPerDayPrecision(amountPerDay)
     -- formatNumber truncates at precision 0, so round first to keep 12.6 reading as 13.
-    local rounded = MathUtil.round(litresPerDay, precision)
-    local text = string.format(g_i18n:getText("rl_ui_amountPerDay"), g_i18n:formatNumber(rounded, precision))
-    Log:trace("RLAnimalDisplayHelper.formatAmountPerDay: %s -> '%s' (precision %d)",
-        tostring(litresPerDay), text, precision)
+    local rounded = MathUtil.round(amountPerDay, precision)
+    local amountText = g_i18n:formatNumber(rounded, precision)
+    if unitText ~= nil and unitText ~= "" then
+        amountText = amountText .. " " .. unitText
+    end
+    local text = string.format(g_i18n:getText("rl_ui_amountPerDay"), amountText)
+    Log:trace("RLAnimalDisplayHelper.formatAmountPerDay: %s unit '%s' -> '%s' (precision %d)",
+        tostring(amountPerDay), tostring(unitText), text, precision)
     return text
+end
+
+--- The short unit an animal output is shown in: milk and pallets take their fill type's, manure the game's litre unit.
+---@param subType table|nil the animal's subtype, whose `output` holds the milk and pallets fill types
+---@param outputKey string the output's key in `animal.output` ("milk", "pallets", "manure", "liquidManure")
+---@return string|nil unitText the unit, "" when the output declares none or its fill type is unknown
+function RLAnimalDisplayHelper.getOutputUnit(subType, outputKey)
+    local subTypeName = subType ~= nil and subType.name or nil
+
+    if outputKey == "manure" or outputKey == "liquidManure" then
+        local unit = g_i18n:getVolumeUnit()
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s -> litre unit '%s'",
+            tostring(subTypeName), outputKey, tostring(unit))
+        return unit
+    end
+
+    if outputKey ~= "milk" and outputKey ~= "pallets" then
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s -> no unit (unknown output)",
+            tostring(subTypeName), tostring(outputKey))
+        return ""
+    end
+
+    local entry = subType ~= nil and subType.output ~= nil and subType.output[outputKey] or nil
+    if entry == nil or entry.fillType == nil then
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s -> no unit (no output fill type)",
+            tostring(subTypeName), outputKey)
+        return ""
+    end
+
+    local fillType = g_fillTypeManager:getFillTypeByIndex(entry.fillType)
+    if fillType == nil or fillType.unitShort == nil then
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s fillType=%s -> no unit (unknown type)",
+            tostring(subTypeName), outputKey, tostring(entry.fillType))
+        return ""
+    end
+
+    Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s fillType=%s -> '%s'",
+        tostring(subTypeName), outputKey, tostring(fillType.name), fillType.unitShort)
+    return fillType.unitShort
 end
 
 Log:trace("RLAnimalDisplayHelper: loaded")
