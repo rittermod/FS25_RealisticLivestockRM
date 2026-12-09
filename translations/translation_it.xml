@@ -13,8 +13,8 @@
         <text name="fillType_cow_highland_cattle" text="Mucca Highland"/>
         <text name="fillType_bull_highland_cattle" text="Toro Highland"/>
         <text name="fillType_cow_brahman" text="Brahman"/>
-        <text name="fillType_bull_brahman" text="Brahman Bull"/>
-        <text name="animal_descriptionBullFeed" text="Ai tori piacciono l'erba, il fieno e la TMR."/>
+        <text name="fillType_bull_brahman" text="Toro Brahman"/>
+        <text name="animal_descriptionBullFeed" text="Ai tori piace l'erba, il fieno e la TMR."/>
         <text name="animal_descriptionBullYoung" text="Questo è un vitello maschio."/>
         <text name="animal_descriptionBullReproduction" text="I tori sani e più vecchi di 12 mesi possono riprodursi."/>
         <text name="rl_descriptionCowReproduction" text="Le mucche sane e più vecchie di 12 mesi possono riprodursi."/>
@@ -44,11 +44,11 @@
         <text name="animal_descriptionRamFeed" text="I montoni mangiano erba e fieno."/>
         <text name="animal_descriptionRamYoung" text="Questo è un agnellino maschio."/>
         <text name="animal_descriptionRamReproduction" text="I montoni sani e più vecchi di 5 mesi possono riprodursi."/>
-        <text name="animal_group_alpacas" text="Alpacas"/>
-        <text name="animal_descriptionAlpacaYoung" text="Young alpacas need hay or grass as well as water but do not produce fleece yet."/>
-        <text name="animal_descriptionAlpacaAdult" text="Adult alpacas need hay or grass as well as water and produce valuable fleece."/>
-        <text name="animal_descriptionAlpacaReproduction" text="Alpacas that are healthy and older than 14 months can reproduce."/>
-        <text name="animal_descriptionAlpacaMaleReproduction" text="Male alpacas that are healthy and older than 24 months can reproduce."/>
+        <text name="animal_group_alpacas" text="Alpaca"/>
+        <text name="animal_descriptionAlpacaYoung" text="Gli alpaca giovani hanno bisogno di fieno o erba oltre che di acqua, ma non producono ancora vello."/>
+        <text name="animal_descriptionAlpacaAdult" text="Gli alpaca adulti hanno bisogno di fieno o erba oltre che di acqua e producono un vello pregiato."/>
+        <text name="animal_descriptionAlpacaReproduction" text="Gli Alpaca femmine sani e più vecchi di 14 mesi possono riprodursi."/>
+        <text name="animal_descriptionAlpacaMaleReproduction" text="Gli Alpaca maschi sani e più vecchi di 24 mesi possono riprodursi."/>
         <text name="rl_descriptionSheepReproduction" text="Le pecore sane e più vecchie di 8 mesi possono riprodursi."/>
 
         <!-- GOATS -->
@@ -67,14 +67,14 @@
         <text name="fillType_stallion_black" text="Stallone nero"/>
         <text name="fillType_stallion_seal_brown" text="Stallone bruno scuro"/>
         <text name="fillType_stallion_dun" text="Stallone dun"/>
-        <text name="fillType_alpaca_white" text="White Alpaca"/>
-        <text name="fillType_alpaca_white_male" text="White Alpaca Male"/>
-        <text name="fillType_alpaca_brown" text="Brown Alpaca"/>
-        <text name="fillType_alpaca_brown_male" text="Brown Alpaca Male"/>
-        <text name="fillType_alpaca_grey" text="Grey Alpaca"/>
-        <text name="fillType_alpaca_grey_male" text="Grey Alpaca Male"/>
-        <text name="fillType_alpaca_fawn" text="Fawn Alpaca"/>
-        <text name="fillType_alpaca_fawn_male" text="Fawn Alpaca Male"/>
+        <text name="fillType_alpaca_white" text="Alpaca bianco"/>
+        <text name="fillType_alpaca_white_male" text="Alpaca bianco maschio"/>
+        <text name="fillType_alpaca_brown" text="Alpaca marrone"/>
+        <text name="fillType_alpaca_brown_male" text="Alpaca marrone maschio"/>
+        <text name="fillType_alpaca_grey" text="Alpaca grigio"/>
+        <text name="fillType_alpaca_grey_male" text="Alpaca girgio maschio"/>
+        <text name="fillType_alpaca_fawn" text="Alpaca biondo"/>
+        <text name="fillType_alpaca_fawn_male" text="Alpaca biondo maschio"/>
         <text name="animal_descriptionStallionFeed" text="Gli stalloni amano il fieno, l'avena e il sorgo."/>
         <text name="animal_descriptionStallionProfit" text="Gli stalloni possono essere venduti con profitto."/>
         <text name="animal_descriptionStallionReproduction" text="Gli stalloni sani e più vecchi di 36 mesi possono riprodursi."/>
@@ -91,7 +91,7 @@
         <text name="input_RL_AI" text="Inseminazione artificiale"/>
         <text name="input_RL_DISEASES" text="Malattie animali"/>
         <text name="input_RL_SELECT" text="Seleziona/Deseleziona animale"/>
-        <text name="input_RL_SELECT_SECTION" text="Select/Deselect Section"/>
+        <text name="input_RL_SELECT_SECTION" text="Seleziona/Deseleziona sezione"/>
         <text name="rl_ui_openAnimalScreen" text="Gestisci animali"/>
         <text name="rl_button_apply" text="Applica"/>
         <text name="rl_button_confirm" text="Conferma"/>
@@ -141,7 +141,7 @@
 
         <text name="rl_ui_milk" text="Produzione di latte"/>
         <text name="rl_ui_wool" text="Produzione di lana"/>
-        <text name="rl_ui_fleece" text="Fleece production"/>
+        <text name="rl_ui_fleece" text="Produzione di vello"/>
         <text name="rl_ui_eggs" text="Produzione di uova"/>
         <text name="rl_ui_metabolism" text="Metabolismo"/>
         <text name="rl_ui_meat" text="Qualità della carne"/>
@@ -186,10 +186,10 @@
         <text name="rl_ui_moveBulkConfirmTitle" text="Sposta animali"/>
         <text name="rl_ui_moveErrorNoPermission" text="Non hai il permesso di spostare animali qui."/>
         <text name="rl_ui_moveErrorNotSupported" text="Questa destinazione non supporta questo tipo di animale."/>
-        <text name="rl_ui_sellErrorSick" text="Sick animals cannot be sold. Treat or cull them from the Diseases dialog - an animal on a trailer must be unloaded into a pen first."/>
-        <text name="rl_ui_sellSkippedSick" text="%d sick animal(s) left out: sick animals cannot be sold." tag="format"/>
-        <text name="rl_ui_moveErrorSick" text="Sick animals cannot go to the butcher."/>
-        <text name="rl_ui_moveRejectedSick" text="%d animal(s) skipped: sick animals cannot go to the butcher" tag="format"/>
+        <text name="rl_ui_sellErrorSick" text="Gli animali malati non possono essere venduti. Curali o abbattili dalla finestra delle malattie - un animale su un rimorchio deve prima essere scaricato."/>
+        <text name="rl_ui_sellSkippedSick" text="%d animali malati esclusi: gli animali malati non possono essere venduti." tag="format"/>
+        <text name="rl_ui_moveErrorSick" text="Gli animali malati non possono essere mandati al macello."/>
+        <text name="rl_ui_moveRejectedSick" text="%d animali saltati: gli animali malati non possono essere mandati al macello" tag="format"/>
         <text name="rl_ui_moveErrorNoSpace" text="Spazio insufficiente nella destinazione."/>
         <text name="rl_ui_tradeRequestInProgress" text="Una transazione è già in corso. Attendere."/>
         <text name="rl_ui_tradeRequestTimeout" text="Il server non ha risposto. Riprova."/>
@@ -210,8 +210,8 @@
         <text name="rl_ui_output_pallets_eggs" text="Uova"/>
         <text name="rl_ui_output_pallets_wool" text="Lana"/>
         <text name="rl_ui_output_pallets_goatMilk" text="Latte di capra"/>
-        <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
-        <text name="rl_ui_output_pallets" text="Pallets"/>
+        <text name="rl_ui_output_pallets_milk" text="Pallet di latte"/>
+        <text name="rl_ui_output_pallets" text="Pallet"/>
         <text name="rl_ui_amountPerDay" text="%s L/giorno" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s/mese" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>
@@ -241,8 +241,8 @@
         <text name="rl_ui_productivity" text="Produttività"/>
         <text name="rl_ui_selectAll" text="Seleziona tutti"/>
         <text name="rl_ui_selectNone" text="Deseleziona tutti"/>
-        <text name="rl_ui_selectSection" text="Select Section"/>
-        <text name="rl_ui_deselectSection" text="Deselect Section"/>
+        <text name="rl_ui_selectSection" text="Seleziona sezione"/>
+        <text name="rl_ui_deselectSection" text="Deseleziona sezione"/>
         <text name="rl_ui_doesntHaveName" text="Senza nome"/>
         <text name="rl_ui_doesHaveName" text="Con nome"/>
         <text name="rl_ui_castrated" text="Castrato"/>
@@ -393,7 +393,7 @@
 
         <text name="rl_settings_off" text="Disattivato"/>
         <text name="rl_settings_on" text="Attivato"/>
-        <text name="rl_settings_veryHard" text="Very hard"/>
+        <text name="rl_settings_veryHard" text="Molto difficile"/>
 
         <text name="rl_settings_deathEnabled_label" text="Rimozione animali"/>
         <text name="rl_settings_deathEnabled_label_github" text="Morte animali"/>
@@ -411,8 +411,8 @@
 
         <text name="rl_settings_maxDealerAnimals_label" text="Numero massimo di animali del rivenditore"/>
         <text name="rl_settings_maxDealerAnimals_tooltip" text="Modifica il numero massimo di animali che il rivenditore di animali avrà in stock per ogni tipo di animale"/>
-        <text name="rl_settings_dealerQuality_label" text="Dealer Animal Quality"/>
-        <text name="rl_settings_dealerQuality_tooltip" text="Sets how good - and how expensive - the animals the dealer offers are. Budget stock is weaker and cheaper; Premium stock is stronger and costs more. Changing this discards the current dealer stock and restocks with new animals. Does not affect the AI animals used for insemination."/>
+        <text name="rl_settings_dealerQuality_label" text="Qualità commerciante di animali"/>
+        <text name="rl_settings_dealerQuality_tooltip" text="Determina la qualità - e il costo - degli animali offerti dal commerciante. Budget sono più scarsi ed economici; Premium sono migliori e più costosi. Questa operazione sostituisce gli animali offerti. Non influisce sugli animali IA usati per l'inseminazione."/>
         <text name="rl_settings_dealerQuality_texts_1" text="Budget"/>
         <text name="rl_settings_dealerQuality_texts_2" text="Standard"/>
         <text name="rl_settings_dealerQuality_texts_3" text="Premium"/>
@@ -425,11 +425,11 @@
         <text name="rl_settings_resetDealer_tooltip" text="Rimuovi tutti gli animali del rivenditore e rifornisci lo stock con nuovi animali"/>
         <text name="rl_settings_resetDealer_text" text="Reimposta rivenditore animali"/>
 
-        <text name="rl_settings_dealerSale_label" text="Choose Animals For Sale"/>
-        <text name="rl_settings_dealerSale_tooltip" text="Choose which animals and age groups the dealer offers for sale. Changing this restocks the dealer."/>
-        <text name="rl_settings_dealerSale_text" text="Choose Animals For Sale"/>
-        <text name="rl_settings_diseaseSelection_label" text="Choose Diseases"/>
-        <text name="rl_settings_diseaseSelection_tooltip" text="Choose which diseases can appear. Switching one off stops new cases; animals already ill with it recover or die as usual."/>
+        <text name="rl_settings_dealerSale_label" text="Scegli animali in vendita"/>
+        <text name="rl_settings_dealerSale_tooltip" text="Scegli quali animali e gruppi di età il commerciante offre in vendita. Questa operazione sostituisce gli animali offerti."/>
+        <text name="rl_settings_dealerSale_text" text="Scegli animali in vendita"/>
+        <text name="rl_settings_diseaseSelection_label" text="Scegli le malattie"/>
+        <text name="rl_settings_diseaseSelection_tooltip" text="Scegli quali malattie usare. Disattivarne uno interrompe l'insorgere di nuovi casi; gli animali che ne sono già affetti guariscono o muoiono, come avviene di consueto."/>
 
         <text name="rl_settings_resetAIAnimals_label" text="Reimposta animali IA"/>
         <text name="rl_settings_resetAIAnimals_tooltip" text="Rimuovi tutti gli animali IA disponibili per l'inseminazione artificiale e rimpiazzali con nuovi animali generati casualmente"/>
@@ -438,14 +438,14 @@
         <text name="rl_settings_tagColour_label" text="Cambia colore targhetta"/>
         <text name="rl_settings_tagColour_tooltip" text="Modifica il colore delle targhette auricolari"/>
         <text name="rl_settings_tagColour_text" text="Cambia colore targhetta"/>
-        <text name="rl_settings_maxVisualAnimals_label" text="Set Maximum Visual Animals"/>
-        <text name="rl_settings_maxVisualAnimals_text" text="Set Maximum Visual Animals"/>
-        <text name="rl_settings_maxVisualAnimals_tooltip" text="Set the maximum number of animals rendered per pen. Per-machine display setting; not synced in multiplayer."/>
+        <text name="rl_settings_maxVisualAnimals_label" text="Imposta il numero massimo di animali visibili"/>
+        <text name="rl_settings_maxVisualAnimals_text" text="Imposta il numero massimo di animali visibili"/>
+        <text name="rl_settings_maxVisualAnimals_tooltip" text="Imposta il numero massimo di animali visualizzati per recinto. Impostazione di visualizzazione specifica per ogni computer; non sincronizzata in modalità multigiocatore."/>
 
         <text name="rl_settings_exportCSV_label" text="Esporta in CSV"/>
         <text name="rl_settings_exportCSV_tooltip" text="Esporta statistiche in CSV"/>
         <text name="rl_settings_exportCSV_text" text="Esporta in CSV"/>
-        <text name="rl_settings_exportCSV_failed" text="Could not write %s. Close it in other programs and try again."/>
+        <text name="rl_settings_exportCSV_failed" text="Impossibile scrivere %s. Chiudilo in altri programmi e riprova."/>
 
         <text name="rl_settings_maxNumMessages_label" text="Quantità massima di messaggi"/>
         <text name="rl_settings_maxNumMessages_tooltip" text="Un numero più alto farà occupare alla cartella di salvataggio più spazio. Raggiunto questo limite, i messaggi più vecchi verranno eliminati."/>
@@ -455,10 +455,10 @@
         <text name="rl_settings_messageSummary_tooltip_2" text="Attivato: riepiloghi giornalieri per allevamento (riduce il rumore del log)"/>
 
         <text name="rl_settings_diseaseDifficulty_tooltip_1" text="Gli animali non possono contrarre o ereditare malattie"/>
-        <text name="rl_settings_diseaseDifficulty_tooltip_2" text="Diseases are rare, spread slowly and show symptoms at once"/>
-        <text name="rl_settings_diseaseDifficulty_tooltip_3" text="Diseases strike now and then, spread at a moderate pace and show symptoms at once"/>
-        <text name="rl_settings_diseaseDifficulty_tooltip_4" text="Diseases strike often, spread fast and most take a while to show symptoms"/>
-        <text name="rl_settings_diseaseDifficulty_tooltip_5" text="Diseases strike very often, spread very fast and most take even longer to show symptoms"/>
+        <text name="rl_settings_diseaseDifficulty_tooltip_2" text="Le malattie sono rare, si diffondono lentamente e manifestano subito i sintomi."/>
+        <text name="rl_settings_diseaseDifficulty_tooltip_3" text="Le malattie si manifestano di tanto in tanto, si diffondono a un ritmo moderato e mostrano subito i sintomi."/>
+        <text name="rl_settings_diseaseDifficulty_tooltip_4" text="Le malattie colpiscono spesso, si diffondono rapidamente e, nella maggior parte dei casi, impiegano un po' di tempo a manifestare sintomi."/>
+        <text name="rl_settings_diseaseDifficulty_tooltip_5" text="Le malattie colpiscono molto spesso, si diffondono molto rapidamente e, nella maggior parte dei casi, richiedono ancora più tempo per manifestare i sintomi."/>
 
         <text name="rl_settings_useCustomAnimals_label" text="Usa animali personalizzati"/>
         <text name="rl_settings_useCustomAnimals_tooltip_1" text="Usa i modelli animali di RealisticLivestock (richiede riavvio)"/>
@@ -517,22 +517,22 @@
         <!-- DISEASES -->
 
         <text name="rl_ui_immune" text="Immune"/>
-        <text name="rl_ui_vaccinated" text="Vaccinated"/>
-        <text name="rl_ui_vaccinate" text="Vaccinate"/>
-        <text name="rl_ui_vaccinateConfirm" text="Vaccinate %s against %s? One dose costs %s."/>
-        <text name="rl_ui_notVaccinated" text="Not vaccinated"/>
+        <text name="rl_ui_vaccinated" text="Vaccinato"/>
+        <text name="rl_ui_vaccinate" text="Vaccinare"/>
+        <text name="rl_ui_vaccinateConfirm" text="Vaccinare %s contro %s? Una dose costa %s."/>
+        <text name="rl_ui_notVaccinated" text="Non vaccinato"/>
         <text name="rl_ui_startTreatment" text="Inizia trattamento"/>
         <text name="rl_ui_resumeTreatment" text="Riprendi trattamento"/>
         <text name="rl_ui_stopTreatment" text="Interrompi trattamento"/>
-        <text name="rl_ui_cull" text="Cull"/>
-        <text name="rl_ui_cullConfirm" text="Cull %s? It is removed from your herd for good, and you receive %s in compensation."/>
-        <text name="rl_ui_startTreatmentConfirm" text="Start treating %s for %s? The course lasts %s and costs %s a month."/>
-        <text name="rl_ui_resumeTreatmentConfirm" text="Resume treating %s for %s? The course has %s left and costs %s a month."/>
-        <text name="rl_ui_stopTreatmentConfirm" text="Stop treating %s for %s? No fee is charged while it is stopped, and the months already served are kept if you resume."/>
+        <text name="rl_ui_cull" text="Abbatti"/>
+        <text name="rl_ui_cullConfirm" text="Abbattere %s? Viene rimosso definitivamente dalla tua mandria, e riceverai %s come indennizzo."/>
+        <text name="rl_ui_startTreatmentConfirm" text="Iniziare il trattamento di %s per %s? Il ciclo dura %s e costa %s al mese."/>
+        <text name="rl_ui_resumeTreatmentConfirm" text="Riprendere il trattamento di %s per %s? Il ciclo prevede ancora %s e ha un costo di %s al mese."/>
+        <text name="rl_ui_stopTreatmentConfirm" text="Interrompere il trattamento di %s per %s? Durante l'interruzione non viene addebitato alcun costo e, in caso di ripresa, i mesi già fruiti rimangono validi."/>
         <text name="rl_ui_duration" text="Durata"/>
         <text name="rl_ui_beingTreated" text="In trattamento"/>
         <text name="rl_ui_notTreated" text="Non trattato"/>
-        <text name="rl_ui_treatmentPaused" text="Treatment paused"/>
+        <text name="rl_ui_treatmentPaused" text="Trattamento interrotto"/>
         <text name="rl_ui_carrier" text="Portatore"/>
 
         <text name="rl_diseases" text="Malattie"/>
@@ -540,18 +540,18 @@
 
         <text name="rl_disease_mastitis" text="Mastite"/>
 
-        <text name="rl_disease_cvm" text="CVM"/>
+        <text name="rl_disease_cvm" text="Malformazione vertebrale congenita (CVM)"/>
 
         <text name="rl_disease_footAndMouth" text="Afta epizootica"/>
 
         <text name="rl_disease_ped" text="Diarrea epidemica suina"/>
 
-        <text name="rl_disease_avianFluLPAI" text="Influenza aviaria (LPAI)"/>
-        <text name="rl_disease_avianFluHPAI" text="Avian Flu (HPAI)"/>
-        <text name="rl_disease_brd" text="BRD"/>
-        <text name="rl_disease_clostridial" text="Pulpy Kidney"/>
-        <text name="rl_disease_colic" text="Colic"/>
-        <text name="rl_disease_footRot" text="Footrot"/>
+        <text name="rl_disease_avianFluLPAI" text="Influenza aviaria a bassa patogenicità (LPAI)"/>
+        <text name="rl_disease_avianFluHPAI" text="Influenza aviaria ad alta patogenicità (HPAI)"/>
+        <text name="rl_disease_brd" text="Complesso delle malattie respiratorie bovine (BRD)"/>
+        <text name="rl_disease_clostridial" text="Malattia del rene molle"/>
+        <text name="rl_disease_colic" text="Colica"/>
+        <text name="rl_disease_footRot" text="Pedaina"/>
 
         <!-- MESSAGES -->
 
@@ -576,7 +576,7 @@
         <text name="rl_message_diseaseTreatment_start" text="Trattamento per %s iniziato alle %s"/>
         <text name="rl_message_diseaseTreatment_resume" text="Trattamento per %s ripreso alle %s"/>
         <text name="rl_message_diseaseTreatment_stop" text="Trattamento per %s interrotto"/>
-        <text name="rl_message_diseaseTreatment_failed" text="Treatment for %s ended without a cure"/>
+        <text name="rl_message_diseaseTreatment_failed" text="Trattamento per %s concluso senza guarigione"/>
         <text name="rl_message_nameChange" text="Nome cambiato da '%s' a '%s'"/>
         <text name="rl_message_nameAdded" text="Nome impostato su '%s'"/>
         <text name="rl_message_nameDeleted" text="Nome '%s' rimosso"/>
@@ -612,18 +612,18 @@
         <text name="rl_message_aiManager_movedAnimals_multiple" text="Il mandriano ha spostato %s animali"/>
         <text name="rl_message_aiManager_mark_move_single" text="Il mandriano ha contrassegnato 1 animale per lo spostamento"/>
         <text name="rl_message_aiManager_mark_move_multiple" text="Il mandriano ha contrassegnato %s animali per lo spostamento"/>
-        <text name="rl_message_aiManager_moveSkippedAge_single" text="Herdsman skipped 1 animal (wrong age for the butcher)"/>
-        <text name="rl_message_aiManager_moveSkippedAge_multiple" text="Herdsman skipped %s animals (wrong age for the butcher)"/>
-        <text name="rl_message_aiManager_moveSkippedSick_single" text="Herdsman skipped 1 animal (sick animals cannot go to the butcher)"/>
-        <text name="rl_message_aiManager_moveSkippedSick_multiple" text="Herdsman skipped %s animals (sick animals cannot go to the butcher)"/>
-        <text name="rl_message_aiManager_horseCare_single" text="Herdsman cared for 1 horse"/>
-        <text name="rl_message_aiManager_horseCare_multiple" text="Herdsman cared for %s horses"/>
+        <text name="rl_message_aiManager_moveSkippedAge_single" text="Il mandriano ha saltato 1 animale (Età sbagliata per il macello)"/>
+        <text name="rl_message_aiManager_moveSkippedAge_multiple" text="Il mandriano ha saltato %s animali (Età sbagliata per il macello)"/>
+        <text name="rl_message_aiManager_moveSkippedSick_single" text="Il mandriano ha saltato 1 animale (Gli animali malati non possono andare al macello)"/>
+        <text name="rl_message_aiManager_moveSkippedSick_multiple" text="Il mandriano ha saltato %s animali (Gli animali malati non possono andare al macello)"/>
+        <text name="rl_message_aiManager_horseCare_single" text="Il mandriano ha accudito 1 cavallo"/>
+        <text name="rl_message_aiManager_horseCare_multiple" text="Il mandriano ha accudito %s cavalli "/>
         <text name="rl_message_aiManager_vaccinated_single" text="Il mandriano ha vaccinato 1 animale per %s"/>
         <text name="rl_message_aiManager_vaccinated_multiple" text="Il mandriano ha vaccinato %s animali per %s"/>
-        <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
-        <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
-        <text name="rl_message_aiManager_treated_single" text="Herdsman started treatment for 1 animal"/>
-        <text name="rl_message_aiManager_treated_multiple" text="Herdsman started treatment for %s animals"/>
+        <text name="rl_message_aiManager_culled_single" text="Il mandriano ha abbattuto 1 animale per %s"/>
+        <text name="rl_message_aiManager_culled_multiple" text="Il mandriano ha abbattuto %s animali per %s"/>
+        <text name="rl_message_aiManager_treated_single" text="Il mandriano ha avviato il trattamento per 1 animale"/>
+        <text name="rl_message_aiManager_treated_multiple" text="Il mandriano ha avviato il trattamento per %s animali"/>
 
         <!-- Daily summary messages -->
         <text name="rl_message_dailyBirthsSummary" text="%s animali sono nati presso %s"/>
@@ -639,10 +639,10 @@
         <text name="rl_message_dailyMarkInseminateSummary" text="Segnati %s animali per l'inseminazione presso %s"/>
         <text name="rl_message_dailyMovesSummary" text="Spostati %s animali da %s"/>
         <text name="rl_message_dailyMarkMoveSummary" text="Segnati %s animali per lo spostamento da %s"/>
-        <text name="rl_message_dailyHorseCareSummary" text="Cared for %s horses at %s"/>
+        <text name="rl_message_dailyHorseCareSummary" text="Accudito %s cavalli presso %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Vaccinati %s animali presso %s per %s"/>
-        <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
-        <text name="rl_message_dailyTreatmentsSummary" text="Started treatment for %s animals at %s"/>
+        <text name="rl_message_dailyCullsSummary" text="Abbattuti %s animali presso %s per %s"/>
+        <text name="rl_message_dailyTreatmentsSummary" text="Avviati trattamenti per %s animali presso %s"/>
 
         <!-- DEATHS -->
 
@@ -650,8 +650,8 @@
         <text name="rl_death_health" text="salute bassa"/>
         <text name="rl_death_age" text="vecchiaia"/>
         <text name="rl_death_accident" text="un incidente"/>
-        <text name="rl_death_disease" text="a disease"/>
-        <text name="rl_death_cull" text="culling"/>
+        <text name="rl_death_disease" text="una malattia"/>
+        <text name="rl_death_cull" text="abbattimento"/>
 
         <!-- DEPENDENCIES -->
 
@@ -713,13 +713,13 @@
         <text name="rl_menu_move_summary" text="%d animali" tag="format"/>
         <text name="rl_menu_move_title" text="Sposta"/>
         <!-- Transfer tab -->
-        <text name="rl_menu_transfer_title" text="Transfer"/>
-        <text name="rl_menu_transfer_load" text="Load"/>
-        <text name="rl_menu_transfer_unload" text="Unload"/>
-        <text name="rl_menu_transfer_empty_no_animals" text="No animals on this side"/>
-        <text name="rl_menu_transfer_counterpart" text="Destination"/>
-        <text name="rl_menu_transfer_world" text="Nearby Animals"/>
-        <text name="rl_menu_transfer_deliver" text="Deliver"/>
+        <text name="rl_menu_transfer_title" text="Trasferisci"/>
+        <text name="rl_menu_transfer_load" text="Carica"/>
+        <text name="rl_menu_transfer_unload" text="Scarica"/>
+        <text name="rl_menu_transfer_empty_no_animals" text="Nessun animale presente"/>
+        <text name="rl_menu_transfer_counterpart" text="Destinazione"/>
+        <text name="rl_menu_transfer_world" text="Animali nelle vicinanze"/>
+        <text name="rl_menu_transfer_deliver" text="Consegna"/>
         <text name="rl_menu_sell_title" text="Vendi"/>
         <text name="rl_menu_sell_cart_header" text="Riepilogo vendita"/>
         <text name="rl_menu_sell_cart_selected" text="Selezionati"/>
@@ -738,28 +738,28 @@
         <text name="rl_menu_ai_empty_no_stock" text="Nessun toro disponibile dal rivenditore per questa specie"/>
         <text name="rl_menu_ai_empty_no_species" text="Nessuna specie animale registrata"/>
         <text name="rl_menu_herdsman_title" text="Mandriano"/>
-        <text name="rl_menu_herdsman_detail_action" text="Action"/>
-        <text name="rl_menu_herdsman_action_perform" text="Perform"/>
-        <text name="rl_menu_herdsman_action_markOnly" text="Mark only"/>
-        <text name="rl_menu_herdsman_action_perform_tooltip" text="The herdsman performs this task on matching animals."/>
-        <text name="rl_menu_herdsman_action_markOnly_tooltip" text="The herdsman only flags matching animals - the task is not performed, at reduced wage."/>
-        <text name="rl_menu_herdsman_operation_tooltip" text="The task the herdsman performs on matching animals."/>
-        <text name="rl_menu_herdsman_name_tooltip" text="A name to identify this task."/>
-        <text name="rl_menu_herdsman_filter_tooltip" text="The saved filter that decides which animals this task matches."/>
-        <text name="rl_menu_herdsman_husbandries_tooltip" text="The husbandries this task runs in. Budget and limits apply to each one separately."/>
-        <text name="rl_menu_herdsman_maxAnimals_sell_tooltip" text="The herdsman sells up to %s matching animals per day, in each selected husbandry."/>
-        <text name="rl_menu_herdsman_maxAnimals_buy_tooltip" text="The herdsman buys up to %s matching animals per day, in each selected husbandry."/>
-        <text name="rl_menu_herdsman_maxAnimals_ai_tooltip" text="The herdsman inseminates up to %s matching animals per day, in each selected husbandry."/>
-        <text name="rl_menu_herdsman_maxAnimals_move_tooltip" text="The herdsman moves up to %s matching animals per day, in each selected husbandry."/>
-        <text name="rl_menu_herdsman_budgetFixed_tooltip" text="The herdsman spends up to %s per day, in each selected husbandry."/>
-        <text name="rl_menu_herdsman_budgetPercentage_tooltip" text="The herdsman spends up to %s of your farm's money per day, in each selected husbandry."/>
-        <text name="rl_menu_herdsman_destination_tooltip" text="The husbandry the herdsman moves matching animals into."/>
-        <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Whether the herdsman runs this horse care task each day."/>
-        <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Se il mandriano esegue questa attività di vaccinazione ogni giorno."/>
-        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
-        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Whether the herdsman runs this treatment task each day."/>
-        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
-        <text name="rl_menu_herdsman_enabled_move_tooltip" text="Whether the herdsman runs this move task each day."/>
+        <text name="rl_menu_herdsman_detail_action" text="Azione"/>
+        <text name="rl_menu_herdsman_action_perform" text="Esegui"/>
+        <text name="rl_menu_herdsman_action_markOnly" text="Contrassegna"/>
+        <text name="rl_menu_herdsman_action_perform_tooltip" text="Il mandriano svolge questo compito sugli animali corrispondenti."/>
+        <text name="rl_menu_herdsman_action_markOnly_tooltip" text="Il mandriano marchia soltanto gli animali corrispondenti: il compito non viene eseguito, a fronte di una paga ridotta."/>
+        <text name="rl_menu_herdsman_operation_tooltip" text="Il compito che il mandriano svolge sugli animali corrispondenti."/>
+        <text name="rl_menu_herdsman_name_tooltip" text="Un nome per identificare questo compito."/>
+        <text name="rl_menu_herdsman_filter_tooltip" text="Il filtro salvato che stabilisce quali animali corrispondono a questo compito."/>
+        <text name="rl_menu_herdsman_husbandries_tooltip" text="Gli allevamenti in cui viene eseguito questo compito. Budget e limiti si applicano separatamente a ciascuno."/>
+        <text name="rl_menu_herdsman_maxAnimals_sell_tooltip" text="Il mandriano vende fino a %s animali corrispondenti al giorno, in ciascun allevamento selezionato."/>
+        <text name="rl_menu_herdsman_maxAnimals_buy_tooltip" text="Il mandriano acquista fino a %s animali corrispondenti al giorno, in ciascun allevamento selezionato."/>
+        <text name="rl_menu_herdsman_maxAnimals_ai_tooltip" text="Il mandriano insemina fino a %s animali corrispondenti al giorno, in ciascun allevamento selezionato."/>
+        <text name="rl_menu_herdsman_maxAnimals_move_tooltip" text="Il mandriano sposta fino a %s animali corrispondenti al giorno, in ciascun allevamento selezionato."/>
+        <text name="rl_menu_herdsman_budgetFixed_tooltip" text="Il mandriano spende fino a %s al giorno, in ciascun allevamento selezionato."/>
+        <text name="rl_menu_herdsman_budgetPercentage_tooltip" text="Il mandriano spende fino a %s del denaro della tua fattoria al giorno, in ciascun allevamento selezionato."/>
+        <text name="rl_menu_herdsman_destination_tooltip" text="L'allevamento in cui il mandriano sposta gli animali corrispondenti."/>
+        <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Indica se il mandriano esegue questa attività di cura dei cavalli ogni giorno."/>
+        <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Indica se il mandriano esegue questa attività di vaccinazione ogni giorno."/>
+        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Indica se il mandriano esegue questa attività di abbattimento ogni giorno."/>
+        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Indica se il mandriano esegue questa attività di cura ogni giorno."/>
+        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="Il mandriano abbatte fino a %s animali malati corrispondenti al giorno, in ciascun allevamento selezionato."/>
+        <text name="rl_menu_herdsman_enabled_move_tooltip" text="Indica se il mandriano esegue questa attività di spostamento ogni giorno."/>
         <text name="rl_menu_herdsman_empty" text="Ancora nessuna regola del mandriano"/>
         <text name="rl_menu_herdsman_empty_editor" text="Seleziona una regola da modificare"/>
         <text name="rl_menu_herdsman_section_sell" text="Vendita"/>
@@ -767,9 +767,9 @@
         <text name="rl_menu_herdsman_section_castrate" text="Castrazione"/>
         <text name="rl_menu_herdsman_section_naming" text="Denominazione"/>
         <text name="rl_menu_herdsman_section_ai" text="Inseminazione artificiale"/>
-        <text name="rl_menu_herdsman_section_horsecare" text="Horse Care"/>
+        <text name="rl_menu_herdsman_section_horsecare" text="Cura dei cavalli"/>
         <text name="rl_menu_herdsman_section_vaccinate" text="Vaccinazione"/>
-        <text name="rl_menu_herdsman_section_treat" text="Treatment"/>
+        <text name="rl_menu_herdsman_section_treat" text="Trattamento"/>
         <text name="rl_menu_herdsman_detail_operation" text="Operazione"/>
         <text name="rl_menu_herdsman_detail_enabled" text="Attivato"/>
         <text name="rl_menu_herdsman_detail_convention" text="Convenzione di denominazione"/>
@@ -780,10 +780,10 @@
         <text name="rl_menu_herdsman_detail_filter" text="Filtro"/>
         <text name="rl_menu_herdsman_detail_none" text="(nessuno)"/>
         <text name="rl_menu_herdsman_detail_missing" text="(mancante)"/>
-        <text name="rl_menu_herdsman_detail_required" text="Required"/>
-        <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Value must be a whole number between %d and %d"/>
-        <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Value must be a whole number, %d or more"/>
-        <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
+        <text name="rl_menu_herdsman_detail_required" text="Richiesto"/>
+        <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Il valore deve essere un numero intero compreso tra %d e %d"/>
+        <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Il valore deve essere un numero intero pari o superiore a %d"/>
+        <text name="rl_menu_herdsman_detail_filterInvalid" text="Questo filtro non è valido e non può essere utilizzato. Il compito non verrà eseguito."/>
         <text name="rl_menu_herdsman_filter_select" text="Seleziona filtro"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Seleziona filtro"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Nessun filtro disponibile per questa operazione."/>
@@ -791,14 +791,14 @@
         <text name="rl_menu_herdsman_husbandry_count" text="%d selezionati"/>
         <text name="rl_menu_herdsman_husbandry_picker_title" text="Seleziona allevamenti"/>
         <text name="rl_menu_herdsman_husbandry_picker_empty" text="Nessun allevamento disponibile per questa regola."/>
-        <text name="rl_menu_dealerSale_title" text="Animals for Sale"/>
-        <text name="rl_menu_dealerSale_empty" text="No animals available at this dealer."/>
+        <text name="rl_menu_dealerSale_title" text="Animali in Vendita."/>
+        <text name="rl_menu_dealerSale_empty" text="Nessun animale disponibile da questo commerciante."/>
         <text name="rl_menu_herdsman_husbandry_emptyRejected" text="Seleziona almeno un allevamento."/>
         <text name="rl_menu_herdsman_filter_picker_currentUnavailable" text="Il filtro corrente non è disponibile per questa operazione."/>
         <text name="rl_menu_herdsman_section_move" text="Spostamento"/>
         <text name="rl_menu_herdsman_detail_destination" text="Destinazione"/>
         <text name="rl_menu_herdsman_destination_select" text="Seleziona destinazione"/>
-        <text name="rl_menu_herdsman_destination_butcher_suffix" text="(butcher)"/>
+        <text name="rl_menu_herdsman_destination_butcher_suffix" text="(macellaio)"/>
         <text name="rl_menu_herdsman_destination_picker_title" text="Seleziona destinazione"/>
         <text name="rl_menu_herdsman_destination_picker_empty" text="Nessun allevamento di destinazione disponibile per questa regola."/>
         <text name="rl_menu_herdsman_destination_picker_currentUnavailable" text="La destinazione corrente non è disponibile per questa regola."/>
@@ -844,7 +844,7 @@
         <text name="rl_menu_filter_chip_active" text="Filtro: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Filtro: QF"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Filtro: QF + %s"/>
-        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Filtro non valido: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Cambia filtro"/>
         <text name="rl_menu_filter_chip_unnamed" text="(senza nome)"/>
         <text name="rl_ui_buyAllRejected" text="Nessuno degli animali selezionati può essere acquistato in questo allevamento."/>
@@ -866,29 +866,29 @@
         <text name="rl_menu_filters_dialog_title" text="Modifica condizione"/>
         <text name="rl_menu_filters_field_label" text="Campo"/>
         <text name="rl_menu_filters_cmp_label" text="Confronta"/>
-        <text name="rl_menu_filters_cmp_lt" text="is less than"/>
-        <text name="rl_menu_filters_cmp_le" text="is at most"/>
-        <text name="rl_menu_filters_cmp_eq" text="is"/>
-        <text name="rl_menu_filters_cmp_ne" text="is not"/>
-        <text name="rl_menu_filters_cmp_ge" text="is at least"/>
-        <text name="rl_menu_filters_cmp_gt" text="is more than"/>
-        <text name="rl_menu_filters_cmp_in" text="is one of"/>
-        <text name="rl_menu_filters_cmp_notin" text="is none of"/>
-        <text name="rl_menu_filters_cmp_contains" text="contains"/>
-        <text name="rl_menu_filters_cmp_notcontains" text="does not contain"/>
+        <text name="rl_menu_filters_cmp_lt" text="è meno di"/>
+        <text name="rl_menu_filters_cmp_le" text="è al massimo"/>
+        <text name="rl_menu_filters_cmp_eq" text="è"/>
+        <text name="rl_menu_filters_cmp_ne" text="non è"/>
+        <text name="rl_menu_filters_cmp_ge" text="è almeno"/>
+        <text name="rl_menu_filters_cmp_gt" text="è più di"/>
+        <text name="rl_menu_filters_cmp_in" text="è uno di"/>
+        <text name="rl_menu_filters_cmp_notin" text="non è nessuno di"/>
+        <text name="rl_menu_filters_cmp_contains" text="contiene"/>
+        <text name="rl_menu_filters_cmp_notcontains" text="non contiene"/>
         <text name="rl_menu_filters_value_label" text="Valore"/>
         <text name="rl_menu_filters_value_invalid_number" text="Numero non valido"/>
         <text name="rl_menu_filters_preserved_banner" text="%d condizione/i nascoste - modificabili in una fase successiva. Salvate alla chiusura."/>
-        <text name="rl_menu_filters_invalid_banner" text="This filter is invalid and cannot be used. It has a condition the game cannot read."/>
+        <text name="rl_menu_filters_invalid_banner" text="Questo filtro non è valido e non può essere utilizzato. Contiene una condizione che il gioco non è in grado di leggere."/>
         <text name="rl_menu_filters_field_age" text="Età"/>
         <text name="rl_menu_filters_field_isCastrated" text="Castrato"/>
         <text name="rl_menu_filters_field_isPregnant" text="In gravidanza"/>
         <text name="rl_menu_filters_field_isLactating" text="In lattazione"/>
         <text name="rl_menu_filters_field_hasName" text="Ha un nome"/>
-        <text name="rl_menu_filters_field_hasAnyDisease" text="Ha una malattia"/>
-        <text name="rl_menu_filters_field_hasDisease" text="Has disease"/>
-        <text name="rl_menu_filters_field_needsTreatment" text="Needs treatment"/>
-        <text name="rl_menu_filters_field_needsVaccination" text="Needs vaccination"/>
+        <text name="rl_menu_filters_field_hasAnyDisease" text="Ha una malattia qualsiasi"/>
+        <text name="rl_menu_filters_field_hasDisease" text="Ha una malattia"/>
+        <text name="rl_menu_filters_field_needsTreatment" text="Necessita di trattamento"/>
+        <text name="rl_menu_filters_field_needsVaccination" text="Necessita di vaccinazione"/>
         <text name="rl_menu_filters_field_hasAnyMark" text="Ha un contrassegno"/>
         <text name="rl_menu_filters_field_weight" text="Peso"/>
         <text name="rl_menu_filters_field_health" text="Salute"/>
@@ -898,14 +898,14 @@
         <text name="rl_menu_filters_field_genetics_quality" text="Genetica: qualità"/>
         <text name="rl_menu_filters_field_genetics_productivity" text="Genetica: produttività"/>
         <text name="rl_menu_filters_field_genetics_overall" text="Genetica complessiva"/>
-        <text name="rl_menu_filters_field_gender" text="Gender"/>
-        <text name="rl_menu_filters_field_subType" text="Breed"/>
-        <text name="rl_menu_filters_field_name" text="Name"/>
+        <text name="rl_menu_filters_field_gender" text="Genere"/>
+        <text name="rl_menu_filters_field_subType" text="Razza"/>
+        <text name="rl_menu_filters_field_name" text="Nome"/>
         <text name="rl_menu_filters_gender_male" text="Maschio"/>
         <text name="rl_menu_filters_gender_female" text="Femmina"/>
         <text name="rl_menu_filters_emptyValueRejected" text="Il valore non può essere vuoto"/>
         <text name="rl_menu_filters_subtypeRequiresAnimalType" text="Imposta prima il tipo di animale del filtro per modificare questa condizione"/>
-        <text name="rl_menu_filters_diseaseNoneForAnimalType" text="This condition has no diseases for this filter's animal type"/>
+        <text name="rl_menu_filters_diseaseNoneForAnimalType" text="Per il tipo di animale di questo filtro, non sono previste malattie."/>
         <text name="rl_menu_filters_invalidNumber" text="Inserisci un numero valido"/>
         <text name="rl_menu_filters_enumValueDrifted" text="Il valore memorizzato non è più valido - seleziona un sostituto"/>
         <text name="rl_menu_filters_valueSet_title" text="Seleziona valori"/>
