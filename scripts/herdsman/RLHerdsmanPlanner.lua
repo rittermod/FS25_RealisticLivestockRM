@@ -86,8 +86,7 @@ local LOG_PREFIX = "[planActions]"
 
 --- Buy applies the ACTIVE dealer-quality markup on the sell price before adding transport, with the
 --- markup injected as `ctx.buyMarkup` rather than compiled in. Sell applies NO markup - which is not
---- "the raw price" either, because the transport fee is still ADDED here, where the player sell path
---- subtracts it.
+--- "the raw price" either, because the transport fee is subtracted, as on the player sell path.
 local SELL_MARKUP = 1.0
 
 --- Per-operation claim traits - how each operation threads state across the sequential rule passes:
@@ -537,14 +536,18 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
         end
     end
 
-    --- Sell price: the REAL getSellPrice scaled by the caller's markup, plus the REAL transport fee.
-    --- The caller guarantees `animalSystem` is usable.
+    --- Sell price: getSellPrice times markup, minus the transport fee, as the Sell tab pays.
+    --- The caller checks `animalSystem`.
     ---@param animal table
     ---@param markup number
     ---@return number price
     local function priceOf(animal, markup)
-        return animal:getSellPrice() * markup
-            + animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
+        local sellPrice = animal:getSellPrice() * markup
+        local fee = animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
+        local net = sellPrice - fee
+        Log:trace("%s sell price uniqueId=%s subTypeIndex=%s price=%s fee=%s net=%s", LOG_PREFIX,
+            tostring(animal.uniqueId), tostring(animal.subTypeIndex), tostring(sellPrice), tostring(fee), tostring(net))
+        return net
     end
 
     --- Buy price: the dealer asking price (RLDealerAsk) at the caller's markup, plus the REAL transport fee.
