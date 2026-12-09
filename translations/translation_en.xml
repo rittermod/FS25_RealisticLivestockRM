@@ -148,6 +148,7 @@
         <text name="rl_ui_male" text="Male"/>
         <text name="rl_ui_female" text="Female"/>
         <text name="rl_ui_weight" text="Weight"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Target weight"/>
         <text name="rl_ui_value" text="Value"/>
         <text name="rl_ui_valuePerKilo" text="Value per kg"/>

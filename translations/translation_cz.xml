@@ -148,6 +148,7 @@
         <text name="rl_ui_male" text="Samec"/>
         <text name="rl_ui_female" text="Samice"/>
         <text name="rl_ui_weight" text="Váha"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Cílová váha"/>
         <text name="rl_ui_value" text="Hodnota"/>
         <text name="rl_ui_valuePerKilo" text="Hodnota za kg"/>

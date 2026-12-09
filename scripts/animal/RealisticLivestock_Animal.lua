@@ -686,10 +686,19 @@ function Animal:addInfos(infos, forceShowAll)
         end
 
 
+        -- The bar is the weight against the normal weight for its age, full at or above normal.
+        local normalWeight = self:getNormalWeight()
         self.infoWeight.value = 1
-        self.infoWeight.ratio = self.weight / self.targetWeight
-        self.infoWeight.valueText = string.format("%.2f", self.weight) ..
-        "kg / " .. string.format("%.2f", self.targetWeight) .. "kg"
+        if normalWeight > 0 then
+            self.infoWeight.ratio = math.min((self.weight or 0) / normalWeight, 1)
+            Log:trace("Animal:addInfos: uniqueId=%s weight %s of normal %s, bar %s", tostring(self.uniqueId),
+                tostring(self.weight), tostring(normalWeight), tostring(self.infoWeight.ratio))
+        else
+            Log:trace("Animal:addInfos: uniqueId=%s normal weight %s not above 0, full weight bar",
+                tostring(self.uniqueId), tostring(normalWeight))
+            self.infoWeight.ratio = 1
+        end
+        self.infoWeight.valueText = RLAnimalDisplayHelper.formatWeightWithNormal(self.weight or 0, normalWeight)
 
         table.insert(infos, self.infoWeight)
     end
@@ -1194,8 +1203,8 @@ function Animal:showMonitorInfo(box)
                 self.isLactating and g_i18n:getText("rl_ui_yes") or g_i18n:getText("rl_ui_no")) end
     end
 
-    box:addLine(g_i18n:getText("rl_ui_weight"), string.format("%.2f", self.weight) .. "kg")
-    box:addLine(g_i18n:getText("rl_ui_targetWeight"), string.format("%.2f", self.targetWeight) .. "kg")
+    box:addLine(g_i18n:getText("rl_ui_weight"),
+        RLAnimalDisplayHelper.formatWeightWithNormal(self.weight or 0, self:getNormalWeight()))
     box:addLine(g_i18n:getText("rl_ui_valuePerKilo"),
         g_i18n:formatMoney(self:getSellPrice() / self.weight, 2, true, true))
 
@@ -1263,6 +1272,17 @@ function Animal:getSupportsReproduction() return AnimalReproduction.getSupportsR
 function Animal:getCanReproduce() return AnimalReproduction.getCanReproduce(self) end
 
 function Animal:updateHealth(foodFactor) AnimalHealth.updateHealth(self, foodFactor) end
+
+--- The normal weight for this animal's live (fractional) age on its weight-for-age curve.
+---@return number normalWeight kg; 0 or below only for a pack subtype whose target is not above its birth weight
+function Animal:getNormalWeight()
+    local liveAge = (self.age or 0) + RLCalendar.getMonthFraction(g_currentMission.environment, self.birthday)
+    local normalWeight = RLWeightCurve.weightAt(self:getSubType(), self.targetWeight, liveAge,
+        self.genetics.metabolism, self.isCastrated)
+    Log:trace("Animal:getNormalWeight: farmId=%s uniqueId=%s age=%s -> %s", tostring(self.farmId),
+        tostring(self.uniqueId), tostring(liveAge), tostring(normalWeight))
+    return normalWeight
+end
 
 -- The disease multiplier scales positive gain only; the correction and starvation loss are never scaled.
 --- One hour toward the weight-for-age curve, losing weight below the health threshold; then the health trim.

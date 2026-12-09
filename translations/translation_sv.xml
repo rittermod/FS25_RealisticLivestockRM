@@ -133,6 +133,7 @@
         <text name="rl_ui_male" text="Hane"/>
         <text name="rl_ui_female" text="Hona"/>
         <text name="rl_ui_weight" text="Vikt"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Målvikt"/>
         <text name="rl_ui_value" text="Värde"/>
         <text name="rl_ui_valuePerKilo" text="Värde per kg"/>

@@ -139,6 +139,7 @@
         <text name="rl_ui_male" text="Самец"/>
         <text name="rl_ui_female" text="Самка"/>
         <text name="rl_ui_weight" text="Вес"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Целевой вес"/>
         <text name="rl_ui_value" text="Стоимость"/>
         <text name="rl_ui_valuePerKilo" text="Стоимость за кг"/>

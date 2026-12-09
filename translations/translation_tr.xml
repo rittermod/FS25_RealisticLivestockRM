@@ -148,6 +148,7 @@
         <text name="rl_ui_male" text="Erkek"/>
         <text name="rl_ui_female" text="Dişi"/>
         <text name="rl_ui_weight" text="Ağırlık"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Hedef Ağırlık"/>
         <text name="rl_ui_value" text="Değer"/>
         <text name="rl_ui_valuePerKilo" text="Kg. Başına Değer"/>

@@ -375,13 +375,11 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
 
     -- Weight is judged against the normal weight for the live (fractional) age, the curve the price reads.
     local weightShare = nil
-    local liveAge = age + RLCalendar.getMonthFraction(g_currentMission.environment, animal.birthday)
-    local normalWeight = RLWeightCurve.weightAt(subType, animal.targetWeight, liveAge, animal.genetics.metabolism,
-        animal.isCastrated)
+    local normalWeight = animal:getNormalWeight()
     if normalWeight > 0 then
         weightShare = (animal.weight or 0) / normalWeight
-        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s normal weight %s at age %s, share %s",
-            tostring(animal.uniqueId), tostring(normalWeight), tostring(liveAge), tostring(weightShare))
+        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s normal weight %s, share %s",
+            tostring(animal.uniqueId), tostring(normalWeight), tostring(weightShare))
     else
         Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s normal weight %s not above 0, no weight level",
             tostring(animal.uniqueId), tostring(normalWeight))
@@ -405,7 +403,7 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
         healthPercent = healthPercent,
         healthText = string.format("%d %%", healthPercent),
         weightShare = weightShare,
-        weightText = string.format("%.2fkg / %.2fkg", animal.weight or 0, animal.targetWeight or 0),
+        weightText = RLAnimalDisplayHelper.formatWeightWithNormal(animal.weight or 0, normalWeight),
         childrenCount = type(animal.children) == "table" and #animal.children or 0,
         isParent = animal.isParent == true,
         isFemaleBreeder = isFemale and subType.supportsReproduction == true,

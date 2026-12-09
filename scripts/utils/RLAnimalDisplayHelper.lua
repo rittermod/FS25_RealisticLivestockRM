@@ -1,5 +1,5 @@
 -- RLAnimalDisplayHelper.lua
--- Display helpers for the animal list surfaces: the genetics name tag and the sort order.
+-- Display helpers for the animal surfaces: the genetics name tag, the sort order, and the per-day and weight texts.
 
 local Log = RmLogging.getLogger("RLRM")
 
@@ -127,6 +127,49 @@ function RLAnimalDisplayHelper.formatAmountPerDay(amountPerDay, unitText)
     local text = string.format(g_i18n:getText("rl_ui_amountPerDay"), amountText)
     Log:trace("RLAnimalDisplayHelper.formatAmountPerDay: %s unit '%s' -> '%s' (precision %d)",
         tostring(amountPerDay), tostring(unitText), text, precision)
+    return text
+end
+
+--- Decimals for a weight in kg: two below 1 kg, one below 10 kg, else none, so chicks never read as 0 kg.
+---@param kg number weight in kg
+---@return number precision 2, 1 or 0
+function RLAnimalDisplayHelper.weightPrecision(kg)
+    local precision = 0
+    if kg < 1 then
+        precision = 2
+    elseif kg < 10 then
+        precision = 1
+    end
+    Log:trace("RLAnimalDisplayHelper.weightPrecision: %s kg -> %d decimals", tostring(kg), precision)
+    return precision
+end
+
+--- A weight as localised text, such as "810 kg" or "2.4 kg".
+---@param kg number weight in kg
+---@return string text the rounded weight and " kg"
+function RLAnimalDisplayHelper.formatWeight(kg)
+    local precision = RLAnimalDisplayHelper.weightPrecision(kg)
+    -- formatNumber truncates, so round first to keep 404.7 kg reading as 405.
+    local text = g_i18n:formatNumber(MathUtil.round(kg, precision), precision) .. " kg"
+    Log:trace("RLAnimalDisplayHelper.formatWeight: %s -> '%s' (precision %d)", tostring(kg), text, precision)
+    return text
+end
+
+--- A weight against the normal weight for the animal's age, such as "810 kg (normal 404 kg)".
+---@param weight number the animal's weight in kg
+---@param normalWeight number|nil the normal weight for its live age in kg
+---@return string text the translated pair, or the weight alone when the normal weight is not above 0
+function RLAnimalDisplayHelper.formatWeightWithNormal(weight, normalWeight)
+    local weightText = RLAnimalDisplayHelper.formatWeight(weight)
+    if not (type(normalWeight) == "number" and normalWeight > 0) then
+        Log:trace("RLAnimalDisplayHelper.formatWeightWithNormal: normal weight %s not above 0, weight alone",
+            tostring(normalWeight))
+        return weightText
+    end
+    local text = string.format(g_i18n:getText("rl_ui_weightWithNormal"), weightText,
+        RLAnimalDisplayHelper.formatWeight(normalWeight))
+    Log:trace("RLAnimalDisplayHelper.formatWeightWithNormal: %s / %s -> '%s'", tostring(weight),
+        tostring(normalWeight), text)
     return text
 end
 

@@ -141,6 +141,7 @@
         <text name="rl_ui_male" text="Uros"/>
         <text name="rl_ui_female" text="Naaras"/>
         <text name="rl_ui_weight" text="Paino"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Tavoitepaino"/>
         <text name="rl_ui_value" text="Arvo"/>
         <text name="rl_ui_valuePerKilo" text="Arvo kilolta"/>

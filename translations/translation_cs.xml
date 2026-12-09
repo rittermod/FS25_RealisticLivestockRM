@@ -141,6 +141,7 @@
         <text name="rl_ui_male" text="雄性"/>
         <text name="rl_ui_female" text="雌性"/>
         <text name="rl_ui_weight" text="体重"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="目标体重"/>
         <text name="rl_ui_value" text="价值"/>
         <text name="rl_ui_valuePerKilo" text="每公斤价值"/>
