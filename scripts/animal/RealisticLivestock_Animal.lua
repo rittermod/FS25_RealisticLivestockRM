@@ -435,8 +435,16 @@ function Animal:getBirthday()
     return self.birthday
 end
 
+--- Replace the genetics and set the target weight from the new metabolism.
+---@param genetics table genetics table, metabolism required
 function Animal:setGenetics(genetics)
     self.genetics = genetics
+    local subType = self:getSubType()
+    local subTypeTarget = subType ~= nil and subType.targetWeight or 0
+    self.targetWeight = RLWeightCurve.targetWeight(subTypeTarget, genetics.metabolism)
+    Log:trace("setGenetics: farm=%s animal=%s subType=%s metabolism=%s subTypeTarget=%s -> targetWeight=%s",
+        tostring(self.farmId), tostring(self.uniqueId), tostring(self.subType), tostring(genetics.metabolism),
+        tostring(subTypeTarget), tostring(self.targetWeight))
 end
 
 function Animal:getGenetics()
