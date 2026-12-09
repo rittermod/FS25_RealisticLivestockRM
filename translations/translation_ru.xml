@@ -227,11 +227,11 @@
         <text name="rl_ui_output_pallets_eggs" text="Яйца"/>
         <text name="rl_ui_output_pallets_wool" text="Шерсть"/>
         <text name="rl_ui_output_pallets_goatMilk" text="Козье молоко"/>
-        <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
-        <text name="rl_ui_output_pallets" text="Pallets"/>
-        <text name="rl_ui_amountPerDay" text="%s / день" tag="format"/>
+        <text name="rl_ui_output_pallets_milk" text="Поддоны с молоком"/>
+        <text name="rl_ui_output_pallets" text="Поддоны"/>
+        <text name="rl_ui_amountPerDay" text="%sл / день" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s / мес." tag="format"/>
-        <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>
+        <text name="rl_ui_feePerDose" text="%s / доза" tag="format"/>
 
         <text name="rl_ui_animalType" text="Вид"/>
         <text name="rl_ui_amountMonitored" text="Под наблюдением"/>
@@ -618,7 +618,7 @@
         <text name="rl_message_aiManager_movedAnimals_single" text="Пастух переместил 1 животное"/>
         <text name="rl_message_aiManager_movedAnimals_multiple" text="Пастух переместил %s животных"/>
         <text name="rl_message_aiManager_mark_move_single" text="Пастух пометил 1 животное на перемещение"/>
-        <text name="rl_message_aiManager_mark_move_multiple" text="Пастух пометил %s aживотных на перемещение"/>
+        <text name="rl_message_aiManager_mark_move_multiple" text="Пастух пометил %s животных на перемещение"/>
         <text name="rl_message_aiManager_moveSkippedAge_single" text="Пастух пропустил 1 животное (неподходящий возраст для мясника)"/>
         <text name="rl_message_aiManager_moveSkippedAge_multiple" text="Пастух пропустил %s животных (неподходящий возраст для мясника)"/>
         <text name="rl_message_aiManager_moveSkippedSick_single" text="Пастух пропустил одно животное (больных животных нельзя отправлять на бойню)."/>
@@ -627,10 +627,10 @@
         <text name="rl_message_aiManager_horseCare_multiple" text="Пастух почистил и обслужил %s лошадей"/>
         <text name="rl_message_aiManager_vaccinated_single" text="Пастух вакцинировал 1 животное за %s"/>
         <text name="rl_message_aiManager_vaccinated_multiple" text="Пастух вакцинировал %s животных за %s"/>
-        <text name="rl_message_aiManager_culled_single" text="Herdsman culled 1 animal for %s"/>
-        <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
-        <text name="rl_message_aiManager_treated_single" text="Herdsman started treatment for 1 animal"/>
-        <text name="rl_message_aiManager_treated_multiple" text="Herdsman started treatment for %s animals"/>
+        <text name="rl_message_aiManager_culled_single" text="Пастух выбраковал 1 животное за %s"/>
+        <text name="rl_message_aiManager_culled_multiple" text="Пастух выбраковал %s животных за %s"/>
+        <text name="rl_message_aiManager_treated_single" text="Пастух начал лечение 1 животного"/>
+        <text name="rl_message_aiManager_treated_multiple" text="Пастух начал лечение %s животных"/>
 
 
 
@@ -638,8 +638,8 @@
 
 
         <text name="rl_death_pregnancy" text="осложнения при беременности"/>
-        <text name="rl_death_health" text="слабого здоровье"/>
-        <text name="rl_death_age" text="преклонного возраст"/>
+        <text name="rl_death_health" text="слабого здоровья"/>
+        <text name="rl_death_age" text="преклонного возраста"/>
         <text name="rl_death_accident" text="несчастного случая"/>
         <text name="rl_death_disease" text="болезни"/>
         <text name="rl_death_cull" text="выбраковки"/>
@@ -670,8 +670,8 @@
         <text name="rl_message_dailyMarkMoveSummary" text="Помечено %s животных на перемещение из %s"/>
         <text name="rl_message_dailyHorseCareSummary" text="Обслужено %s лошадей в %s"/>
         <text name="rl_message_dailyVaccinationsSummary" text="Вакцинировано %s животных в %s за %s"/>
-        <text name="rl_message_dailyCullsSummary" text="Culled %s animals at %s for %s"/>
-        <text name="rl_message_dailyTreatmentsSummary" text="Started treatment for %s animals at %s"/>
+        <text name="rl_message_dailyCullsSummary" text="Выбраковано %s животных в %s за %s"/>
+        <text name="rl_message_dailyTreatmentsSummary" text="Начато лечение %s животных в %s"/>
         <text name="rl_message_dailySalesSummary" text="Продано %s животных в %s за %s"/>
         <text name="rl_settings_accidentsChance_tooltip_github" text="Изменить вероятность гибели животных из-за случайных несчастных случаев"/>
         <text name="rl_settings_deathEnabled_label_github" text="Смерть животных"/>
@@ -789,9 +789,9 @@
         <text name="rl_menu_herdsman_destination_tooltip" text="Загон, в который пастух перемещает подходящих животных."/>
         <text name="rl_menu_herdsman_enabled_horseCare_tooltip" text="Будет ли пастух каждый день выполнять задачу по уходу за лошадьми."/>
         <text name="rl_menu_herdsman_enabled_vaccinate_tooltip" text="Будет ли пастух каждый день выполнять задачу по вакцинации."/>
-        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Whether the herdsman runs this cull task each day."/>
-        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Whether the herdsman runs this treatment task each day."/>
-        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="The herdsman culls up to %s matching sick animals per day, in each selected husbandry."/>
+        <text name="rl_menu_herdsman_enabled_cull_tooltip" text="Будет ли пастух каждый день выполнять задачу по выбраковке."/>
+        <text name="rl_menu_herdsman_enabled_treat_tooltip" text="Будет ли пастух каждый день выполнять задачу по лечению."/>
+        <text name="rl_menu_herdsman_maxAnimals_cull_tooltip" text="Пастух выбраковывает до %s подходящих больных животных в день в каждом выбранном загоне."/>
         <text name="rl_menu_herdsman_enabled_move_tooltip" text="Будет ли пастух каждый день выполнять задачу по перемещению."/>
         <text name="rl_menu_herdsman_empty" text="Задач для пастуха пока нет"/>
         <text name="rl_menu_herdsman_empty_editor" text="Выберите задачу для редактирования"/>
@@ -802,7 +802,7 @@
         <text name="rl_menu_herdsman_section_ai" text="Осеменение"/>
         <text name="rl_menu_herdsman_section_horsecare" text="Уход за лошадьми"/>
         <text name="rl_menu_herdsman_section_vaccinate" text="Вакцинация"/>
-        <text name="rl_menu_herdsman_section_treat" text="Treatment"/>
+        <text name="rl_menu_herdsman_section_treat" text="Лечение"/>
         <text name="rl_menu_herdsman_detail_operation" text="Задача"/>
         <text name="rl_menu_herdsman_detail_enabled" text="Включено"/>
         <text name="rl_menu_herdsman_detail_convention" text="Правило именования"/>
@@ -877,7 +877,7 @@
         <text name="rl_menu_filter_chip_active" text="Фильтр: %s"/>
         <text name="rl_menu_filter_chip_quick" text="Фильтр: БФ"/>
         <text name="rl_menu_filter_chip_quick_plus_saved" text="Фильтр: БФ + %s"/>
-        <text name="rl_menu_filter_chip_invalid" text="Invalid filter: %s"/>
+        <text name="rl_menu_filter_chip_invalid" text="Недействительный фильтр: %s"/>
         <text name="rl_menu_cycle_filter_button" text="Переключить фильтр"/>
         <text name="rl_menu_filter_chip_unnamed" text="(без названия)"/>
         <text name="rl_settings_geneticsDisplay_label" text="Отображение генетики"/>
@@ -904,7 +904,7 @@
         <text name="rl_menu_herdsman_duplicate_suffix" text=" (копия)"/>
         <text name="rl_menu_herdsman_duplicate_suffix_n" text=" (копия %d)"/>
         <!-- Filter condition editor (English fallback) -->
-        <text name="rl_menu_filters_add_condition" text="Добавить услове"/>
+        <text name="rl_menu_filters_add_condition" text="Добавить условие"/>
         <text name="rl_menu_filters_add_group_button" text="Добавить группу условий"/>
         <text name="rl_menu_filters_edit_condition" text="Изменить условие"/>
         <text name="rl_menu_filters_delete_condition" text="Удалить условие"/>
@@ -931,9 +931,9 @@
         <text name="rl_menu_filters_field_isLactating" text="Лактирует"/>
         <text name="rl_menu_filters_field_hasName" text="Есть имя"/>
         <text name="rl_menu_filters_field_hasAnyDisease" text="Болеет чем-либо"/>
-        <text name="rl_menu_filters_field_hasDisease" text="Has disease"/>
-        <text name="rl_menu_filters_field_needsTreatment" text="Needs treatment"/>
-        <text name="rl_menu_filters_field_needsVaccination" text="Needs vaccination"/>
+        <text name="rl_menu_filters_field_hasDisease" text="Болеет"/>
+        <text name="rl_menu_filters_field_needsTreatment" text="Требуется лечение"/>
+        <text name="rl_menu_filters_field_needsVaccination" text="Требуется вакцинация"/>
         <text name="rl_menu_filters_field_hasAnyMark" text="Имеет метку"/>
         <text name="rl_menu_filters_field_weight" text="Вес"/>
         <text name="rl_menu_filters_field_health" text="Здоровье"/>
