@@ -48,19 +48,19 @@ RLGeneticsFormatter.OVERALL_TIER_THRESHOLDS = RLGenetics.OVERALL_THRESHOLDS
 RLGeneticsFormatter.FERTILITY_INFERTILE_KEY = RLGenetics.INFERTILE_KEY
 
 -- =============================================================================
--- Color keys (consumed by frame; frame maps key -> RGBA tuple for setTextColor)
+-- Color keys (RLDetailPaneHelper.geneticsColor maps a key to its RLConstants.GENETICS_COLOR tuple)
 -- =============================================================================
 
 --- Color keys grouped by tier. Returned from format() as row.colorKey.
 RLGeneticsFormatter.COLOR_KEY = {
-    INFERTILE     = "infertile",     -- red
-    EXTREMELY_LOW = "extremelyLow",  -- red
-    VERY_LOW      = "veryLow",       -- red-orange
-    LOW           = "low",           -- orange
-    AVERAGE       = "average",       -- yellow
-    HIGH          = "high",          -- yellow-green
-    VERY_HIGH     = "veryHigh",      -- green
-    EXTREMELY_HIGH = "extremelyHigh",-- bright green
+    INFERTILE     = "infertile",
+    EXTREMELY_LOW = "extremelyLow",
+    VERY_LOW      = "veryLow",
+    LOW           = "low",
+    AVERAGE       = "average",
+    HIGH          = "high",
+    VERY_HIGH     = "veryHigh",
+    EXTREMELY_HIGH = "extremelyHigh",
 }
 
 --- Map from value-key suffix to display color key.

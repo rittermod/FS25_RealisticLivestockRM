@@ -262,6 +262,38 @@ function AnimalHorse.addValueInputs(animal, inputs, env)
         tostring(inputs.care))
 end
 
+--- Append the horse's details pane rows: Cleanliness to Condition, Daily riding and Fitness to Production.
+--- @param animal table Animal instance (HORSE type)
+--- @param condition table Condition column row descriptors, appended { label, valueText, levelRule, levelValue }
+--- @param production table Production column row descriptors, appended { label, valueText, levelRule, levelValue }
+function AnimalHorse.addPaneRows(animal, condition, production)
+    -- One whole percent per row feeds both the text and the level, so the colour matches the number shown.
+    --- A percent row from a 0..1 factor.
+    --- @param label string the row's label text
+    --- @param factor number the 0..1 factor the row shows as a whole percent
+    --- @param levelRule string|nil the RLConstants.PANE_LEVEL_THRESHOLDS rule; nil leaves the row uncoloured
+    --- @return table row { label, valueText, levelRule, levelValue }
+    local function percentRow(label, factor, levelRule)
+        local whole = math.floor(factor * 100)
+        return { label = label, valueText = string.format("%d %%", whole), levelRule = levelRule, levelValue = whole }
+    end
+
+    local cleanliness = nil
+    if Platform.gameplay.needHorseCleaning then
+        cleanliness = percentRow(g_i18n:getText("statistic_cleanliness"), 1 - AnimalHorse.getDirtFactor(animal),
+            "cleanliness")
+        table.insert(condition, cleanliness)
+    end
+    table.insert(production, percentRow(g_i18n:getText("ui_horseDailyRiding"), AnimalHorse.getRidingFactor(animal)))
+    local fitness = percentRow(g_i18n:getText("ui_horseFitness"), AnimalHorse.getFitnessFactor(animal), "fitness")
+    table.insert(production, fitness)
+
+    Log:trace("AnimalHorse.addPaneRows: farmId=%s uniqueId=%s cleanliness=%s fitness=%s condition=%d production=%d",
+        tostring(animal.farmId), tostring(animal.uniqueId), tostring(cleanliness and cleanliness.levelValue),
+        tostring(fitness.levelValue), #condition, #production)
+end
+
+
 --- Add horse-specific info rows (fitness, riding, cleanliness) to the info panel.
 --- The HORSE entry's addInfos hook, reached from Animal:addInfos.
 --- @param animal table Animal instance (HORSE type)

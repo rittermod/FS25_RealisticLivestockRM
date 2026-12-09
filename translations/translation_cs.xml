@@ -99,6 +99,33 @@
         <text name="rl_ui_noMaleAnimal" text="无合适雄性动物"/>
         <text name="rl_ui_recoveringLastBirth" text="上次分娩后恢复中"/>
         <text name="rl_ui_tooYoung" text="过于年幼"/>
+        <text name="rl_ui_none" text="None"/>
+        <text name="rl_ui_ready" text="Ready"/>
+        <text name="rl_ui_pane_health" text="Health"/>
+        <text name="rl_ui_pane_disease" text="Disease"/>
+        <text name="rl_ui_pane_offspring" text="Offspring"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Has given birth"/>
+        <text name="rl_ui_pane_pregnancy" text="Pregnancy"/>
+        <text name="rl_ui_pane_breeding" text="Breeding"/>
+        <text name="rl_ui_pane_due" text="due %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccine due"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
+        <text name="rl_ui_pane_meatValue" text="Meat"/>
+        <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
+        <text name="rl_ui_pane_productionValue" text="Production stock"/>
+        <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="No output"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Has never given birth"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Too young to produce"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="怀孕"/>
         <text name="rl_ui_lactating" text="哺乳期"/>
         <text name="rl_ui_canReproduce" text="可繁殖"/>
@@ -704,7 +731,6 @@
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s version %s has not been tested with version %s of Realistic Livestock. Using config '%s'. If you experience issues with exotic animals, please report them at %s."/>
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Conflict detected. Two or more bridges/packs replaced configuration for the same animal type. Last-loaded mod wins. If you continue you will have visual glitches and ghost animals."/>
         <text name="rl_bridge_configoverride_conflict_line" text="%s: applied by %s"/>
-        <text name="rl_menu_info_children" text="Children"/>
         <text name="rl_menu_info_diseases_header" text="Diseases"/>
         <text name="rl_menu_info_empty_no_animals" text="No animals in this husbandry"/>
         <text name="rl_menu_info_empty_no_husbandries" text="You need at least one husbandry to view animals"/>

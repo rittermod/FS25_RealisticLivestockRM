@@ -1,6 +1,7 @@
 --[[
     RLDetailPaneHelper.lua
-    Shared rendering logic for the pen column + animal column detail pane.
+    Shared rendering logic for the pen column + animal column detail pane. The animal pane below its
+    header is one table: RLAnimalPaneRows.tableRows lays it out, renderPane fills the frame's pool rows.
 
     FS25 GUI XML has no <Include> mechanism, so each frame owns its own copy of the
     identical pen + animal column XML; this helper keeps the Lua rendering in one place.
@@ -18,35 +19,38 @@ RLDetailPaneHelper = {}
 -- Constants (shared across all frames that use the detail pane)
 -- =============================================================================
 
-RLDetailPaneHelper.GENETICS_COLOR = {
-    infertile      = { 1.00, 0.00, 0.00, 1 },
-    extremelyLow   = { 1.00, 0.00, 0.00, 1 },
-    veryLow        = { 1.00, 0.20, 0.00, 1 },
-    low            = { 1.00, 0.52, 0.00, 1 },
-    average        = { 1.00, 1.00, 0.00, 1 },
-    high           = { 0.52, 1.00, 0.00, 1 },
-    veryHigh       = { 0.20, 1.00, 0.00, 1 },
-    extremelyHigh  = { 0.00, 1.00, 0.00, 1 },
-}
-
 RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL = { 1.00, 1.00, 1.00, 1 }
 
--- Number of pre-allocated XML row slots per stack
+--- The colour of a genetics tier (RLConstants.GENETICS_COLOR) in the given colour-blind mode; neutral when unknown.
+--- @param colorKey string|nil RLGeneticsFormatter colour key
+--- @param colorBlind boolean the colour-blind setting
+--- @return table color {r, g, b, a}, shared and read-only
+function RLDetailPaneHelper.geneticsColor(colorKey, colorBlind)
+    local tier = RLConstants.GENETICS_COLOR[colorKey]
+    local color = tier ~= nil and tier[colorBlind == true] or nil
+    if color == nil then
+        Log:trace("RLDetailPaneHelper.geneticsColor: no colour for key=%s, neutral", tostring(colorKey))
+        return RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
+    end
+    return color
+end
+
+-- Pre-allocated pen box rows per stack
 RLDetailPaneHelper.NUM_CONDITION_ROWS = 5
 RLDetailPaneHelper.NUM_FOOD_ROWS      = 5
-RLDetailPaneHelper.NUM_STAT_ROWS      = 10
-RLDetailPaneHelper.NUM_GENETICS_ROWS  = 6
-RLDetailPaneHelper.NUM_DISEASE_ROWS   = 5
-RLDetailPaneHelper.NUM_INPUT_ROWS     = 3
-RLDetailPaneHelper.NUM_OUTPUT_ROWS    = 5
+
+--- Pool rows in each frame's pane table; a longer table shows its first rows and logs a WARNING.
+RLDetailPaneHelper.NUM_TABLE_ROWS = 27
+
+-- Layout spike only: fills every pool row with placeholder text and logs its geometry. Never true in a commit.
+RLDetailPaneHelper.DEV_FORCE_ALL_ROWS = false
 
 
 -- =============================================================================
 -- Status bar helper
 -- =============================================================================
 
---- Apply a value/ratio + invertedBar/disabled to a single status bar element,
---- mirroring InGameMenuAnimalsFrame:setStatusBarValue.
+--- Apply a 0-1 ratio, inverted-bar and disabled state to one status bar element.
 --- @param statusBarElement table|nil
 --- @param value number|nil ratio in [0..1]
 --- @param invertedBar boolean|nil
@@ -109,6 +113,16 @@ function RLDetailPaneHelper.updateMoneyDisplay(frame)
 
     if frame.moneyBox ~= nil and frame.moneyBox.invalidateLayout ~= nil then
         frame.moneyBox:invalidateLayout()
+        -- Fit the background to the text plus 30px a side
+        if frame.moneyBoxBg ~= nil and frame.moneyBox.flowSizes ~= nil then
+            frame.moneyBoxBg:setSize(frame.moneyBox.flowSizes[1] + 60 * g_pixelSizeScaledX)
+            Log:debug("RLDetailPaneHelper.updateMoneyDisplay: money box background fitted to %.1fpx",
+                frame.moneyBoxBg.absSize[1] * 1920)
+        else
+            Log:trace("RLDetailPaneHelper.updateMoneyDisplay: no money box background or layout sizes to fit")
+        end
+    else
+        Log:trace("RLDetailPaneHelper.updateMoneyDisplay: no money box layout, background left at its size")
     end
 end
 
@@ -205,7 +219,7 @@ function RLDetailPaneHelper.updatePenDisplay(frame, husbandry, farmId)
         -- Low-feed alert is driven by real DAYS of feed remaining, not months:
         -- a "month" is daysPerPeriod real days, so a month-count threshold fired
         -- far too early at 3/5+ days-per-period. Days are daysPerPeriod-stable.
-        -- danger (red) < DANGER_DAYS; warning (orange) < WARNING_DAYS; else normal.
+        -- danger < DANGER_DAYS; warning < WARNING_DAYS; else normal.
         local days = display.foodDaysRemaining
         local alertState = "normal"
         if days ~= nil then
@@ -216,20 +230,25 @@ function RLDetailPaneHelper.updatePenDisplay(frame, husbandry, farmId)
             end
         end
         local isAlert = alertState ~= "normal"
+        -- Danger reads in the warning colour and warning in the notice colour, both for the colour-blind setting.
+        local alertColor = nil
+        if isAlert then
+            local level = alertState == "danger" and "warning" or "notice"
+            local _, color = RLSeverityIcon.resolve(level, RLSeverityIcon.readColorBlindMode())
+            alertColor = color
+        end
 
         if frame.foodRowTotalValue ~= nil then
-            -- applyProfile FIRST so setText below is the final state. The Danger/
-            -- Warning profiles inherit from fs25_animalRequirementsValue and only
-            -- override textColor ($preset_colorRed / $preset_colorOrange). The
-            -- normal branch resets the profile so a recovered pen loses the colour.
+            -- The base profile first, so a recovered pen loses the alert colour. The profile sets no textBold and a
+            -- profile load keeps the current one, so bold is set both ways. setText below writes last.
             if frame.foodRowTotalValue.applyProfile ~= nil and days ~= nil then
-                if alertState == "danger" then
-                    frame.foodRowTotalValue:applyProfile("rl_animalRequirementsValueDanger")
-                elseif alertState == "warning" then
-                    frame.foodRowTotalValue:applyProfile("rl_animalRequirementsValueWarning")
-                else
-                    frame.foodRowTotalValue:applyProfile("fs25_animalRequirementsValue")
+                frame.foodRowTotalValue:applyProfile("fs25_animalRequirementsValue")
+                frame.foodRowTotalValue.textBold = alertColor ~= nil
+                if alertColor ~= nil then
+                    frame.foodRowTotalValue:setTextColor(unpack(alertColor))
                 end
+                Log:trace("RLDetailPaneHelper.updatePenDisplay: total text state=%s coloured=%s", alertState,
+                    tostring(alertColor ~= nil))
             end
 
             local baseText = g_i18n:formatVolume(display.foodTotalValue, 0)
@@ -260,18 +279,15 @@ function RLDetailPaneHelper.updatePenDisplay(frame, husbandry, farmId)
             frame.foodRowTotalValue:setText(baseText .. (suffix or ""))
         end
         if frame.foodRowTotalStatusBar ~= nil then
-            -- Profile swap FIRST (resets size attribute), then setStatusBarValue
-            -- so the proportional width wins.
+            -- The base profile FIRST (it resets the size and the normal-state colour the tint writes in place), then
+            -- setStatusBarValue so the proportional width wins.
             if frame.foodRowTotalStatusBar.applyProfile ~= nil and days ~= nil then
-                if alertState == "danger" then
-                    frame.foodRowTotalStatusBar:applyProfile("rl_animalSmallStatusBarDanger")
-                elseif alertState == "warning" then
-                    frame.foodRowTotalStatusBar:applyProfile("rl_animalSmallStatusBarWarning")
-                else
-                    frame.foodRowTotalStatusBar:applyProfile("fs25_animalSmallStatusBar")
+                frame.foodRowTotalStatusBar:applyProfile("fs25_animalSmallStatusBar")
+                if alertColor ~= nil and frame.foodRowTotalStatusBar.setImageColor ~= nil then
+                    frame.foodRowTotalStatusBar:setImageColor(GuiOverlay.STATE_NORMAL, unpack(alertColor))
                 end
-                Log:trace("RLDetailPaneHelper.updatePenDisplay: days=%s state=%s -> profile",
-                    tostring(days), alertState)
+                Log:trace("RLDetailPaneHelper.updatePenDisplay: days=%s state=%s -> bar coloured=%s",
+                    tostring(days), alertState, tostring(alertColor ~= nil))
             end
             RLDetailPaneHelper.setStatusBarValue(frame.foodRowTotalStatusBar, display.foodTotalRatio, false)
         end
@@ -292,59 +308,181 @@ end
 -- Animal column rendering
 -- =============================================================================
 
---- Render the per-animal stat rows as a 2x5 grid of plain label/value text
---- pairs (no status bars). Variable count handled by hide-unused.
---- @param frame table Frame with statRow/statLabel/statValue[1..NUM_STAT_ROWS]
---- @param statRows table list of {title, valueText, value, customUnitText}
-function RLDetailPaneHelper.updateAnimalStats(frame, statRows)
-    if frame.statRow == nil then return end
-    for index = 1, RLDetailPaneHelper.NUM_STAT_ROWS do
-        local row = frame.statRow[index]
-        local info = statRows[index]
-        if row ~= nil then row:setVisible(info ~= nil) end
-        if info ~= nil then
-            local valueText = info.valueText
-            if valueText == nil and info.value ~= nil then
-                valueText = g_i18n:formatVolume(info.value, 0, info.customUnitText)
-            end
-            if frame.statLabel and frame.statLabel[index] then
-                frame.statLabel[index]:setText(info.title or "")
-            end
-            if frame.statValue and frame.statValue[index] then
-                frame.statValue[index]:setText(valueText or "")
-            end
-        end
-    end
+--- The text of one value part: { text } | { key } | { key, limit } | { key, arg }.
+--- @param part table
+--- @return string text
+local function renderPart(part)
+    if part.key == nil then return part.text or "" end
+    local text = g_i18n:getText(part.key)
+    if part.arg ~= nil then return string.format(text, part.arg) end
+    if part.limit ~= nil then return string.format("%s (< %s)", text, part.limit) end
+    return text
 end
 
 
---- Render one parent pedigree row (mother or father).
---- @param textElement table|nil
---- @param row table|nil {labelKey, idText|nil, unknownKey|nil}
-function RLDetailPaneHelper._renderPedigreeRow(textElement, row)
-    if textElement == nil or row == nil then return end
-    local label = g_i18n:getText(row.labelKey)
-    local valueText
-    if row.idText ~= nil then
-        valueText = string.format("%s (%s)", label, row.idText)
+--- The value text of one pane row descriptor (RLAnimalPaneRows), with its "(+N)" suffix.
+--- @param row table row descriptor
+--- @return string text
+function RLDetailPaneHelper.renderRowValue(row)
+    local text
+    if row.money ~= nil then
+        text = g_i18n:formatMoney(row.money, 0, true, true)
+    elseif row.valueText ~= nil then
+        text = row.valueText
+    elseif row.valueKey ~= nil then
+        text = g_i18n:getText(row.valueKey)
+    elseif row.valueParts ~= nil then
+        local parts = {}
+        for i, part in ipairs(row.valueParts) do parts[i] = renderPart(part) end
+        text = table.concat(parts, row.join or " - ")
     else
-        valueText = string.format("%s (%s)", label, g_i18n:getText(row.unknownKey or "rl_ui_unknown"))
+        text = ""
     end
-    textElement:setText(valueText)
+    if row.moreCount ~= nil and row.moreCount > 0 then
+        text = string.format(g_i18n:getText("rl_ui_pane_moreRows"), text, row.moreCount)
+    end
+    return text
+end
+
+
+--- Style a label before its setText (truncation runs there): a wide label spans the value column in its colour.
+--- @param label table the label text element
+--- @param value table|nil the value text element of the same row
+--- @param wide boolean whether the row's label spans the value column
+--- @param color table|nil the wide label's colour
+local function applyLabelStyle(label, value, wide, color)
+    if label.rlBaseTextMaxWidth == nil then
+        label.rlBaseTextMaxWidth = label.textMaxWidth or false
+        label.rlBaseTextColor = label.textColor ~= nil and { unpack(label.textColor) } or false
+    end
+    if wide and value ~= nil then
+        label.textMaxWidth = value.absPosition[1] - label.absPosition[1] + (value.textMaxWidth or value.absSize[1])
+        Log:trace("RLDetailPaneHelper.applyLabelStyle: wide label to %.1fpx", label.textMaxWidth * 1920)
+    else
+        label.textMaxWidth = label.rlBaseTextMaxWidth or nil
+    end
+    local textColor = wide and color or (label.rlBaseTextColor or nil)
+    if textColor ~= nil and label.setTextColor ~= nil then label:setTextColor(unpack(textColor)) end
+end
+
+
+--- The label text of one table cell.
+--- @param cell table cell from RLAnimalPaneRows.tableRows
+--- @return string text
+local function renderCellLabel(cell)
+    return cell.label or g_i18n:getText(cell.labelKey)
+end
+
+
+--- Fill one half of a pool row. Every draw sets each element's visibility, text and colour.
+--- @param header table the half's header text
+--- @param label table the half's label text
+--- @param value table the half's value text
+--- @param kind string the table row kind: "header", "row" or "blank"
+--- @param side any the half's header key (header) or cell (row); nil leaves the half empty
+--- @param colorBlind boolean the colour-blind setting
+local function fillHalf(header, label, value, kind, side, colorBlind)
+    local cell = kind == "row" and side or nil
+    local wide = cell ~= nil and cell.wideLabel == true
+    header:setVisible(kind == "header" and side ~= nil)
+    header:setText(kind == "header" and side ~= nil and g_i18n:getText(side) or "")
+
+    local labelColor, valueColor = nil, RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
+    if wide then
+        local _, severityColor = RLSeverityIcon.resolve(cell.labelColorKey, colorBlind)
+        labelColor = severityColor or RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
+    elseif cell ~= nil and cell.geneticsColorKey ~= nil then
+        valueColor = RLDetailPaneHelper.geneticsColor(cell.geneticsColorKey, colorBlind)
+    elseif cell ~= nil and cell.colorKey ~= nil then
+        local _, severityColor = RLSeverityIcon.resolve(cell.colorKey, colorBlind)
+        valueColor = severityColor or valueColor
+    end
+    Log:trace("RLDetailPaneHelper.fillHalf: %s cell wide=%s genetics=%s level=%s", kind, tostring(wide),
+        tostring(cell ~= nil and cell.geneticsColorKey),
+        tostring(cell ~= nil and (cell.labelColorKey or cell.colorKey)))
+    applyLabelStyle(label, value, wide, labelColor)
+    if cell ~= nil and cell.geneticsColorKey ~= nil and label.setTextColor ~= nil then
+        label:setTextColor(unpack(valueColor))
+    end
+    label:setVisible(cell ~= nil)
+    label:setText(cell ~= nil and renderCellLabel(cell) or "")
+
+    value:setVisible(cell ~= nil and not wide)
+    value:setText(cell ~= nil and not wide and RLDetailPaneHelper.renderRowValue(cell) or "")
+    if value.setTextColor ~= nil then value:setTextColor(unpack(valueColor)) end
+end
+
+
+--- Render the pane: the header, then the table rows into the frame's pool, top to bottom.
+--- @param frame table Frame owning the pane element ids
+--- @param pane table from RLAnimalPaneRows.build
+--- @param animal table|nil the drawn animal, named by the overflow WARNING
+function RLDetailPaneHelper.renderPane(frame, pane, animal)
+    local colorBlind = RLSeverityIcon.readColorBlindMode()
+
+    local subtitle = {}
+    for i, part in ipairs(pane.header.subtitle) do subtitle[i] = renderPart(part) end
+    local genetics = pane.header.genetics
+    local subtitleText = table.concat(subtitle, ", ")
+    if genetics ~= nil and subtitleText ~= "" then subtitleText = subtitleText .. "," end
+    if frame.paneSubtitleText ~= nil then
+        frame.paneSubtitleText:setText(subtitleText)
+        frame.paneSubtitleText:setVisible(subtitleText ~= "")
+    end
+    if frame.paneGeneticsText ~= nil then
+        frame.paneGeneticsText:setVisible(genetics ~= nil)
+        local geneticsText, color = "", RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
+        if genetics ~= nil then
+            geneticsText = string.format("%d - %s", genetics.numericValue, g_i18n:getText(genetics.valueKey))
+            color = RLDetailPaneHelper.geneticsColor(genetics.colorKey, colorBlind)
+        end
+        frame.paneGeneticsText:setText(geneticsText)
+        if frame.paneGeneticsText.setTextColor ~= nil then frame.paneGeneticsText:setTextColor(unpack(color)) end
+    end
+    if frame.paneSubtitleRow ~= nil and frame.paneSubtitleRow.invalidateLayout ~= nil then
+        frame.paneSubtitleRow:invalidateLayout()
+    end
+
+    local rows = RLAnimalPaneRows.tableRows(pane)
+    local poolSize = RLDetailPaneHelper.NUM_TABLE_ROWS
+    if #rows > poolSize then
+        Log:warning("RLDetailPaneHelper.renderPane: farmId=%s uniqueId=%s has %d table rows, the pool holds %d;"
+            .. " the rest are not shown", tostring(animal and animal.farmId), tostring(animal and animal.uniqueId),
+            #rows, poolSize)
+    end
+    local counts = { header = 0, row = 0, blank = 0 }
+    for index = 1, poolSize do
+        local row = rows[index]
+        frame.paneRow[index]:setVisible(row ~= nil)
+        local kind = row ~= nil and row.kind or "blank"
+        if row ~= nil then counts[kind] = counts[kind] + 1 end
+        fillHalf(frame.paneLeftHeader[index], frame.paneLeftLabel[index], frame.paneLeftValue[index], kind,
+            row ~= nil and row.left or nil, colorBlind)
+        fillHalf(frame.paneRightHeader[index], frame.paneRightLabel[index], frame.paneRightValue[index], kind,
+            row ~= nil and row.right or nil, colorBlind)
+        Log:trace("RLDetailPaneHelper.renderPane: pool row %d %s", index, row ~= nil and kind or "hidden")
+    end
+    if frame.animalScrollLayout ~= nil and frame.animalScrollLayout.invalidateLayout ~= nil then
+        frame.animalScrollLayout:invalidateLayout()
+    end
+
+    Log:debug("RLDetailPaneHelper.renderPane: uniqueId=%s table=%d pool=%d headers=%d rows=%d blanks=%d",
+        tostring(animal and animal.uniqueId), #rows, poolSize, counts.header, counts.row, counts.blank)
 end
 
 
 --- Refresh the animal column from a cluster/animal. Hides the animal box
 --- when no animal is supplied.
---- @param frame table Frame with animalBox, animalDetailTypeImage, animalDetailTypeNameText, statRow/Label/Value, geneticsRow/Label/Value, diseaseRow/Name/Status, pedigree*, monitor* elements
+--- @param frame table Frame with animalBox, animalDetailTypeImage, animalDetailTypeNameText and the pane pool
 --- @param animal table|nil The animal cluster to display
 --- @param husbandry table|nil The selected husbandry (for getAnimalDisplay context)
-function RLDetailPaneHelper.updateAnimalDisplay(frame, animal, husbandry)
+--- @param opts table|nil { isDealer = true } from the Buy tab: the value block adds the asking price
+function RLDetailPaneHelper.updateAnimalDisplay(frame, animal, husbandry, opts)
     if frame.animalBox == nil then return end
 
     local display
     if animal ~= nil then
-        display = RLAnimalInfoService.getAnimalDisplay(animal, husbandry)
+        display = RLAnimalInfoService.getAnimalDisplay(animal, husbandry, opts)
     end
 
     if display == nil then
@@ -369,138 +507,76 @@ function RLDetailPaneHelper.updateAnimalDisplay(frame, animal, husbandry)
         end
     end
 
-    -- Stat rows from husbandry:getAnimalInfos
-    RLDetailPaneHelper.updateAnimalStats(frame, display.statRows or {})
+    RLDetailPaneHelper.renderPane(frame, display.pane, animal)
 
-    if frame.animalDescriptionText ~= nil then
-        frame.animalDescriptionText:setText(display.description or "")
+    if RLDetailPaneHelper.DEV_FORCE_ALL_ROWS then
+        RLDetailPaneHelper._devFillAllPaneSlots(frame)
     end
+end
 
-    -- Pedigree
-    RLDetailPaneHelper._renderPedigreeRow(frame.pedigreeMotherText, display.pedigreeMother)
-    RLDetailPaneHelper._renderPedigreeRow(frame.pedigreeFatherText, display.pedigreeFather)
-    if frame.pedigreeChildrenText ~= nil and display.pedigreeChildren ~= nil then
-        frame.pedigreeChildrenText:setText(string.format("%s: %d",
-            g_i18n:getText(display.pedigreeChildren.labelKey), display.pedigreeChildren.count))
+
+--- Layout spike: fill every pool row (header, label/value and wide cells in turn) with long text and log its geometry.
+--- @param frame table Frame owning the pane element ids
+function RLDetailPaneHelper._devFillAllPaneSlots(frame)
+    if frame.paneRow == nil then
+        Log:debug("PANE_GEOMETRY: no paneRow pool on this frame")
+        return
     end
-
-    -- Genetics rows
-    if frame.geneticsRow ~= nil then
-        for index = 1, RLDetailPaneHelper.NUM_GENETICS_ROWS do
-            local row = frame.geneticsRow[index]
-            local data = display.geneticsRows[index]
-            if row ~= nil then row:setVisible(data ~= nil) end
-            if data ~= nil and row ~= nil then
-                if frame.geneticsLabel and frame.geneticsLabel[index] then
-                    frame.geneticsLabel[index]:setText(g_i18n:getText(data.labelKey))
-                end
-                if frame.geneticsValue and frame.geneticsValue[index] then
-                    local bucketText = g_i18n:getText(data.valueKey)
-                    local valueText
-                    if data.numericValue ~= nil then
-                        valueText = string.format("%d - %s", data.numericValue, bucketText)
-                    else
-                        valueText = bucketText
-                    end
-                    frame.geneticsValue[index]:setText(valueText)
-                    Log:trace("RLDetailPaneHelper.updateAnimalDisplay: genetics row %d label=%s rendered=\"%s\"",
-                        index, tostring(data.labelKey), valueText)
-                end
-                local color = RLDetailPaneHelper.GENETICS_COLOR[data.colorKey]
-                    or RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
-                if frame.geneticsLabel and frame.geneticsLabel[index] and frame.geneticsLabel[index].setTextColor then
-                    frame.geneticsLabel[index]:setTextColor(unpack(color))
-                end
-                if frame.geneticsValue and frame.geneticsValue[index] and frame.geneticsValue[index].setTextColor then
-                    frame.geneticsValue[index]:setTextColor(unpack(color))
-                end
+    local kinds = { "header", "row", "row", "wide", "blank", "row" }
+    for index = 1, RLDetailPaneHelper.NUM_TABLE_ROWS do
+        local kind = kinds[(index - 1) % #kinds + 1]
+        local row = frame.paneRow[index]
+        if row ~= nil then row:setVisible(true) end
+        for _, side in ipairs({ "Left", "Right" }) do
+            local header = frame["pane" .. side .. "Header"][index]
+            local label = frame["pane" .. side .. "Label"][index]
+            local value = frame["pane" .. side .. "Value"][index]
+            header:setVisible(kind == "header")
+            header:setText(side == "Left" and "Production stock value" or "Pedigree")
+            label:setVisible(kind == "row" or kind == "wide")
+            value:setVisible(kind == "row")
+            if kind == "wide" then
+                applyLabelStyle(label, value, true, RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL)
+                label:setText(side == "Left" and "Sick - cannot be sold" or "Father (UK 123456 789012)")
+            else
+                applyLabelStyle(label, value, false, nil)
+                label:setText(side == "Left" and "Production value" or "Bovine respiratory disease")
             end
+            value:setText(side == "Left" and "Too unhealthy (< 75 %)" or "Treatment paused (+2)")
         end
-    end
-
-    -- Disease rows
-    local hasDiseases = #display.diseaseRows > 0
-    if frame.diseaseColumn ~= nil then
-        frame.diseaseColumn:setVisible(hasDiseases)
-    end
-    if hasDiseases and frame.diseaseRow ~= nil then
-        for index = 1, RLDetailPaneHelper.NUM_DISEASE_ROWS do
-            local row = frame.diseaseRow[index]
-            local data = display.diseaseRows[index]
-            if row ~= nil then row:setVisible(data ~= nil) end
-            if data ~= nil and row ~= nil then
-                if frame.diseaseName and frame.diseaseName[index] then
-                    frame.diseaseName[index]:setText(data.name or "")
-                end
-                if frame.diseaseStatus and frame.diseaseStatus[index] then
-                    frame.diseaseStatus[index]:setText(data.status or "")
-                end
-            end
-        end
-    end
-
-    -- Monitor input/output rows
-    local hasMonitor = display.hasMonitor or false
-    if frame.monitorColumnsRow ~= nil then
-        frame.monitorColumnsRow:setVisible(hasMonitor)
-    end
-    if hasMonitor then
-        if frame.inputRow ~= nil then
-            for index = 1, RLDetailPaneHelper.NUM_INPUT_ROWS do
-                local row = frame.inputRow[index]
-                local data = display.inputRows[index]
-                if row ~= nil then row:setVisible(data ~= nil) end
-                if data ~= nil and row ~= nil then
-                    if frame.inputLabel and frame.inputLabel[index] then
-                        frame.inputLabel[index]:setText(data.title or "")
-                    end
-                    if frame.inputValue and frame.inputValue[index] then
-                        frame.inputValue[index]:setText(data.valueText or "")
-                    end
-                end
-            end
-        end
-        if frame.outputRow ~= nil then
-            for index = 1, RLDetailPaneHelper.NUM_OUTPUT_ROWS do
-                local row = frame.outputRow[index]
-                local data = display.outputRows[index]
-                if row ~= nil then row:setVisible(data ~= nil) end
-                if data ~= nil and row ~= nil then
-                    if frame.outputLabel and frame.outputLabel[index] then
-                        frame.outputLabel[index]:setText(data.title or "")
-                    end
-                    if frame.outputValue and frame.outputValue[index] then
-                        frame.outputValue[index]:setText(data.valueText or "")
-                    end
-                end
-            end
-        end
-        if frame.inputColumn ~= nil and frame.inputColumn.invalidateLayout ~= nil then
-            frame.inputColumn:invalidateLayout()
-        end
-        if frame.outputColumn ~= nil and frame.outputColumn.invalidateLayout ~= nil then
-            frame.outputColumn:invalidateLayout()
-        end
-    end
-
-    -- Invalidate BoxLayouts in the scrollable area
-    if frame.pedigreeColumn ~= nil and frame.pedigreeColumn.invalidateLayout ~= nil then
-        frame.pedigreeColumn:invalidateLayout()
-    end
-    if frame.geneticsColumn ~= nil and frame.geneticsColumn.invalidateLayout ~= nil then
-        frame.geneticsColumn:invalidateLayout()
-    end
-    if hasDiseases and frame.diseaseColumn ~= nil and frame.diseaseColumn.invalidateLayout ~= nil then
-        frame.diseaseColumn:invalidateLayout()
-    end
-    if frame.animalColumnsRow ~= nil and frame.animalColumnsRow.invalidateLayout ~= nil then
-        frame.animalColumnsRow:invalidateLayout()
-    end
-    if hasMonitor and frame.monitorColumnsRow ~= nil and frame.monitorColumnsRow.invalidateLayout ~= nil then
-        frame.monitorColumnsRow:invalidateLayout()
     end
     if frame.animalScrollLayout ~= nil and frame.animalScrollLayout.invalidateLayout ~= nil then
         frame.animalScrollLayout:invalidateLayout()
+    end
+
+    local function logGeometry(name, element)
+        if element == nil then
+            Log:debug("PANE_GEOMETRY %s: missing", name)
+            return
+        end
+        local width = ""
+        if element.textSize ~= nil and element.getText ~= nil then
+            setTextBold(element.textBold or false)
+            width = string.format(" textWidth=%.1fpx textMaxWidth=%s", getTextWidth(element.textSize,
+                element:getText()) * 1920, element.textMaxWidth ~= nil
+                and string.format("%.1fpx", element.textMaxWidth * 1920) or "nil")
+        end
+        Log:debug("PANE_GEOMETRY %s: visible=%s size=(%.1fpx,%.1fpx) absSize=(%.1fpx,%.1fpx) absPos=(%.1fpx,%.1fpx)%s",
+            name, tostring(element:getIsVisible()), element.size[1] * 1920, element.size[2] * 1080,
+            element.absSize[1] * 1920, element.absSize[2] * 1080, element.absPosition[1] * 1920,
+            element.absPosition[2] * 1080, width)
+    end
+
+    logGeometry("animalScrollLayout", frame.animalScrollLayout)
+    logGeometry("animalDetailTypeNameText", frame.animalDetailTypeNameText)
+    for index = 1, RLDetailPaneHelper.NUM_TABLE_ROWS do
+        logGeometry("paneRow[" .. index .. "]", frame.paneRow[index])
+        for _, side in ipairs({ "Left", "Right" }) do
+            for _, part in ipairs({ "Header", "Label", "Value" }) do
+                local list = frame["pane" .. side .. part]
+                logGeometry("pane" .. side .. part .. "[" .. index .. "]", list ~= nil and list[index] or nil)
+            end
+        end
     end
 end
 

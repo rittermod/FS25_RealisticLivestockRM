@@ -139,14 +139,11 @@ function AnimalHealth.getLowHealthDailyDeathChance(animal)
 end
 
 
---- Monthly old-age death chance: zero below the type's minimum age, then rising with age, times (2 - health genetics).
---- @param animal table Animal instance
---- @return number chance monthly probability in [0, 1]
-function AnimalHealth.getOldAgeMonthlyDeathChance(animal)
-
-    local animalType = animal.animalTypeIndex
-    local age = animal.age
-    local healthGenetics = animal.genetics.health
+--- A type's old-age onset and peak ages. Unlogged: a per-animal daily call whose callers log the result.
+--- @param animalType number animal type index
+--- @return number minAge onset in months (20000 for a type with no old-age data)
+--- @return number maxAge peak age in months
+function AnimalHealth.getOldAgeRange(animalType)
 
     local minAge = 20000
     local maxAge = 30000
@@ -182,6 +179,20 @@ function AnimalHealth.getOldAgeMonthlyDeathChance(animal)
         minAge = 180
         maxAge = 240
     end
+
+    return minAge, maxAge
+
+end
+
+
+--- Monthly old-age death chance: zero below the type's minimum age, then rising with age, times (2 - health genetics).
+--- @param animal table Animal instance
+--- @return number chance monthly probability in [0, 1]
+function AnimalHealth.getOldAgeMonthlyDeathChance(animal)
+
+    local age = animal.age
+    local healthGenetics = animal.genetics.health
+    local minAge, maxAge = AnimalHealth.getOldAgeRange(animal.animalTypeIndex)
 
     if age < minAge then
         Log:trace("getOldAgeMonthlyDeathChance: farmId=%s uniqueId=%s age=%s < minAge=%s, chance 0",

@@ -89,6 +89,33 @@
         <text name="rl_ui_noMaleAnimal" text="Немає відповідного самця"/>
         <text name="rl_ui_recoveringLastBirth" text="Відновлення після пологів"/>
         <text name="rl_ui_tooYoung" text="Занадто молодий"/>
+        <text name="rl_ui_none" text="None"/>
+        <text name="rl_ui_ready" text="Ready"/>
+        <text name="rl_ui_pane_health" text="Health"/>
+        <text name="rl_ui_pane_disease" text="Disease"/>
+        <text name="rl_ui_pane_offspring" text="Offspring"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Has given birth"/>
+        <text name="rl_ui_pane_pregnancy" text="Pregnancy"/>
+        <text name="rl_ui_pane_breeding" text="Breeding"/>
+        <text name="rl_ui_pane_due" text="due %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccine due"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
+        <text name="rl_ui_pane_meatValue" text="Meat"/>
+        <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
+        <text name="rl_ui_pane_productionValue" text="Production stock"/>
+        <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="No output"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Has never given birth"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Too young to produce"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="Вагітна"/>
         <text name="rl_ui_lactating" text="Лактація"/>
         <text name="rl_ui_canReproduce" text="Може розмножуватись"/>
@@ -672,7 +699,6 @@
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s версії %s не протестовано з версією %s моду Realistic Livestock. Використовується конфігурація '%s'. Якщо ви виявите проблеми з екзотичними тваринами, будь ласка, повідомте про це на %s."/>
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Виявлено конфлікт. Два або більше бриджів/паків замінили конфігурацію для одного й того ж типу тварин. Застосовано конфігурацію з останнього завантаженого моду. Якщо ви продовжите, можливі візуальні баги та 'фантомні' тварини."/>
         <text name="rl_bridge_configoverride_conflict_line" text="%s: застосовано %s"/>
-        <text name="rl_menu_info_children" text="Потомство"/>
         <text name="rl_menu_info_diseases_header" text="Хвороби"/>
         <text name="rl_menu_info_empty_no_animals" text="У цьому загоні немає тварин"/>
         <text name="rl_menu_info_empty_no_husbandries" text="Вам потрібен хоча б один загін, щоб переглядати тварин"/>

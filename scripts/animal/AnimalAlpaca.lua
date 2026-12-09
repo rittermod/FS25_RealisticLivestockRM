@@ -521,6 +521,29 @@ function AnimalAlpaca.addInfos(animal, infos)
 end
 
 
+--- Append the alpaca's details pane rows: Happiness to Condition, Fleece to Production; nothing without fleece data.
+--- @param animal table Animal instance (ALPACA type)
+--- @param condition table Condition column row descriptors, appended { label, valueText, levelRule, levelValue }
+--- @param production table Production column row descriptors, appended { label, valueText, levelRule, levelValue }
+function AnimalAlpaca.addPaneRows(animal, condition, production)
+    if not AnimalAlpaca.hasState(animal) then
+        Log:trace("AnimalAlpaca.addPaneRows: farmId=%s uniqueId=%s no fleece data, no rows", tostring(animal.farmId),
+            tostring(animal.uniqueId))
+        return
+    end
+
+    local happiness = AnimalAlpaca.wholePercent(animal.happiness)
+    local fleece = AnimalAlpaca.wholePercent(animal.fleeceState)
+    table.insert(condition, { label = getDlcText("ui_alpacaHappiness"), valueText = string.format("%d %%", happiness),
+        levelRule = "happiness", levelValue = happiness })
+    table.insert(production, { label = getDlcText("ui_alpacaFleece"), valueText = string.format("%d %%", fleece),
+        levelRule = "fleece", levelValue = fleece })
+
+    Log:trace("AnimalAlpaca.addPaneRows: farmId=%s uniqueId=%s happiness=%s fleece=%s", tostring(animal.farmId),
+        tostring(animal.uniqueId), tostring(animal.happiness), tostring(animal.fleeceState))
+end
+
+
 --- Add the happiness and fleece lines to a HUD info box.
 --- @param animal table Animal instance (ALPACA type)
 --- @param box table HUD info box (addLine)

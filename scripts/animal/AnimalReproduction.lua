@@ -310,6 +310,100 @@ function AnimalReproduction.getCanReproduce(animal)
 end
 
 
+--- Whether the animal is past breeding age: a hen past her laying end, else her type's fertility curve at 0.
+--- @param animal table Animal instance
+--- @param subType table the animal's subtype
+--- @return boolean isPast false when the type has no fertility curve
+local function isAnimalPastBreedingAge(animal, subType)
+    local animalSystem = g_currentMission.animalSystem
+    local animalType = animalSystem.types[animal.animalTypeIndex]
+    if animalType == nil or animalType.fertility == nil then
+        Log:trace("AnimalReproduction: no fertility curve for type %s, not past breeding age",
+            tostring(animal.animalTypeIndex))
+        return false
+    end
+    local valueData = RLValueData.get(subType, animalSystem)
+    local layingEndMonth = valueData ~= nil and valueData.herd ~= nil and valueData.herd.layingEndMonth or nil
+    return RLAnimalValue.isPastBreedingAge(animalType.fertility, animal.age, animal.gender ~= "male",
+        subType.reproductionMinAgeMonth, layingEndMonth)
+end
+
+
+--- Why a female cannot breed now, or nil when nothing blocks her; the pane and the Animals page info rows share it.
+--- @param animal table Animal instance (a female of a reproducing subtype)
+--- @param inPen boolean true in a pen, where the no-male arm is evaluated
+--- @return string|nil reasonKey an l10n key, nil when nothing blocks her
+--- @return string|nil thresholdText the limit the reason names, nil when it names none
+function AnimalReproduction.getBreedingBlockReason(animal, inPen)
+    local subType = animal:getSubType()
+    local reasonKey, thresholdText = nil, nil
+
+    if animal:getIsInfertile() then
+        reasonKey = "rl_ui_valueReason_INFERTILE"
+    elseif isAnimalPastBreedingAge(animal, subType) then
+        reasonKey = "rl_ui_valueReason_PAST_BREEDING_AGE"
+    elseif animal.age < subType.reproductionMinAgeMonth then
+        reasonKey = "rl_ui_tooYoung"
+        thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth)
+    elseif animal.isParent and animal.monthsSinceLastBirth <= 2 then
+        reasonKey = "rl_ui_recoveringLastBirth"
+        thresholdText = g_i18n:formatNumMonth(3 - animal.monthsSinceLastBirth)
+    elseif inPen and not RealisticLivestock.hasMaleAnimalInPen(animal.clusterSystem, subType.name, animal)
+        and animal.reproduction == 0 and not animal.isPregnant then
+        reasonKey = "rl_ui_noMaleAnimal"
+    elseif animal:getHealthFactor() < subType.reproductionMinHealth then
+        reasonKey = "rl_ui_unhealthy"
+        thresholdText = string.format("%d %%", math.floor(subType.reproductionMinHealth * 100 + 0.5))
+    end
+
+    Log:trace("AnimalReproduction.getBreedingBlockReason: farmId=%s uniqueId=%s inPen=%s -> %s (%s)",
+        tostring(animal.farmId), tostring(animal.uniqueId), tostring(inPen), tostring(reasonKey),
+        tostring(thresholdText))
+    return reasonKey, thresholdText
+end
+
+
+--- The oldest age at which an intact male still sires: the bridge's value for his subtype, else his type's limit.
+--- @param animal table Animal instance (a male)
+--- @param subType table the animal's subtype
+--- @return number maxAge age in months
+local function getSireMaxAge(animal, subType)
+    local typeIndex = animal.animalTypeIndex
+    local maxAge = RLMapBridge.getMaxFertilityAge(subType.name)
+        or (typeIndex == AnimalType.COW and 132)
+        or (typeIndex == AnimalType.SHEEP and 72)
+        or (typeIndex == AnimalType.HORSE and 300)
+        or (typeIndex == AnimalType.CHICKEN and 72)
+        or (typeIndex == AnimalType.PIG and 48)
+        or 120
+    Log:trace("AnimalReproduction: sire max age %s for %s", tostring(maxAge), tostring(subType.name))
+    return maxAge
+end
+
+
+--- Why an intact male cannot sire now, or nil when he is ready; animal-local, so no pen or female is read.
+--- @param animal table Animal instance (an intact male)
+--- @return string|nil reasonKey an l10n key, nil when he is ready
+--- @return string|nil thresholdText the limit the reason names, nil when it names none
+function AnimalReproduction.getSiringBlockReason(animal)
+    local subType = animal:getSubType()
+    local reasonKey, thresholdText = nil, nil
+
+    if animal:getIsInfertile() then
+        reasonKey = "rl_ui_valueReason_INFERTILE"
+    elseif animal.age < subType.reproductionMinAgeMonth then
+        reasonKey = "rl_ui_tooYoung"
+        thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth)
+    elseif animal.age >= getSireMaxAge(animal, subType) then
+        reasonKey = "rl_ui_valueReason_PAST_BREEDING_AGE"
+    end
+
+    Log:trace("AnimalReproduction.getSiringBlockReason: farmId=%s uniqueId=%s -> %s (%s)", tostring(animal.farmId),
+        tostring(animal.uniqueId), tostring(reasonKey), tostring(thresholdText))
+    return reasonKey, thresholdText
+end
+
+
 -- =============================================================================
 -- CORE REPRODUCTION METHODS (from Animal.lua)
 -- =============================================================================
@@ -942,9 +1036,7 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
     -- Birth queueing is unconditional. The per-pen tail flush in
     -- PlaceableHusbandryAnimals:onDayChanged commits the queue once per
     -- day-change, so HUSBANDRY_ANIMALS_CHANGED listeners see one batched
-    -- update per pen instead of one per pregnant mother. addPendingAddCluster
-    -- already set needsUpdate; the engine's update(dt) is the safety net if
-    -- the day-change tail flush is somehow missed.
+    -- update per pen instead of one per pregnant mother.
     if not ok then
         Log:error("AnimalReproduction: birth queue failed mother=%s farmId=%s queue=%s",
             tostring(animal.uniqueId), tostring(animal.farmId), tostring(err))

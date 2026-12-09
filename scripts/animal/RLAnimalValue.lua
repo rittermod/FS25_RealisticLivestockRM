@@ -53,9 +53,7 @@ RLAnimalValue.CARE_ROLE = { HORSE = "producer", ALPACA = "breeder" }
 RLAnimalValue.REASON = {
     CASTRATED = "CASTRATED",
     INFERTILE = "INFERTILE",
-    PAST_BREEDING_AGE = "PAST_BREEDING_AGE",
-    GENETICS_NOT_ABOVE_AVERAGE = "GENETICS_NOT_ABOVE_AVERAGE",
-    OPEN_TOO_OLD = "OPEN_TOO_OLD"
+    PAST_BREEDING_AGE = "PAST_BREEDING_AGE"
 }
 
 --- Why an animal has no production value.
@@ -513,7 +511,7 @@ local function livestockBreeding(valueData, inputs)
     local age = inputs.age
 
     local hen = female and h.layingEndMonth ~= nil
-    local onset, fertilityEndAge = fertilityBounds(inputs.fertility)
+    local _, fertilityEndAge = fertilityBounds(inputs.fertility)
     local curve = curveAt(r.herdCurve, inputs.fertility, age, hen)
     local index = geneticsIndex(r.index, inputs.genetics)
 
@@ -554,18 +552,9 @@ local function livestockBreeding(valueData, inputs)
         ineligible = RLAnimalValue.REASON.CASTRATED
     elseif inputs.genetics.fertility == RLGenetics.INFERTILE_VALUE then
         ineligible = RLAnimalValue.REASON.INFERTILE
-    elseif hen then
-        if age >= h.layingEndMonth then
-            ineligible = RLAnimalValue.REASON.PAST_BREEDING_AGE
-        end
-    elseif not (inputs.fertility:get(age) > 0) and age > onset
-        and (not female or age > inputs.reproductionMinAgeMonth) then
+    elseif RLAnimalValue.isPastBreedingAge(inputs.fertility, age, female, inputs.reproductionMinAgeMonth,
+        h.layingEndMonth) then
         ineligible = RLAnimalValue.REASON.PAST_BREEDING_AGE
-    end
-    if ineligible == nil and not female and h.maleHerdScale == nil and genFactor == 0 then
-        ineligible = RLAnimalValue.REASON.GENETICS_NOT_ABOVE_AVERAGE
-    elseif ineligible == nil and female and factor == 0 then
-        ineligible = RLAnimalValue.REASON.OPEN_TOO_OLD
     end
     if ineligible ~= nil then
         Log:trace("RLAnimalValue.getBreedingValue: nil (%s)", ineligible)
@@ -776,6 +765,31 @@ function RLAnimalValue.getHerdValue(valueData, inputs)
     Log:trace("RLAnimalValue.getHerdValue: breeding=%s production=%s -> %s, %s, %s", tostring(breeding),
         tostring(production), tostring(value), tostring(reason), tostring(part))
     return value, reason, part
+end
+
+
+--- Whether an animal is past breeding age: a hen at or past her laying end, else a fertility curve at 0 past its onset.
+---@param fertility table the type's fertility AnimCurve
+---@param age number age in months
+---@param female boolean true for a female
+---@param reproductionMinAgeMonth number|nil the subtype's minimum breeding age; a female must also be past it
+---@param layingEndMonth number|nil a hen's laying end month (her value data); nil for every other animal
+---@return boolean isPast
+function RLAnimalValue.isPastBreedingAge(fertility, age, female, reproductionMinAgeMonth, layingEndMonth)
+    local isPast
+    if female and layingEndMonth ~= nil then
+        isPast = age >= layingEndMonth
+        Log:trace("RLAnimalValue.isPastBreedingAge: hen age %s, laying end %s -> %s", tostring(age),
+            tostring(layingEndMonth), tostring(isPast))
+        return isPast
+    end
+    local onset = fertilityBounds(fertility)
+    -- At the onset month itself the curve can read 0 (a step key); the strict age > onset keeps it breedable.
+    isPast = not (fertility:get(age) > 0) and age > onset
+        and (not female or age > reproductionMinAgeMonth)
+    Log:trace("RLAnimalValue.isPastBreedingAge: age %s, onset %s, female %s, min age %s -> %s", tostring(age),
+        tostring(onset), tostring(female), tostring(reproductionMinAgeMonth), tostring(isPast))
+    return isPast
 end
 
 

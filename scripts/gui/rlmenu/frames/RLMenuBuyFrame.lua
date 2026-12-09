@@ -355,7 +355,7 @@ function RLMenuBuyFrame:onListSelectionChanged(list, section, index)
     end
 
     -- Dealer animals have no source husbandry; detail helper tolerates nil.
-    RLDetailPaneHelper.updateAnimalDisplay(self, item.cluster, nil)
+    RLDetailPaneHelper.updateAnimalDisplay(self, item.cluster, nil, { isDealer = true })
     self:updateButtonVisibility()
 end
 
@@ -506,7 +506,7 @@ function RLMenuBuyFrame:restoreSelection()
     if items == nil then return end
     local item = items[index]
     if item ~= nil and item.cluster ~= nil then
-        RLDetailPaneHelper.updateAnimalDisplay(self, item.cluster, nil)
+        RLDetailPaneHelper.updateAnimalDisplay(self, item.cluster, nil, { isDealer = true })
     end
 end
 

@@ -155,12 +155,6 @@
     </Profile>
 
     <!--
-        Animal info column layout. Two of these sit side-by-side inside
-        the wide animal box: pedigree on the left, genetics on the right.
-        Vertical BoxLayout flow, fixed 320px wide, anchored top-left so
-        explicit `position` in the XML places each column at its own X.
-    -->
-    <!--
         Cart total value: right-aligned green text at header size, so the
         total row stands out.
     -->
@@ -212,10 +206,34 @@
         <textVerticalAlignment value="top"/>
     </Profile>
 
-    <Profile name="rlMenu_animalColumnLayout" extends="emptyPanel" with="anchorTopLeft">
-        <size value="360px 400px"/>
-        <flowDirection value="vertical"/>
-        <autoValidateLayout value="true"/>
+    <Profile name="rlMenu_paneSubtitleRow" extends="emptyPanel" with="anchorTopLeft">
+        <size value="720px 56px"/>
+        <flowDirection value="horizontal"/>
+    </Profile>
+
+    <Profile name="rlMenu_paneSubtitleText" extends="rlMenu_animalSectionHeader" with="anchorTopLeft">
+        <size value="100px 28px"/>
+        <textAutoWidth value="true"/>
+        <textMaxNumLines value="1"/>
+        <textVerticalAlignment value="middle"/>
+        <margin value="0px 12px 5px 0px"/>
+    </Profile>
+
+    <!-- One pool row of the details pane table: a full-width, fixed-height flow cell, no backdrop. -->
+    <Profile name="rlMenu_paneRow" extends="emptyPanel" with="anchorTopLeft">
+        <size value="720px 28px"/>
+    </Profile>
+
+    <!-- A band header inside a pane row, one per half: the section header's text style on a fixed half width. -->
+    <Profile name="rlMenu_paneHeader" extends="fs25_textDefault" with="anchorTopLeft">
+        <size value="345px 28px"/>
+        <textBold value="true"/>
+        <textSize value="16px"/>
+        <textUpperCase value="true"/>
+        <textAlignment value="left"/>
+        <textVerticalAlignment value="middle"/>
+        <textMaxWidth value="345px"/>
+        <textMaxNumLines value="1"/>
     </Profile>
 
     <!--
@@ -234,9 +252,9 @@
     </Profile>
 
     <!--
-        Animal info section header (PEDIGREE / GENETICS / DISEASES).
-        Centered and smaller than the page headers so it sits cleanly above
-        each column.
+        Animal info section header text style. No frame element uses it
+        directly; rlMenu_paneSubtitleText extends it, and rlMenu_paneHeader
+        copies its text style without its stretching trait.
     -->
     <Profile name="rlMenu_animalSectionHeader" extends="fs25_textDefault" with="anchorTopStretchingX">
         <textBold value="true"/>
@@ -248,9 +266,9 @@
 
     <!--
         Smaller animal image profile for the Info tab. The Info tab hosts the
-        icon in a wider column with more content underneath (description + 2
-        columns + disease), so this override shrinks the icon and lifts it to
-        free vertical space.
+        icon in a wider column with more content underneath (the pane
+        table), so this override shrinks the icon and lifts it to free
+        vertical space.
     -->
     <Profile name="rlMenu_animalImage" extends="fs25_animalIcon">
         <size value="200px 200px"/>
@@ -269,11 +287,9 @@
     </Profile>
 
     <!--
-        Stats grid label/value text profiles. Mirrors the legacy
-        AnimalScreen.xml stats grid (infoTitle / infoValue rows), which
-        renders stats as plain label/value text in a 2x5 grid - NOT as
-        rows-with-bars (that pattern is used elsewhere for conditions/
-        food and is a separate idiom).
+        Label/value text profiles for the detail pane's rows (Condition,
+        Production, value block, genetics, disease, monitor): plain
+        label/value text, never rows-with-bars.
     -->
     <Profile name="rlMenu_animalStatLabel" extends="fs25_animalInfoTitle">
         <textSize value="14px"/>
@@ -287,19 +303,20 @@
     <!--
         Flow-child wrapper for the animal image + type name inside the
         ScrollingLayout. Height covers: 10px top pad + 200px image +
-        25px type name text = 235px.
+        25px type name text + the genetics line under it (at -232px,
+        18px text) and the gap down to the Condition and Production
+        table = 286px.
     -->
     <Profile name="rlMenu_animalImageSection" extends="emptyPanel" with="anchorTopStretchingX">
-        <height value="235px"/>
+        <height value="286px"/>
     </Profile>
 
-    <!--
-        Flow-child wrapper for the 2x5 stat grid inside the
-        ScrollingLayout. 5 rows x 35px spacing starting at -10px,
-        each row ~20px text height = 10+140+20 = 170px + 15px pad = 185px.
-    -->
-    <Profile name="rlMenu_animalStatsSection" extends="emptyPanel" with="anchorTopStretchingX">
-        <height value="185px"/>
+    <!-- The overall genetics, centred under the type name as its second line. -->
+    <Profile name="rlMenu_paneHeaderGenetics" extends="rlMenu_animalTypeName">
+        <position value="0px -232px"/>
+        <textSize value="18px"/>
+        <textBold value="true"/>
+        <textMaxNumLines value="1"/>
     </Profile>
 
     <!--
@@ -312,15 +329,15 @@
     -->
     <Profile name="rlMenu_animalContainer" extends="fs25_animalPenInfoContainer">
         <!--
-            Height offset 140 clears the footer / action bar at the
-            bottom. Smaller values caused the bottom rows to overlap the
-            footer; 140 leaves a clean margin.
+            Centred vertically in its parent: offset 70 with position Y +35 keeps
+            the bottom edge 70px above the parent's, clear of the footer / action
+            bar, and puts the top at the parent's top edge, below the balance box.
 
             Position X = -105 shifts the column slightly toward the pen
             column without overlapping it.
         -->
-        <absoluteSizeOffset value="0px 140px"/>
-        <position value="-105px 0px"/>
+        <absoluteSizeOffset value="0px 70px"/>
+        <position value="-105px 35px"/>
     </Profile>
 
     <!--
@@ -340,9 +357,9 @@
     </Profile>
 
     <!--
-        Scrollable layout for animal info content. Vertical ScrollingLayout
-        with fitFlowToElements + clipping. Empty for now; content added
-        incrementally after position is verified.
+        Scrollable layout for the animal column: a vertical ScrollingLayout
+        with fitFlowToElements and clipping that holds the image section and
+        the pane table's pool rows.
     -->
     <Profile name="rlMenu_animalScrollLayout" extends="baseReference" with="anchorStretchingYStretchingX pivotTopLeft">
         <size value="100% 100%"/>
@@ -351,45 +368,6 @@
         <flowDirection value="vertical"/>
         <clipping value="true"/>
         <imageColor value="$preset_colorTransparent"/>
-    </Profile>
-
-    <!--
-        Horizontal wrapper for the two pedigree/genetics columns. Lives
-        inside the vertical ScrollingLayout so its children flow side-by-side
-        as one block in the scrollable column.
-    -->
-    <Profile name="rlMenu_animalColumnsRow" extends="emptyPanel" with="anchorTopStretchingX">
-        <height value="240px"/>
-        <flowDirection value="horizontal"/>
-        <autoValidateLayout value="true"/>
-    </Profile>
-
-    <!--
-        Stat row cell in the 2x5 grid. Invisible container with explicit
-        size; absolute position set per-cell in the XML.
-    -->
-    <Profile name="rlMenu_statCell" extends="emptyPanel" with="anchorTopLeft">
-        <size value="360px 30px"/>
-    </Profile>
-
-    <!--
-        Generic row wrapper for genetics/disease inside columns.
-        Flow child in a vertical BoxLayout; 28px gives room for
-        14px text + padding.
-    -->
-    <Profile name="rlMenu_infoRow" extends="emptyPanel" with="anchorTopStretchingX">
-        <height value="28px"/>
-    </Profile>
-
-    <!--
-        Pedigree text line (flow child in column BoxLayout).
-        Single-line, 14px, stretches to column width.
-    -->
-    <Profile name="rlMenu_pedigreeText" extends="fs25_textDefault" with="anchorTopStretchingX">
-        <height value="25px"/>
-        <textSize value="14px"/>
-        <textMaxNumLines value="1"/>
-        <textMaxWidth value="310px"/>
     </Profile>
 
     <!--
@@ -668,10 +646,10 @@
          This profile's colour table is the INVERSE of the help line's, which is what makes the
          idle/focused swap free of any Lua focus hook: the help line is visible only while its parent
          widget is focused or highlighted, so painting this one on the opposite states puts exactly
-         one of the two in the shared rect at a time. A focus hook would not survive here anyway -
-         one set on these rows is lost at the frame's next render.
+         one of the two in the shared rect at a time. A Lua focus hook did not hold on these rows
+         in testing.
 
-         Six of the seven text states are declared, because leaving one of them out can paint both
+         Every text state the reason line can reach is declared, because a missing one can paint both
          strings or neither; highlighted-selected needs none and paints transparent, as selected does.
 
          `textDisabledColor` is deliberately the VISIBLE colour - a disabled row that is still

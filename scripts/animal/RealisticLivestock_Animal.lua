@@ -635,10 +635,8 @@ end
 --- Populate the info rows for this animal.
 --- @param infos table   Appended with stat rows (mutated in place).
 --- @param forceShowAll? boolean  When true, unhide monitor-gated fields
----        (Health, Weight, Lactation). Used by the Buy tab so dealer animals
----        expose full stats at purchase time even though they carry no
----        monitor. Defaults to false; existing callers (Info / Move / Sell
----        via husbandry:getAnimalInfos) behave unchanged.
+---        (Health, Weight, Lactation) on an animal without a monitor.
+---        Defaults to false: the monitor-gated rows stay hidden unless asked for.
 function Animal:addInfos(infos, forceShowAll)
     local subType = self:getSubType()
 
@@ -662,28 +660,17 @@ function Animal:addInfos(infos, forceShowAll)
         self.infoReproduction.title = self.infoReproduction.titleOrg
 
         if self.infoReproduction.disabled then
-            local reasonText, thresholdText = nil, nil
-
-            if self.age < subType.reproductionMinAgeMonth then
-                reasonText = g_i18n:getText("rl_ui_tooYoung")
-                thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth)
-            elseif self.isParent and self.monthsSinceLastBirth <= 2 then
-                reasonText = g_i18n:getText("rl_ui_recoveringLastBirth")
-                thresholdText = g_i18n:formatNumMonth(3 - self.monthsSinceLastBirth)
-            elseif not RealisticLivestock.hasMaleAnimalInPen(self.clusterSystem, subType.name, self) and self.reproduction == 0
-                and not self.isPregnant then
-                reasonText = g_i18n:getText("rl_ui_noMaleAnimal")
-                thresholdText = "0"
-            elseif healthFactor < subType.reproductionMinHealth then
-                reasonText = g_i18n:getText("rl_ui_unhealthy")
-                thresholdText = string.format("%d %%", subType.reproductionMinHealth)
-            end
+            local reasonKey, thresholdText = AnimalReproduction.getBreedingBlockReason(self, true)
 
             Log:trace("Animal:addInfos: animal=%s cannot reproduce, reason=%s (pregnant=%s reproduction=%s)",
-                tostring(self.uniqueId), tostring(reasonText), tostring(self.isPregnant), tostring(self.reproduction))
+                tostring(self.uniqueId), tostring(reasonKey), tostring(self.isPregnant), tostring(self.reproduction))
 
-            if reasonText ~= nil then
-                self.infoReproduction.valueText = string.format("%s (< %s)", reasonText, thresholdText)
+            if reasonKey ~= nil and thresholdText ~= nil then
+                self.infoReproduction.valueText = string.format("%s (< %s)", g_i18n:getText(reasonKey), thresholdText)
+            elseif reasonKey ~= nil then
+                Log:trace("Animal:addInfos: animal=%s reason %s carries no limit", tostring(self.uniqueId),
+                    reasonKey)
+                self.infoReproduction.valueText = g_i18n:getText(reasonKey)
             end
         end
 
@@ -1820,8 +1807,8 @@ local function foldedFallback(animal, inputs)
     return foldDiseases(animal, (RLAnimalValue.getMeatValue(nil, inputs)))
 end
 
---- Every value of this animal: getAllValues with meat and herd disease-folded, plus best = { value, part }.
---- @return table values { meat, breeding, production, herd, best }; breeding and production are not folded
+--- Every value of this animal: getAllValues with every part disease-folded, plus best = { value, part }.
+--- @return table values { meat, breeding, production, herd, best }; each part disease-folded, nil kept nil
 function Animal:getValues()
     local env, inputs = buildValueInputs(self)
     local values = RLAnimalValue.getAllValues(env.valueData, inputs)
@@ -1830,6 +1817,8 @@ function Animal:getValues()
     local herd = foldDiseases(self, values.herd.value)
     values.meat.value = meat
     values.herd.value = herd
+    values.breeding.value = foldDiseases(self, values.breeding.value)
+    values.production.value = foldDiseases(self, values.production.value)
 
     -- Herd beats meat only when strictly higher; a missing value is never compared.
     if meat == nil and herd == nil then
@@ -1842,8 +1831,9 @@ function Animal:getValues()
         values.best = { value = meat, part = "meat" }
     end
 
-    Log:trace("Animal:getValues: farmId=%s uniqueId=%s meat=%s herd=%s (%s) -> best %s %s", tostring(self.farmId),
-        tostring(self.uniqueId), tostring(meat), tostring(herd), tostring(values.herd.part),
+    Log:trace("Animal:getValues: farmId=%s uniqueId=%s meat=%s breeding=%s production=%s herd=%s (%s) -> best %s %s",
+        tostring(self.farmId), tostring(self.uniqueId), tostring(meat), tostring(values.breeding.value),
+        tostring(values.production.value), tostring(herd), tostring(values.herd.part),
         tostring(values.best.part), tostring(values.best.value))
     return values
 end
@@ -2167,9 +2157,8 @@ function Animal:removeDisease(title)
         tostring(title), tostring(self.uniqueId))
 end
 
--- The flag leads the insert, for `removeDisease`'s reason. Safe only because `setDirty` defers the flush to the
--- placeable's next update: never flush synchronously between them. Sale, dealer and AI animals have no cluster
--- system, so their flag goes nowhere. No message: the surfacing tick or `contractDisease` announces the record.
+-- The flag leads the insert, for `removeDisease`'s reason; nothing between the two may flush the pen. Sale, dealer
+-- and AI animals have no cluster system, so their flag goes nowhere. No message: the surfacing tick or `contractDisease` announces the record.
 --- Attach a new disease record to this animal.
 ---@param model table Disease model entry from the disease manager's registry.
 ---@param isCarrier boolean|nil True for an asymptomatic carrier record.

@@ -131,11 +131,7 @@
 		<size value="33% 100%"/>
 	</Profile>
 	
-	<!-- Pen feed-forecast: red variant of fs25_animalSmallStatusBar used by
-	     RLDetailPaneHelper.updatePenDisplay when foodMonthsRemaining < 2.
-	     Color uses $preset_colorRed (0.8069 0.0097 0.0097 1, linear space;
-	     renders as deep red post-sRGB). The earlier 1 0.2 0 1 literal
-	     rendered orange after gamma correction. -->
+	<!-- Red variant of fs25_animalSmallStatusBar. No code applies it: the pen food alert colours the bar at runtime. -->
 	<Profile name="rl_animalSmallStatusBarDanger" extends="fs25_animalSmallStatusBar">
 		<imageColor value="$preset_colorRed"/>
 		<imageFocusedColor value="$preset_colorRed"/>
@@ -145,18 +141,13 @@
 		<endImageFocusedColor value="$preset_colorRed"/>
 	</Profile>
 
-	<!-- Pen feed-forecast: red variant of fs25_animalRequirementsValue (the
-	     Total Capacity "Nl ( ~Xm )" text) for foodMonthsRemaining < 2.
-	     Same $preset_colorRed as the bar so the row reads as one alert. -->
+	<!-- Red variant of fs25_animalRequirementsValue. No code applies it: the pen food alert colours the text at runtime. -->
 	<Profile name="rl_animalRequirementsValueDanger" extends="fs25_animalRequirementsValue">
 		<textColor value="$preset_colorRed"/>
 		<textBold value="true"/>
 	</Profile>
 
-	<!-- Pen feed-forecast: orange variant of fs25_animalSmallStatusBar used by
-	     RLDetailPaneHelper.updatePenDisplay in the warning band (< WARNING_DAYS,
-	     >= DANGER_DAYS real days of feed). $preset_colorOrange (0.8 0.4 0 1)
-	     matches the Fresh mod's WARNING colour. -->
+	<!-- Orange variant of fs25_animalSmallStatusBar. No code applies it: the pen food alert colours the bar at runtime. -->
 	<Profile name="rl_animalSmallStatusBarWarning" extends="fs25_animalSmallStatusBar">
 		<imageColor value="$preset_colorOrange"/>
 		<imageFocusedColor value="$preset_colorOrange"/>
@@ -166,9 +157,7 @@
 		<endImageFocusedColor value="$preset_colorOrange"/>
 	</Profile>
 
-	<!-- Pen feed-forecast: orange variant of fs25_animalRequirementsValue (the
-	     Total Capacity text) for the warning band. Same $preset_colorOrange as
-	     the bar so the row reads as one alert. -->
+	<!-- Orange variant of fs25_animalRequirementsValue. No code applies it: the pen food alert colours the text at runtime. -->
 	<Profile name="rl_animalRequirementsValueWarning" extends="fs25_animalRequirementsValue">
 		<textColor value="$preset_colorOrange"/>
 		<textBold value="true"/>

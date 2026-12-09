@@ -24,17 +24,17 @@ Every animal in Realistic Livestock RM is born with a unique set of genetic trai
 
 ## Rating Scale
 
-Each trait is displayed in-game with a rating and colour:
+The animal details show each trait with a rating and colour:
 
-| Rating | Colour |
-|--------|--------|
-| **Extremely High** | Green |
-| **Very High** | Light Green |
-| **High** | Yellow-Green |
-| **Average** | Yellow |
-| **Low** | Orange |
-| **Very Low** | Dark Orange |
-| **Extremely Low** | Red |
+| Rating | Colour | Colour-blind mode |
+|--------|--------|--------|
+| **Extremely High** | Blue | Blue |
+| **Very High** | Teal | Teal |
+| **High** | Green | Green |
+| **Average** | White | White |
+| **Low** | Orange | Dark orange |
+| **Very Low** | Red | Yellow |
+| **Extremely Low** | Red | Yellow |
 
 *How common each rating is depends on where the animal came from - see [Distribution](#distribution). The overall genetics rating uses Good/Bad labels instead of High/Low, calculated from the average of all traits.*
 

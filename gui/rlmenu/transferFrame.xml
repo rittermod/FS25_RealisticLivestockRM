@@ -243,176 +243,233 @@
                         <Bitmap profile="rlMenu_animalImageGradient"/>
                         <Bitmap profile="rlMenu_animalImage" id="animalDetailTypeImage"/>
                         <Text profile="rlMenu_animalTypeName" id="animalDetailTypeNameText"/>
+                        <Text profile="rlMenu_paneHeaderGenetics" id="paneGeneticsText"/>
                     </GuiElement>
 
-                    <!-- Stats grid (2x5) -->
-                    <GuiElement profile="rlMenu_animalStatsSection">
-                        <GuiElement profile="rlMenu_statCell" id="statRow[1]" position="0px -10px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[1]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[1]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[2]" position="370px -10px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[2]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[2]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[3]" position="0px -45px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[3]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[3]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[4]" position="370px -45px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[4]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[4]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[5]" position="0px -80px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[5]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[5]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[6]" position="370px -80px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[6]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[6]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[7]" position="0px -115px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[7]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[7]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[8]" position="370px -115px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[8]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[8]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[9]" position="0px -150px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[9]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[9]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_statCell" id="statRow[10]" position="370px -150px">
-                            <Text profile="rlMenu_animalStatLabel" id="statLabel[10]"/>
-                            <Text profile="rlMenu_animalStatValue" id="statValue[10]" position="155px 0px"/>
-                        </GuiElement>
+                    <!-- ===== The pane table: pool rows filled top to bottom by RLDetailPaneHelper.renderPane ===== -->
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[1]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[1]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[1]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[1]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[1]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[1]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[1]" position="515px 0px"/>
                     </GuiElement>
-
-                    <!-- Description -->
-                    <BoxLayout profile="rlMenu_fullWidthSection" id="descriptionSection">
-                        <Text profile="rlMenu_animalSectionHeader" text="$l10n_ui_information"/>
-                        <Text profile="rlMenu_animalDescription" id="animalDescriptionText"/>
-                    </BoxLayout>
-
-                    <!-- Pedigree + Genetics columns -->
-                    <BoxLayout profile="rlMenu_animalColumnsRow" id="animalColumnsRow">
-
-                        <!-- Pedigree column -->
-                        <BoxLayout profile="rlMenu_animalColumnLayout" id="pedigreeColumn">
-                            <Text profile="rlMenu_animalSectionHeader" text="$l10n_rl_menu_info_pedigree_header"/>
-                            <Text profile="rlMenu_pedigreeText" id="pedigreeMotherText"/>
-                            <Text profile="rlMenu_pedigreeText" id="pedigreeFatherText"/>
-                            <Text profile="rlMenu_pedigreeText" id="pedigreeChildrenText"/>
-                        </BoxLayout>
-
-                        <!-- Genetics column -->
-                        <BoxLayout profile="rlMenu_animalColumnLayout" id="geneticsColumn">
-                            <Text profile="rlMenu_animalSectionHeader" text="$l10n_rl_menu_info_genetics_header"/>
-                            <GuiElement profile="rlMenu_infoRow" id="geneticsRow[1]">
-                                <Text profile="rlMenu_animalStatLabel" id="geneticsLabel[1]"/>
-                                <Text profile="rlMenu_animalStatValue" id="geneticsValue[1]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="geneticsRow[2]">
-                                <Text profile="rlMenu_animalStatLabel" id="geneticsLabel[2]"/>
-                                <Text profile="rlMenu_animalStatValue" id="geneticsValue[2]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="geneticsRow[3]">
-                                <Text profile="rlMenu_animalStatLabel" id="geneticsLabel[3]"/>
-                                <Text profile="rlMenu_animalStatValue" id="geneticsValue[3]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="geneticsRow[4]">
-                                <Text profile="rlMenu_animalStatLabel" id="geneticsLabel[4]"/>
-                                <Text profile="rlMenu_animalStatValue" id="geneticsValue[4]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="geneticsRow[5]">
-                                <Text profile="rlMenu_animalStatLabel" id="geneticsLabel[5]"/>
-                                <Text profile="rlMenu_animalStatValue" id="geneticsValue[5]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="geneticsRow[6]">
-                                <Text profile="rlMenu_animalStatLabel" id="geneticsLabel[6]"/>
-                                <Text profile="rlMenu_animalStatValue" id="geneticsValue[6]" position="155px 0px"/>
-                            </GuiElement>
-                        </BoxLayout>
-
-                    </BoxLayout>
-
-                    <!-- Disease section -->
-                    <BoxLayout profile="rlMenu_animalColumnLayout" id="diseaseColumn">
-                        <Text profile="rlMenu_animalSectionHeader" text="$l10n_rl_menu_info_diseases_header"/>
-                        <GuiElement profile="rlMenu_infoRow" id="diseaseRow[1]">
-                            <Text profile="rlMenu_animalStatLabel" id="diseaseName[1]"/>
-                            <Text profile="rlMenu_animalStatValue" id="diseaseStatus[1]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_infoRow" id="diseaseRow[2]">
-                            <Text profile="rlMenu_animalStatLabel" id="diseaseName[2]"/>
-                            <Text profile="rlMenu_animalStatValue" id="diseaseStatus[2]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_infoRow" id="diseaseRow[3]">
-                            <Text profile="rlMenu_animalStatLabel" id="diseaseName[3]"/>
-                            <Text profile="rlMenu_animalStatValue" id="diseaseStatus[3]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_infoRow" id="diseaseRow[4]">
-                            <Text profile="rlMenu_animalStatLabel" id="diseaseName[4]"/>
-                            <Text profile="rlMenu_animalStatValue" id="diseaseStatus[4]" position="155px 0px"/>
-                        </GuiElement>
-                        <GuiElement profile="rlMenu_infoRow" id="diseaseRow[5]">
-                            <Text profile="rlMenu_animalStatLabel" id="diseaseName[5]"/>
-                            <Text profile="rlMenu_animalStatValue" id="diseaseStatus[5]" position="155px 0px"/>
-                        </GuiElement>
-                    </BoxLayout>
-
-                    <!-- Input + Output columns (monitor data) -->
-                    <BoxLayout profile="rlMenu_animalColumnsRow" id="monitorColumnsRow">
-
-                        <BoxLayout profile="rlMenu_animalColumnLayout" id="inputColumn">
-                            <Text profile="rlMenu_animalSectionHeader" text="$l10n_rl_menu_info_input_header"/>
-                            <GuiElement profile="rlMenu_infoRow" id="inputRow[1]">
-                                <Text profile="rlMenu_animalStatLabel" id="inputLabel[1]"/>
-                                <Text profile="rlMenu_animalStatValue" id="inputValue[1]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="inputRow[2]">
-                                <Text profile="rlMenu_animalStatLabel" id="inputLabel[2]"/>
-                                <Text profile="rlMenu_animalStatValue" id="inputValue[2]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="inputRow[3]">
-                                <Text profile="rlMenu_animalStatLabel" id="inputLabel[3]"/>
-                                <Text profile="rlMenu_animalStatValue" id="inputValue[3]" position="155px 0px"/>
-                            </GuiElement>
-                        </BoxLayout>
-
-                        <BoxLayout profile="rlMenu_animalColumnLayout" id="outputColumn">
-                            <Text profile="rlMenu_animalSectionHeader" text="$l10n_rl_menu_info_output_header"/>
-                            <GuiElement profile="rlMenu_infoRow" id="outputRow[1]">
-                                <Text profile="rlMenu_animalStatLabel" id="outputLabel[1]"/>
-                                <Text profile="rlMenu_animalStatValue" id="outputValue[1]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="outputRow[2]">
-                                <Text profile="rlMenu_animalStatLabel" id="outputLabel[2]"/>
-                                <Text profile="rlMenu_animalStatValue" id="outputValue[2]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="outputRow[3]">
-                                <Text profile="rlMenu_animalStatLabel" id="outputLabel[3]"/>
-                                <Text profile="rlMenu_animalStatValue" id="outputValue[3]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="outputRow[4]">
-                                <Text profile="rlMenu_animalStatLabel" id="outputLabel[4]"/>
-                                <Text profile="rlMenu_animalStatValue" id="outputValue[4]" position="155px 0px"/>
-                            </GuiElement>
-                            <GuiElement profile="rlMenu_infoRow" id="outputRow[5]">
-                                <Text profile="rlMenu_animalStatLabel" id="outputLabel[5]"/>
-                                <Text profile="rlMenu_animalStatValue" id="outputValue[5]" position="155px 0px"/>
-                            </GuiElement>
-                        </BoxLayout>
-
-                    </BoxLayout>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[2]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[2]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[2]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[2]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[2]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[2]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[2]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[3]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[3]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[3]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[3]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[3]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[3]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[3]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[4]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[4]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[4]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[4]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[4]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[4]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[4]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[5]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[5]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[5]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[5]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[5]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[5]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[5]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[6]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[6]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[6]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[6]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[6]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[6]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[6]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[7]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[7]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[7]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[7]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[7]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[7]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[7]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[8]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[8]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[8]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[8]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[8]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[8]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[8]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[9]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[9]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[9]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[9]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[9]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[9]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[9]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[10]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[10]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[10]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[10]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[10]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[10]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[10]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[11]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[11]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[11]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[11]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[11]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[11]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[11]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[12]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[12]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[12]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[12]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[12]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[12]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[12]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[13]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[13]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[13]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[13]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[13]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[13]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[13]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[14]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[14]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[14]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[14]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[14]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[14]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[14]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[15]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[15]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[15]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[15]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[15]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[15]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[15]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[16]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[16]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[16]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[16]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[16]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[16]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[16]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[17]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[17]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[17]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[17]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[17]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[17]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[17]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[18]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[18]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[18]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[18]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[18]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[18]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[18]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[19]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[19]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[19]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[19]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[19]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[19]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[19]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[20]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[20]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[20]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[20]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[20]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[20]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[20]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[21]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[21]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[21]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[21]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[21]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[21]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[21]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[22]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[22]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[22]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[22]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[22]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[22]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[22]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[23]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[23]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[23]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[23]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[23]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[23]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[23]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[24]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[24]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[24]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[24]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[24]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[24]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[24]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[25]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[25]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[25]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[25]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[25]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[25]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[25]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[26]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[26]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[26]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[26]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[26]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[26]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[26]" position="515px 0px"/>
+                    </GuiElement>
+                    <GuiElement profile="rlMenu_paneRow" id="paneRow[27]">
+                        <Text profile="rlMenu_paneHeader" id="paneLeftHeader[27]"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneLeftLabel[27]"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneLeftValue[27]" position="155px 0px"/>
+                        <Text profile="rlMenu_paneHeader" id="paneRightHeader[27]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatLabel" id="paneRightLabel[27]" position="360px 0px"/>
+                        <Text profile="rlMenu_animalStatValue" id="paneRightValue[27]" position="515px 0px"/>
+                    </GuiElement>
 
                 </ScrollingLayout>
             </Bitmap>
 
             <!-- Scroll bar -->
             <ThreePartBitmap profile="fs25_listSliderBox" position="46px -15px" absoluteSizeOffset="0px -30px" pivot="1 1">
-                <Slider profile="fs25_listSlider" dataElementId="animalScrollLayout"/>
+                <Slider profile="fs25_listSlider" dataElementId="animalScrollLayout" hideParentWhenEmpty="true"/>
             </ThreePartBitmap>
 
         </GuiElement>

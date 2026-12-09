@@ -214,10 +214,11 @@ Most disease effects lower production, but these raise an output instead:
 ### Selling
 
 An animal showing symptoms cannot be sold at the dealer or delivered to a butcher - by you or by
-the herdsman. You can still move it between your own pens and load it onto or off a livestock
-trailer, and a livestock trailer sold with animals aboard still pays for all of them, sick ones
-included, as part of the trailer's price. Animals in the hidden phase, recovered animals and CVM
-carriers can be sold normally.
+the herdsman. In the animal details, an animal of yours that shows symptoms reads
+**Sick - cannot be sold** below its values. You can still move it between your own pens and load
+it onto or off a livestock trailer, and a livestock trailer sold with animals aboard still pays
+for all of them, sick ones included, as part of the trailer's price. Animals in the hidden phase,
+recovered animals and CVM carriers can be sold normally.
 
 ### Value
 

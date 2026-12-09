@@ -99,6 +99,33 @@
         <text name="rl_ui_noMaleAnimal" text="Geen geschikt mannelijk dier"/>
         <text name="rl_ui_recoveringLastBirth" text="Herstellend van bevalling"/>
         <text name="rl_ui_tooYoung" text="Te jong"/>
+        <text name="rl_ui_none" text="None"/>
+        <text name="rl_ui_ready" text="Ready"/>
+        <text name="rl_ui_pane_health" text="Health"/>
+        <text name="rl_ui_pane_disease" text="Disease"/>
+        <text name="rl_ui_pane_offspring" text="Offspring"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Has given birth"/>
+        <text name="rl_ui_pane_pregnancy" text="Pregnancy"/>
+        <text name="rl_ui_pane_breeding" text="Breeding"/>
+        <text name="rl_ui_pane_due" text="due %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccine due"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
+        <text name="rl_ui_pane_meatValue" text="Meat"/>
+        <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
+        <text name="rl_ui_pane_productionValue" text="Production stock"/>
+        <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="No output"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Has never given birth"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Too young to produce"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="Drachtig"/>
         <text name="rl_ui_lactating" text="Melkgevend"/>
         <text name="rl_ui_canReproduce" text="Kan voortplanten"/>
@@ -692,7 +719,6 @@
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s versie %s is niet getest met versie %s van Realistic Livestock. Configuratie '%s' wordt gebruikt. Meld problemen met exotische dieren op %s."/>
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Conflict gedetecteerd. Twee of meer bruggen/packs hebben de configuratie voor hetzelfde dierentype vervangen. De laatst geladen mod wint. Als je doorgaat, krijg je visuele fouten en spookdieren."/>
         <text name="rl_bridge_configoverride_conflict_line" text="%s: toegepast door %s"/>
-        <text name="rl_menu_info_children" text="Kinderen"/>
         <text name="rl_menu_info_diseases_header" text="Ziektes"/>
         <text name="rl_menu_info_empty_no_animals" text="Geen dieren in dit bedrijf"/>
         <text name="rl_menu_info_empty_no_husbandries" text="Je hebt minstens één bedrijf nodig om dieren te bekijken"/>

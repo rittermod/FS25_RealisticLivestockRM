@@ -15,6 +15,7 @@ local Log = RmLogging.getLogger("RLRM")
 RLAnimalTypeModules.HOOKS = {
     "getDefaultName",      -- () -> string|nil, mid-constructor: no birthday yet
     "addInfos",            -- (infos)
+    "addPaneRows",         -- (condition, production), appends the details pane row descriptors
     "showHudInfo",         -- (box)
     "onDayChanged",        -- ()
     "addValueInputs",      -- (inputs, env), adds the type's care values to the value inputs
@@ -43,6 +44,7 @@ local function buildEntries()
         HORSE = {
             getDefaultName = AnimalHorse.getDefaultName,
             addInfos = AnimalHorse.addHorseInfos,
+            addPaneRows = AnimalHorse.addPaneRows,
             showHudInfo = AnimalHorse.showHorseHudInfo,
             onDayChanged = AnimalHorse.processRidingUpdate,
             addValueInputs = AnimalHorse.addValueInputs,
@@ -58,6 +60,7 @@ local function buildEntries()
         ALPACA = {
             getDefaultName = AnimalAlpaca.getDefaultName,
             addInfos = AnimalAlpaca.addInfos,
+            addPaneRows = AnimalAlpaca.addPaneRows,
             showHudInfo = AnimalAlpaca.showHudInfo,
             onDayChanged = AnimalAlpaca.onDayChanged,
             addValueInputs = AnimalAlpaca.addValueInputs,
