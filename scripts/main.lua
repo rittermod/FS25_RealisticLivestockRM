@@ -38,6 +38,7 @@ source(modDirectory .. "scripts/utils/RLButcherAcceptance.lua")
 source(modDirectory .. "scripts/utils/RLAnimCurveLoader.lua")
 source(modDirectory .. "scripts/animal/RLValueData.lua")
 source(modDirectory .. "scripts/animal/RLAnimalValue.lua")
+source(modDirectory .. "scripts/animal/RLAnimalValueInputs.lua")
 
 -- SECTION 2c: Constants
 source(modDirectory .. "scripts/core/RLConstants.lua")
@@ -187,8 +188,9 @@ source(modDirectory .. "scripts/dealer/RLDealerSaleWire.lua")
 source(modDirectory .. "scripts/events/RLDealerSaleStateEvent.lua")
 source(modDirectory .. "scripts/events/RLDealerSaleSetEvent.lua")
 
--- SECTION 11m: Dealer quality presets. Reads RLConstants at file scope for the genetics
--- domain, so it must follow SECTION 2c.
+-- SECTION 11m: The dealer asking price and the dealer quality presets.
+source(modDirectory .. "scripts/dealer/RLDealerAsk.lua")
+-- Reads RLConstants at file scope for the genetics domain, so it must follow SECTION 2c.
 source(modDirectory .. "scripts/dealer/RLDealerQualityModel.lua")
 
 -- Dereferences RLDealerQualityModel.DEFAULT_INDEX at file scope, so it must follow the model.

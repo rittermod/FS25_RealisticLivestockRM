@@ -57,6 +57,7 @@ Animals born on your farm get German ear tags, as do most dealer animals, unless
 - Existing ducks and drakes keep their old weight, up to their breed's new maximum, so their prices can be far off for some months until they reach the new breed weights.
 - Rabbit does of 60 months and older no longer conceive.
 - Rabbit values change with the new weights and breeding ages, so prices can be off for some months until they catch up.
+- Rabbits sell for their meat value.
 - Saved filters and herdsman rules with a Weight condition may need new values.
 - Pregnancies already under way keep their litter and due date.
 - Existing animals keep their country. New births are German unless you chose another map country.

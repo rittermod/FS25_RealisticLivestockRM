@@ -203,7 +203,7 @@ Consumption curves (`<input>`: food, water, straw) and the growth curve accept d
 
 ### Value data
 
-RLRM is moving to pricing every animal on two values: a **meat value** and a **herd value** (what another farmer pays to keep it as a breeder or a producer, whichever is worth more). The data for both lives in the animals XML, beside the other properties. No price reads it yet; a later version switches prices over to it.
+RLRM prices every animal on two values: a **meat value** and a **herd value** (what another farmer pays to keep it as a breeder or a producer, whichever is worth more). The data for both lives in the animals XML, beside the other properties, and an animal sells for the higher of the two.
 
 **Type-level elements** go inside `<animal type="...">`. Each can also go inside a `<subType>` to change it for that breed only:
 

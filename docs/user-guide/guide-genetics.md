@@ -77,9 +77,8 @@ Fertility has one additional rating:
 
 ### Quality
 
-- Directly affects sell price
-- Higher quality = better meat value = higher sell price
-- **Impact:** All animals sell for more or less based on this trait
+- Raises the meat value, so it moves the sell price of every animal that sells on its meat value
+- **Impact:** An animal that sells on its production value instead, such as a hen or a ram worth his wool, feels it little
 
 ### Metabolism
 

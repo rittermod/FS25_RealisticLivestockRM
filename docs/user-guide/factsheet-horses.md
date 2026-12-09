@@ -61,10 +61,11 @@ Horse sell prices use a unique system heavily influenced by genetics and the ani
 | **Fitness** | Important | Regular riding builds fitness, and fitness carries over from day to day |
 | **Dirt** | Penalty | Dirty horses lose value |
 | Weight | Multiplier | The whole price follows weight against the normal weight for the horse's age, so a young horse is not worth extra just for being young |
-| Castrated | Small | Small price bonus |
 | Diseases | Blocks sale | A sick horse cannot be sold at the dealer until it recovers |
 
 A well-maintained horse (healthy, ridden, fit, clean) with good genetics can sell for significantly more than typical price. A neglected horse can be worth very little.
+
+A horse sells for the value these factors set, which its details pane shows as its production value. A horse that dies in an accident pays only a third of its meat value, which is far below what it sells for.
 
 ### Buy Prices
 
@@ -159,7 +160,7 @@ A mare stays fertile across her whole breeding life. Age does not change her cha
 |---------|--------|--------|-----------|--------|
 | **Colic** | None | Moderate | 1 month, $500 (works about half the time) | Major price loss, considerably less manure, slower growth in a horse that is still growing |
 
-*The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick, which sets what culling pays.*
+*The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick. Culling pays a third of the animal's meat value, which the disease also lowers.*
 
 > **Colic:** a horse gets it on its own rather than from other horses, and it shows at once. On a valuable horse, treat straight away - a treated horse dies less often, and a course that fails can be started again; on a low-value horse a course can cost more than it saves. See the [Disease Guide](guide-diseases.md).
 

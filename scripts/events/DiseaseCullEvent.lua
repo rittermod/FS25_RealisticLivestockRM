@@ -190,15 +190,15 @@ function DiseaseCullEvent.apply(object, animal, deferPayout)
         -- Salvage before the death and money last, so a raise before the payout pays nothing for
         -- an animal that was not culled.
         salvage = RLDiseaseCull.salvageFor(animal)
-        local sellPrice = animal:getSellPrice()
+        local meatValue = animal:getMeatValue()
 
         animal:die(RLDiseaseCull.DEATH_REASON)
 
         if deferPayout == true then
             Log:trace("DiseaseCullEvent.apply: payout deferred to the caller (uniqueId=%s salvage=%s)",
                 tostring(animal.uniqueId), tostring(salvage))
-            Log:debug("CULL: applied, payout deferred farmId=%s uniqueId=%s sellPrice=%s salvage=%s",
-                tostring(animal.farmId), tostring(animal.uniqueId), tostring(sellPrice), tostring(salvage))
+            Log:debug("CULL: applied, payout deferred farmId=%s uniqueId=%s meatValue=%s salvage=%s",
+                tostring(animal.farmId), tostring(animal.uniqueId), tostring(meatValue), tostring(salvage))
             return
         end
 
@@ -218,9 +218,9 @@ function DiseaseCullEvent.apply(object, animal, deferPayout)
             DiseaseCullEvent.bookSalvage(ownerFarmId, salvage)
         end
 
-        Log:debug("CULL: applied pen=%s ownerFarmId=%s farmId=%s uniqueId=%s sellPrice=%s share=%s salvage=%s",
+        Log:debug("CULL: applied pen=%s ownerFarmId=%s farmId=%s uniqueId=%s meatValue=%s share=%s salvage=%s",
             penName, tostring(ownerFarmId),
-            tostring(animal.farmId), tostring(animal.uniqueId), tostring(sellPrice),
+            tostring(animal.farmId), tostring(animal.uniqueId), tostring(meatValue),
             tostring(RLDiseaseCull.SALVAGE_SHARE), tostring(salvage))
     end)
 

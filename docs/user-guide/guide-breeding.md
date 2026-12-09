@@ -103,7 +103,7 @@ A Holstein calf from an Angus bull × Holstein cow cross inherits its Holstein a
 
 1. **Want breed-pure offspring?** Use same-breed parents, or use artificial insemination.
 2. **Cross-breeding for genetics?** If the best bull in your pen is a different breed, the offspring will still inherit his genetic traits -- they'll just look like one breed or the other.
-3. **Selling cross-bred litters?** Breed affects sell price (e.g., Berkshire pigs sell for more than Black Pied). In a mixed litter, each piglet's value depends on which breed it inherited.
+3. **Selling cross-bred litters?** Breed affects sell price as the pigs grow (for example, a grown Landrace boar sells for more than a grown Black Pied boar). In a mixed litter, each piglet's value depends on which breed it inherited.
 
 ---
 
@@ -200,7 +200,6 @@ Cows and goats enter a lactation period after giving birth. This has major effec
 | Milk production | Only during lactation (zero otherwise) |
 | Food consumption | Noticeably higher during lactation |
 | Water consumption | Considerably higher during lactation |
-| Sell price | Small bonus while lactating |
 
 ### Lactation Phase Curve
 

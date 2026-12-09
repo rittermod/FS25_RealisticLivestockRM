@@ -1784,29 +1784,91 @@ function Animal:getFleeceAmount() return AnimalAlpaca.getFleeceAmount(self) end
 --- @param state number the fleece state to set, clamped to 0-100
 function Animal:setFleeceState(state) AnimalAlpaca.setFleeceState(self, state) end
 
---- The sale price: the type's getSellPrice hook after the disease fold, or the standard formula when it answers nil.
---- @return number price
-function Animal:getSellPrice()
-    local meatFactor = self.genetics.quality
-    local curveAge = self.age + RLCalendar.getMonthFraction(g_currentMission.environment, self.birthday)
-    local sellPrice, weightFactor = RLSellPrice.basePrice(self:getSubType(), self.age, self.weight, self.targetWeight,
-        meatFactor, self.isCastrated, self.genetics.metabolism, curveAge)
+--- Fold this animal's diseases into one value; nil stays nil.
+--- @param animal table Animal instance
+--- @param value number|nil the value
+--- @return number|nil folded
+local function foldDiseases(animal, value)
+    if value == nil then return nil end
+    for _, disease in ipairs(animal.diseases) do value = disease:modifyValue(value) end
+    return value
+end
 
-    for _, disease in pairs(self.diseases) do sellPrice = disease:modifyValue(sellPrice) end
+--- The value env and inputs of this animal, built once through RLAnimalValueInputs.build.
+--- @param animal table Animal instance
+--- @return table env { subType, animalType, valueData, monthFraction, fillTypeManager, typeModule }
+--- @return table inputs the value inputs
+local function buildValueInputs(animal)
+    local animalSystem = g_currentMission.animalSystem
+    local subType = animal:getSubType()
+    local env = {
+        subType = subType,
+        animalType = animalSystem.types[animal.animalTypeIndex],
+        valueData = RLValueData.get(subType, animalSystem),
+        monthFraction = RLCalendar.getMonthFraction(g_currentMission.environment, animal.birthday),
+        fillTypeManager = g_fillTypeManager,
+        typeModule = animal:getTypeModule()
+    }
+    return env, RLAnimalValueInputs.build(animal, env)
+end
 
-    local typeModule = self:getTypeModule()
-    if typeModule ~= nil and typeModule.getSellPrice ~= nil then
-        local hooked = typeModule.getSellPrice(self, sellPrice, meatFactor, weightFactor)
-        if hooked ~= nil then
-            Log:trace("Animal:getSellPrice: the type's price hook (farmId=%s uniqueId=%s)", tostring(self.farmId),
-                tostring(self.uniqueId))
-            return hooked
-        end
-        Log:trace("Animal:getSellPrice: the type's price hook kept the base formula (farmId=%s uniqueId=%s)",
-            tostring(self.farmId), tostring(self.uniqueId))
+--- The sale formula fallback for an animal with no meat value, disease-folded.
+--- @param animal table Animal instance
+--- @param inputs table the value inputs from buildValueInputs
+--- @return number|nil value
+local function foldedFallback(animal, inputs)
+    return foldDiseases(animal, (RLAnimalValue.getMeatValue(nil, inputs)))
+end
+
+--- Every value of this animal: getAllValues with meat and herd disease-folded, plus best = { value, part }.
+--- @return table values { meat, breeding, production, herd, best }; breeding and production are not folded
+function Animal:getValues()
+    local env, inputs = buildValueInputs(self)
+    local values = RLAnimalValue.getAllValues(env.valueData, inputs)
+
+    local meat = foldDiseases(self, values.meat.value)
+    local herd = foldDiseases(self, values.herd.value)
+    values.meat.value = meat
+    values.herd.value = herd
+
+    -- Herd beats meat only when strictly higher; a missing value is never compared.
+    if meat == nil and herd == nil then
+        values.best = { value = foldedFallback(self, inputs), part = "meat" }
+        Log:trace("Animal:getValues: farmId=%s uniqueId=%s no meat or herd value, sale formula fallback %s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(values.best.value))
+    elseif meat == nil or (herd ~= nil and herd > meat) then
+        values.best = { value = herd, part = values.herd.part }
+    else
+        values.best = { value = meat, part = "meat" }
     end
 
-    return RLSellPrice.finalPrice(sellPrice, weightFactor, self:getHealthFactor(), self.isLactating, self.isPregnant)
+    Log:trace("Animal:getValues: farmId=%s uniqueId=%s meat=%s herd=%s (%s) -> best %s %s", tostring(self.farmId),
+        tostring(self.uniqueId), tostring(meat), tostring(herd), tostring(values.herd.part),
+        tostring(values.best.part), tostring(values.best.value))
+    return values
+end
+
+--- The sale price: the best of the meat value and the herd value, each disease-folded (Animal:getValues).
+--- @return number price
+function Animal:getSellPrice()
+    return self:getValues().best.value
+end
+
+--- The meat value, disease-folded; with no meat value the folded sale formula fallback, never the herd value.
+--- @return number|nil value
+function Animal:getMeatValue()
+    local meat = self:getValues().meat.value
+    if meat ~= nil then
+        Log:trace("Animal:getMeatValue: farmId=%s uniqueId=%s meat %s", tostring(self.farmId),
+            tostring(self.uniqueId), tostring(meat))
+        return meat
+    end
+
+    local _, inputs = buildValueInputs(self)
+    local fallback = foldedFallback(self, inputs)
+    Log:trace("Animal:getMeatValue: farmId=%s uniqueId=%s no meat value, sale formula fallback %s",
+        tostring(self.farmId), tostring(self.uniqueId), tostring(fallback))
+    return fallback
 end
 
 function Animal:getDailyRidingTime() return AnimalHorse.getDailyRidingTime(self) end

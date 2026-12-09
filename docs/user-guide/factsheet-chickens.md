@@ -12,9 +12,9 @@ Chickens are the cheapest and shortest-lived animals in Realistic Livestock RM. 
 |------|-----|---------|
 | **Target Weight** | 2.4 kg | 2.9 kg |
 | **Egg Range (peak)** | **1 - 9 eggs/month** | - |
-| **Sell Price (adult)** | $1 - $45 | $1 - $45 |
+| **Sell Price (adult, average)** | $34 | $14 |
 
-*Roosters are heavier but eat noticeably less food than hens at adult age. Sell prices vary with genetics and health but chickens are always low-value - their worth is in egg production.*
+*Roosters are heavier but eat noticeably less food than hens at adult age. A hen's price is mostly the value of her eggs, so she is worth more than a rooster.*
 
 *Food, straw and production figures are per in-game month, whatever your month length. The animal's info box shows them per day, so with 3 days per month it shows a third of these figures.*
 
@@ -51,12 +51,12 @@ xychart-beta
 
 ## Sell & Buy Prices
 
-Chicken prices are low and identical for hens and roosters:
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane.
 
-| Age | Sell Price |
-|-----|------------|
-| Newborn | $2 |
-| Adult (6+ mo) | $25 |
+| Age | Hen (open) | Rooster (intact) |
+|-----|------------|------------------|
+| Newborn | $11 | $1 |
+| 18 mo | $34 | $14 |
 
 *Actual sell prices vary - well-bred healthy chickens sell for more, and a sick bird cannot be sold at the dealer until it recovers. Even at peak value chickens are worth very little. Their value is in egg production.*
 
@@ -64,10 +64,9 @@ Chicken prices are low and identical for hens and roosters:
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher price |
+| Quality genetics | Better genetics raise the meat value, which is small for a chicken; a hen's value is mostly her eggs |
 | Weight | Well-fed birds near target weight are worth more |
 | Health | Healthy birds sell for more |
-| Pregnant | Moderate price bonus |
 | Avian Flu (LPAI or HPAI) | A sick bird cannot be sold at the dealer until it recovers |
 
 ### Buy Prices

@@ -343,7 +343,7 @@ end
 --- @param spec table Husbandry animal spec (provides animalTypeIndex, minTemp)
 --- @param daysPerPeriod number days per month, 1..28
 --- @return number deaths 1 if animal died, 0 otherwise
---- @return number money Sale proceeds if animal was sold, 0 otherwise
+--- @return number money a third of the meat value when the carcass can be sold, 0 otherwise
 function AnimalHealth.calculateRandomMonthlyAnimalDeaths(animal, spec, daysPerPeriod)
 
     if animal.numAnimals <= 0 or animal.isDead then
@@ -369,7 +369,14 @@ function AnimalHealth.calculateRandomMonthlyAnimalDeaths(animal, spec, daysPerPe
 
     if draw < daily then
         local animalPrice = 0
-        if animalsCanBeSold then animalPrice = animal:getSellPrice() * 0.33 end
+        if animalsCanBeSold then
+            animalPrice = animal:getMeatValue() * 0.33
+            Log:trace("calculateRandom: farmId=%s uniqueId=%s accident payout %s (a third of the meat value)",
+                tostring(animal.farmId), tostring(animal.uniqueId), tostring(animalPrice))
+        else
+            Log:trace("calculateRandom: farmId=%s uniqueId=%s accident, carcass not sold, no payout",
+                tostring(animal.farmId), tostring(animal.uniqueId))
+        end
 
         animal:die("rl_death_accident")
         return 1, animalPrice
@@ -394,7 +401,7 @@ end
 --- @return number lowHealthDeath 1 if died from low health, 0 otherwise
 --- @return number oldDeath 1 if died from old age, 0 otherwise
 --- @return number randomDeath 1 if died from random accident, 0 otherwise
---- @return number randomDeathMoney Sale proceeds from random death, 0 otherwise
+--- @return number randomDeathMoney a third of the meat value from an accident death, 0 otherwise
 function AnimalHealth.evaluateDaily(animal, spec, daysPerPeriod)
 
     if not animal.deathEnabled or g_server == nil then

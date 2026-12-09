@@ -4,9 +4,9 @@
     (the higher of the two parts). Each part comes with a reason when it is missing. Takes a subtype's resolved
     value table (RLValueData.get) and a plain table of the animal's state; with no value table the meat value is
     the sale formula without its three bonuses (RLSellPrice) and there is no herd value. Horses and alpacas take
-    their parts from the care formula their sale hooks use (inputs.careRole set): a horse's care value is its
-    production (use) value, an alpaca's is its breeding value and its fleece its production value. Output is priced
-    at the static fill-type price the caller passes in.
+    their parts from the care values their addValueInputs hooks put in the inputs (inputs.careRole set): a horse's
+    care value is its production (use) value, an alpaca's is its breeding value and its fleece its production value.
+    The herd value names its winning part. Output is priced at the static fill-type price the caller passes in.
     Pure: no g_* reads, no XML, no settings. Returns nil, never raises, on incomplete value data; the sale formula
     fallback keeps the sale price's own preconditions.
     Disease is not folded here.
@@ -618,18 +618,30 @@ local function livestockProduction(valueData, inputs)
 end
 
 
---- The herd value from the two parts: the one home of the max.
+--- The herd value from the two parts: the one home of the max. Breeding wins a tie.
+---@param breeding number|nil the breeding part
+---@param breedingReason string|nil why the breeding part is missing
+---@param production number|nil the production part
+---@param careRole string|nil the care role ("producer" counts a production part of 0)
+---@return number|nil value the herd value
+---@return string|nil reason why there is no herd value
+---@return string|nil part "breeding" | "production", nil with no herd value
 local function composeHerd(breeding, breedingReason, production, careRole)
     if breeding ~= nil then
         if production ~= nil and production > breeding then
-            return production, nil
+            Log:trace("RLAnimalValue: herd part production (%s above breeding %s)", tostring(production),
+                tostring(breeding))
+            return production, nil, "production"
         end
-        return breeding, nil
+        Log:trace("RLAnimalValue: herd part breeding")
+        return breeding, nil, "breeding"
     end
     if production ~= nil and (production > 0 or careRole == "producer") then
-        return production, nil
+        Log:trace("RLAnimalValue: herd part production (no breeding part)")
+        return production, nil, "production"
     end
-    return nil, breedingReason
+    Log:trace("RLAnimalValue: no herd part (%s)", tostring(breedingReason))
+    return nil, breedingReason, nil
 end
 
 
@@ -756,32 +768,33 @@ end
 ---@param inputs table the getBreedingValue and getProductionValue inputs together
 ---@return number|nil value the herd value in money, or nil
 ---@return string|nil reason a REASON code when neither part counts, or nil
+---@return string|nil part "breeding" or "production", the part the herd value is; nil with no herd value
 function RLAnimalValue.getHerdValue(valueData, inputs)
     local breeding, breedingReason = RLAnimalValue.getBreedingValue(valueData, inputs)
     local production = RLAnimalValue.getProductionValue(valueData, inputs)
-    local value, reason = composeHerd(breeding, breedingReason, production, inputs.careRole)
-    Log:trace("RLAnimalValue.getHerdValue: breeding=%s production=%s -> %s, %s", tostring(breeding),
-        tostring(production), tostring(value), tostring(reason))
-    return value, reason
+    local value, reason, part = composeHerd(breeding, breedingReason, production, inputs.careRole)
+    Log:trace("RLAnimalValue.getHerdValue: breeding=%s production=%s -> %s, %s, %s", tostring(breeding),
+        tostring(production), tostring(value), tostring(reason), tostring(part))
+    return value, reason, part
 end
 
 
 --- Every value of one animal as a keyed table: meat, breeding, production and herd, each { value, reason }.
 ---@param valueData table|nil the subtype's resolved value table
 ---@param inputs table the meat, breeding and production inputs together
----@return table values a fresh table { meat = {...}, breeding = {...}, production = {...}, herd = {...} }
+---@return table values a fresh { meat, breeding, production, herd } table; the herd cell also carries part
 function RLAnimalValue.getAllValues(valueData, inputs)
     local meat, meatReason = RLAnimalValue.getMeatValue(valueData, inputs)
     local breeding, breedingReason = RLAnimalValue.getBreedingValue(valueData, inputs)
     local production, productionReason = RLAnimalValue.getProductionValue(valueData, inputs)
-    local herd, herdReason = composeHerd(breeding, breedingReason, production, inputs.careRole)
-    Log:trace("RLAnimalValue.getAllValues: meat=%s breeding=%s production=%s herd=%s", tostring(meat),
-        tostring(breeding), tostring(production), tostring(herd))
+    local herd, herdReason, herdPart = composeHerd(breeding, breedingReason, production, inputs.careRole)
+    Log:trace("RLAnimalValue.getAllValues: meat=%s breeding=%s production=%s herd=%s (%s)", tostring(meat),
+        tostring(breeding), tostring(production), tostring(herd), tostring(herdPart))
     return {
         meat = { value = meat, reason = meatReason },
         breeding = { value = breeding, reason = breedingReason },
         production = { value = production, reason = productionReason },
-        herd = { value = herd, reason = herdReason }
+        herd = { value = herd, reason = herdReason, part = herdPart }
     }
 end
 

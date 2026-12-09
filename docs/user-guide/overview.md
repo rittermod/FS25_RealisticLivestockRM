@@ -51,7 +51,7 @@ Individual animals can be monitored, marked, and castrated:
 
 - **Monitoring** - Put a monitor on an animal to see its health, weight, food, water and straw use, and production. Without one, these stay hidden on the Manage tab, on the HUD and in the CSV export. A monitor costs a monthly fee per animal (cow $21.60, pig $9, sheep $15.75, horse $30, chicken $1.80, alpaca $15.30). A removed monitor comes off at the start of the next month, and that month is still billed. The **Monitor** page in the ESC menu lists your pens with their monitored animals, fees and totals, and can apply or remove monitors for a whole pen.
 - **Marking** - Mark animals for visual identification in your herd
-- **Castration** - Castrate males for a small sell price bonus. Castrated animals grow faster but cannot breed; castrating a young male lowers its price for a few months while it catches up to its faster growth. They keep their genetics; only their fertility reads Infertile. Roosters cannot be castrated.
+- **Castration** - Castrate males to stop them breeding. Castrated animals grow faster but cannot breed; castrating a male with better than average genetics removes his breeding value for good. They keep their genetics; only their fertility reads Infertile. Roosters cannot be castrated.
 - **HUD boxes** - Look at an animal in a pen to see its details on the HUD, with a **Genetics** box, a **Diseases** box if it is showing symptoms, and a **Monitor** box if it has a monitor.
 
 In multiplayer you need the **trade animals** farm permission to monitor, mark, rename or castrate an animal, or to treat, vaccinate or cull it.
@@ -83,7 +83,7 @@ Animals can die from:
 
 - **Old age** - Each species has a natural lifespan. Old-age deaths start at about 5 years for chickens and about 25 years for horses, and most animals die well before the maximum (8 years for chickens, 30 for horses), which only the best health genetics get close to
 - **Low health** - Unhealthy animals face increasing death risk
-- **Accidents** - Random events affected by weather conditions. An accident pays about a third of the animal's sale value; chickens pay nothing
+- **Accidents** - Random events affected by weather conditions. An accident pays a third of the animal's meat value; chickens pay nothing
 - **Disease** - A sick animal can die of its disease (see the [Disease Guide](guide-diseases.md#death-risk))
 - **Birth** - A stillbirth can occasionally cost the mother her life too, which is only a real risk with poor health genetics (see the [Breeding Guide](guide-breeding.md#pregnancy-complications))
 

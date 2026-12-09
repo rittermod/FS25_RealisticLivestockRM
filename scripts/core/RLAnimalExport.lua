@@ -15,8 +15,9 @@ RLAnimalExport = {}
 --- The header cells, in column order.
 RLAnimalExport.COLUMNS = {
     "Owner Farm", "Husbandry", "Type", "Subtype", "Gender", "Name", "Country", "Farm Id", "Unique Id",
-    "Mother Id", "Father Id", "Birth Date", "Age", "Health", "Weight", "Value", "Value / kg", "Pregnant",
-    "Expected Offspring", "Lactating", "Food", "Water", "Straw", "Product", "Manure", "Liquid Manure",
+    "Mother Id", "Father Id", "Birth Date", "Age", "Health", "Weight", "Value", "Value / kg", "Meat Value",
+    "Breeding Value", "Production Value", "Pregnant", "Expected Offspring", "Lactating", "Food", "Water", "Straw",
+    "Product", "Manure", "Liquid Manure",
     "Genetics Overall", "Genetics Metabolism", "Genetics Health", "Genetics Fertility", "Genetics Meat",
     "Genetics Productivity",
 }
@@ -95,6 +96,26 @@ function RLAnimalExport.geneticsCells(genetics, animalTypeIndex, subTypeName, is
 end
 
 
+--- The Meat, Breeding and Production Value cells from getValues: a whole number, empty where the value is nil.
+---@param values table the animal's getValues() result
+---@return table cells three strings
+local function valueCells(values)
+    local cells = {}
+    for i, part in ipairs({ "meat", "breeding", "production" }) do
+        local value = values[part].value
+        if value ~= nil then
+            cells[i] = whole(value)
+            Log:trace("RLAnimalExport.valueCells: %s value %s -> cell %s", part, tostring(value), cells[i])
+        else
+            Log:trace("RLAnimalExport.valueCells: %s value nil (reason %s) -> empty cell", part,
+                tostring(values[part].reason))
+            cells[i] = ""
+        end
+    end
+    return cells
+end
+
+
 --- A parent id cell: the stored id, empty for an unknown parent.
 ---@param id string|nil
 ---@return string
@@ -107,7 +128,7 @@ local function parentCell(id)
 end
 
 
---- One CSV line (no trailing newline) for `animal` in `pen`.
+--- One CSV line (no trailing newline) for `animal` in `pen`: Value is the sale price, then the three value parts.
 ---@param animal table an RLRM Animal
 ---@param pen table the husbandry placeable holding it
 ---@param ctx table { animalSystem, isMultiplayer }
@@ -117,6 +138,7 @@ function RLAnimalExport.formatRow(animal, pen, ctx)
     local birthday = animal.birthday
     local area = RLConstants.AREA_CODES[birthday.country]
     local value = animal:getSellPrice()
+    local parts = valueCells(animal:getValues())
 
     local offspring = 0
     if animal.pregnancy ~= nil and animal.pregnancy.pregnancies ~= nil then
@@ -148,6 +170,7 @@ function RLAnimalExport.formatRow(animal, pen, ctx)
         cells[#cells + 1] = twoDecimals(animal.weight)
         cells[#cells + 1] = whole(value)
         cells[#cells + 1] = twoDecimals(value / animal.weight)
+        for _, cell in ipairs(parts) do cells[#cells + 1] = cell end
         cells[#cells + 1] = RLAnimalExport.escapeCell(animal.isPregnant and "yes" or "no")
         cells[#cells + 1] = string.format("%d", offspring)
         cells[#cells + 1] = RLAnimalExport.escapeCell(animal.isLactating and "yes" or "no")
@@ -162,6 +185,7 @@ function RLAnimalExport.formatRow(animal, pen, ctx)
         cells[#cells + 1] = ""
         cells[#cells + 1] = whole(value)
         cells[#cells + 1] = ""
+        for _, cell in ipairs(parts) do cells[#cells + 1] = cell end
         cells[#cells + 1] = RLAnimalExport.escapeCell(animal.isPregnant and "yes" or "no")
         cells[#cells + 1] = string.format("%d", offspring)
         for _ = 1, 7 do cells[#cells + 1] = "" end

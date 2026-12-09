@@ -1,6 +1,6 @@
 # Cattle Factsheet
 
-Cattle are the most diverse livestock in Realistic Livestock RM, with 8 breeds ranging from high-output dairy cows to premium beef cattle. Each breed has distinct milk output, sell value, and feed requirements. Bulls are heavier and sell for more than cows at every age.
+Cattle are the most diverse livestock in Realistic Livestock RM, with 8 breeds ranging from high-output dairy cows to premium beef cattle. Each breed has distinct milk output, sell value, and feed requirements.
 
 > **Note:** This documentation was generated with AI assistance and may contain inaccuracies. If you spot an error, please [open an issue](https://github.com/rittermod/FS25_RealisticLivestockRM/issues).
 
@@ -11,11 +11,11 @@ Cattle are the most diverse livestock in Realistic Livestock RM, with 8 breeds r
 | Breed | Type | Target Weight | Milk Range (peak, lactating) | Sell Value |
 |-------|------|--------------|------------------------------|------------|
 | **Holstein** | Dairy | 700 / 1,100 kg | 65 - 750 L/month | Moderate |
-| **Hereford** | Dual | 675 / 975 kg | 55 - 600 L/month | Above average |
-| **Swiss Brown** (Brown-Swiss in game) | Dual | 690 / 1,075 kg | 50 - 580 L/month | Above average |
+| **Hereford** | Dual | 675 / 975 kg | 55 - 600 L/month | High |
+| **Swiss Brown** (Brown-Swiss in game) | Dual | 690 / 1,075 kg | 50 - 580 L/month | Moderate |
 | **Angus** | Beef | 625 / 925 kg | 30 - 365 L/month | High |
-| **Highland** (Highland Cattle in game) *(DLC)* | Beef | 475 / 750 kg | 30 - 365 L/month | High, retains value in old age |
-| **Brahman** *(DLC)* | Beef | 550 / 850 kg | 30 - 365 L/month | High, retains value in old age |
+| **Highland** (Highland Cattle in game) *(DLC)* | Beef | 475 / 750 kg | 30 - 365 L/month | Moderate |
+| **Brahman** *(DLC)* | Beef | 550 / 850 kg | 30 - 365 L/month | Moderate |
 | **Limousin** | Beef | 725 / 1,100 kg | 30 - 320 L/month | Highest |
 | **Water Buffalo** | Special | 625 / 800 kg | 5 - 70 L/month | Low |
 
@@ -67,41 +67,42 @@ xychart-beta
 
 ## Sell Prices by Breed
 
-Bulls consistently sell for more than cows at all ages. Beef breeds (Angus, Limousin, Highland, Brahman) command significantly higher prices than dairy breeds.
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A young heifer of the dairy breeds or the Water Buffalo, and a newborn Highland heifer, is worth most as breeding stock; from about three years an open cow, and a bull of average genetics at every age, sells on its meat value, which grows with weight, so bulls are worth more than cows from 24 months. Limousin bulls are worth the most.
 
 ### Typical Sell Prices ($)
 
-| Breed | | Newborn | 24 mo | 36 mo (peak) | 60 mo |
-|-------|---|---------|-------|--------------|-------|
-| **Swiss Brown** | Cow | 150 | 2,000 | 2,400 | 1,400 |
-| | Bull | 220 | 2,400 | 2,800 | 1,800 |
-| **Holstein** | Cow | 135 | 1,900 | 2,000 | 1,100 |
-| | Bull | 200 | 2,250 | 2,600 | 1,500 |
-| **Angus** | Cow | 200 | 2,800 | 3,800 | 2,000 |
-| | Bull | 245 | 3,200 | 4,100 | 2,300 |
-| **Limousin** | Cow | 225 | 2,950 | 4,000 | 2,200 |
-| | Bull | 275 | 3,450 | 4,400 | 2,550 |
-| **Hereford** | Cow | 210 | 2,200 | 2,800 | 1,600 |
-| | Bull | 225 | 2,400 | 3,000 | 1,800 |
-| **Highland** | Cow | 230 | 3,000 | 3,500 | 2,500 |
-| | Bull | 280 | 3,500 | 4,000 | 3,000 |
-| **Brahman** | Cow | 230 | 3,000 | 3,500 | 2,500 |
-| | Bull | 280 | 3,500 | 4,000 | 3,000 |
-| **Water Buffalo** | Cow | 150 | 1,500 | 1,500 | 1,000 |
-| | Bull | 200 | 1,750 | 2,000 | 1,250 |
+| Breed | | Newborn | 24 mo | 36 mo | 60 mo |
+|-------|---|---------|-------|-------|-------|
+| **Swiss Brown** | Cow (open) | 320 | 2,090 | 2,010 | 2,040 |
+| | Bull (intact) | 240 | 2,190 | 2,530 | 3,060 |
+| **Holstein** | Cow (open) | 320 | 2,060 | 2,050 | 2,060 |
+| | Bull (intact) | 230 | 2,150 | 2,560 | 3,020 |
+| **Angus** | Cow (open) | 290 | 2,250 | 2,320 | 2,380 |
+| | Bull (intact) | 270 | 2,580 | 3,060 | 3,530 |
+| **Limousin** | Cow (open) | 330 | 2,430 | 2,480 | 2,450 |
+| | Bull (intact) | 310 | 3,070 | 3,480 | 4,100 |
+| **Hereford** | Cow (open) | 320 | 2,560 | 2,570 | 2,620 |
+| | Bull (intact) | 270 | 2,660 | 3,020 | 3,550 |
+| **Highland** | Cow (open) | 260 | 1,860 | 2,060 | 2,170 |
+| | Bull (intact) | 230 | 1,990 | 2,730 | 3,260 |
+| **Brahman** | Cow (open) | 260 | 1,840 | 2,160 | 2,200 |
+| | Bull (intact) | 250 | 2,030 | 2,480 | 3,400 |
+| **Water Buffalo** | Cow (open) | 200 | 1,290 | 1,280 | 1,220 |
+| | Bull (intact) | 180 | 1,420 | 1,710 | 2,030 |
 
-*These are typical prices for an average, healthy animal. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
+*Each price is for an average animal: every gene average, full health, the normal weight for its age, no disease. A female is open (not pregnant, not in milk, never given birth) and a male is intact. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
 
 ### What Affects Sell Price
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher price |
-| Weight | Well-fed animals near target weight are worth more |
+| Quality genetics | Better genetics -> considerably higher meat value |
+| Weight | Well-fed animals near the normal weight for their age are worth more |
 | Health | Healthy animals sell for significantly more |
-| Lactating | Small price bonus |
-| Pregnant | Moderate price bonus |
-| Castrated | Small price bonus |
+| Breeding and production | A female's breeding value, or the value of her milk while she is in milk, can lift her price above her meat value |
+| Pregnancy | A pregnancy raises a female's breeding value |
+| Males | An intact male with better than average genetics has a breeding value; any other male sells on his meat value |
+| Castration | A castrated male has no breeding value |
 | Diseases | A sick animal cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
@@ -254,7 +255,7 @@ Cattle almost always produce a single calf. Litter size is mostly chance. Well b
 | **BRD** | Moderately | Moderate - worst in calves | 1 month, $300 | Noticeably less milk, moderate price loss |
 | **Footrot** | Slowly | Never | 1 month, $100 (cures about 9 times in 10) | Noticeably less milk for at least 6 months untreated, major price loss |
 
-*Mastitis only affects lactating cows. The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick, which sets what culling pays. See the [Disease Guide](guide-diseases.md) for detailed prevention and treatment.*
+*Mastitis only affects lactating cows. The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick. Culling pays a third of the animal's meat value, which the disease also lowers. See the [Disease Guide](guide-diseases.md) for detailed prevention and treatment.*
 
 Cattle can be vaccinated against BRD and footrot, and cows against mastitis - see [Vaccination](guide-diseases.md#vaccination).
 
@@ -269,5 +270,3 @@ Cattle can be vaccinated against BRD and footrot, and cows against mastitis - se
 3. **CVM carriers:** CVM carrier cows give considerably more milk while the **Diseases** setting is on. Breed them with non-carriers: two carriers bred together give no more carrier calves than a carrier and a non-carrier, only about a quarter affected calves on top, which are sick and, with **Animal Death** on, die within a few months.
 
 4. **Water Buffalo** are a niche choice with very low milk output. They require their own breed-specific bull. Not recommended for dairy income.
-
-5. **Bulls sell for more** than cows at every age. If you're selling calves, bulls are more profitable. Castrated animals also get a small price bonus.

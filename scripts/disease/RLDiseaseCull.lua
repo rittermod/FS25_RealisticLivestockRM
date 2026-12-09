@@ -18,7 +18,7 @@ RLDiseaseCull.REASON = {
     NOT_SICK = "NOT_SICK",
 }
 
---- The share of the animal's current sale price a cull pays.
+--- The share of the animal's meat value a cull pays.
 RLDiseaseCull.SALVAGE_SHARE = 0.33
 
 --- The DEATH message reason; the rl_ prefix is what makes the message renderer translate it.
@@ -46,7 +46,7 @@ function RLDiseaseCull.check(animal)
 end
 
 
---- The salvage a cull of this animal pays: a share of its current sale price, nothing for a chicken.
+--- The salvage a cull of this animal pays: a share of its meat value, nothing for a chicken.
 ---@param animal table The animal to price.
 ---@return number salvage The payout, 0 for a chicken.
 function RLDiseaseCull.salvageFor(animal)
@@ -55,8 +55,10 @@ function RLDiseaseCull.salvageFor(animal)
         return 0
     end
 
-    local salvage = animal:getSellPrice() * RLDiseaseCull.SALVAGE_SHARE
-    Log:trace("RLDiseaseCull.salvageFor: %s (uniqueId=%s)", tostring(salvage), tostring(animal.uniqueId))
+    local meatValue = animal:getMeatValue()
+    local salvage = meatValue * RLDiseaseCull.SALVAGE_SHARE
+    Log:trace("RLDiseaseCull.salvageFor: %s from meatValue=%s (uniqueId=%s)", tostring(salvage), tostring(meatValue),
+        tostring(animal.uniqueId))
     return salvage
 end
 

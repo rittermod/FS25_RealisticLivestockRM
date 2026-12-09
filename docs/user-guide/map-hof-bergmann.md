@@ -96,6 +96,8 @@ quail cocks, lighter than their new weights, sell below their value until they c
 they are far behind. Saved filters and herdsman rules with a Weight condition may need new values: a
 quail hen is now 0.22 kg, not 36 kg.
 
+Geese, quail, wild ducks, rabbits, cats and dogs sell for their meat value.
+
 ---
 
 ## Horses

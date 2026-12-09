@@ -454,20 +454,16 @@ function AnimalFilterDialog:onOpen()
 
             elseif filter.isFunction then
 
-                value = animal[filter.target](animal)
-
-                -- Mirror the buy-mode markup applied in applyFilters (the
-                -- matching site is in applyFilters, keyed off the same
-                -- filter.target == "getSellPrice" test) so filter.min /
-                -- filter.max are derived in the SAME space the predicate later
-                -- compares against. Without this, top-of-range items would
-                -- compare marked-up value > raw_max and silently drop after
-                -- dialog OK. Both sites resolve the markup through the same
-                -- accessor, so they cannot drift apart when the preset changes.
+                -- In buy mode the Value row reads the dealer asking price, as applyFilters'
+                -- predicate does, so the range and the predicate share one space.
                 if filter.target == "getSellPrice" and self.isBuyMode then
-                    value = value * RLDealerQualityResolver.getMarkup()
-                    Log:trace("[AnimalFilterDialog] onOpen: buy markup farmId=%s uniqueId=%s value=%s",
+                    value = RLDealerAsk.price(animal, RLDealerQualityResolver.getMarkup())
+                    Log:trace("[AnimalFilterDialog] onOpen: dealer ask farmId=%s uniqueId=%s value=%s",
                         tostring(animal.farmId), tostring(animal.uniqueId), tostring(value))
+                else
+                    value = animal[filter.target](animal)
+                    Log:trace("[AnimalFilterDialog] onOpen: farmId=%s uniqueId=%s %s=%s", tostring(animal.farmId),
+                        tostring(animal.uniqueId), tostring(filter.target), tostring(value))
                 end
 
             else
@@ -948,7 +944,7 @@ end
 --- Keep the items that pass every slider and binary filter.
 --- @param items table list items, each carrying `animal` or `cluster`
 --- @param filters table filter rows from the dialog
---- @param isBuyMode boolean|nil true applies the dealer markup to the Value slider
+--- @param isBuyMode boolean|nil true reads the Value slider at the dealer asking price
 --- @return table result the passing items, each stamped with `originalIndex`
 function AnimalFilterDialog.applyFilters(items, filters, isBuyMode)
 
@@ -977,17 +973,17 @@ function AnimalFilterDialog.applyFilters(items, filters, isBuyMode)
 
                 elseif filter.isFunction then
 
-                    value = animal[filter.target](animal)
-
-                    -- Key off the stable function-name target, NOT the
-                    -- localized filter.name (e.g. "Wert", "Valor"). The markup
-                    -- resolves through the same accessor the range derivation
-                    -- uses, keeping the filter space and the displayed price
-                    -- one space under every dealer-quality preset.
+                    -- Key off the stable function-name target, never the localized filter.name;
+                    -- in buy mode the Value row reads the dealer asking price, as onOpen's range does.
                     if filter.target == "getSellPrice" and isBuyMode then
-                        value = value * RLDealerQualityResolver.getMarkup()
-                        Log:trace("[AnimalFilterDialog] applyFilters: buy markup farmId=%s uniqueId=%s value=%s",
+                        value = RLDealerAsk.price(animal, RLDealerQualityResolver.getMarkup())
+                        Log:trace("[AnimalFilterDialog] applyFilters: dealer ask farmId=%s uniqueId=%s value=%s",
                             tostring(animal.farmId), tostring(animal.uniqueId), tostring(value))
+                    else
+                        value = animal[filter.target](animal)
+                        Log:trace("[AnimalFilterDialog] applyFilters: farmId=%s uniqueId=%s %s=%s",
+                            tostring(animal.farmId), tostring(animal.uniqueId), tostring(filter.target),
+                            tostring(value))
                     end
 
                 else

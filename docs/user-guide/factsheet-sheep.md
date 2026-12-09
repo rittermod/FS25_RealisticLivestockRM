@@ -12,12 +12,12 @@ Sheep and goats share a husbandry but have different production types. Sheep pro
 
 | Breed | Target Weight (ewe / ram) | Wool Range (peak) | Sell Value |
 |-------|--------------------------|-------------------|------------|
-| **Black Welsh** (Black Welsh Mountain in game) | 45 / 62 kg | 24 - 166 | Lowest |
-| **Landrace** (Landrace of Bentheim in game) | 65 / 90 kg | 21 - 149 | Below average |
-| **Steinschaf** | 52 / 67 kg | 18 - 123 | Above average |
-| **Swiss Mountain** (Swiss Black-Brown Mountain in game) | 80 / 105 kg | 14 - 96 | Highest |
+| **Black Welsh** (Black Welsh Mountain in game) | 45 / 62 kg | 24 - 166 | Average |
+| **Landrace** (Landrace of Bentheim in game) | 65 / 90 kg | 21 - 149 | Above average |
+| **Steinschaf** | 52 / 67 kg | 18 - 123 | Lowest for ewes |
+| **Swiss Mountain** (Swiss Black-Brown Mountain in game) | 80 / 105 kg | 14 - 96 | Highest for ewes, lowest for rams |
 
-*Black Welsh produce the most wool, but Swiss Mountain sell for double the price. Wool range shows the full span from poor to excellent genetics.*
+*Black Welsh produce the most wool, which is most of their value; a Swiss Mountain ewe is worth most as breeding stock. Wool range shows the full span from poor to excellent genetics.*
 
 *Food, water, straw and production figures are per in-game month, whatever your month length. The animal's info box shows them per day, so with 3 days per month it shows a third of these figures.*
 
@@ -67,35 +67,36 @@ Goats produce milk **only while lactating** (10 months after giving birth). Goat
 
 ## Sell Prices by Breed
 
-Sheep and goat prices peak at 36 months and stay at that level for older animals.
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A lamb and most rams are worth their wool, so a ram sells for the same as or less than a ewe; a goat buck sells on his meat value.
 
 ### Typical Sell Prices ($)
 
-| Breed | | Newborn | 36 mo (peak) |
-|-------|---|---------|--------------|
-| **Black Welsh** | Ewe | 35 | 520 |
-| | Ram | 45 | 600 |
-| **Landrace** | Ewe | 40 | 550 |
-| | Ram | 50 | 675 |
-| **Steinschaf** | Ewe | 80 | 900 |
-| | Ram | 100 | 1,050 |
-| **Swiss Mountain** | Ewe | 100 | 1,050 |
-| | Ram | 120 | 1,200 |
-| **Goat** | Doe | 100 | 1,000 |
-| | Ram Goat | 150 | 1,500 |
+| Breed | | Newborn | 36 mo |
+|-------|---|---------|-------|
+| **Black Welsh** | Ewe (open) | 170 | 600 |
+| | Ram (intact) | 170 | 600 |
+| **Landrace** | Ewe (open) | 140 | 675 |
+| | Ram (intact) | 140 | 535 |
+| **Steinschaf** | Ewe (open) | 115 | 465 |
+| | Ram (intact) | 115 | 440 |
+| **Swiss Mountain** | Ewe (open) | 85 | 725 |
+| | Ram (intact) | 85 | 345 |
+| **Goat** | Doe (open) | 45 | 860 |
+| | Ram Goat (intact) | 80 | 545 |
 
-*These are typical prices for an average, healthy animal. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
+*Each price is for an average animal: every gene average, full health, the normal weight for its age, no disease. A female is open (not pregnant, not in milk, never given birth) and a male is intact. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
 
 ### What Affects Sell Price
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher price |
-| Weight | Well-fed animals near target weight are worth more |
+| Quality genetics | Better genetics -> considerably higher meat value |
+| Weight | Well-fed animals near the normal weight for their age are worth more |
 | Health | Healthy animals sell for significantly more |
-| Lactating (goats only) | Small price bonus |
-| Pregnant | Moderate price bonus |
-| Castrated | Small price bonus |
+| Breeding and production | A female's breeding value, a goat's milk while she is in milk, or an animal's wool can lift its price above its meat value |
+| Pregnancy | A pregnancy raises a female's breeding value |
+| Males | An intact male with better than average genetics has a breeding value; otherwise a ram sells on his wool and a goat buck on his meat value |
+| Castration | A castrated male has no breeding value |
 | Diseases | A sick animal cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
@@ -209,7 +210,7 @@ Sheep and goats usually produce twins - at every age, including first-time mothe
 | **Pulpy Kidney** | None | High - worst in lambs and kids | 1 month, $150 (cures about half the time) | Major price loss; considerably less wool/milk while sick |
 | **Footrot** | Slowly | Never | 1 month, $100 (cures about 9 times in 10) | Major price loss; considerably less wool/milk while sick, for at least 6 months untreated |
 
-*Sheep never lactate, so mastitis only affects lactating goats, stopping their milk. Pulpy kidney never passes between animals, and lambs and kids up to 12 months old catch it most often. The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick, which sets what culling pays. See the [Disease Guide](guide-diseases.md) for detailed prevention and treatment.*
+*Sheep never lactate, so mastitis only affects lactating goats, stopping their milk. Pulpy kidney never passes between animals, and lambs and kids up to 12 months old catch it most often. The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick. Culling pays a third of the animal's meat value, which the disease also lowers. See the [Disease Guide](guide-diseases.md) for detailed prevention and treatment.*
 
 Sheep and goats can be vaccinated against pulpy kidney, and the lambs and kids of a protected ewe or doe are born protected for 2 months. They can also be vaccinated against footrot (6 months, $10 a dose), which passes nothing to newborns. Female goats can also be vaccinated against mastitis - see [Vaccination](guide-diseases.md#vaccination).
 

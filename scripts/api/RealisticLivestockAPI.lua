@@ -546,9 +546,9 @@ end
 -- Value
 -- ----------------------------------------------------------------------------
 
---- What the animal is worth: the amount Realistic Livestock pays a player who sells it, with no dealer
---- markup. It reflects genetics, weight, age, health and disease. A raw amount in the game's base
---- currency, never converted. Moves no money.
+--- What the animal is worth: what a sale pays, with no dealer markup - the best of its meat value and its
+--- breeding or production value, disease-discounted. A raw amount in the game's base currency, never
+--- converted. Moves no money.
 ---
 ---     local value = RealisticLivestockAPI.getAnimalValue(animal)  --> 2674.80
 ---

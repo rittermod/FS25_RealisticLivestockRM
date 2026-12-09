@@ -1,6 +1,6 @@
 # Pigs Factsheet
 
-Pigs are the most prolific breeders in Realistic Livestock RM, with litters of up to 16 piglets. They produce no special outputs (just manure), so their value comes entirely from selling offspring. The three breeds differ significantly in price - Berkshire commands a premium while Black Pied is the budget option.
+Pigs are the most prolific breeders in Realistic Livestock RM, with litters of up to 16 piglets. They produce no special outputs (just manure), so their value comes entirely from selling offspring. The breeds differ in price: Landrace sells highest, while Berkshire sows and Black Pied boars sell lowest.
 
 > **Note:** This documentation was generated with AI assistance and may contain inaccuracies. If you spot an error, please [open an issue](https://github.com/rittermod/FS25_RealisticLivestockRM/issues).
 
@@ -10,11 +10,11 @@ Pigs are the most prolific breeders in Realistic Livestock RM, with litters of u
 
 | Breed | Type | Target Weight (sow / boar) | Sell Value | Character |
 |-------|------|---------------------------|------------|-----------|
-| **Berkshire** | Premium | 210 / 265 kg | Highest | Most valuable per head |
-| **Landrace** (German Landrace in game) | Standard | 272.5 / 321 kg | Moderate | Balanced mid-range |
-| **Black Pied** (Bentheim Black Pied in game) | Economy | 180 / 250 kg | Lowest | Cheapest per head |
+| **Berkshire** | Premium | 210 / 265 kg | Lowest for sows | Premium breed |
+| **Landrace** (German Landrace in game) | Standard | 272.5 / 321 kg | Highest | Balanced mid-range |
+| **Black Pied** (Bentheim Black Pied in game) | Economy | 180 / 250 kg | Lowest for boars | Economy breed |
 
-*Boars are heavier than sows and sell for more. Berkshire pigs eat the most but command the highest prices.*
+*Boars are heavier than sows, but a sow's breeding value puts her above a boar of average genetics. Berkshire pigs eat the most.*
 
 ---
 
@@ -36,30 +36,32 @@ Pigs produce only manure and liquid manure - no milk, wool, or eggs. Their value
 
 ## Sell Prices by Breed
 
-Pig prices peak at 24 months and stay at that level for older animals (unlike cattle which decline).
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A sow is worth most as breeding stock; a boar of average genetics sells on his meat value.
 
 ### Typical Sell Prices ($)
 
-| Breed | | Newborn | 6 mo | 24 mo (peak) |
-|-------|---|---------|------|--------------|
-| **Berkshire** | Sow | 44 | 439 | 1,560 |
-| | Boar | 58 | 512 | 1,804 |
-| **Landrace** | Sow | 39 | 390 | 1,365 |
-| | Boar | 49 | 463 | 1,609 |
-| **Black Pied** | Sow | 34 | 366 | 1,170 |
-| | Boar | 44 | 439 | 1,462 |
+| Breed | | Newborn | 6 mo | 24 mo |
+|-------|---|---------|------|-------|
+| **Berkshire** | Sow (open) | 85 | 550 | 920 |
+| | Boar (intact) | 60 | 485 | 595 |
+| **Landrace** | Sow (open) | 85 | 585 | 975 |
+| | Boar (intact) | 55 | 530 | 665 |
+| **Black Pied** | Sow (open) | 85 | 570 | 950 |
+| | Boar (intact) | 60 | 460 | 505 |
 
-*These are typical prices for an average, healthy animal. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
+*Each price is for an average animal: every gene average, full health, the normal weight for its age, no disease. A female is open (not pregnant, not in milk, never given birth) and a male is intact. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
 
 ### What Affects Sell Price
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher price |
-| Weight | Well-fed animals near target weight are worth more |
+| Quality genetics | Better genetics -> considerably higher meat value |
+| Weight | Well-fed animals near the normal weight for their age are worth more |
 | Health | Healthy animals sell for significantly more |
-| Pregnant | Moderate price bonus |
-| Castrated | Small price bonus |
+| Breeding and production | A sow's breeding value can lift her price above her meat value |
+| Pregnancy | A pregnancy raises a female's breeding value |
+| Males | An intact male with better than average genetics has a breeding value; any other male sells on his meat value |
+| Castration | A castrated male has no breeding value |
 | Diseases | A sick animal cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
@@ -174,7 +176,7 @@ Pig litters are the largest of any animal - typically around 12 piglets, and ver
 | **Foot and Mouth** | Rapidly | Low to moderate | 1 month, $250 | Major price loss, slower growth |
 | **PED** | Moderately | Moderate - worst in young piglets | 1 month, $150 | Severe diarrhoea (liquid manure drastically increased, solid manure severely reduced) |
 
-*The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick, which sets what culling pays.*
+*The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick. Culling pays a third of the animal's meat value, which the disease also lowers.*
 
 > **PED warning:** Porcine Epidemic Diarrhoea hits young piglets hardest - newborn piglets in their first month catch it most often, and young piglets are the most at risk from it. Older pigs rarely catch it on their own, but any pig can catch it from a sick pen mate - treat quickly. See the [Disease Guide](guide-diseases.md).
 

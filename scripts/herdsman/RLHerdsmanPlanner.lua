@@ -537,13 +537,22 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
         end
     end
 
-    --- Real per-animal price: the REAL getSellPrice scaled by the caller's markup, plus the REAL
-    --- transport fee, which is ADDED for both legs. The caller guarantees `animalSystem` is usable.
+    --- Sell price: the REAL getSellPrice scaled by the caller's markup, plus the REAL transport fee.
+    --- The caller guarantees `animalSystem` is usable.
     ---@param animal table
     ---@param markup number
     ---@return number price
     local function priceOf(animal, markup)
         return animal:getSellPrice() * markup
+            + animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
+    end
+
+    --- Buy price: the dealer asking price (RLDealerAsk) at the caller's markup, plus the REAL transport fee.
+    ---@param animal table
+    ---@param markup number
+    ---@return number price
+    local function buyPriceOf(animal, markup)
+        return (RLDealerAsk.price(animal, markup))
             + animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
     end
 
@@ -613,11 +622,17 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
     --- invokes. A row can pass the identity gate yet be a non-Animal data table without them, and
     --- pricing it would be a call-on-nil-method raise, so the caller skips and warns instead.
     ---@param animal table identity-valid candidate
-    ---@param needsCanBeSold boolean true for Sell (also needs getCanBeSold)
+    ---@param needsCanBeSold boolean true for Sell (also needs getCanBeSold); false for Buy (also needs getValues,
+    ---       which the dealer ask reads)
     ---@return boolean priceable
     local function isPriceableAnimal(animal, needsCanBeSold)
         if type(animal.getSellPrice) ~= "function" then return false end
         if needsCanBeSold and type(animal.getCanBeSold) ~= "function" then return false end
+        if not needsCanBeSold and type(animal.getValues) ~= "function" then
+            Log:trace("%s isPriceableAnimal: Buy candidate uniqueId=%s has no getValues, not priceable", LOG_PREFIX,
+                tostring(animal.uniqueId))
+            return false
+        end
         return true
     end
 
@@ -970,7 +985,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                             if not isPriceableAnimal(a, false) then
                                                 warnNotPriceable(a)
                                             else
-                                                local p = priceOf(a, buyMarkup)
+                                                local p = buyPriceOf(a, buyMarkup)
                                                 if p <= budget then
                                                     shortlist[#shortlist + 1] = { animal = a, price = p, key = animalKey(a) }
                                                 end
@@ -1017,10 +1032,14 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                             for _, item in ipairs(selectedItems) do
                                                 local a = item.animal
                                                 local sell = a:getSellPrice()
-                                                Log:debug("%s rule=%s op=buy husbandry=%s bought uniqueId=%s farmId=%s subType=%s age=%s sellPrice=%.4f markup=%.3f fee=%.2f total=%.4f",
+                                                local _, part = RLDealerAsk.price(a, buyMarkup)
+                                                Log:debug("%s rule=%s op=buy husbandry=%s bought uniqueId=%s "
+                                                    .. "farmId=%s subType=%s age=%s sellPrice=%.4f part=%s "
+                                                    .. "markup=%.3f fee=%.2f total=%.4f",
                                                     LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(a.uniqueId),
                                                     tostring(a.farmId), tostring(a.subTypeIndex), tostring(a.age),
-                                                    sell, buyMarkup, item.price - sell * buyMarkup, item.price)
+                                                    sell, tostring(part), buyMarkup,
+                                                    item.price - sell * buyMarkup, item.price)
                                             end
                                         end
                                         if n > 0 then

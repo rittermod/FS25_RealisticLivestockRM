@@ -58,21 +58,21 @@ A message the day before shearing reminds you to have your alpacas inside the sh
 
 ## Sell Prices
 
-Alpaca prices climb to about 3 years for females and 4 years for males, hold until about 8 years and then fall as the alpaca ages. Females are worth more than males until about 15 years; all four colours sell for the same.
+Alpaca prices climb to about 3 years for females and 4 years for males, hold until about 8 years and then fall as the alpaca ages. Females are worth more than males until about 15 years; all four colours sell for the same. An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A newborn, a young male and a 15-year-old alpaca are worth their fleece.
 
 ### Typical Sell Prices ($)
 
 | Age | Female | Male |
 |-----|--------|------|
-| Newborn | 200 | 150 |
-| 12 mo | 1,570 | 630 |
+| Newborn | 350 | 350 |
+| 12 mo | 1,570 | 700 |
 | 24 mo | 2,300 - 2,880 | 900 - 1,130 |
 | 36 mo | 2,800 - 3,500 | 1,300 - 1,630 |
 | 4-8 yr | 2,800 - 3,500 | 1,500 - 1,880 |
 | 10 yr | 2,000 - 2,500 | 1,100 - 1,380 |
-| 15 yr | 600 - 750 | 600 - 750 |
+| 15 yr | 700 | 700 |
 
-*These are typical prices for a healthy alpaca with average genetics, raised on hay, at the normal weight for its age. From 24 months the two figures run from no happiness to full happiness; the younger prices are for no happiness. Actual prices vary widely: at 3 to 8 years a healthy, fully happy female sells for under $600 with the poorest quality genetics and about $10,600 with the best (a male from 4 to 8 years: under $300 and about $5,700), and a sick animal cannot be sold at the dealer until it recovers.*
+*These are typical prices for a healthy alpaca with average genetics, raised on hay, at the normal weight for its age. From 24 months to 10 years the two figures run from no happiness to full happiness; the newborn, 12-month and 15-year prices are for no happiness. Actual prices vary widely with genetics: at 3 to 8 years a healthy, fully happy female with the best quality genetics sells for about $10,600 (a male from 4 to 8 years: about $5,700), and a sick animal cannot be sold at the dealer until it recovers.*
 
 ### What Affects Sell Price
 
@@ -82,10 +82,8 @@ Alpaca prices climb to about 3 years for females and 4 years for males, hold unt
 | **Health** | Very important | Healthy alpacas sell for significantly more |
 | **Weight** | Important | The whole price follows weight against the normal weight for the alpaca's age, so a well-fed alpaca is worth considerably more than a thin one, and a young one is not worth extra just for being young |
 | **Happiness** | Important | A fully happy alpaca sells for noticeably more than one with no happiness |
-| Castrated | Small | Small price bonus |
+| **Breeding and fleece** | Important | An alpaca sells for the higher of its breeding value and its fleece value; a castrated alpaca has no breeding value |
 | Diseases | Blocks sale | A sick alpaca cannot be sold at the dealer until it recovers |
-
-*Unlike most animals, a pregnant alpaca earns no price bonus.*
 
 ### Buy Prices
 

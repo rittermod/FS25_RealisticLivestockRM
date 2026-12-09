@@ -377,9 +377,9 @@ function AnimalAlpaca.applyExercise(animal)
 end
 
 
---- The ALPACA price hook: health and happiness weigh the price; nil keeps the base formula without fleece data.
+--- The alpaca care value: health and happiness weigh the base price; nil without fleece data.
 --- @param animal table Animal instance (ALPACA type)
---- @param sellPrice number base sell price after the genetics and disease adjustments
+--- @param sellPrice number base sell price after the genetics adjustments, before castration and disease
 --- @param meatFactor number meat quality genetics factor
 --- @param weightFactor number weight deviation factor
 --- @return number|nil price
@@ -394,6 +394,74 @@ function AnimalAlpaca.getSellPrice(animal, sellPrice, meatFactor, weightFactor)
     Log:trace("AnimalAlpaca.getSellPrice: farmId=%s uniqueId=%s base=%.1f meat=%.2f weight=%.2f -> %.1f",
         tostring(animal.farmId), tostring(animal.uniqueId), sellPrice, meatFactor, weightFactor, price)
     return price
+end
+
+
+--- The static ALPACAFLEECE price, or nil when the fill type is not registered.
+--- @param fillTypeManager table the fill type manager
+--- @return number|nil price
+local function fleecePrice(fillTypeManager)
+    local index = fillTypeManager:getFillTypeIndexByName("ALPACAFLEECE")
+    local fillType = index ~= nil and fillTypeManager:getFillTypeByIndex(index) or nil
+    if fillType == nil then
+        Log:trace("AnimalAlpaca: no ALPACAFLEECE fill type, no fleece price")
+        return nil
+    end
+    return fillType.pricePerLiter
+end
+
+
+--- The age that ends a fertility curve: the first key of its trailing run of zero values; nil when it ends above 0.
+--- @param fertility table|nil the type's fertility AnimCurve
+--- @return number|nil endMonth
+local function fertilityEndMonth(fertility)
+    local keys = fertility ~= nil and fertility.keyframes or nil
+    if keys == nil or #keys == 0 or keys[#keys][1] > 0 then
+        return nil
+    end
+    local i = #keys
+    while i > 1 and keys[i - 1][1] <= 0 do
+        i = i - 1
+    end
+    return keys[i].time
+end
+
+
+--- The ALPACA addValueInputs hook: breeder care value, fleece value and the breeding gates; nothing without fleece
+--- data.
+--- @param animal table Animal instance (ALPACA type)
+--- @param inputs table the value inputs RLAnimalValueInputs.build made
+--- @param env table the builder's env (subType, animalType, valueData, fillTypeManager)
+function AnimalAlpaca.addValueInputs(animal, inputs, env)
+    if not AnimalAlpaca.hasState(animal) then
+        Log:trace("AnimalAlpaca.addValueInputs: farmId=%s uniqueId=%s no fleece data, livestock inputs",
+            tostring(animal.farmId), tostring(animal.uniqueId))
+        return
+    end
+    local subType = env.subType
+    local genetics = inputs.genetics
+    -- Both returns are captured first: a call in a non-final argument keeps only its first return.
+    local base, weightFactor = RLSellPrice.basePriceBeforeCastration(subType, inputs.age, inputs.weight,
+        inputs.targetWeight, genetics.quality, inputs.isCastrated, genetics.metabolism, inputs.curveAge)
+    local herd = env.valueData ~= nil and env.valueData.herd or nil
+
+    inputs.careRole = RLAnimalValue.CARE_ROLE.ALPACA
+    inputs.care = AnimalAlpaca.getSellPrice(animal, base, genetics.quality, weightFactor)
+    inputs.fleece = RLAnimalValue.getFleeceValue({
+        age = inputs.age,
+        happiness = animal.happiness,
+        productivity = genetics.productivity,
+        health = inputs.health,
+        regrowthPerPeriod = subType.fleeceRegrowthPerDay,
+        fleeceAmount = subType.fleeceAmountCurve or subType.maxFleeceForAge,
+        price = fleecePrice(env.fillTypeManager),
+        share = herd ~= nil and herd.producerShare or nil
+    })
+    inputs.isInfertile = genetics.fertility == RLGenetics.INFERTILE_VALUE
+    inputs.fertilityEndMonth = fertilityEndMonth(env.animalType ~= nil and env.animalType.fertility or nil)
+    Log:trace("AnimalAlpaca.addValueInputs: farmId=%s uniqueId=%s care=%s fleece=%s infertile=%s fertilityEnd=%s",
+        tostring(animal.farmId), tostring(animal.uniqueId), tostring(inputs.care), tostring(inputs.fleece),
+        tostring(inputs.isInfertile), tostring(inputs.fertilityEndMonth))
 end
 
 

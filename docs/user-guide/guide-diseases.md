@@ -231,8 +231,8 @@ because it is lighter.
 The **Diseases** dialog has a **Cull** button for an animal in a pen that shows symptoms - never for
 an animal that is only a carrier, is immune, or is still in the hidden phase. Culling asks for
 confirmation first. A culled animal leaves the pen at once and stops spreading the disease from the
-next day. It pays a third (33%) of the animal's current sale price, which the disease has already
-lowered; a chicken pays nothing. Culling works whether **Animal Death** is on or off. An animal on a
+next day. It pays a third (33%) of the animal's meat value, which the disease has already
+lowered, never its breeding or production value; a chicken pays nothing. Culling works whether **Animal Death** is on or off. An animal on a
 trailer has to be unloaded into a pen first.
 
 To cull many sick animals without opening the dialog, give the Herdsman a [Cull task](guide-herdsman.md).
@@ -345,7 +345,7 @@ Foot and Mouth spreads fast and affects more kinds of animal than any other dise
 - Treat every case as soon as it shows ($250 for the 1-month course) - it spreads fast
 - On **Easy** and **Normal**, move a new case into an empty pen the day it shows; on **Hard** and **Very hard** it has often spread already
 - Milk drops severely - an outbreak in a dairy herd is expensive
-- A sick animal cannot be sold at the dealer, and its value - which sets what culling pays - is greatly reduced while it is sick
+- A sick animal cannot be sold at the dealer, and its value is greatly reduced while it is sick; culling it pays a third of its meat value
 - After recovery, the animal is immune for 24 months
 
 ---

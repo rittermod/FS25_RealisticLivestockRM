@@ -8,9 +8,9 @@
     SIGN CONVENTION, critical: AnimalBuyEvent:run passes the values straight to addMoney,
     which ADDS them, so both the buy price and the transport price MUST be dispatched as
     NEGATIVE numbers; a positive dispatch credits the farm. The MoneyType is a statistics
-    label and the server's abs() is display-only. The buy price is the cluster's sell price
-    times the active dealer-quality markup, read through the same accessor the dealer list
-    uses, so displayed and charged prices cannot drift apart.
+    label and the server's abs() is display-only. The buy price is the one dealer asking price,
+    RLDealerAsk.price at the active dealer-quality markup, so displayed and charged prices
+    cannot drift apart.
 ]]
 
 local Log = RmLogging.getLogger("RLRM")
@@ -19,20 +19,17 @@ RLAnimalBuyService = {}
 
 
 --- Compute the dealer-marked-up buy price for a single animal.
---- Deliberately TRACE-FREE: the dealer row-render path calls this once per row
---- per refresh, so a per-call log line would fire per row. The once-per-population
---- TRACE digest in RLMenuBuyFrame carries this information instead.
+--- Logs nothing itself; RLDealerAsk.price traces each ask.
 --- @param animal table Animal/cluster object
---- @return number price Dealer buy price (positive): getSellPrice() * the active preset's markup
+--- @return number price Dealer buy price (positive): RLDealerAsk.price at the active preset's markup
 function RLAnimalBuyService.computeBuyPrice(animal)
     if animal == nil then
         Log:warning("RLAnimalBuyService.computeBuyPrice: nil animal")
         return 0
     end
 
-    -- Buy-side dealer markup, resolved from the active dealer-quality preset
-    -- (matches AnimalItemNew, which resolves through the same accessor).
-    return (animal:getSellPrice() or 0) * RLDealerQualityResolver.getMarkup()
+    -- Buy-side dealer markup, resolved from the active dealer-quality preset.
+    return (RLDealerAsk.price(animal, RLDealerQualityResolver.getMarkup()))
 end
 
 
@@ -55,7 +52,7 @@ function RLAnimalBuyService.computeBulkTotal(animals)
     local totalPrice = 0
     local totalFee = 0
     for _, animal in ipairs(animals) do
-        totalPrice = totalPrice + (animal:getSellPrice() or 0) * markup
+        totalPrice = totalPrice + (RLDealerAsk.price(animal, markup))
         totalFee = totalFee + (animal:getTranportationFee(1) or 0)
     end
 

@@ -207,7 +207,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney)
                         amount = row[family.exec.amountField]
                         if not isFiniteNumber(amount) then
                             -- The executor fail-closes a non-finite sell or buy amount before dispatch,
-                            -- and a cull's salvage is the game's sale price, so this is defensive:
+                            -- and a cull's salvage is a third of the animal's meat value, so this is defensive:
                             -- carry and format 0 and flag it for emit to WARN.
                             amount = 0
                             warn = "nil/non-number amount on dispatched " .. tostring(op)
