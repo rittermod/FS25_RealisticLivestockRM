@@ -1,5 +1,58 @@
 # Changelog
 
+## 1.5.0.0-dev.1:
+
+### Heads up before you update
+- Animals in an existing save sell above or below value until they reach their new weights, some only after many months; dealer animals keep theirs until replaced.
+- Saved filters and herdsman rules with a Weight condition may need new values.
+- Map animals on Witcombe, Le Mechet, Hof Bergmann and Geistal load at no more than their new maximum, then sell above or below value until they reach their new weights.
+
+### Added
+- Added a growth curve option so animal packs and map bridges can set how heavy each breed is at every age.
+- Added meat, breeding and production values to the animal CSV export.
+
+### Changed
+- Changed females to grow as fast as males, animals behind on weight to catch up, and newborn weights to follow the breed's birth weight.
+- Changed newborn lambs, piglets and chicks to be stillborn about as often as calves.
+- Changed growth to slow on too little or too poor a feed and stop when food is at or below the level where health starts to fall.
+- Changed animals to lose weight when their feed is too little or too poor, more the further it falls short.
+- Changed every animal's birth weight, adult weight and growth to follow its real breed.
+- Changed map breeds on Witcombe, Le Mechet, Hof Bergmann and Geistal to weigh and grow like their real breeds.
+- Changed weight to count the same toward every breed's price, so young cattle, pigs and chickens sell higher, young horses and young male alpacas lower, and castration dips it briefly.
+- Changed transport fees for cattle, pigs, sheep, goat bucks, horses and roosters to follow the breed's value at each age, so most are lower.
+- Changed alpaca prices to follow real European prices by age, so males sell below females until old age and old alpacas sell for less.
+- Changed Highland and Brahman cattle to eat for their smaller size, so they cost less to feed.
+- Changed animal prices to the higher of an animal's meat value and its breeding or production value, replacing the flat pregnancy, lactation and castration bonuses.
+- Changed the animal details pane to show genetics under the breed, condition beside production, the animal's worth as meat, breeding and production stock, and ? for values hidden without a monitor.
+- Changed the details pane to show a sick animal's values with its disease discount and to say when your animal is too sick to sell.
+- Changed the animal details pane to colour the values that need your attention.
+- Changed the weight shown in the details pane, the Animals page and the monitor info to compare with the normal weight for the animal's age.
+- Changed the pen's low-feed colours to follow colour-blind mode.
+- Changed the colour-blind warning and notice colours to yellow and dark orange, and genetics ratings to run from red through white to blue.
+- Changed disease culls and accident deaths to base their compensation on the animal's meat value.
+
+### Removed
+- Removed the breed description from the animal details pane.
+
+### Fixed
+- Fixed sheep, pigs and chickens from the dealer arriving far over their target weight.
+- Fixed well-fed old animals losing weight.
+- Fixed well-fed adult horses and alpacas slowly losing health.
+- Fixed the Buy tab showing no Lactating row for dairy animals.
+- Fixed newborn animals growing toward an adult weight that ignored their parents' genetics until the save was reloaded.
+- Fixed egg output showing in litres per day in the look-at monitor info and on the Realistic Livestock monitor page.
+- Fixed the herdsman adding the transport fee to the price of animals it sells instead of taking it off.
+- Fixed the breeding reason showing a health limit of 0 % instead of 75 %.
+
+### Translations
+- Updated the Russian translation (contributed by frezer89).
+
+### Documentation
+- Updated the Witcombe, Le Mechet, Hof Bergmann and Geistal map guides with each breed's real weights.
+- Documented the new value data for animal packs, with the rule for which anchor wins.
+- Updated the player guide's prices and price rules for the meat, breeding and production values.
+- Updated the player guide's genetics colours and its description of the animal details.
+
 ## 1.4.3.0:
 
 ### Added
