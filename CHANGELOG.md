@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0.0-dev.2:
+- Changed animal monitors to be free, so no monthly monitor fee is charged.
+- Changed the animal details pane to list food, water, straw and manure per day in a fixed order beside Genetics, and removed its Pedigree section.
+- Changed the Animals page in the ESC menu to show the animal details pane's facts, genetics and colors, with status icons on the animal list.
+- Changed a pregnant animal's Breeding row in the details pane and the ESC menu Animals page to show its litter size and due date.
+- Fixed every price failing for an animal type when an animal pack or map bridge gives it a fertility curve with no readable keys.
+- Fixed a full pen at birth selling its most valuable newborns as overcrowding instead of its cheapest ones.
+
 ## 1.5.0.0-dev.1:
 
 ### Heads up before you update
