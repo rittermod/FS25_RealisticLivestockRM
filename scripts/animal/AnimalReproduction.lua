@@ -22,8 +22,12 @@ local Log = RmLogging.getLogger("RLRM")
 -- LOCAL HELPERS (not exposed on module table)
 -- =============================================================================
 
-local function sortChildSellPrices(a, b)
-    return a.sellPrice > b.sellPrice
+--- Overflow sale order: lowest sale price first, so a full pen keeps its most valuable newborns.
+--- @param a table Entry { index, sellPrice }
+--- @param b table Entry { index, sellPrice }
+--- @return boolean aFirst Whether a sorts before b
+local function sortCheapestFirst(a, b)
+    return a.sellPrice < b.sellPrice
 end
 
 
@@ -979,7 +983,7 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
     if deadChildrenCount > 0 and math.random() >= 0.35 + animal.genetics.health * 1.25 then parentDied = true end
 
 
-    table.sort(sellPrices, sortChildSellPrices)
+    table.sort(sellPrices, sortCheapestFirst)
 
     local totalAnimalPrice = 0
 
@@ -992,6 +996,13 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
 
         table.insert(childrenToRemove, childToSell.index)
         totalAnimalPrice = totalAnimalPrice + childToSell.sellPrice
+
+        local soldChild = pregnancies[childToSell.index]
+        Log:debug("reproduce: overflow sold newborn mother=%s/%s/%s child=%s/%s/%s price=%s (%d of %d)",
+            tostring(animal.farmId), tostring(animal.uniqueId),
+            tostring(animal.birthday and animal.birthday.country), tostring(soldChild.farmId),
+            tostring(soldChild.uniqueId), tostring(soldChild.birthday and soldChild.birthday.country),
+            tostring(childToSell.sellPrice), i, animalsToSell)
 
     end
 
