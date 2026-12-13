@@ -483,7 +483,7 @@
         <text name="rl_help_monitors_title" text="Overvågning"/>
         <text name="rl_help_monitors_1" text="For at se størstedelen af ​​et dyrs statistikker skal du tilføje et overvågningsmærke til det, hvilket kan gøres via dyremenuen (hvor du køber og sælger dyr). Overvågningsmærker vises også visuelt på dyret, på deres venstre øre ved siden af ​​deres ID-mærke."/>
         <text name="rl_help_monitors_2" text="Overvågning af mærker vil resultere i, at du får vist vigtige oplysninger, herunder sundhed, vægt, laktation, produktion samt behov for halm, foder og vand."/>
-        <text name="rl_help_monitors_3" text="Det koster et lille månedligt abonnement at sætte et mærke på et dyr, afhængigt af dyrets art. Hvis du vælger at fjerne mærket, vil det blive fjernet i starten af ​​den næste måned."/>
+        <text name="rl_help_monitors_3" text="Overvågningsmærker er gratis. Hvis du vælger at fjerne mærket, vil det blive fjernet i starten af ​​den næste måned."/>
 
         <text name="rl_help_pregnancy_title" text="Drægtighed"/>
         <text name="rl_help_pregnancy_1" text="Alle Hunner kræver mindst én han for potentielt at blive drægtige. Begge dyr skal have den rette alder og sundhedstilstand og skal være af samme art. Avl mellem forskellige racer (f.eks.: Holsteinko og Angustyr) er tilladt."/>

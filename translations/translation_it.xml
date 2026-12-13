@@ -516,7 +516,7 @@
         <text name="rl_help_monitors_title" text="Monitor"/>
         <text name="rl_help_monitors_1" text="Per visualizzare la maggior parte delle statistiche di un animale, devi applicargli un tag di monitoraggio tramite il menu animali (dove acquisti e vendi gli animali). I tag di monitoraggio sono visibili anche sull'animale, sull'orecchio sinistro accanto al tag ID."/>
         <text name="rl_help_monitors_2" text="I tag di monitoraggio mostrano informazioni importanti come salute, peso, lattazione, produzione e fabbisogno di paglia, cibo e acqua."/>
-        <text name="rl_help_monitors_3" text="Applicare un tag a un animale comporta un piccolo abbonamento mensile basato sulla specie dell'animale. Se decidi di rimuoverlo, il tag verrà rimosso all'inizio del mese successivo."/>
+        <text name="rl_help_monitors_3" text="I tag di monitoraggio sono gratuiti. Se decidi di rimuoverlo, il tag verrà rimosso all'inizio del mese successivo."/>
 
         <text name="rl_help_pregnancy_title" text="Gravidanza"/>
         <text name="rl_help_pregnancy_1" text="Le femmine richiedono almeno 1 maschio per poter potenzialmente rimanere incinte. Entrambi gli animali devono avere età e salute corrette e devono appartenere alla stessa specie. L'accoppiamento tra razze diverse (ad es. mucca Holstein e toro Angus) è consentito."/>

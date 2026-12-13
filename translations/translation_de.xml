@@ -491,7 +491,7 @@
         <text name="rl_help_monitors_title" text="Tierüberwachung"/>
         <text name="rl_help_monitors_1" text="Um die meisten Statistiken eines Tieres zu sehen, müssen Sie es zur Tierüberwachung markieren, was Sie über das Tiermenü (wo Sie Tiere kaufen und verkaufen) tun können. Überwachungsmarken werden auch visuell am Tier angezeigt, und zwar am linken Ohr neben der Ohrmarke."/>
         <text name="rl_help_monitors_2" text="Durch die Tierüberwachung erhalten Sie wichtige Informationen über Gesundheit, Gewicht, Laktation, Produktion, Stroh-, Futter- und Wasserbedarf."/>
-        <text name="rl_help_monitors_3" text="Das Anbringen einer Markierung an einem Tier kostet Sie einen kleinen Monatsbeitrag, der sich nach der Tierart richtet. Wenn Sie sich entscheiden, die Markierung zu entfernen, wird sie zu Beginn des nächsten Monats wieder entfernt."/>
+        <text name="rl_help_monitors_3" text="Überwachungsmarkierungen sind kostenlos. Wenn Sie sich entscheiden, die Markierung zu entfernen, wird sie zu Beginn des nächsten Monats wieder entfernt."/>
 
         <text name="rl_help_pregnancy_title" text="Schwangerschaft"/>
         <text name="rl_help_pregnancy_1" text="Weibliche Tiere benötigen alle mindestens ein männliches Tier, um trächtig werden zu können. Beide Tiere müssen das richtige Alter und die richtige Gesundheit haben und von der gleichen Art sein. Die Zucht zwischen verschiedenen Rassen (z. B. Holsteinkuh und Angusbulle) ist erlaubt."/>

@@ -542,7 +542,7 @@
         <text name="rl_help_monitors_title" text="Moniteurs"/>
         <text name="rl_help_monitors_1" text="Afin de voir la majorité des statistiques d'un animal, vous devez lui appliquer un dispositif de suivi. Cela peut se faire via le menu des animaux (où vous achetez et vendez les animaux). Les dispositifs de suivi sont également visibles sur l'animal, sur son oreille gauche à côté de son étiquette d'identification."/>
         <text name="rl_help_monitors_2" text="Les dispositifs de suivi vous afficheront des informations importantes, notamment la santé, le poids, la lactation, la production, ainsi que les besoins en paille, nourriture et eau."/>
-        <text name="rl_help_monitors_3" text="L'application d'un dispositif de suivi sur un animal entraîne un abonnement mensuel basé sur l'espèce de l'animal. Si vous choisissez de retirer le dispositif, il sera supprimé au début du mois suivant."/>
+        <text name="rl_help_monitors_3" text="Les dispositifs de suivi sont gratuits. Si vous choisissez de retirer le dispositif, il sera supprimé au début du mois suivant."/>
 
         <text name="rl_help_pregnancy_title" text="Gestation"/>
         <text name="rl_help_pregnancy_1" text="Les femelles nécessitent au moins un mâle afin de pouvoir potentiellement devenir gestantes. Les deux animaux doivent être en bonne santé, avoir l'âge requis et appartenir à la même espèce. Les croisements entre races différentes (ex : vache Holstein et taureau Angus) sont autorisés."/>

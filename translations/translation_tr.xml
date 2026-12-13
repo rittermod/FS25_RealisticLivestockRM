@@ -541,7 +541,7 @@
         <text name="rl_help_monitors_title" text="Monitörler"/>
         <text name="rl_help_monitors_1" text="Bir hayvanın istatistiklerinin büyük bir bölümünü görebilmek için, hayvan menüsü (hayvanları alıp sattığınız yer) üzerinden hayvana bir monitör (izleme) küpesi takmanız gerekir. İzleme küpeleri ayrıca hayvanda, kimlik küpesinin (ID) yanındaki sol kulağında görsel olarak da gösterilir."/>
         <text name="rl_help_monitors_2" text="İzleme küpeleri, sağlık, ağırlık, emzirme, üretim ve saman, yem ile su gereksinimleri dahil olmak üzere önemli bilgilerin size gösterilmesini sağlar."/>
-        <text name="rl_help_monitors_3" text="Bir hayvana küpe takmak, hayvanın türüne bağlı olarak size küçük bir aylık abonelik ücretine mal olur. Küpeyi çıkarmayı seçerseniz, küpe bir sonraki ayın başında çıkarılır."/>
+        <text name="rl_help_monitors_3" text="İzleme küpeleri ücretsizdir. Küpeyi çıkarmayı seçerseniz, küpe bir sonraki ayın başında çıkarılır."/>
 
         <text name="rl_help_pregnancy_title" text="Hamilelik"/>
         <text name="rl_help_pregnancy_1" text="Dişi hayvanların potansiyel olarak hamile kalabilmeleri için en az 1 erkek hayvana ihtiyaçları vardır. Her iki hayvan da doğru yaşta ve sağlıkta olmalı ve aynı türden gelmelidir. Farklı ırklar arasında üremeye (örneğin: holstein inek ve angus boğa) izin verilir."/>

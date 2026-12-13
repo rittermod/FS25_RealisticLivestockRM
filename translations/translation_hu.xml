@@ -541,7 +541,7 @@
         <text name="rl_help_monitors_title" text="Monitorok"/>
         <text name="rl_help_monitors_1" text="Ahhoz, hogy lásd az állatok statisztikáinak többségét, megfigyelő jelölőt kell alkalmaznod rajtuk, amit az állatmenüben (ahol az állatokat veszed és eladod) tehetsz meg. A megfigyelő krotáliák vizuálisan is megjelennek az állaton, a bal fülükben az azonosító jelzőjük mellett."/>
         <text name="rl_help_monitors_2" text="A megfigyelő jelölők segítségével fontos információk válnak láthatóvá, többek között az egészségi állapot, a súly, a laktáció, a termelés, valamint a szalma-, takarmány- és vízigény."/>
-        <text name="rl_help_monitors_3" text="A jelölő felhelyezése egy kis havi előfizetési díjba kerül, amely az állat fajától függ. Ha úgy döntesz, hogy eltávolítod a jelölőt, az a következő hónap elején történik meg."/>
+        <text name="rl_help_monitors_3" text="A jelölők felhelyezése ingyenes. Ha úgy döntesz, hogy eltávolítod a jelölőt, az a következő hónap elején történik meg."/>
 
         <text name="rl_help_pregnancy_title" text="Vemhesség"/>
         <text name="rl_help_pregnancy_1" text="A nőstény állatoknak legalább 1 hímre van szükségük ahhoz, hogy vemhessé válhassanak. Mindkét állatnak megfelelő korúnak és egészségi állapotúnak kell lennie, és azonos fajba kell tartozniuk. A különböző fajták közötti tenyésztés (pl. Holstein tehén és Angus bika) megengedett."/>

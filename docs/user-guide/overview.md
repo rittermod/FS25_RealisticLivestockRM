@@ -49,7 +49,7 @@ See the [Breeding Guide](guide-breeding.md) for full details per species.
 
 Individual animals can be monitored, marked, and castrated:
 
-- **Monitoring** - Put a monitor on an animal to see its health, weight, food, water and straw use, and production. Without one, these stay hidden on the Manage tab, on the HUD and in the CSV export. A monitor costs a monthly fee per animal (cow $21.60, pig $9, sheep $15.75, horse $30, chicken $1.80, alpaca $15.30). A removed monitor comes off at the start of the next month, and that month is still billed. The **Monitor** page in the ESC menu lists your pens with their monitored animals, fees and totals, and can apply or remove monitors for a whole pen.
+- **Monitoring** - Put a monitor on an animal to see its health, weight, food, water and straw use, and production. Without one, these stay hidden on the Manage tab, on the HUD and in the CSV export. Monitors are free. A removed monitor comes off at the start of the next month. The **Monitor** page in the ESC menu lists your pens with their monitored animals, fees and totals, and can apply or remove monitors for a whole pen.
 - **Marking** - Mark animals for visual identification in your herd
 - **Castration** - Castrate males to stop them breeding. Castrated animals grow faster but cannot breed; castrating a male with better than average genetics removes his breeding value for good. They keep their genetics; only their fertility reads Infertile. Roosters cannot be castrated.
 - **HUD boxes** - Look at an animal in a pen to see its details on the HUD, with a **Genetics** box, a **Diseases** box if it is showing symptoms, and a **Monitor** box if it has a monitor.

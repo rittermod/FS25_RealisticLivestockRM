@@ -516,7 +516,7 @@
         <text name="rl_help_monitors_title" text="Monitores"/>
         <text name="rl_help_monitors_1" text="Para ver la mayoría de las estadísticas de un animal, necesitas aplicarle una etiqueta de monitorización, lo cual se hace desde el menú de animales (donde compras y vendes animales). Las etiquetas de monitorización también se muestran visualmente en el animal, en su oreja izquierda junto al crotal identificativo."/>
         <text name="rl_help_monitors_2" text="Las etiquetas de monitorización mostrarán información importante, incluyendo salud, peso, lactancia, producción, y necesidades de paja, alimento y agua."/>
-        <text name="rl_help_monitors_3" text="Aplicar una etiqueta a un animal te costará una pequeña suscripción mensual según la especie del animal. Si decides quitar la etiqueta, se eliminará al comienzo del mes siguiente."/>
+        <text name="rl_help_monitors_3" text="Las etiquetas de seguimiento son gratuitas. Si decides quitar la etiqueta, se eliminará al comienzo del mes siguiente."/>
 
         <text name="rl_help_pregnancy_title" text="Embarazo"/>
         <text name="rl_help_pregnancy_1" text="Todas las hembras necesitan al menos 1 macho para poder quedar preñadas. Ambos animales deben tener la edad y salud adecuadas, y deben ser de la misma especie. Se permite la cría entre razas distintas (por ejemplo: vaca holstein y toro angus)."/>

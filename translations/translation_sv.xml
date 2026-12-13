@@ -525,7 +525,7 @@
         <text name="rl_help_monitors_title" text="Övervakning"/>
         <text name="rl_help_monitors_1" text="För att se merparten av ett djurs statistik måste du sätta på det en övervakningsbricka, vilket kan göras via djurmenyn (där du köper och säljer djur). Övervakningsbrickor syns också visuellt på djuret, på dess vänstra öra bredvid ID-brickan."/>
         <text name="rl_help_monitors_2" text="Övervakningsbrickor gör att viktig information visas för dig, inklusive hälsa, vikt, laktation, produktion samt krav på halm, foder och vatten."/>
-        <text name="rl_help_monitors_3" text="Att fästa en bricka på ett djur kostar dig ett litet månatligt abonnemang baserat på djurets art. Om du väljer att ta bort brickan tas den bort i början av nästa månad."/>
+        <text name="rl_help_monitors_3" text="Övervakningsbrickor är gratis. Om du väljer att ta bort brickan tas den bort i början av nästa månad."/>
 
         <text name="rl_help_pregnancy_title" text="Dräktighet"/>
         <text name="rl_help_pregnancy_1" text="Hondjur kräver alla minst 1 handjur för att potentiellt kunna bli dräktiga. Båda djuren måste ha rätt ålder och hälsa och tillhöra samma art. Avel mellan olika rasvarianter (t.ex. holsteinko och angustjur) är tillåten."/>

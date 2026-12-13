@@ -512,7 +512,7 @@
         <text name="rl_help_monitors_title" text="监测器"/>
         <text name="rl_help_monitors_1" text="要查看动物的大部分统计数据，您需要为其安装监测标签，这可以通过动物菜单（购买和出售动物的地方）完成。监测标签也会在动物身上显示，位于左耳ID标签旁边。"/>
         <text name="rl_help_monitors_2" text="监测标签将为您显示重要信息，包括健康状况、体重、哺乳期、产量以及垫草、饲料和饮水需求。"/>
-        <text name="rl_help_monitors_3" text="为动物安装标签将根据动物物种收取少量月费。如果您选择移除标签，将在下个月初移除。"/>
+        <text name="rl_help_monitors_3" text="监测标签免费。如果您选择移除标签，将在下个月初移除。"/>
 
         <text name="rl_help_pregnancy_title" text="妊娠"/>
         <text name="rl_help_pregnancy_1" text="所有雌性动物都需要至少1头雄性动物才能怀孕。两种动物都必须达到合适的月龄和健康状况，并且必须属于同一物种。允许不同品种间繁殖（例如：荷斯坦奶牛和安格斯公牛）。"/>

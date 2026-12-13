@@ -145,7 +145,7 @@ function AnimalSerialization.writeStream(animal, streamId, connection)
 
     streamWriteBool(streamId, animal.monitor.active)
     streamWriteBool(streamId, animal.monitor.removed)
-    streamWriteFloat32(streamId, animal.monitor.fee or 5)
+    streamWriteFloat32(streamId, animal.monitor.fee or 0)
 
     streamWriteBool(streamId, animal.isCastrated or false)
 

@@ -498,7 +498,7 @@
         <text name="rl_help_monitors_title" text="Monitoren"/>
         <text name="rl_help_monitors_1" text="Om het grootste deel van de statistieken van een dier te zien, moet u er een monitoringtag op toepassen, die via het diermenu kan worden gedaan (waar u dieren koopt en verkoopt). Monitoring tags worden ook visueel getoond op het dier, op hun linkeroor naast hun ID -tag."/>
         <text name="rl_help_monitors_2" text="Het monitoren van tags zal ertoe leiden dat belangrijke informatie aan u wordt getoond, waaronder gezondheid, gewicht, lactatie, productie en stro-, voedsel- en watervereisten."/>
-        <text name="rl_help_monitors_3" text="Door een tag op een dier toe te passen, kost je een klein maandelijks abonnement op basis van de soort van het dier. Als u ervoor kiest om de tag te verwijderen, wordt de tag aan het begin van de volgende maand verwijderd."/>
+        <text name="rl_help_monitors_3" text="Monitoringtags zijn gratis. Als u ervoor kiest om de tag te verwijderen, wordt de tag aan het begin van de volgende maand verwijderd."/>
 
         <text name="rl_help_pregnancy_title" text="Zwangerschap"/>
         <text name="rl_help_pregnancy_1" text="Vrouwelijke dieren vereisen allemaal minimaal 1 mannelijk dier om mogelijk zwanger te worden. Beide dieren moeten van de juiste leeftijd en gezondheid zijn en moeten van dezelfde soort zijn. Het fokken tussen verschillende rassen (bijv. Holstein Cow en Angus Bull) is toegestaan."/>

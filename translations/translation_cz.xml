@@ -541,7 +541,7 @@
         <text name="rl_help_monitors_title" text="Monitory"/>
         <text name="rl_help_monitors_1" text="Abyste viděli většinu statistik zvířete, musíte mu přidat monitorovací štítek. Lze to provést v menu zvířat (kde kupujete a prodáváte). Monitorovací štítek je také viditelný na zvířeti - na levém uchu vedle identifikačního štítku."/>
         <text name="rl_help_monitors_2" text="Monitorovací štítky vám zobrazí důležité informace včetně zdraví, váhy, laktace, produkce a požadavků na slámu, krmivo a vodu."/>
-        <text name="rl_help_monitors_3" text="Přidání štítku zvířeti stojí malý měsíční poplatek podle druhu zvířete. Pokud štítek odstraníte, bude odebrán na začátku příštího měsíce."/>
+        <text name="rl_help_monitors_3" text="Monitorovací štítky jsou zdarma. Pokud štítek odstraníte, bude odebrán na začátku příštího měsíce."/>
 
         <text name="rl_help_pregnancy_title" text="Březost"/>
         <text name="rl_help_pregnancy_1" text="Samice potřebují k možnému zabřeznutí alespoň jednoho samce. Oba musí mít správný věk a zdraví a musí patřit ke stejnému druhu. Křížení různých plemen (např. holštýnská kráva a angus býk) je povoleno."/>

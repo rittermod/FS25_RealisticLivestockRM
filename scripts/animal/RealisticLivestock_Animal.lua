@@ -315,12 +315,10 @@ function Animal.new(config)
     self:updateInput()
     self:updateOutput(g_currentMission.environment.weather.temperatureUpdater.currentMin or 20)
 
-    self.monitor = cfg.monitor or { ["active"] = false, ["removed"] = false, ["fee"] = 5 }
+    self.monitor = cfg.monitor or { ["active"] = false, ["removed"] = false, ["fee"] = 0 }
 
-    local animalType = g_currentMission.animalSystem.types[self.animalTypeIndex]
-
-    self.monitor.fee = animalType == nil and 5 or
-    math.max(animalType.navMeshAgentAttributes.height * animalType.navMeshAgentAttributes.radius * 15, 0.25)
+    -- Monitors are free until monitor pricing is reworked.
+    self.monitor.fee = 0
 
     return self
 end

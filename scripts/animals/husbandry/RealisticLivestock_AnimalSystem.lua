@@ -2508,6 +2508,7 @@ function AnimalSystem:onDayChanged()
 end
 
 
+--- Monthly tick: advance the sale and AI pools, then on the server take removed monitors off and charge monitors.
 function AnimalSystem:onPeriodChanged()
     RmSafeUtils.safeCall("AnimalSystem:onPeriodChanged", function()
 
@@ -2586,10 +2587,23 @@ function AnimalSystem:onPeriodChanged()
 
             for ownerFarmId, cost in pairs(monitorCosts) do
 
-                local ownerFarm = g_farmManager:getFarmById(ownerFarmId)
+                -- A zero cost books nothing: the forced money notification would show a 0 entry every month.
+                if cost > 0 then
 
-                g_currentMission:addMoneyChange(0 - cost, ownerFarmId, MoneyType.MONITOR_SUBSCRIPTIONS, true)
-                ownerFarm:changeBalance(0 - cost, MoneyType.MONITOR_SUBSCRIPTIONS)
+                    local ownerFarm = g_farmManager:getFarmById(ownerFarmId)
+
+                    g_currentMission:addMoneyChange(0 - cost, ownerFarmId, MoneyType.MONITOR_SUBSCRIPTIONS, true)
+                    ownerFarm:changeBalance(0 - cost, MoneyType.MONITOR_SUBSCRIPTIONS)
+
+                    Log:debug("AnimalSystem:onPeriodChanged: farm %s charged %s for monitors",
+                        tostring(ownerFarmId), tostring(cost))
+
+                else
+
+                    Log:trace("AnimalSystem:onPeriodChanged: farm %s monitors cost %s, nothing booked",
+                        tostring(ownerFarmId), tostring(cost))
+
+                end
 
             end
 

@@ -508,7 +508,7 @@
         <text name="rl_help_monitors_title" text="Seurantalaitteet"/>
         <text name="rl_help_monitors_1" text="Nähdäksesi suurimman osan eläimen tilastoista, sinun on kiinnitettävä siihen seurantalaite, jonka voit tehdä eläinvalikon kautta (jossa ostetaan ja myydään eläimiä). Seurantalaitteet näkyvät myös visuaalisesti eläimen vasemmassa korvassa, tunnistemerkin vieressä."/>
         <text name="rl_help_monitors_2" text="Seurantalaitteen avulla sinulle näytetään tärkeitä tietoja, mm. terveys, paino, imetys, tuotanto sekä olkien, ruoan ja veden tarve."/>
-        <text name="rl_help_monitors_3" text="Laitteen kiinnittämisestä peritään pieni kuukausimaksun eläimen lajin mukaan. Jos päätät poistaa laitteen, niin se poistetaan seuraavan kuun alussa."/>
+        <text name="rl_help_monitors_3" text="Seurantalaitteet ovat ilmaisia. Jos päätät poistaa laitteen, niin se poistetaan seuraavan kuun alussa."/>
 
         <text name="rl_help_pregnancy_title" text="Tiineys"/>
         <text name="rl_help_pregnancy_1" text="Kaikki naaraspuoliset eläimet tarvitsevat vähintään yhden uroseläimen tullakseen tiineeksi. Molempien eläinten on oltava oikean ikäisiä, terveitä sekä samaa lajia. Jalostus eri rotujen välillä (esim. holstein-lehmä ja angushärkä) on sallittua."/>
