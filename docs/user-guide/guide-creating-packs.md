@@ -182,7 +182,7 @@ These are set on the `<animal type="...">` element and affect all breeds of that
 | Property | XML | Format |
 |----------|-----|--------|
 | Pregnancy | `<pregnancy average="2" max="6"/>` | Average and max offspring count |
-| Fertility curve | `<fertility>` | AnimCurve: breeding probability by age |
+| Fertility curve | `<fertility>` | AnimCurve: breeding probability by age. An element with no readable key is ignored with a warning, and the type keeps its curve |
 | Average buy age | `animal#averageBuyAge` | Months (integer) |
 | Maximum buy age | `animal#maxBuyAge` | Months (integer) |
 | Pasture space | `<pasture sqmPerAnimal="X"/>` | Square metres per animal (float) |
@@ -192,7 +192,7 @@ These are set on the `<animal type="...">` element and affect all breeds of that
 
 Price, production, and consumption curves use age-based keyframes. The game linearly interpolates between keyframes.
 
-Consumption curves (`<input>`: food, water, straw) and the growth curve accept decimal values such as `0.2` and decimal ages such as `1.5`. Every other curve reads whole numbers only - a decimal there is cut down to its whole part (`2.9` becomes `2`).
+Consumption curves (`<input>`: food, water, straw), the growth curve and the type `<fertility>` curve accept decimal values such as `0.2` and decimal ages such as `1.5`. Every other curve reads whole numbers only - a decimal there is cut down to its whole part (`2.9` becomes `2`).
 
 ```xml
 <sellPrice>

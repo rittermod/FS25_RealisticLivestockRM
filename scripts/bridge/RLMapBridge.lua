@@ -1117,7 +1117,7 @@ end
 --- Apply type-level property overrides from bridge XML.
 --- Only overrides properties that are explicitly defined in the XML (nil = keep current).
 ---@param animalType table The animalType object to patch
----@param animalSystem table The AnimalSystem instance (for loadAnimCurve)
+---@param animalSystem table The AnimalSystem instance (not read here; kept beside applySubTypeOverrides' shape)
 ---@param xmlFile table XMLFile handle
 ---@param key string XML key for this animal entry
 ---@param typeName string Type name for logging
@@ -1139,12 +1139,14 @@ function RLMapBridge.applyTypeOverrides(animalType, animalSystem, xmlFile, key, 
         Log:debug("MapBridge: Type '%s' pregnancy: average=%d max=%d", typeName, avgChildren, maxChildren)
     end
 
-    -- Fertility curve
-    local fertility = AnimalSystem.loadAnimCurve(animalSystem, xmlFile, key .. ".fertility")
+    -- Fertility curve: nil when absent or when no key reads, so the type keeps its curve
+    local fertility = RLAnimCurveLoader.loadFloat(xmlFile, key .. ".fertility")
     if fertility ~= nil then
         animalType.fertility = fertility
         table.insert(patches, "fertility")
         Log:debug("MapBridge: Type '%s' fertility keys: %s", typeName, RLMapBridge._formatCurveKeys(fertility))
+    else
+        Log:trace("MapBridge: Type '%s' keeps its fertility curve (no readable <fertility>)", typeName)
     end
 
     -- Buy age
