@@ -106,6 +106,7 @@
         <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
         <text name="rl_ui_pane_meatValue" text="Meat"/>
         <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_perDay" text="Per day"/>
         <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
         <text name="rl_ui_pane_productionValue" text="Production stock"/>
         <text name="rl_ui_pane_askingPrice" text="Asking price"/>
@@ -754,8 +755,6 @@
         <text name="rl_menu_info_pedigree_header" text="Stamtavla"/>
         <text name="rl_menu_info_genetics_header" text="Genetik"/>
         <text name="rl_menu_info_diseases_header" text="Sjukdomar"/>
-        <text name="rl_menu_info_input_header" text="Tillförsel (övervakad)"/>
-        <text name="rl_menu_info_output_header" text="Produktion (övervakad)"/>
 
         <!-- Move tab -->
         <text name="rl_menu_move_title" text="Flytta"/>

@@ -8,7 +8,8 @@
 
     A cell (row descriptor): { labelKey | label, valueKey | valueText | money | valueParts, join, moreCount,
     colorKey }. colorKey is a severity level ("notice" / "warning"); a type row's levelRule and levelValue decide
-    it. wideLabel: the label spans its half, the value hidden; labelColorKey colours it (a severity level).
+    it. isOutput marks the output row, isTypeRow a row the animal's type module added.
+    wideLabel: the label spans its half, the value hidden; labelColorKey colours it (a severity level).
     geneticsColorKey: label and value in the tier colour.
     A value part: { text } | { key } | { key, limit } ("<text> (< limit)") | { key, arg } (the key formatted with arg);
     parts join with `join`, default " - ".
@@ -25,6 +26,15 @@ RLAnimalPaneRows.BAND_GAP_ROWS = 1
 
 --- The value of a monitor-gated row on an unmonitored animal, distinct from the "-" of an empty cell.
 RLAnimalPaneRows.UNMONITORED = "?"
+
+--- The Per day lines, in display order: the animal's input or output table, its fill type key, the label key.
+RLAnimalPaneRows.PER_DAY_LINES = {
+    { source = "input", fillType = "food", labelKey = "rl_ui_input_food" },
+    { source = "input", fillType = "water", labelKey = "rl_ui_input_water" },
+    { source = "input", fillType = "straw", labelKey = "rl_ui_input_straw" },
+    { source = "output", fillType = "manure", labelKey = "rl_ui_output_manure" },
+    { source = "output", fillType = "liquidManure", labelKey = "rl_ui_output_liquidManure" },
+}
 
 --- The value block's part lines, in order: getValues cell name -> label key.
 RLAnimalPaneRows.VALUE_LINES = {
@@ -53,6 +63,17 @@ RLAnimalPaneRows.BREEDING_NOTICE_KEYS = {
     rl_ui_unhealthy = true,
     rl_ui_valueReason_INFERTILE = true,
     rl_ui_valueReason_PAST_BREEDING_AGE = true,
+}
+
+--- The ESC Animals page rows ahead of the type rows, in order; "production" is Lactating, else the output row.
+RLAnimalPaneRows.PAGE_ROWS = {
+    { column = "condition", labelKey = "ui_age" },
+    { column = "condition", labelKey = "rl_ui_pane_health" },
+    { column = "condition", labelKey = "rl_ui_weight" },
+    { column = "condition", labelKey = "rl_ui_pane_disease" },
+    { column = "production", labelKey = "rl_ui_pane_breeding" },
+    { column = "production", production = true },
+    { column = "condition", labelKey = "rl_ui_pane_offspring" },
 }
 
 
@@ -199,23 +220,24 @@ local function buildCondition(facts)
 
     for _, row in ipairs(facts.typeCondition) do
         row.colorKey = RLAnimalPaneRows.levelFor(row.levelRule, row.levelValue)
+        row.isTypeRow = true
         addRow(rows, row, "condition")
     end
     return rows
 end
 
 
---- The Breeding row's value: the pregnancy stage, the block reason with its limit, or Ready.
+--- The Breeding row's value: the litter and due date, the stage alone, the block reason with its limit, or Ready.
 --- @param facts table from RLAnimalInfoService.getPaneFacts
 --- @return table row the Breeding row descriptor, without its label
 local function breedingValue(facts)
     if facts.isPregnant then
-        local stage = { text = string.format("%d%%", facts.reproductionPercent) }
-        if facts.dueText == nil then
-            Log:trace("RLAnimalPaneRows: Breeding stage without a due date (no pregnancy table)")
-            return { valueParts = { stage } }
+        if facts.litterText == nil or facts.dueText == nil then
+            Log:trace("RLAnimalPaneRows: Breeding stage %d%% (no pregnancy table)", facts.reproductionPercent)
+            return { valueParts = { { text = string.format("%d%%", facts.reproductionPercent) } } }
         end
-        return { valueParts = { stage, { key = "rl_ui_pane_due", arg = facts.dueText } } }
+        Log:trace("RLAnimalPaneRows: Breeding %s, due %s", facts.litterText, facts.dueText)
+        return { valueParts = { { text = facts.litterText }, { key = "rl_ui_pane_due", arg = facts.dueText } } }
     end
     if facts.breedingReasonKey == nil then
         Log:trace("RLAnimalPaneRows: Breeding Ready")
@@ -228,27 +250,11 @@ local function breedingValue(facts)
 end
 
 
---- The Production column: Pregnancy, Breeding, Lactating, the output, then the type's rows.
+--- The Production column: Breeding, Lactating, the output, then the type's rows.
 --- @param facts table from RLAnimalInfoService.getPaneFacts
 --- @return table rows the column's row descriptors
 local function buildProduction(facts)
     local rows = {}
-
-    if facts.isFemaleBreeder then
-        local pregnancy
-        if not facts.isPregnant then
-            pregnancy = { valueKey = "rl_ui_no" }
-        elseif facts.pregnancyCount == nil then
-            Log:trace("RLAnimalPaneRows: Pregnancy Yes, no pregnancy table")
-            pregnancy = { valueKey = "rl_ui_yes" }
-        else
-            pregnancy = { valueParts = { { text = tostring(facts.pregnancyCount) },
-                { key = facts.pregnancyCount == 1 and "rl_ui_pregnancyBaby" or "rl_ui_pregnancyBabies" } },
-                join = " " }
-        end
-        pregnancy.labelKey = "rl_ui_pane_pregnancy"
-        addRow(rows, pregnancy, "production")
-    end
 
     if facts.isFemaleBreeder or facts.isIntactMaleBreeder then
         local breeding = breedingValue(facts)
@@ -275,12 +281,14 @@ local function buildProduction(facts)
     if facts.outputLabel ~= nil then
         local output = facts.monitored and { label = facts.outputLabel, valueText = facts.outputPerDayText }
             or { label = facts.outputLabel, valueText = RLAnimalPaneRows.UNMONITORED }
+        output.isOutput = true
         Log:trace("RLAnimalPaneRows: output row %s (monitored=%s)", facts.outputLabel, tostring(facts.monitored))
         addRow(rows, output, "production")
     end
 
     for _, row in ipairs(facts.typeProduction) do
         row.colorKey = RLAnimalPaneRows.levelFor(row.levelRule, row.levelValue)
+        row.isTypeRow = true
         addRow(rows, row, "production")
     end
     return rows
@@ -352,7 +360,7 @@ local function buildGenetics(facts)
 end
 
 
---- The Pedigree cells: Mother then Father, the parent's id or Unknown as the value.
+--- The Pedigree cells: Mother then Father, the id or Unknown as the value. tableRows does not draw them.
 --- @param facts table from RLAnimalInfoService.getPaneFacts
 --- @return table cells the two parent cells
 local function buildPedigree(facts)
@@ -372,27 +380,22 @@ local function buildPedigree(facts)
 end
 
 
---- A monitor side's cells: each { title, valueText } row as label and value; empty without a monitor.
+--- The Per day cells: each gathered row through the monitor gate, so an unmonitored pen animal reads "?".
 --- @param facts table from RLAnimalInfoService.getPaneFacts
---- @param rows table the facts' input or output rows
---- @return table cells
-local function buildMonitorSide(facts, rows)
-    local cells = {}
-    if facts.hasMonitor ~= true then
-        Log:trace("RLAnimalPaneRows: no monitor, monitor side empty")
-        return cells
+--- @return table rows the Per day row descriptors, in the gathered order
+local function buildPerDay(facts)
+    local rows = {}
+    for _, row in ipairs(facts.perDayRows or {}) do
+        addRow(rows, gatedRow(row.labelKey, facts.monitored, { valueText = row.valueText }), "perDay")
     end
-    for _, row in ipairs(rows) do
-        cells[#cells + 1] = { label = row.title, valueText = row.valueText }
-    end
-    return cells
+    return rows
 end
 
 
 --- Build the pane's rows from the gathered facts.
 --- @param facts table from RLAnimalInfoService.getPaneFacts
 --- @return table pane { header, condition, production, productionEmptyKey, values, genetics, diseaseVisible,
----   diseaseRows, pedigree, hasMonitor, inputs, outputs }
+---   diseaseRows, pedigree, perDay }
 function RLAnimalPaneRows.build(facts)
     local production = buildProduction(facts)
     local pane = {
@@ -405,14 +408,74 @@ function RLAnimalPaneRows.build(facts)
         diseaseVisible = facts.diseasesEnabled == true,
         diseaseRows = facts.diseasesEnabled and buildDiseaseColumn(facts) or {},
         pedigree = buildPedigree(facts),
-        hasMonitor = facts.hasMonitor == true,
-        inputs = buildMonitorSide(facts, facts.inputRows),
-        outputs = buildMonitorSide(facts, facts.outputRows),
+        perDay = buildPerDay(facts),
     }
     Log:trace("RLAnimalPaneRows.build: condition=%d production=%d values=%d genetics=%d diseases=%d visible=%s"
-        .. " monitor=%s inputs=%d outputs=%d", #pane.condition, #pane.production, #pane.values, #pane.genetics,
-        #pane.diseaseRows, tostring(pane.diseaseVisible), tostring(pane.hasMonitor), #pane.inputs, #pane.outputs)
+        .. " perDay=%d pedigree=%d (not drawn) monitored=%s", #pane.condition, #pane.production, #pane.values,
+        #pane.genetics, #pane.diseaseRows, tostring(pane.diseaseVisible), #pane.perDay, #pane.pedigree,
+        tostring(facts.monitored))
     return pane
+end
+
+
+--- The first row of a column with this label key, or nil.
+--- @param rows table a column's row descriptors
+--- @param labelKey string the label key
+--- @return table|nil row
+local function findRow(rows, labelKey)
+    for _, row in ipairs(rows) do
+        if row.labelKey == labelKey then return row end
+    end
+    return nil
+end
+
+
+--- The Production row of the page: the Lactating row, else the output row, else nil.
+--- @param production table the pane's Production column
+--- @return table|nil row
+local function pageProductionRow(production)
+    local lactating = findRow(production, "rl_ui_lactating")
+    if lactating ~= nil then
+        Log:trace("RLAnimalPaneRows.pageRows: Production is Lactating")
+        return lactating
+    end
+    for _, row in ipairs(production) do
+        if row.isOutput then
+            Log:trace("RLAnimalPaneRows.pageRows: Production is the output row %s", tostring(row.label))
+            return row
+        end
+    end
+    Log:trace("RLAnimalPaneRows.pageRows: no Production row")
+    return nil
+end
+
+
+--- The ESC Animals page rows: PAGE_ROWS the pane built, then the Condition and Production type rows, as the pane's
+--- own descriptors.
+--- @param pane table from RLAnimalPaneRows.build
+--- @return table rows the row descriptors, top to bottom
+function RLAnimalPaneRows.pageRows(pane)
+    local rows = {}
+    for _, pick in ipairs(RLAnimalPaneRows.PAGE_ROWS) do
+        local row
+        if pick.production then
+            row = pageProductionRow(pane.production)
+        else
+            row = findRow(pane[pick.column], pick.labelKey)
+        end
+        if row ~= nil then
+            rows[#rows + 1] = row
+        else
+            Log:trace("RLAnimalPaneRows.pageRows: no %s row", tostring(pick.labelKey or "production"))
+        end
+    end
+    for _, column in ipairs({ pane.condition, pane.production }) do
+        for _, row in ipairs(column) do
+            if row.isTypeRow then rows[#rows + 1] = row end
+        end
+    end
+    Log:trace("RLAnimalPaneRows.pageRows: %d rows", #rows)
+    return rows
 end
 
 
@@ -472,13 +535,10 @@ function RLAnimalPaneRows.tableRows(pane)
     end
     bands[#bands + 1] = { name = "value", leftHeader = "rl_ui_pane_valueAs",
         rightHeader = diseaseHeaderKey, left = pane.values, right = diseaseCells }
+    local perDayHeaderKey = #pane.perDay > 0 and "rl_ui_pane_perDay" or nil
+    Log:trace("RLAnimalPaneRows.tableRows: Per day rows=%d header=%s", #pane.perDay, tostring(perDayHeaderKey))
     bands[#bands + 1] = { name = "genetics", leftHeader = "rl_menu_info_genetics_header",
-        rightHeader = "rl_menu_info_pedigree_header", left = pane.genetics, right = pane.pedigree }
-
-    if pane.hasMonitor then
-        bands[#bands + 1] = { name = "monitor", leftHeader = "rl_menu_info_input_header",
-            rightHeader = "rl_menu_info_output_header", left = pane.inputs, right = pane.outputs }
-    end
+        rightHeader = perDayHeaderKey, left = pane.genetics, right = pane.perDay }
 
     local out = {}
     for index, band in ipairs(bands) do

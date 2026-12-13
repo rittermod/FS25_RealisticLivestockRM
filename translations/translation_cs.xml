@@ -114,6 +114,7 @@
         <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
         <text name="rl_ui_pane_meatValue" text="Meat"/>
         <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_perDay" text="Per day"/>
         <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
         <text name="rl_ui_pane_productionValue" text="Production stock"/>
         <text name="rl_ui_pane_askingPrice" text="Asking price"/>
@@ -737,8 +738,6 @@
         <text name="rl_menu_info_empty_no_husbandries" text="You need at least one husbandry to view animals"/>
         <text name="rl_menu_info_filter_button" text="Filter"/>
         <text name="rl_menu_info_genetics_header" text="Genetics"/>
-        <text name="rl_menu_info_input_header" text="Input (monitored)"/>
-        <text name="rl_menu_info_output_header" text="Output (monitored)"/>
         <text name="rl_menu_info_pedigree_header" text="Pedigree"/>
         <text name="rl_menu_info_pen_information" text="Pen Information"/>
         <text name="rl_menu_info_title" text="Manage"/>

@@ -56,18 +56,25 @@ local function buildParentRow(labelKey, id)
 end
 
 
---- Build input rows for monitored animals.
+--- The Per day rows: each RLAnimalPaneRows.PER_DAY_LINES entry the animal has, in that order, per real day in litres.
 --- @param animal table
---- @return table rows
-local function buildInputRows(animal)
+--- @param daysPerPeriod number the period length the hourly amounts are spread over
+--- @return table rows { labelKey, valueText } per line
+local function buildPerDayRows(animal, daysPerPeriod)
     local rows = {}
-    if animal == nil or type(animal.input) ~= "table" then return rows end
-    local daysPerMonth = g_currentMission.environment.daysPerPeriod
     local litreUnit = g_i18n:getVolumeUnit()
-    for fillType, amount in pairs(animal.input) do
-        local title = g_i18n:getText("rl_ui_input_" .. fillType)
-        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, litreUnit)
-        table.insert(rows, { title = title, valueText = valueText })
+    for _, line in ipairs(RLAnimalPaneRows.PER_DAY_LINES) do
+        local amounts = animal[line.source]
+        local amount = type(amounts) == "table" and amounts[line.fillType] or nil
+        if amount ~= nil then
+            rows[#rows + 1] = { labelKey = line.labelKey,
+                valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerPeriod, litreUnit) }
+            Log:trace("RLAnimalInfoService.buildPerDayRows: uniqueId=%s %s.%s=%s -> %s", tostring(animal.uniqueId),
+                line.source, line.fillType, tostring(amount), rows[#rows].valueText)
+        else
+            Log:trace("RLAnimalInfoService.buildPerDayRows: uniqueId=%s no %s.%s, no row", tostring(animal.uniqueId),
+                line.source, line.fillType)
+        end
     end
     return rows
 end
@@ -88,28 +95,6 @@ local function getPalletsTitle(animal)
     Log:trace("RLAnimalInfoService.getPalletsTitle: type=%s subType=%s -> %s (isKey=%s)",
         tostring(typeName), tostring(animal.subType), tostring(text), tostring(isKey))
     return isKey and g_i18n:getText(text) or text
-end
-
---- Build output rows for monitored animals; a pallets output takes getPalletsTitle's label.
---- @param animal table
---- @return table rows
-local function buildOutputRows(animal)
-    local rows = {}
-    if animal == nil or type(animal.output) ~= "table" then return rows end
-    local daysPerMonth = g_currentMission.environment.daysPerPeriod
-    local subType = animal.getSubType ~= nil and animal:getSubType() or nil
-    for fillType, amount in pairs(animal.output) do
-        local title
-        if fillType == "pallets" then
-            title = getPalletsTitle(animal)
-        else
-            title = g_i18n:getText("rl_ui_output_" .. fillType)
-        end
-        local unit = RLAnimalDisplayHelper.getOutputUnit(subType, fillType)
-        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, unit)
-        table.insert(rows, { title = title, valueText = valueText })
-    end
-    return rows
 end
 
 --- The milk fill types a pallets output carries for an animal that lactates (Hof Bergmann cows milk as pallets).
@@ -396,9 +381,7 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
         geneticsOverall = geneticsRows[1],
         pedigreeMother = buildParentRow("rl_ui_mother", animal.motherId),
         pedigreeFather = buildParentRow("rl_ui_father", animal.fatherId),
-        hasMonitor = hasMonitor == true,
-        inputRows = {},
-        outputRows = {},
+        perDayRows = buildPerDayRows(animal, daysPerPeriod),
         monitored = hasMonitor or husbandry == nil,
         healthPercent = healthPercent,
         healthText = string.format("%d %%", healthPercent),
@@ -420,10 +403,12 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
     local pregnancy = animal.pregnancy
     if pregnancy ~= nil and pregnancy.pregnancies ~= nil and #pregnancy.pregnancies > 0 then
         facts.pregnancyCount = #pregnancy.pregnancies
+        local babyKey = facts.pregnancyCount == 1 and "rl_ui_pregnancyBaby" or "rl_ui_pregnancyBabies"
+        facts.litterText = string.format("%d %s", facts.pregnancyCount, g_i18n:getText(babyKey))
         facts.dueText = string.format("%s/%s/%s", pregnancy.expected.day, pregnancy.expected.month,
             pregnancy.expected.year + RLConstants.START_YEAR.FULL)
-        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s %d in litter, due %s", tostring(animal.uniqueId),
-            facts.pregnancyCount, facts.dueText)
+        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s %d in litter (%s), due %s",
+            tostring(animal.uniqueId), facts.pregnancyCount, babyKey, facts.dueText)
     end
 
     if facts.isFemaleBreeder and not facts.isPregnant then
@@ -467,14 +452,6 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
         facts.diseaseRows = buildPaneDiseaseEntries(animal)
     end
 
-    if facts.hasMonitor then
-        facts.inputRows = buildInputRows(animal)
-        facts.outputRows = buildOutputRows(animal)
-    else
-        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s no monitor, no input or output rows",
-            tostring(animal.uniqueId))
-    end
-
     if isDealer then
         facts.askingPrice = RLAnimalBuyService.computeBuyPrice(animal)
     end
@@ -488,12 +465,12 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
 
     Log:debug("RLAnimalInfoService.getPaneFacts: farmId=%s uniqueId=%s type=%s monitored=%s inPen=%s dealer=%s"
         .. " breeding=%s lactating=%s output=%s diseases=%d sickCannotBeSold=%s health=%s age=%s onset=%s"
-        .. " weightShare=%s genetics=%d monitor=%s inputs=%d outputs=%d", tostring(animal.farmId),
+        .. " weightShare=%s genetics=%d monitor=%s perDay=%d", tostring(animal.farmId),
         tostring(animal.uniqueId), tostring(typeName), tostring(facts.monitored), tostring(inPen), tostring(isDealer),
         tostring(facts.breedingReasonKey), tostring(facts.isLactating), tostring(facts.outputLabel),
         #facts.diseaseRows, tostring(facts.sickCannotBeSold), tostring(healthPercent), tostring(age),
-        tostring(oldAgeOnset), tostring(weightShare), #facts.geneticsRows, tostring(facts.hasMonitor),
-        #facts.inputRows, #facts.outputRows)
+        tostring(oldAgeOnset), tostring(weightShare), #facts.geneticsRows, tostring(hasMonitor == true),
+        #facts.perDayRows)
     return facts
 end
 

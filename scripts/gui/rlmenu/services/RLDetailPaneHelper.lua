@@ -366,11 +366,36 @@ local function applyLabelStyle(label, value, wide, color)
 end
 
 
---- The label text of one table cell.
---- @param cell table cell from RLAnimalPaneRows.tableRows
+--- The label text of one pane row descriptor (RLAnimalPaneRows): its label, else its label key's text.
+--- @param row table row descriptor
 --- @return string text
-local function renderCellLabel(cell)
-    return cell.label or g_i18n:getText(cell.labelKey)
+function RLDetailPaneHelper.renderRowLabel(row)
+    return row.label or g_i18n:getText(row.labelKey)
+end
+
+
+--- The overall genetics text of a pane header: "<score> - <tier>".
+--- @param genetics table the pane header's genetics { numericValue, valueKey, colorKey }
+--- @return string text
+function RLDetailPaneHelper.renderGeneticsText(genetics)
+    return string.format("%d - %s", genetics.numericValue, g_i18n:getText(genetics.valueKey))
+end
+
+
+--- The value colour of one pane row: its genetics tier colour, else its severity level's colour, else neutral white.
+--- @param row table row descriptor
+--- @param colorBlind boolean the colour-blind setting
+--- @return table color { r, g, b, a }
+function RLDetailPaneHelper.rowValueColor(row, colorBlind)
+    if row.geneticsColorKey ~= nil then
+        return RLDetailPaneHelper.geneticsColor(row.geneticsColorKey, colorBlind)
+    end
+    if row.colorKey ~= nil then
+        local _, severityColor = RLSeverityIcon.resolve(row.colorKey, colorBlind)
+        if severityColor ~= nil then return severityColor end
+        Log:trace("RLDetailPaneHelper.rowValueColor: level %s has no colour, neutral", tostring(row.colorKey))
+    end
+    return RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
 end
 
 
@@ -391,11 +416,8 @@ local function fillHalf(header, label, value, kind, side, colorBlind)
     if wide then
         local _, severityColor = RLSeverityIcon.resolve(cell.labelColorKey, colorBlind)
         labelColor = severityColor or RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
-    elseif cell ~= nil and cell.geneticsColorKey ~= nil then
-        valueColor = RLDetailPaneHelper.geneticsColor(cell.geneticsColorKey, colorBlind)
-    elseif cell ~= nil and cell.colorKey ~= nil then
-        local _, severityColor = RLSeverityIcon.resolve(cell.colorKey, colorBlind)
-        valueColor = severityColor or valueColor
+    elseif cell ~= nil then
+        valueColor = RLDetailPaneHelper.rowValueColor(cell, colorBlind)
     end
     Log:trace("RLDetailPaneHelper.fillHalf: %s cell wide=%s genetics=%s level=%s", kind, tostring(wide),
         tostring(cell ~= nil and cell.geneticsColorKey),
@@ -405,7 +427,7 @@ local function fillHalf(header, label, value, kind, side, colorBlind)
         label:setTextColor(unpack(valueColor))
     end
     label:setVisible(cell ~= nil)
-    label:setText(cell ~= nil and renderCellLabel(cell) or "")
+    label:setText(cell ~= nil and RLDetailPaneHelper.renderRowLabel(cell) or "")
 
     value:setVisible(cell ~= nil and not wide)
     value:setText(cell ~= nil and not wide and RLDetailPaneHelper.renderRowValue(cell) or "")
@@ -433,7 +455,7 @@ function RLDetailPaneHelper.renderPane(frame, pane, animal)
         frame.paneGeneticsText:setVisible(genetics ~= nil)
         local geneticsText, color = "", RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
         if genetics ~= nil then
-            geneticsText = string.format("%d - %s", genetics.numericValue, g_i18n:getText(genetics.valueKey))
+            geneticsText = RLDetailPaneHelper.renderGeneticsText(genetics)
             color = RLDetailPaneHelper.geneticsColor(genetics.colorKey, colorBlind)
         end
         frame.paneGeneticsText:setText(geneticsText)

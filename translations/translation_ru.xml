@@ -112,6 +112,7 @@
         <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
         <text name="rl_ui_pane_meatValue" text="Meat"/>
         <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_perDay" text="Per day"/>
         <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
         <text name="rl_ui_pane_productionValue" text="Production stock"/>
         <text name="rl_ui_pane_askingPrice" text="Asking price"/>
@@ -725,8 +726,6 @@
         <text name="rl_menu_info_empty_no_husbandries" text="Вам необходимо владеть хотя бы одним загоном, чтобы просматривать животных"/>
         <text name="rl_menu_info_filter_button" text="Фильтр"/>
         <text name="rl_menu_info_genetics_header" text="Генетика"/>
-        <text name="rl_menu_info_input_header" text="Потребление (наблюдаемое)"/>
-        <text name="rl_menu_info_output_header" text="Продукция (наблюдаемая)"/>
         <text name="rl_menu_info_pedigree_header" text="Родословная"/>
         <text name="rl_menu_info_pen_information" text="Информация о загоне"/>
         <text name="rl_menu_info_title" text="Управление"/>
