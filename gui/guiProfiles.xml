@@ -191,4 +191,12 @@
 		<imageHighlightedColor value="1 1 1 1"/>
 	</Profile>
 
+	<!-- The ESC menu Animals page's overall genetics, under the animal's name in the middle column. -->
+	<Profile name="rl_escAnimalGenetics" extends="fs25_animalIconTitle">
+		<position value="0px -364px"/>
+		<textSize value="18px"/>
+		<textBold value="true"/>
+		<textMaxNumLines value="1"/>
+	</Profile>
+
 </GUIProfiles>

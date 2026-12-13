@@ -2,6 +2,14 @@ local Log = RmLogging.getLogger("RLRM")
 
 RealisticLivestock_InGameMenuAnimalsFrame = {}
 
+--- Rows the middle column can show: the page's own five plus clones of the first.
+RealisticLivestock_InGameMenuAnimalsFrame.NUM_PANE_ROWS = 9
+
+--- The list cards' status icon slots, left to right, as offsets from the card's bottom right corner.
+RealisticLivestock_InGameMenuAnimalsFrame.ICON_SLOT_POSITIONS = {
+    "-145px 26px", "-125px 26px", "-105px 26px", "-85px 26px", "-65px 26px", "-45px 26px",
+}
+
 
 local function computeAvgGenetics(animal)
     local genetics = animal.genetics
@@ -194,44 +202,123 @@ InGameMenuAnimalsFrame.reloadList = Utils.overwrittenFunction(
 )
 
 
-function RealisticLivestock_InGameMenuAnimalsFrame:displayCluster(superFunc, animal, husbandry)
-    if g_currentMission.isRunning or Platform.isMobile then
-        local animalSystem = g_currentMission.animalSystem
-        local subTypeIndex = animal:getSubTypeIndex()
-        local age = animal:getAge()
-        local visual = animalSystem:getVisualByAge(subTypeIndex, age, animal)
+--- One row pool entry: an info row with its label, value and status bar.
+--- @param row table an info row element (a text panel holding label and value, then the bar)
+--- @return table entry { row, label, value, bar }
+local function poolEntry(row)
+    local textPanel = row.elements[1]
+    return { row = row, label = textPanel.elements[1], value = textPanel.elements[2], bar = row.elements[2] }
+end
 
-        if visual ~= nil then
-            local subType = animal:getSubType()
 
-            local name = animal:getName()
-            name = name ~= "" and (" (" .. name .. ")") or ""
-
-            local displayName = RLAnimalDisplayHelper.formatDisplayName(animal.uniqueId .. name, animal)
-            self.animalDetailTypeNameText:setText(displayName)
-            self.animalDetailTypeImage:setImageFilename(visual.store.imageFilename)
-
-            local ageMonth = g_i18n:formatNumMonth(age)
-            self.animalAgeText:setText(ageMonth)
-
-            local animalInfo = husbandry:getAnimalInfos(animal)
-
-            for a, b in ipairs(self.infoRow) do
-                local row = animalInfo[a]
-                b:setVisible(row ~= nil)
-
-                if row ~= nil then
-                    local valueText = row.valueText or g_i18n:formatVolume(row.value, 0, row.customUnitText)
-                    self.infoLabel[a]:setText(row.title)
-                    self.infoValue[a]:setText(valueText)
-                    self:setStatusBarValue(self.infoStatusBar[a], row.ratio, row.invertedBar, row.disabled)
-                end
-            end
-
-            local description = husbandry:getAnimalDescription(animal)
-            self.detailDescriptionText:setText(description)
-        end
+--- The page's row pool, built on the first draw: the page's own info rows, then clones of the first.
+--- @param frame table the Animals page
+--- @return table pool the NUM_PANE_ROWS entries, top to bottom
+local function ensureRowPool(frame)
+    if frame.rlPaneRowPool ~= nil then
+        return frame.rlPaneRowPool
     end
+    local pool = {}
+    for i, row in ipairs(frame.infoRow) do
+        pool[i] = poolEntry(row)
+    end
+    local ownRows = #pool
+    while #pool < RealisticLivestock_InGameMenuAnimalsFrame.NUM_PANE_ROWS do
+        pool[#pool + 1] = poolEntry(frame.infoRow[1]:clone(frame.livestockAttributesLayout))
+    end
+    frame.rlPaneRowPool = pool
+    frame.livestockAttributesLayout:invalidateLayout()
+    Log:debug("InGameMenuAnimalsFrame: row pool built, %d page rows plus %d clones", ownRows, #pool - ownRows)
+    return pool
+end
+
+
+--- The genetics line under the title, made on the first draw as a copy of the title text.
+--- @param frame table the Animals page
+--- @return table text the genetics text element
+local function ensureGeneticsText(frame)
+    if frame.rlGeneticsText ~= nil then
+        return frame.rlGeneticsText
+    end
+    local title = frame.animalDetailTypeNameText
+    local text = title:clone(title.parent)
+    text:applyProfile("rl_escAnimalGenetics")
+    frame.rlGeneticsText = text
+    Log:debug("InGameMenuAnimalsFrame: genetics line built under the title")
+    return text
+end
+
+
+--- Show the overall genetics in its tier colour under the title, or hide the line.
+--- @param frame table the Animals page
+--- @param genetics table|nil the pane header's genetics
+--- @param colorBlind boolean the colour-blind setting
+local function drawGenetics(frame, genetics, colorBlind)
+    local text = ensureGeneticsText(frame)
+    text:setVisible(genetics ~= nil)
+    if genetics == nil then
+        Log:trace("InGameMenuAnimalsFrame: no overall genetics, line hidden")
+        text:setText("")
+        return
+    end
+    text:setText(RLDetailPaneHelper.renderGeneticsText(genetics))
+    text:setTextColor(unpack(RLDetailPaneHelper.geneticsColor(genetics.colorKey, colorBlind)))
+end
+
+
+--- Fill every pool row from the page rows, hide the rest, the status bars and the page's own Age row.
+--- @param frame table the Animals page
+--- @param animal table the drawn animal
+--- @param rows table rows from RLAnimalPaneRows.pageRows
+--- @param colorBlind boolean the colour-blind setting
+local function drawRows(frame, animal, rows, colorBlind)
+    local pool = ensureRowPool(frame)
+    if #rows > #pool then
+        Log:warning("InGameMenuAnimalsFrame: farmId=%s uniqueId=%s has %d rows, the page shows %d",
+            tostring(animal.farmId), tostring(animal.uniqueId), #rows, #pool)
+    end
+    frame.animalAgeText.parent:setVisible(false)
+    for i, entry in ipairs(pool) do
+        local row = rows[i]
+        entry.row:setVisible(row ~= nil)
+        entry.bar:setVisible(false)
+        entry.label:setText(row ~= nil and RLDetailPaneHelper.renderRowLabel(row) or "")
+        entry.value:setText(row ~= nil and RLDetailPaneHelper.renderRowValue(row) or "")
+        local color = row ~= nil and RLDetailPaneHelper.rowValueColor(row, colorBlind)
+            or RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
+        entry.value:setTextColor(unpack(color))
+        Log:trace("InGameMenuAnimalsFrame: pool row %d %s", i, row ~= nil and tostring(row.labelKey or row.label)
+            or "hidden")
+    end
+    Log:debug("InGameMenuAnimalsFrame: farmId=%s uniqueId=%s drew %d of %d rows", tostring(animal.farmId),
+        tostring(animal.uniqueId), math.min(#rows, #pool), #pool)
+end
+
+
+--- Draw the middle column from the details pane: its title, overall genetics and page rows.
+--- @param superFunc function the base displayCluster, never called
+--- @param animal table the selected animal
+--- @param husbandry table the selected pen
+function RealisticLivestock_InGameMenuAnimalsFrame:displayCluster(superFunc, animal, husbandry)
+    if not (g_currentMission.isRunning or Platform.isMobile) then
+        Log:trace("InGameMenuAnimalsFrame:displayCluster: mission not running, nothing drawn")
+        return
+    end
+
+    local visual = g_currentMission.animalSystem:getVisualByAge(animal:getSubTypeIndex(), animal:getAge(), animal)
+    if visual == nil then
+        Log:trace("InGameMenuAnimalsFrame:displayCluster: uniqueId=%s has no visual, nothing drawn",
+            tostring(animal.uniqueId))
+        return
+    end
+
+    local display = RLAnimalInfoService.getAnimalDisplay(animal, husbandry)
+    local colorBlind = RLSeverityIcon.readColorBlindMode()
+    self.animalDetailTypeNameText:setText(display.typeName)
+    self.animalDetailTypeImage:setImageFilename(visual.store.imageFilename)
+    drawGenetics(self, display.pane.header.genetics, colorBlind)
+    drawRows(self, animal, RLAnimalPaneRows.pageRows(display.pane), colorBlind)
+    self.detailDescriptionText:setText(husbandry:getAnimalDescription(animal))
 end
 
 InGameMenuAnimalsFrame.displayCluster = Utils.overwrittenFunction(InGameMenuAnimalsFrame.displayCluster,
@@ -239,6 +326,38 @@ InGameMenuAnimalsFrame.displayCluster = Utils.overwrittenFunction(InGameMenuAnim
 
 
 
+--- Add the six status icon slots to a list card the first time it is filled, each with its own UV tables.
+--- @param cell table the list card
+local function ensureIconSlots(cell)
+    if cell:getAttribute(RLAnimalQuery.SLOT_NAMES[1]) ~= nil then
+        return
+    end
+    local profile = g_gui:getProfile("rlMenu_statusIcon")
+    for i, name in ipairs(RLAnimalQuery.SLOT_NAMES) do
+        local slot = BitmapElement.new()
+        slot:loadProfile(profile, true)
+        slot.name = name
+        -- A profile-loaded bitmap shares its UV tables with every other one, so a slice set on one draws on all.
+        for _, suffix in pairs(GuiOverlay.OVERLAY_STATE_SUFFIXES) do
+            local uvs = slot.overlay["uvs" .. suffix]
+            if uvs ~= nil then
+                slot.overlay["uvs" .. suffix] = table.clone(uvs)
+            end
+        end
+        cell:addElement(slot)
+        local position = GuiUtils.getNormalizedScreenValues(
+            RealisticLivestock_InGameMenuAnimalsFrame.ICON_SLOT_POSITIONS[i])
+        slot:setPosition(position[1], position[2])
+    end
+    cell:findAllAttributes()
+    Log:debug("InGameMenuAnimalsFrame: %d status icon slots added to a list card", #RLAnimalQuery.SLOT_NAMES)
+end
+
+
+--- Show the RLRM name line and the card's status icons; hide the count.
+--- @param subTypeIndex integer the list section
+--- @param animalIndex integer the animal's index in its section
+--- @param cell table the list card
 function RealisticLivestock_InGameMenuAnimalsFrame:populateCellForItemInSection(_, subTypeIndex, animalIndex, cell)
     local subType = self.husbandrySubTypes[subTypeIndex]
     local animal = self.subTypeIndexToClusters[subType][animalIndex]
@@ -248,6 +367,11 @@ function RealisticLivestock_InGameMenuAnimalsFrame:populateCellForItemInSection(
         cell:getAttribute("name"):setText(RLAnimalDisplayHelper.formatDisplayName(baseName, animal))
         cell:getAttribute("count"):setVisible(false)
     end
+
+    ensureIconSlots(cell)
+    local icons = RLAnimalQuery.resolveStatusIcons(RLAnimalQuery.formatAnimalRow({ cluster = animal }))
+    RLAnimalQuery.applyStatusIconSlots(cell, RLAnimalQuery.SLOT_NAMES, icons)
+    Log:trace("InGameMenuAnimalsFrame: card uniqueId=%s shows %d status icon(s)", tostring(animal.uniqueId), #icons)
 end
 
 InGameMenuAnimalsFrame.populateCellForItemInSection = Utils.appendedFunction(
