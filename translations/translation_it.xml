@@ -104,6 +104,34 @@
         <text name="rl_ui_noMaleAnimal" text="Nessun maschio adatto"/>
         <text name="rl_ui_recoveringLastBirth" text="In ripresa dall'ultimo parto"/>
         <text name="rl_ui_tooYoung" text="Troppo giovane"/>
+        <text name="rl_ui_none" text="Nessuno"/>
+        <text name="rl_ui_ready" text="Pronto"/>
+        <text name="rl_ui_pane_health" text="Salute"/>
+        <text name="rl_ui_pane_disease" text="Malattia"/>
+        <text name="rl_ui_pane_offspring" text="Prole"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Ha già partorito"/>
+        <text name="rl_ui_pane_pregnancy" text="Gravidanza"/>
+        <text name="rl_ui_pane_breeding" text="Riproduzione"/>
+        <text name="rl_ui_pane_due" text="previsto %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccino in scadenza"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="Nessuna riproduzione o resa"/>
+        <text name="rl_ui_pane_meatValue" text="Carne"/>
+        <text name="rl_ui_pane_valueAs" text="Valore come"/>
+        <text name="rl_ui_pane_perDay" text="Al giorno"/>
+        <text name="rl_ui_pane_breedingValue" text="Da riproduzione"/>
+        <text name="rl_ui_pane_productionValue" text="Da produzione"/>
+        <text name="rl_ui_pane_askingPrice" text="Prezzo richiesto"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Malato - non vendibile"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrato"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Oltre l'età riproduttiva"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="Nessuna resa"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Non ha mai partorito"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Troppo giovane per produrre"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="In asciutta"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Oltre l'età produttiva"/>
         <text name="rl_ui_pregnant" text="Incinta"/>
         <text name="rl_ui_lactating" text="In lattazione"/>
         <text name="rl_ui_canReproduce" text="Può riprodursi"/>
@@ -119,6 +147,7 @@
         <text name="rl_ui_male" text="Maschio"/>
         <text name="rl_ui_female" text="Femmina"/>
         <text name="rl_ui_weight" text="Peso"/>
+        <text name="rl_ui_weightWithNormal" text="%s (media %s)"/>
         <text name="rl_ui_targetWeight" text="Peso obiettivo"/>
         <text name="rl_ui_value" text="Valore"/>
         <text name="rl_ui_valuePerKilo" text="Valore per kg"/>
@@ -212,7 +241,7 @@
         <text name="rl_ui_output_pallets_goatMilk" text="Latte di capra"/>
         <text name="rl_ui_output_pallets_milk" text="Pallet di latte"/>
         <text name="rl_ui_output_pallets" text="Pallet"/>
-        <text name="rl_ui_amountPerDay" text="%s L/giorno" tag="format"/>
+        <text name="rl_ui_amountPerDay" text="%s/giorno" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s/mese" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>
 
@@ -488,7 +517,7 @@
         <text name="rl_help_monitors_title" text="Monitor"/>
         <text name="rl_help_monitors_1" text="Per visualizzare la maggior parte delle statistiche di un animale, devi applicargli un tag di monitoraggio tramite il menu animali (dove acquisti e vendi gli animali). I tag di monitoraggio sono visibili anche sull'animale, sull'orecchio sinistro accanto al tag ID."/>
         <text name="rl_help_monitors_2" text="I tag di monitoraggio mostrano informazioni importanti come salute, peso, lattazione, produzione e fabbisogno di paglia, cibo e acqua."/>
-        <text name="rl_help_monitors_3" text="Applicare un tag a un animale comporta un piccolo abbonamento mensile basato sulla specie dell'animale. Se decidi di rimuoverlo, il tag verrà rimosso all'inizio del mese successivo."/>
+        <text name="rl_help_monitors_3" text="I tag di monitoraggio sono gratuiti. Se decidi di rimuoverlo, il tag verrà rimosso all'inizio del mese successivo."/>
 
         <text name="rl_help_pregnancy_title" text="Gravidanza"/>
         <text name="rl_help_pregnancy_1" text="Le femmine richiedono almeno 1 maschio per poter potenzialmente rimanere incinte. Entrambi gli animali devono avere età e salute corrette e devono appartenere alla stessa specie. L'accoppiamento tra razze diverse (ad es. mucca Holstein e toro Angus) è consentito."/>
@@ -540,7 +569,7 @@
 
         <text name="rl_disease_mastitis" text="Mastite"/>
 
-        <text name="rl_disease_cvm" text="Malformazione vertebrale congenita (CVM)"/>
+        <text name="rl_disease_cvm" text="CVM"/>
 
         <text name="rl_disease_footAndMouth" text="Afta epizootica"/>
 
@@ -548,8 +577,8 @@
 
         <text name="rl_disease_avianFluLPAI" text="Influenza aviaria a bassa patogenicità (LPAI)"/>
         <text name="rl_disease_avianFluHPAI" text="Influenza aviaria ad alta patogenicità (HPAI)"/>
-        <text name="rl_disease_brd" text="Complesso delle malattie respiratorie bovine (BRD)"/>
-        <text name="rl_disease_clostridial" text="Malattia del rene molle"/>
+        <text name="rl_disease_brd" text="BRD"/>
+        <text name="rl_disease_clostridial" text="Enterotossiemia"/>
         <text name="rl_disease_colic" text="Colica"/>
         <text name="rl_disease_footRot" text="Pedaina"/>
 
@@ -686,14 +715,11 @@
         <text name="input_RL_MENU" text="Apri menu RL"/>
         <text name="input_RL_RENAME" text="Rinomina"/>
         <text name="input_RL_CYCLE_FILTER" text="Cambia filtro salvato"/>
-        <text name="rl_menu_info_children" text="Figli"/>
         <text name="rl_menu_info_diseases_header" text="Malattie"/>
         <text name="rl_menu_info_empty_no_animals" text="Nessun animale in questo allevamento"/>
         <text name="rl_menu_info_empty_no_husbandries" text="Serve almeno un allevamento per visualizzare gli animali"/>
         <text name="rl_menu_info_filter_button" text="Filtro"/>
         <text name="rl_menu_info_genetics_header" text="Genetica"/>
-        <text name="rl_menu_info_input_header" text="Input (monitorato)"/>
-        <text name="rl_menu_info_output_header" text="Output (monitorato)"/>
         <text name="rl_menu_info_pedigree_header" text="Pedigree"/>
         <text name="rl_menu_info_pen_information" text="Informazioni recinto"/>
         <text name="rl_menu_info_title" text="Gestione"/>
