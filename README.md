@@ -3,81 +3,59 @@
 
 # FS25 Realistic Livestock - Ritter version
 
-Replaces FS25's simple animal clusters with individually tracked animals - each with unique genetics, breeding, diseases, and production traits. A maintained version of Arrow-kb's [Realistic Livestock](https://github.com/Arrow-kb/FS25_RealisticLivestock) mod.
+Replaces FS25's simple animal clusters with individually tracked animals - each with its own genetics, breeding, health, and production.
 
-Every animal is tracked separately with its own identity, genetic makeup, health status, and production output. Genetics are inherited through breeding, diseases can spread and require treatment, and production is driven by each animal's individual traits. Everything is managed from the RL Menu - a dedicated tabbed interface for browsing, trading, moving, filtering, and automating your herds.
-
-This is a maintained version of the original mod by Arrow-kb, who has discontinued development. The goal is to keep the mod working, fix bugs, and make improvements where needed. While less ambitious in scope than the original roadmap, this version focuses on stability and reliability.
-
-**[User Documentation](https://rittermod.github.io/FS25_RealisticLivestockRM/)** - Guides and per-species factsheets covering genetics, breeding, diseases, production, and settings.
+Every animal has its own identity, inherited genetics, health, weight, and production. Animals pass their traits on when they breed, and catch and spread diseases that need treatment. You manage it all from the RL Menu, a tabbed menu for browsing, trading, moving, filtering, and automating your herds.
 
 ## Features
 
-- Individual animal tracking with unique identity (farm ID, unique ID, birthday)
-- Genetics system with heritable traits that affect production output
-- Genetics display in animal names with configurable detail level (average score or full trait breakdown)
-- Breeding and reproduction with pregnancy mechanics and genetic inheritance
-- AI insemination system with semen dewars
-- Disease simulation with ten diseases across cows, pigs, sheep, goats, chickens, horses and alpacas - a hidden phase before symptoms on harder settings, spread within a pen, immunity, vaccination, paid treatment and culling, with five difficulty levels and a per-disease on/off list
-- Animal monitoring to track individual animals over time
-- Weight system tied to genetics and feeding
-- Animal marking and castration
-- RL Menu: a standalone tabbed menu (default Right Shift + O, also opened from pens, dealers, and trailers) covering all animal management - animal browsing with pedigree/genetics/disease detail, moving, selling, buying, AI straw purchases, messages, and trailer loading/unloading
-- Saveable animal filters: build reusable filters in-game (age, gender, pregnancy, genetics, weight, health, diseases, treatment, vaccination, and more) and cycle them with F across the menu tabs
-- Herdsman automation: named daily tasks (sell, move, buy, cull, treat, vaccinate, castrate, naming, AI insemination, horse care) driven by saved filters, with per-task caps, budgets, and a herdsman wage
-- Animal Country of Origin setting: choose the country new animals are registered in (ear tags, identifiers)
-- Dealer controls: choose which animals and age groups the dealer offers, and whether it stocks Budget, Standard or Premium quality animals
-- Daily summary mode for message log
-- In-game help pages covering monitors, pregnancy, production, weight, and genetics
-- Beans and Alpacas DLC support: Brahman cattle, and alpacas as a full animal type with fleece, happiness, leading on the leash and shearing, by hand or by the animal worker
-- Highland cattle support, with ear tags, monitors and bull nose rings
-- Animal pack system: third-party mods can add new breeds or adjust animal balance
-- Mod interface: other mods can create, list, value and move Realistic Livestock animals through a supported interface
-- Map support: Hof Bergmann 1.3.0.1 to 1.4.5.0 (ducks, geese, cats, rabbits, alpacas, quail) with automatic version-aware compatibility; 1.5 is not supported
-- Map support: Witcombe (UK breeds - Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester, plus Hereford heritage profile) with automatic version-aware compatibility
-- Map support: Le Mechet (French breeds - Charolais, Montbeliarde, Simmental, Vosgienne) with automatic version-aware compatibility
-- Map support: Geistal (drakes for its ducks, and rabbits with earlier breeding and larger litters) with automatic version-aware compatibility
-- Simple support for butchers using Extended Production Point (EPP) mod
-- Mod compatibility checks at startup: hard-block dialog for incompatible mods, plus a dismissible warning tier for mods known to degrade gameplay
-- In-game warning when two map bridges or animal packs replace the same animal type's husbandry config (last-loaded wins; first one's animals can render as ghosts)
-- Mod compatibility bridges for foreign mods that overlap RLRM's hooks - currently coexists with Seasonal Wool Production (Argsy Gaming) without double wool output
-- Multiplayer support (server-authoritative)
+- Individual animals with names, ear tags, and genetics that drive health, fertility, production, and value
+- Breeding with pregnancy, inherited traits, and artificial insemination from semen dewars
+- Weight that follows feeding and genetics, and raises an animal's value
+- Deaths from age, poor health, disease, accidents, and bad births, which a setting turns off
+- Diseases that spread within a pen, with vaccination, treatment, culling, and difficulty settings
+- Animal monitors, marking, and castration
+- RL Menu: one tabbed menu to buy, sell, and move animals, buy semen straws, read messages, and load trailers
+- Saved filters for the animal lists, cycled with F
+- Herdsman: daily tasks driven by saved filters, from selling and buying to vaccination and horse care
+- Dealer controls: which animals and ages the dealer offers, and Budget, Standard, or Premium stock
+- Beans and Alpacas DLC: Brahman cattle, and alpacas with fleece, leading, and shearing
+- Highlands Fishing Expansion: Highland cattle with ear tags, monitors, and bull nose rings
+- Animal pack system for third-party breed mods
+- Deliveries to Extended Production Point (EPP) butchers
+- Multiplayer support
 
-## Supported Maps & Packs
+## Supported maps and packs
 
-RLRM works on virtually any map out of the box. It does not need to be on a list. The maps below are special only because they add their own custom animal types or breeds, which need built-in support for those extras to get the full RLRM treatment (genetics, breeding, reproduction). On any other map, the standard animals just work.
+RLRM works on almost any map. The maps below add their own animals or breeds, and built-in support gives those animals genetics and breeding too.
 
 **Maps:**
-- [Hof Bergmann](https://www.lsfarming-mods.com/) 1.3.0.1 to 1.4.5.0 - ducks, geese, cats, rabbits, alpacas, quail with full breeding support; version 1.5 is not supported
-- [Witcombe](https://oxygendavid.itch.io/witcombe-park-farm) - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) with full breeding support; Hereford heritage profile
-- [Le Mechet](https://farming-simulator.com/mod.php?mod_id=357964) - French breeds (Charolais, Montbeliarde, Simmental, Vosgienne) with full breeding support
-- Geistal - drakes for its ducks, and rabbits with earlier breeding and larger litters
+- [Witcombe](https://oxygendavid.itch.io/witcombe-park-farm) - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester, Hereford)
+- [Le Mechet](https://farming-simulator.com/mod.php?mod_id=357964) - French breeds (Charolais, Montbeliarde, Simmental, Vosgienne)
+- [Geistal](https://www.farming-simulator.com/mod.php?mod_id=337082) - drakes for its ducks, and rabbits that breed earlier with larger litters
+- [Hof Bergmann](https://www.lsfarming-mods.com/) 1.3.0.1 to 1.4.5.0 - ducks, geese, cats, rabbits, alpacas, and quail; not version 1.5
 
-**Animal Packs:**
-- [Cow Breeds Pack for RLRM](https://github.com/ConGan98/FS25_CowBreedsRLRM) by ConGan98 - additional cattle breeds
-- [Sheep Breeds Pack for RLRM](https://github.com/ConGan98/FS25_SheepBreedsRLRM) by ConGan98 - additional sheep breeds
-- [Horse Breeds Pack for RLRM](https://github.com/ConGan98/FS25_HorseBreedsRLRM) by ConGan98 - additional horse breeds
-
-## Notes
-
-- Savegame data from Arrow-kb's original version is automatically migrated on first load
-- Font Library mod is no longer required (functionality has been inlined)
-- Incompatible with FS25_EnhancedLivestock, FS25_MoreVisualAnimals, and FS25_EnhancedAnimalSystem (use FS25_MoreVisualAnimalsRM instead of FS25_MoreVisualAnimals)
-
-## Installation
-
-Place `FS25_RealisticLivestockRM.zip` in your mods folder.
-
-**Migrating from Arrow-kb's version:** Remove `FS25_RealisticLivestock.zip` and `FS25_FontLibrary.zip`. Back up your savegame first, then load it - data migrates automatically.
-
-## Changelog
-See the [CHANGELOG](CHANGELOG.md) for a detailed list of changes, fixes, and improvements in this version.
+**Breed packs by ConGan98:**
+- [Cow Breeds](https://github.com/ConGan98/FS25_CowBreedsRLRM) - more cattle breeds; not with Le Mechet
+- [Sheep Breeds](https://github.com/ConGan98/FS25_SheepBreedsRLRM) - more sheep and goat breeds
+- [Pig Breeds](https://github.com/ConGan98/FS25_PigBreedsRLRM) - more pig breeds
+- [Horse Breeds](https://github.com/ConGan98/FS25_HorseBreedsRLRM) - more horse breeds
+- [Chicken Breeds](https://github.com/ConGan98/FS25_ChickenBreedsRLRM) - more chicken breeds, plus ducks, geese, and turkeys
 
 ## Credits
 
-My version of the awesome [FS25 Realistic Livestock](https://github.com/Arrow-kb/FS25_RealisticLivestock) mod by [Arrow-kb](https://github.com/Arrow-kb) (v1.2.0.5), released under GPL-3 license.
+- Based on Arrow-kb's [Realistic Livestock](https://github.com/Arrow-kb/FS25_RealisticLivestock) (v1.2.0.5, GPL-3)
+- Changes to the disease system are inspired by Renfordt's [Enhanced Livestock](https://github.com/renfordt/FS25_EnhancedLivestock) (GPL-3), with some parts converted directly from it
+- Translations by Cyber-Syntax, FirenzeIT, frezer89, Kalderone Daniil_ua, Mapolap, Nozem1982, squall39, and zarvaoo_16
 
-Changes to the disease system are inspired by Renfordt's [Enhanced Livestock](https://github.com/renfordt/FS25_EnhancedLivestock), also released under GPL-3 license, with some parts converted directly from it.
+## Notes
+
+- Incompatible with FS25_RealisticLivestock, FS25_EnhancedLivestock, FS25_EnhancedAnimalSystem, FS25_AnimalFoodCalculator, and FS25_MoreVisualAnimals (RLRM has its own Maximum Visual Animals setting)
+- Works with Argsy Gaming's Seasonal Wool Production, but wool output then no longer follows each sheep's genetics
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
 ## License
 This mod is released under GPL-3 license. See the [LICENSE](LICENSE) file for details.
