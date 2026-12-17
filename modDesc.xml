@@ -12,16 +12,20 @@ Replaces FS25's simple animal clusters with individually tracked animals - each 
 
 Every animal has its own identity, inherited genetics, health, weight, and production. Animals pass their traits on when they breed, and catch and spread diseases that need treatment. You manage it all from the RL Menu, a tabbed menu for browsing, trading, moving, filtering, and automating your herds.
 
+Features:
+- Individual animals with names, ear tags, and genetics that drive health, fertility, production, and value
+- Breeding with pregnancy, inherited traits, and artificial insemination from semen dewars
+- Weight that follows feeding and genetics, and raises an animal's value
+- Deaths from age, poor health, disease, accidents, and bad births, which a setting turns off
+- Diseases that spread within a pen, with vaccination, treatment, culling, and difficulty settings
+- Animal monitors, marking, and castration
+- RL Menu: one tabbed menu to buy, sell, and move animals, buy semen straws, read messages, and load trailers
+- Multiplayer support
+
 RLRM works on almost any map. Maps that add their own animals or breeds, and ConGan98's breed packs, are listed in the documentation.
 
 Credits:
 - Based on Arrow-kb's Realistic Livestock (v1.2.0.5, GPL-3)
-- Changes to the disease system are inspired by Renfordt's Enhanced Livestock (GPL-3), with some parts converted directly from it
-- Translations by Cyber-Syntax, FirenzeIT, frezer89, Kalderone Daniil_ua, Mapolap, Nozem1982, squall39, and zarvaoo_16
-
-Notes:
-- Incompatible with FS25_RealisticLivestock, FS25_EnhancedLivestock, FS25_EnhancedAnimalSystem, FS25_AnimalFoodCalculator, and FS25_MoreVisualAnimals (RLRM has its own Maximum Visual Animals setting)
-- Works with Argsy Gaming's Seasonal Wool Production, but wool output then no longer follows each sheep's genetics
 
 Documentation: https://rittermod.github.io/FS25_RealisticLivestockRM
 Source code and issue tracker: https://github.com/rittermod/FS25_RealisticLivestockRM
