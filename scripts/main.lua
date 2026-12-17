@@ -386,12 +386,3 @@ source(modDirectory .. "scripts/utils/RLDebugUtils.lua")
 -- =============================================================================
 
 RLMenu.install()
-
--- =============================================================================
--- TESTING (conditional - delete tests/ folder for production)
--- =============================================================================
-
-local testRunnerPath = modDirectory .. "scripts/tests/RLTestRunner.lua"
-if fileExists(testRunnerPath) then
-    source(testRunnerPath)
-end
