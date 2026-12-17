@@ -7,19 +7,21 @@
     </title>
     <description>
         <en>
-            <![CDATA[Replaces FS25's simple animal clusters with individually tracked animals - each with unique genetics, breeding, diseases, and production traits. A maintained version of Arrow-kb's Realistic Livestock mod.
+            <![CDATA[
+Replaces FS25's simple animal clusters with individually tracked animals - each with its own genetics, breeding, health, and production.
 
-Every animal is tracked separately with its own identity, genetic makeup, health status, and production output. Genetics are inherited through breeding, diseases can spread and require treatment, and production is driven by each animal's individual traits. Everything is managed from the RL Menu - a dedicated tabbed interface for browsing, trading, moving, filtering, and automating your herds.
+Every animal has its own identity, inherited genetics, health, weight, and production. Animals pass their traits on when they breed, and catch and spread diseases that need treatment. You manage it all from the RL Menu, a tabbed menu for browsing, trading, moving, filtering, and automating your herds.
 
-This is a maintained version of the original Realistic Livestock mod by Arrow-kb, who has discontinued development. The goal is to keep the mod working, fix bugs, and make improvements where needed.
+RLRM works on almost any map. Maps that add their own animals or breeds, and ConGan98's breed packs, are listed in the documentation.
+
+Credits:
+- Based on Arrow-kb's Realistic Livestock (v1.2.0.5, GPL-3)
+- Changes to the disease system are inspired by Renfordt's Enhanced Livestock (GPL-3), with some parts converted directly from it
+- Translations by Cyber-Syntax, FirenzeIT, frezer89, Kalderone Daniil_ua, Mapolap, Nozem1982, squall39, and zarvaoo_16
 
 Notes:
-- Based on Arrow-kb's Realistic Livestock mod (v1.2.0.5), released under GPL-3 license
-- Changes to the disease system are inspired by Renfordt's Enhanced Livestock (released under GPL-3 license), with some parts converted directly from it
-- Savegame data from Arrow-kb's original version is automatically migrated on first load
-- Font Library mod is no longer required
-- Incompatible with FS25_EnhancedLivestock, FS25_MoreVisualAnimals, and FS25_EnhancedAnimalSystem
-- Works on virtually any map; maps that add their own custom animals or breeds have built-in support (see docs)
+- Incompatible with FS25_RealisticLivestock, FS25_EnhancedLivestock, FS25_EnhancedAnimalSystem, FS25_AnimalFoodCalculator, and FS25_MoreVisualAnimals (RLRM has its own Maximum Visual Animals setting)
+- Works with Argsy Gaming's Seasonal Wool Production, but wool output then no longer follows each sheep's genetics
 
 Documentation: https://rittermod.github.io/FS25_RealisticLivestockRM
 Source code and issue tracker: https://github.com/rittermod/FS25_RealisticLivestockRM
