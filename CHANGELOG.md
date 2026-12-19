@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.0.0-dev.3:
+
+### Heads up before you update
+- A singleplayer save that already uses a custom animals file keeps loading it for now, but the setting can no longer be turned off in the game.
+
+### Breaking
+- Removed the Use Custom Animals and Set Animals XML Path settings from the Settings tab.
+
+### Added
+- Added a supported way for animal pack mods to change an animal's meat, breeding and production values, so every sale, payout and display shows the change.
+- Added a Sale price line to the animal details pane when another mod changes an animal's sale price without changing its values.
+- Added a note to the animal details pane and the Animals page in the ESC menu that explains values shown as ? on an animal without a monitor.
+
+### Changed
+- Changed the animal details pane to show the per day amounts beside the values and the diseases beside Genetics.
+
+### Fixed
+- Fixed errors in breeding and prices for an animal type that a custom animals file or a map adds with a fertility curve that has no readable keys.
+
 ## 1.5.0.0-dev.2:
 - Changed animal monitors to be free, so no monthly monitor fee is charged.
 - Changed the animal details pane to list food, water, straw and manure per day in a fixed order beside Genetics, and removed its Pedigree section.
