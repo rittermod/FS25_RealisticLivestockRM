@@ -1829,11 +1829,101 @@ local function foldedFallback(animal, inputs)
     return foldDiseases(animal, (RLAnimalValue.getMeatValue(nil, inputs)))
 end
 
---- Every value of this animal: getAllValues with every part disease-folded, plus best = { value, part }.
+local VALUE_PARTS = { "meat", "breeding", "production" }
+
+-- Recursion guard: animals whose pack adjustment is running; a nested value read of one gets RLRM's own values.
+local adjustingAnimals = setmetatable({}, { __mode = "k" })
+
+-- One WARNING per cause per map load; later occurrences log at DEBUG.
+local warnedAdjustment = {}
+
+--- Log a pack-adjustment fault: WARNING the first time per cause, DEBUG after.
+--- @param cause string "raised", "noTable" or "badPart"
+--- @param format string the log format
+--- @param ... any the format arguments
+local function warnAdjustment(cause, format, ...)
+    if warnedAdjustment[cause] then
+        Log:debug(format, ...)
+        return
+    end
+    warnedAdjustment[cause] = true
+    Log:warning(format .. " (further ones at DEBUG)", ...)
+end
+
+--- True for a value a pack may return: a finite number, 0 or above (NaN fails every comparison).
+--- @param value any
+--- @return boolean
+local function isAcceptedValue(value)
+    return type(value) == "number" and value >= 0 and value < math.huge
+end
+
+--- Hand RLRM's unfolded parts to RealisticLivestockAPI.adjustAnimalValues and write back what it may change.
+--- @param animal table Animal instance
+--- @param values table the getAllValues table; its meat, breeding and production cells are updated in place
+local function applyPackAdjustment(animal, values)
+    local api = RealisticLivestockAPI
+    if api == nil then
+        Log:trace("Animal:getValues: farmId=%s uniqueId=%s no RealisticLivestockAPI, no pack adjustment",
+            tostring(animal.farmId), tostring(animal.uniqueId))
+        return
+    end
+
+    if adjustingAnimals[animal] then
+        Log:trace("Animal:getValues: farmId=%s uniqueId=%s recursion guard: read inside a pack adjustment, no hook",
+            tostring(animal.farmId), tostring(animal.uniqueId))
+        return
+    end
+
+    adjustingAnimals[animal] = true
+    local ok, result = pcall(function()
+        local plain = { meat = values.meat.value, breeding = values.breeding.value,
+            production = values.production.value }
+        return api.adjustAnimalValues(animal, plain, api.describeAnimal(animal))
+    end)
+    adjustingAnimals[animal] = nil
+    if not ok or type(result) ~= "table" then
+        warnAdjustment(ok and "noTable" or "raised",
+            "Animal:getValues: farmId=%s uniqueId=%s a value adjustment %s, RLRM's values kept: %s",
+            tostring(animal.farmId), tostring(animal.uniqueId), ok and "returned no table" or "raised",
+            tostring(result))
+        return
+    end
+
+    local rejected = {}
+    for _, part in ipairs(VALUE_PARTS) do
+        local cell, given = values[part], result[part]
+        if cell.value == nil then
+            if given ~= nil then
+                Log:debug("Animal:getValues: farmId=%s uniqueId=%s %s ignored, RLRM has no %s value (%s)",
+                    tostring(animal.farmId), tostring(animal.uniqueId), tostring(given), part, tostring(cell.reason))
+            end
+        elseif isAcceptedValue(given) then
+            if given ~= cell.value then
+                Log:trace("Animal:getValues: farmId=%s uniqueId=%s %s %s -> %s by a pack", tostring(animal.farmId),
+                    tostring(animal.uniqueId), part, tostring(cell.value), tostring(given))
+            end
+            cell.value = given
+        else
+            table.insert(rejected, string.format("%s=%s", part, tostring(given)))
+        end
+    end
+    if #rejected > 0 then
+        warnAdjustment("badPart",
+            "Animal:getValues: farmId=%s uniqueId=%s a value adjustment returned %s, RLRM's kept for each",
+            tostring(animal.farmId), tostring(animal.uniqueId), table.concat(rejected, " "))
+    end
+end
+
+--- Every value of this animal after any pack adjustment, the herd recomposed, disease-folded, plus best.
 --- @return table values { meat, breeding, production, herd, best }; each part disease-folded, nil kept nil
 function Animal:getValues()
     local env, inputs = buildValueInputs(self)
     local values = RLAnimalValue.getAllValues(env.valueData, inputs)
+
+    applyPackAdjustment(self, values)
+    local herdValue, herdReason, herdPart = RLAnimalValue.composeHerd(values.breeding.value,
+        values.breeding.reason, values.production.value, inputs.careRole)
+    values.herd = { value = herdValue, reason = herdReason, part = herdPart }
 
     local meat = foldDiseases(self, values.meat.value)
     local herd = foldDiseases(self, values.herd.value)

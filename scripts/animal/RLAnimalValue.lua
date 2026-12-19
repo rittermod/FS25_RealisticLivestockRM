@@ -638,6 +638,16 @@ end
 -- Public functions
 -- ============================================================
 
+--- The herd value from the two parts (the local above): `Animal:getValues` recomposes it after a pack adjustment.
+---@param breeding number|nil the breeding part
+---@param breedingReason string|nil why the breeding part is missing
+---@param production number|nil the production part
+---@param careRole string|nil the care role ("producer" counts a production part of 0)
+---@return number|nil value the herd value
+---@return string|nil reason why there is no herd value
+---@return string|nil part "breeding" | "production", nil with no herd value
+RLAnimalValue.composeHerd = composeHerd
+
 --- The meat value of one animal; nil when its value data is incomplete, or absent with no subtype in the inputs.
 ---@param valueData table|nil the subtype's resolved value table (RLValueData.get); nil prices the sale formula fallback
 ---@param inputs table age, weight, gender, isCastrated, isParent, isPregnant, genetics, health (0-100); subType,
