@@ -474,11 +474,12 @@ function RealisticLivestock_AnimalSystem:loadAnimals(_, xmlFile, directory, cust
 
             end
 
-            local fertility = self:loadAnimCurve(xmlFile, key .. ".fertility")
+            -- Float ages and values; nil when the element is absent or loads no key, so the type takes the default
+            local fertility = RLAnimCurveLoader.loadFloat(xmlFile, key .. ".fertility")
 
             if fertility == nil then
 
-                Log:trace("loadAnimals: type '%s' declares no fertility curve, using the default", name)
+                Log:trace("loadAnimals: type '%s' has no readable fertility curve, using the default", name)
                 fertility = AnimCurve.new(linearInterpolator1)
 
                 for i = 0, 120, 6 do
