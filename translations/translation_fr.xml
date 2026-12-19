@@ -124,6 +124,7 @@
         <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
         <text name="rl_ui_pane_productionValue" text="Production stock"/>
         <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_salePrice" text="Sale price"/>
         <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
         <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
         <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>

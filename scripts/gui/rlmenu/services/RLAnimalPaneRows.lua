@@ -295,7 +295,7 @@ local function buildProduction(facts)
 end
 
 
---- The value block: each part's money value, 0 where it has none, then the asking price or the sick note last.
+--- The value block: each part's money value, 0 where it has none, then the asking or sale price, then the sick note.
 --- @param facts table from RLAnimalInfoService.getPaneFacts
 --- @return table rows the value block's row descriptors
 local function buildValues(facts)
@@ -314,6 +314,10 @@ local function buildValues(facts)
     if facts.askingPrice ~= nil then
         Log:trace("RLAnimalPaneRows: asking price line")
         rows[#rows + 1] = { labelKey = "rl_ui_pane_askingPrice", money = facts.askingPrice }
+    end
+    if facts.salePrice ~= nil then
+        Log:trace("RLAnimalPaneRows: sale price line")
+        rows[#rows + 1] = { labelKey = "rl_ui_pane_salePrice", money = facts.salePrice }
     end
     if facts.sickCannotBeSold == true then
         Log:trace("RLAnimalPaneRows: sick-cannot-be-sold note line")

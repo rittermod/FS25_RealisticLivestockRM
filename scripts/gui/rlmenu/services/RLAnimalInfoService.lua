@@ -333,7 +333,8 @@ end
 --- the animal.
 --- @param animal table the animal
 --- @param husbandry table|nil the selected pen; nil shows every monitor-gated row
---- @param opts table|nil { isDealer = true } on the Buy tab, which adds the asking price
+--- @param opts table|nil { isDealer = true } on the Buy tab, which adds the asking price; elsewhere a sale price
+---   another mod moved off the best value adds salePrice
 --- @return table facts the input of RLAnimalPaneRows.build
 function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
     local animalSystem = g_currentMission.animalSystem
@@ -454,6 +455,18 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
 
     if isDealer then
         facts.askingPrice = RLAnimalBuyService.computeBuyPrice(animal)
+    else
+        -- Another mod's getSellPrice wrap is the only way the two differ; compared in whole units, as the pane shows.
+        local sale = animal:getSellPrice()
+        local best = facts.values.best.value
+        if math.floor(sale) ~= math.floor(best) then
+            facts.salePrice = sale
+            Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s sale price %s differs from best value %s",
+                tostring(animal.uniqueId), tostring(sale), tostring(best))
+        else
+            Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s sale price %s shows as best value %s, no line",
+                tostring(animal.uniqueId), tostring(sale), tostring(best))
+        end
     end
 
     facts.sickCannotBeSold = isOwnedByViewingFarm(animal) and not RLDiseaseSaleGate.check(animal)
@@ -465,12 +478,12 @@ function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
 
     Log:debug("RLAnimalInfoService.getPaneFacts: farmId=%s uniqueId=%s type=%s monitored=%s inPen=%s dealer=%s"
         .. " breeding=%s lactating=%s output=%s diseases=%d sickCannotBeSold=%s health=%s age=%s onset=%s"
-        .. " weightShare=%s genetics=%d monitor=%s perDay=%d", tostring(animal.farmId),
+        .. " weightShare=%s genetics=%d monitor=%s perDay=%d salePrice=%s", tostring(animal.farmId),
         tostring(animal.uniqueId), tostring(typeName), tostring(facts.monitored), tostring(inPen), tostring(isDealer),
         tostring(facts.breedingReasonKey), tostring(facts.isLactating), tostring(facts.outputLabel),
         #facts.diseaseRows, tostring(facts.sickCannotBeSold), tostring(healthPercent), tostring(age),
         tostring(oldAgeOnset), tostring(weightShare), #facts.geneticsRows, tostring(hasMonitor == true),
-        #facts.perDayRows)
+        #facts.perDayRows, tostring(facts.salePrice))
     return facts
 end
 
