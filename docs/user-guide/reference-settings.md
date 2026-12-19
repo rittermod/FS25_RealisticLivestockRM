@@ -1,6 +1,6 @@
 # Settings Reference
 
-All Realistic Livestock RM settings live in the RL Menu's **Settings** tab (it opens on the **General** sub-tab, where all of the options below are). The quickest way there: open the in-game menu (ESC), go to **Game Settings**, scroll to the **Realistic Livestock** section at the bottom, and press **Open Settings**. You can also open the RL Menu directly with its hotkey - it defaults to **Right Shift + O** (remappable in Settings -> Controls); look for "Open RL Menu" in the game's input bindings. If your installation was set up before this default was added, the key may not be assigned automatically - bind or reset it manually. *(Older versions listed every setting directly on the Game Settings page; those rows have moved here.)*
+All Realistic Livestock RM settings live in the RL Menu's **Settings** tab (it opens on the **General** sub-tab, where the options below are, apart from the Custom Animals settings, which are no longer shown). The quickest way there: open the in-game menu (ESC), go to **Game Settings**, scroll to the **Realistic Livestock** section at the bottom, and press **Open Settings**. You can also open the RL Menu directly with its hotkey - it defaults to **Right Shift + O** (remappable in Settings -> Controls); look for "Open RL Menu" in the game's input bindings. If your installation was set up before this default was added, the key may not be assigned automatically - bind or reset it manually. *(Older versions listed every setting directly on the Game Settings page; those rows have moved here.)*
 
 Most settings are saved per-savegame and synced in multiplayer, and in multiplayer can only be changed by an admin - everyone else sees them read-only. The one exception is **Set Maximum Visual Animals** (under Customisation below): it is a per-machine display preference, saved locally on your own computer, never synced, and any player can change their own.
 
@@ -99,16 +99,11 @@ These settings only change how genetics are DISPLAYED. They are unrelated to **D
 
 ## Custom Animals
 
-| Setting | Default | Options | Description |
-|---------|---------|---------|-------------|
-| **Use Custom Animals** | Off | Off / On | Enables loading your own animal definitions instead of the default. Allows modifying animal stats, production curves, prices, etc. Your files must be unzipped, in their own folder in your mods folder. **Requires game restart to take effect.** Not available in multiplayer. |
-| **Set Animals XML Path** | - | Button | Opens a file picker on your mods folder to select your custom config XML. Only available when Custom Animals is enabled. |
+The **Use Custom Animals** and **Set Animals XML Path** settings are no longer shown on the Settings tab, so you cannot turn them on or off in the game. In singleplayer they loaded your own animal definitions file in place of the mod's own.
 
-*The file you pick is a small config XML, not the animals file itself. It names your animals file, fill types file and translations folder, which default to `animals.xml`, `fillTypes.xml` and `l10n/` at the top of your mod's folder, and it can also leave out the map's own animals.*
+A singleplayer save that already has Use Custom Animals on keeps loading its custom file for now, and the setting stays on for that save. Installing an animal pack does not turn the custom file off. A custom file made before version 1.5 lacks the new value and growth data unless it was updated for it.
 
-*Custom animals is for advanced users who want to tweak animal statistics. The default animals.xml is located in the mod's xml/ folder and can be used as a template.*
-
-*This is a different mechanism from **Choose Animals For Sale** (under Dealer & AI) and neither replaces the other: the selector hides breeds and age groups from what the dealer stocks, while Custom Animals swaps the entire animal definition file for one of your own.*
+To change or add animals in a new save, use an [animal pack](guide-animal-packs.md).
 
 ---
 
@@ -118,7 +113,6 @@ Some settings depend on others being enabled:
 
 ```
 Animal Death -> Accident Chance (only when Death is On)
-Use Custom Animals -> Set Animals XML Path (only when Custom Animals is On)
 ```
 
 *Dependent settings are greyed out when their parent setting is disabled.*

@@ -190,9 +190,9 @@ If you're playing a map with custom animals that aren't supported yet, [open an 
 
 ### Legacy: Custom Animals setting
 
-Before the pack system existed, the only way to add breeds was by manually merging XML files and loading them through the [Custom Animals](reference-settings.md#custom-animals) setting. This approach still works for singleplayer but has limitations - it requires manual XML editing, doesn't work in multiplayer, and replaces all animal definitions rather than layering on top.
+Before the pack system existed, the only way to add breeds was by manually merging XML files and loading them through the [Custom Animals](reference-settings.md#custom-animals) setting. That setting is no longer shown on the Settings tab, so you cannot turn it on or off in the game.
 
-If you previously used this method, consider migrating to an animal pack instead.
+A singleplayer save that already has it on keeps loading its custom file for now, and installing an animal pack does not turn the custom file off. A custom file made before version 1.5 lacks the new value and growth data unless it was updated for it. For a new save, use an animal pack instead: packs layer on top of the mod's own animals and need no manual XML merging.
 
 Don't confuse this with **Choose Animals For Sale**, which is a separate mechanism and neither replaces the other. Custom Animals swaps the whole animal definition file; the selector only decides which of the breeds you already have get stocked by the dealer.
 

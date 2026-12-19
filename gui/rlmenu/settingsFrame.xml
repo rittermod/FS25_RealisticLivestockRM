@@ -98,16 +98,17 @@
                     <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rl_settings_mapCountry_label"/>
                 </Bitmap>
 
-                <GuiElement size="100% 20px" name="sectionHeader"/>
+                <!-- 4. Custom Animals: hidden with its spacer, so no new save can turn it on;
+                     animal packs replace it. A save that already has it on keeps the setting. -->
+                <GuiElement size="100% 20px" name="sectionHeader" visible="false"/>
 
-                <!-- 4. Custom Animals -->
-                <Bitmap profile="fs25_multiTextOptionContainer" id="rlmenuSettingRow_useCustomAnimals">
+                <Bitmap profile="fs25_multiTextOptionContainer" id="rlmenuSettingRow_useCustomAnimals" visible="false">
                     <BinaryOption profile="fs25_settingsBinaryOption" id="rlmenuSetting_useCustomAnimals" onClick="onClickGeneralSetting">
                         <Text profile="fs25_multiTextOptionTooltip" name="tooltip"/>
                     </BinaryOption>
                     <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rl_settings_useCustomAnimals_label"/>
                 </Bitmap>
-                <Bitmap profile="fs25_multiTextOptionContainer" id="rlmenuSettingRow_animalsXML">
+                <Bitmap profile="fs25_multiTextOptionContainer" id="rlmenuSettingRow_animalsXML" visible="false">
                     <Button profile="rl_settingsButton" id="rlmenuSetting_animalsXML" text="$l10n_rl_settings_animalsXML_text" onClick="onClickGeneralAction">
                         <ThreePartBitmap profile="fs25_settingsButtonBg"/>
                         <Text profile="fs25_multiTextOptionTooltip" name="tooltip"/>
