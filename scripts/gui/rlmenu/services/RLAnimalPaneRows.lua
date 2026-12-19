@@ -13,8 +13,9 @@
     geneticsColorKey: label and value in the tier colour.
     A value part: { text } | { key } | { key, limit } ("<text> (< limit)") | { key, arg } (the key formatted with arg);
     parts join with `join`, default " - ".
-    A table row: { kind = "header", left, right } (header keys) | { kind = "row", left, right } (cells) |
-    { kind = "blank" }; a nil side is empty.
+    A table row: { kind = "header", left, right } (header keys; a side may instead hold the monitor note cell, drawn
+    in the header slot) | { kind = "row", left, right } (cells) |
+    { kind = "blank" } | { kind = "note", left } (one label across both halves); a nil side is empty.
 ]]
 
 RLAnimalPaneRows = {}
@@ -26,6 +27,9 @@ RLAnimalPaneRows.BAND_GAP_ROWS = 1
 
 --- The value of a monitor-gated row on an unmonitored animal, distinct from the "-" of an empty cell.
 RLAnimalPaneRows.UNMONITORED = "?"
+
+--- The label key of the monitor note, shown while a row reads UNMONITORED; tableRows and pageRows place it.
+RLAnimalPaneRows.MONITOR_NOTE_KEY = "rl_ui_pane_monitorHint"
 
 --- The Per day lines, in display order: the animal's input or output table, its fill type key, the label key.
 RLAnimalPaneRows.PER_DAY_LINES = {
@@ -396,10 +400,28 @@ local function buildPerDay(facts)
 end
 
 
+--- The monitor note cell when any of the given row lists holds a row reading UNMONITORED, else nil.
+--- @param lists table the row lists to scan
+--- @return table|nil note { labelKey, isNote }
+local function monitorNote(lists)
+    for _, rows in ipairs(lists) do
+        for _, row in ipairs(rows) do
+            if row.valueText == RLAnimalPaneRows.UNMONITORED then
+                Log:trace("RLAnimalPaneRows: %s reads %s, monitor note shown", tostring(row.labelKey or row.label),
+                    RLAnimalPaneRows.UNMONITORED)
+                return { labelKey = RLAnimalPaneRows.MONITOR_NOTE_KEY, isNote = true }
+            end
+        end
+    end
+    Log:trace("RLAnimalPaneRows: no row reads %s, no monitor note", RLAnimalPaneRows.UNMONITORED)
+    return nil
+end
+
+
 --- Build the pane's rows from the gathered facts.
 --- @param facts table from RLAnimalInfoService.getPaneFacts
 --- @return table pane { header, condition, production, productionEmptyKey, values, genetics, diseaseVisible,
----   diseaseRows, pedigree, perDay }
+---   diseaseRows, pedigree, perDay, monitorNote }
 function RLAnimalPaneRows.build(facts)
     local production = buildProduction(facts)
     local pane = {
@@ -414,10 +436,11 @@ function RLAnimalPaneRows.build(facts)
         pedigree = buildPedigree(facts),
         perDay = buildPerDay(facts),
     }
+    pane.monitorNote = monitorNote({ pane.condition, pane.production, pane.perDay })
     Log:trace("RLAnimalPaneRows.build: condition=%d production=%d values=%d genetics=%d diseases=%d visible=%s"
-        .. " perDay=%d pedigree=%d (not drawn) monitored=%s", #pane.condition, #pane.production, #pane.values,
+        .. " perDay=%d pedigree=%d (not drawn) monitored=%s note=%s", #pane.condition, #pane.production, #pane.values,
         #pane.genetics, #pane.diseaseRows, tostring(pane.diseaseVisible), #pane.perDay, #pane.pedigree,
-        tostring(facts.monitored))
+        tostring(facts.monitored), tostring(pane.monitorNote ~= nil))
     return pane
 end
 
@@ -478,7 +501,8 @@ function RLAnimalPaneRows.pageRows(pane)
             if row.isTypeRow then rows[#rows + 1] = row end
         end
     end
-    Log:trace("RLAnimalPaneRows.pageRows: %d rows", #rows)
+    if pane.monitorNote ~= nil then rows[#rows + 1] = pane.monitorNote end
+    Log:trace("RLAnimalPaneRows.pageRows: %d rows, monitor note %s", #rows, tostring(pane.monitorNote ~= nil))
     return rows
 end
 
@@ -504,7 +528,7 @@ end
 --- @param out table the table rows, appended
 --- @param name string the band name, for the log line
 --- @param leftHeader string|nil the left header key
---- @param rightHeader string|nil the right header key
+--- @param rightHeader string|table|nil the right header key, or the monitor note cell { labelKey, isNote }
 --- @param left table the left side's cells
 --- @param right table the right side's cells
 local function addBand(out, name, leftHeader, rightHeader, left, right)
@@ -520,7 +544,7 @@ local function addBand(out, name, leftHeader, rightHeader, left, right)
 end
 
 
---- Lay the pane out as one two-column table: the bands in order, BAND_GAP_ROWS blank rows between them.
+--- Lay the pane out as one two-column table: the bands with BAND_GAP_ROWS between them, then any monitor note.
 --- @param pane table from RLAnimalPaneRows.build
 --- @return table rows the table rows, top to bottom
 function RLAnimalPaneRows.tableRows(pane)
@@ -532,17 +556,23 @@ function RLAnimalPaneRows.tableRows(pane)
     end
     bands[#bands + 1] = { name = "condition", left = pane.condition, right = right }
 
-    local diseaseCells, diseaseHeaderKey = {}, nil
-    if pane.diseaseVisible then
-        diseaseHeaderKey = "rl_menu_info_diseases_header"
-        for i, entry in ipairs(pane.diseaseRows) do diseaseCells[i] = diseaseCell(entry) end
-    end
-    bands[#bands + 1] = { name = "value", leftHeader = "rl_ui_pane_valueAs",
-        rightHeader = diseaseHeaderKey, left = pane.values, right = diseaseCells }
     local perDayHeaderKey = #pane.perDay > 0 and "rl_ui_pane_perDay" or nil
     Log:trace("RLAnimalPaneRows.tableRows: Per day rows=%d header=%s", #pane.perDay, tostring(perDayHeaderKey))
+    bands[#bands + 1] = { name = "value", leftHeader = "rl_ui_pane_valueAs",
+        rightHeader = perDayHeaderKey, left = pane.values, right = pane.perDay }
+
+    -- Diseases off leaves Genetics' right half empty, so the monitor note sits in its header slot instead of a row.
+    local diseaseCells, rightHeader, noteRow = {}, nil, pane.monitorNote ~= nil
+    if pane.diseaseVisible then
+        rightHeader = "rl_menu_info_diseases_header"
+        for i, entry in ipairs(pane.diseaseRows) do diseaseCells[i] = diseaseCell(entry) end
+    elseif pane.monitorNote ~= nil then
+        rightHeader, noteRow = pane.monitorNote, false
+    end
+    Log:trace("RLAnimalPaneRows.tableRows: diseases shown=%s, monitor note in %s", tostring(pane.diseaseVisible),
+        pane.monitorNote == nil and "none" or (noteRow and "its own row" or "the Genetics header"))
     bands[#bands + 1] = { name = "genetics", leftHeader = "rl_menu_info_genetics_header",
-        rightHeader = perDayHeaderKey, left = pane.genetics, right = pane.perDay }
+        rightHeader = rightHeader, left = pane.genetics, right = diseaseCells }
 
     local out = {}
     for index, band in ipairs(bands) do
@@ -550,6 +580,11 @@ function RLAnimalPaneRows.tableRows(pane)
             for _ = 1, RLAnimalPaneRows.BAND_GAP_ROWS do out[#out + 1] = { kind = "blank" } end
         end
         addBand(out, band.name, band.leftHeader, band.rightHeader, band.left, band.right)
+    end
+    if noteRow then
+        for _ = 1, RLAnimalPaneRows.BAND_GAP_ROWS do out[#out + 1] = { kind = "blank" } end
+        out[#out + 1] = { kind = "note", left = pane.monitorNote }
+        Log:trace("RLAnimalPaneRows.tableRows: monitor note at row %d", #out)
     end
     Log:trace("RLAnimalPaneRows.tableRows: %d bands, %d rows", #bands, #out)
     return out

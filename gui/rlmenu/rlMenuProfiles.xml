@@ -301,6 +301,28 @@
     </Profile>
 
     <!--
+        The monitor note that ends the pane on an animal showing "?" values, and its twin on the ESC menu Animals
+        page. Applied over the row's own label: set only textSize, textColor, textBold or textUpperCase here, the
+        style the renderer restores on the next ordinary row.
+    -->
+    <Profile name="rlMenu_paneHint" extends="rlMenu_animalStatLabel">
+        <textSize value="14px"/>
+        <textBold value="false"/>
+        <textUpperCase value="false"/>
+        <textColor value="$preset_fs25_colorGreyText"/>
+    </Profile>
+    <Profile name="rlMenu_escPaneHint" extends="fs25_animalRequirementsLabel">
+        <textSize value="15px"/>
+        <textColor value="$preset_fs25_colorGreyText"/>
+    </Profile>
+
+    <!-- A row of the ESC menu Animals page's middle column, closer than the page's own so ten rows clear the
+         description below them. -->
+    <Profile name="rlMenu_escPaneRow" extends="fs25_animalRequirementsRow">
+        <margin value="0px 0px 0px 4px"/>
+    </Profile>
+
+    <!--
         Flow-child wrapper for the animal image + type name inside the
         ScrollingLayout. Height covers: 10px top pad + 200px image +
         25px type name text + the genetics line under it (at -232px,

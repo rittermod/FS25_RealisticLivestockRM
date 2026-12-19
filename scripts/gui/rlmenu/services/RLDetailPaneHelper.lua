@@ -45,6 +45,9 @@ RLDetailPaneHelper.NUM_TABLE_ROWS = 27
 -- Layout spike only: fills every pool row with placeholder text and logs its geometry. Never true in a commit.
 RLDetailPaneHelper.DEV_FORCE_ALL_ROWS = false
 
+--- The profile a note row's label takes on the pane: its text size and colour.
+RLDetailPaneHelper.NOTE_PROFILE = "rlMenu_paneHint"
+
 
 -- =============================================================================
 -- Status bar helper
@@ -345,24 +348,48 @@ function RLDetailPaneHelper.renderRowValue(row)
 end
 
 
---- Style a label before its setText (truncation runs there): a wide label spans the value column in its colour.
---- @param label table the label text element
---- @param value table|nil the value text element of the same row
---- @param wide boolean whether the row's label spans the value column
---- @param color table|nil the wide label's colour
-local function applyLabelStyle(label, value, wide, color)
+--- Restore a label's own size, bold, upper case, colour and width limit, then apply a note profile when named.
+--- @param label table a text element
+--- @param profileName string|nil the note profile, nil for an ordinary row
+function RLDetailPaneHelper.applyNoteStyle(label, profileName)
     if label.rlBaseTextMaxWidth == nil then
         label.rlBaseTextMaxWidth = label.textMaxWidth or false
         label.rlBaseTextColor = label.textColor ~= nil and { unpack(label.textColor) } or false
+        label.rlBaseTextSize = label.textSize
+        label.rlBaseDefaultTextSize = label.defaultTextSize
+        label.rlBaseTextBold = label.textBold == true
+        label.rlBaseTextUpperCase = label.textUpperCase == true
     end
-    if wide and value ~= nil then
-        label.textMaxWidth = value.absPosition[1] - label.absPosition[1] + (value.textMaxWidth or value.absSize[1])
+    label.textMaxWidth = label.rlBaseTextMaxWidth or nil
+    -- setText resets the size to defaultTextSize, which a profile apply overwrites, so both go back.
+    label.textSize = label.rlBaseTextSize
+    label.defaultTextSize = label.rlBaseDefaultTextSize
+    label.textBold = label.rlBaseTextBold
+    label.textUpperCase = label.rlBaseTextUpperCase
+    if label.rlBaseTextColor and label.setTextColor ~= nil then label:setTextColor(unpack(label.rlBaseTextColor)) end
+    if profileName ~= nil and label.applyProfile ~= nil then
+        label:applyProfile(profileName, true)
+        Log:trace("RLDetailPaneHelper.applyNoteStyle: %s applied, text size %.1fpx", profileName,
+            (label.textSize or 0) * 1080)
+    end
+end
+
+
+--- Style a label before its setText (truncation runs there): a wide label spans to `spanTo` in its colour.
+--- @param label table the label text element
+--- @param spanTo table|nil the value text element a wide label spans to
+--- @param wide boolean whether the row's label spans the value column
+--- @param color table|nil the wide label's colour
+--- @param noteProfile string|nil the note profile of a note row
+local function applyLabelStyle(label, spanTo, wide, color, noteProfile)
+    RLDetailPaneHelper.applyNoteStyle(label, noteProfile)
+    if wide and spanTo ~= nil then
+        label.textMaxWidth = spanTo.absPosition[1] - label.absPosition[1] + (spanTo.textMaxWidth or spanTo.absSize[1])
         Log:trace("RLDetailPaneHelper.applyLabelStyle: wide label to %.1fpx", label.textMaxWidth * 1920)
-    else
-        label.textMaxWidth = label.rlBaseTextMaxWidth or nil
     end
-    local textColor = wide and color or (label.rlBaseTextColor or nil)
-    if textColor ~= nil and label.setTextColor ~= nil then label:setTextColor(unpack(textColor)) end
+    if wide and noteProfile == nil and color ~= nil and label.setTextColor ~= nil then
+        label:setTextColor(unpack(color))
+    end
 end
 
 
@@ -403,14 +430,29 @@ end
 --- @param header table the half's header text
 --- @param label table the half's label text
 --- @param value table the half's value text
---- @param kind string the table row kind: "header", "row" or "blank"
---- @param side any the half's header key (header) or cell (row); nil leaves the half empty
+--- @param kind string the table row kind: "header", "row", "note" or "blank"
+--- @param side any the half's header key or note cell (header) or cell (row, note); nil leaves the half empty
 --- @param colorBlind boolean the colour-blind setting
-local function fillHalf(header, label, value, kind, side, colorBlind)
-    local cell = kind == "row" and side or nil
-    local wide = cell ~= nil and cell.wideLabel == true
+--- @param spanTo table|nil the value text a wide label spans to; nil is the half's own value
+local function fillHalf(header, label, value, kind, side, colorBlind, spanTo)
+    local isNote = kind == "note" and side ~= nil
+    local cell = (kind == "row" or isNote) and side or nil
+    local wide = cell ~= nil and (cell.wideLabel == true or isNote)
+    local headerNote = kind == "header" and type(side) == "table"
+    RLDetailPaneHelper.applyNoteStyle(header, headerNote and RLDetailPaneHelper.NOTE_PROFILE or nil)
+    if headerNote then
+        header.textMaxWidth = value.absPosition[1] - header.absPosition[1] + (value.textMaxWidth or value.absSize[1])
+        Log:trace("RLDetailPaneHelper.fillHalf: monitor note in the header slot, to %.1fpx",
+            header.textMaxWidth * 1920)
+    end
     header:setVisible(kind == "header" and side ~= nil)
-    header:setText(kind == "header" and side ~= nil and g_i18n:getText(side) or "")
+    local headerText = ""
+    if headerNote then
+        headerText = RLDetailPaneHelper.renderRowLabel(side)
+    elseif kind == "header" and side ~= nil then
+        headerText = g_i18n:getText(side)
+    end
+    header:setText(headerText)
 
     local labelColor, valueColor = nil, RLDetailPaneHelper.GENETICS_COLOR_NEUTRAL
     if wide then
@@ -419,10 +461,10 @@ local function fillHalf(header, label, value, kind, side, colorBlind)
     elseif cell ~= nil then
         valueColor = RLDetailPaneHelper.rowValueColor(cell, colorBlind)
     end
-    Log:trace("RLDetailPaneHelper.fillHalf: %s cell wide=%s genetics=%s level=%s", kind, tostring(wide),
-        tostring(cell ~= nil and cell.geneticsColorKey),
+    Log:trace("RLDetailPaneHelper.fillHalf: %s cell wide=%s note=%s genetics=%s level=%s", kind, tostring(wide),
+        tostring(isNote), tostring(cell ~= nil and cell.geneticsColorKey),
         tostring(cell ~= nil and (cell.labelColorKey or cell.colorKey)))
-    applyLabelStyle(label, value, wide, labelColor)
+    applyLabelStyle(label, spanTo or value, wide, labelColor, isNote and RLDetailPaneHelper.NOTE_PROFILE or nil)
     if cell ~= nil and cell.geneticsColorKey ~= nil and label.setTextColor ~= nil then
         label:setTextColor(unpack(valueColor))
     end
@@ -472,14 +514,17 @@ function RLDetailPaneHelper.renderPane(frame, pane, animal)
             .. " the rest are not shown", tostring(animal and animal.farmId), tostring(animal and animal.uniqueId),
             #rows, poolSize)
     end
-    local counts = { header = 0, row = 0, blank = 0 }
+    local counts = { header = 0, row = 0, blank = 0, note = 0 }
     for index = 1, poolSize do
         local row = rows[index]
         frame.paneRow[index]:setVisible(row ~= nil)
         local kind = row ~= nil and row.kind or "blank"
         if row ~= nil then counts[kind] = counts[kind] + 1 end
+        if kind == "header" and type(row.right) == "table" then counts.note = counts.note + 1 end
+        -- A note's left label spans both halves, to the right value's end.
+        local spanTo = kind == "note" and frame.paneRightValue[index] or nil
         fillHalf(frame.paneLeftHeader[index], frame.paneLeftLabel[index], frame.paneLeftValue[index], kind,
-            row ~= nil and row.left or nil, colorBlind)
+            row ~= nil and row.left or nil, colorBlind, spanTo)
         fillHalf(frame.paneRightHeader[index], frame.paneRightLabel[index], frame.paneRightValue[index], kind,
             row ~= nil and row.right or nil, colorBlind)
         Log:trace("RLDetailPaneHelper.renderPane: pool row %d %s", index, row ~= nil and kind or "hidden")
@@ -488,8 +533,8 @@ function RLDetailPaneHelper.renderPane(frame, pane, animal)
         frame.animalScrollLayout:invalidateLayout()
     end
 
-    Log:debug("RLDetailPaneHelper.renderPane: uniqueId=%s table=%d pool=%d headers=%d rows=%d blanks=%d",
-        tostring(animal and animal.uniqueId), #rows, poolSize, counts.header, counts.row, counts.blank)
+    Log:debug("RLDetailPaneHelper.renderPane: uniqueId=%s table=%d pool=%d headers=%d rows=%d blanks=%d notes=%d",
+        tostring(animal and animal.uniqueId), #rows, poolSize, counts.header, counts.row, counts.blank, counts.note)
 end
 
 

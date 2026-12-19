@@ -120,6 +120,7 @@
         <text name="rl_ui_pane_askingPrice" text="Asking price"/>
         <text name="rl_ui_pane_salePrice" text="Sale price"/>
         <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_pane_monitorHint" text="?: apply a monitor to see these values"/>
         <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
         <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
         <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>

@@ -3,7 +3,13 @@ local Log = RmLogging.getLogger("RLRM")
 RealisticLivestock_InGameMenuAnimalsFrame = {}
 
 --- Rows the middle column can show: the page's own five plus clones of the first.
-RealisticLivestock_InGameMenuAnimalsFrame.NUM_PANE_ROWS = 9
+RealisticLivestock_InGameMenuAnimalsFrame.NUM_PANE_ROWS = 10
+
+--- The profile the monitor note's label takes on this page: its text size and colour.
+RealisticLivestock_InGameMenuAnimalsFrame.NOTE_PROFILE = "rlMenu_escPaneHint"
+
+--- The profile every pool row takes: the page's row with a smaller gap, so ten rows clear the description.
+RealisticLivestock_InGameMenuAnimalsFrame.ROW_PROFILE = "rlMenu_escPaneRow"
 
 --- The list cards' status icon slots, left to right, as offsets from the card's bottom right corner.
 RealisticLivestock_InGameMenuAnimalsFrame.ICON_SLOT_POSITIONS = {
@@ -226,6 +232,11 @@ local function ensureRowPool(frame)
     while #pool < RealisticLivestock_InGameMenuAnimalsFrame.NUM_PANE_ROWS do
         pool[#pool + 1] = poolEntry(frame.infoRow[1]:clone(frame.livestockAttributesLayout))
     end
+    for _, entry in ipairs(pool) do
+        entry.row:applyProfile(RealisticLivestock_InGameMenuAnimalsFrame.ROW_PROFILE, true)
+    end
+    Log:trace("InGameMenuAnimalsFrame: %d pool rows take %s, bottom margin %.1fpx", #pool,
+        RealisticLivestock_InGameMenuAnimalsFrame.ROW_PROFILE, (pool[1].row.margin[4] or 0) * 1080)
     frame.rlPaneRowPool = pool
     frame.livestockAttributesLayout:invalidateLayout()
     Log:debug("InGameMenuAnimalsFrame: row pool built, %d page rows plus %d clones", ownRows, #pool - ownRows)
@@ -282,6 +293,10 @@ local function drawRows(frame, animal, rows, colorBlind)
         local row = rows[i]
         entry.row:setVisible(row ~= nil)
         entry.bar:setVisible(false)
+        local isNote = row ~= nil and row.isNote == true
+        RLDetailPaneHelper.applyNoteStyle(entry.label,
+            isNote and RealisticLivestock_InGameMenuAnimalsFrame.NOTE_PROFILE or nil)
+        if isNote then Log:trace("InGameMenuAnimalsFrame: pool row %d is the monitor note", i) end
         entry.label:setText(row ~= nil and RLDetailPaneHelper.renderRowLabel(row) or "")
         entry.value:setText(row ~= nil and RLDetailPaneHelper.renderRowValue(row) or "")
         local color = row ~= nil and RLDetailPaneHelper.rowValueColor(row, colorBlind)
