@@ -85,9 +85,8 @@ RLHerdsmanPlanner = {}
 local LOG_PREFIX = "[planActions]"
 
 --- Buy applies the ACTIVE dealer-quality markup on the sell price before adding transport, with the
---- markup injected as `ctx.buyMarkup` rather than compiled in. Sell applies NO markup - which is not
---- "the raw price" either, because the transport fee is still ADDED here, where the player sell path
---- subtracts it.
+--- markup injected as `ctx.buyMarkup` rather than compiled in. Sell applies NO markup and takes the
+--- transport fee OFF the sale price, as the player sell path does (RLAnimalSellService.computeSellPrice).
 local SELL_MARKUP = 1.0
 
 --- Per-operation claim traits - how each operation threads state across the sequential rule passes:
@@ -538,13 +537,16 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
     end
 
     --- Real per-animal price: the REAL getSellPrice scaled by the caller's markup, plus the REAL
-    --- transport fee, which is ADDED for both legs. The caller guarantees `animalSystem` is usable.
+    --- transport fee times `feeSign`: +1 for a buy (the buyer pays the fee on top), -1 for a sell
+    --- (the fee comes off the proceeds, as in a player sale). The caller guarantees `animalSystem`
+    --- is usable.
     ---@param animal table
     ---@param markup number
+    ---@param feeSign number 1 to add the fee (buy), -1 to subtract it (sell)
     ---@return number price
-    local function priceOf(animal, markup)
+    local function priceOf(animal, markup, feeSign)
         return animal:getSellPrice() * markup
-            + animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
+            + feeSign * animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
     end
 
     --- Walk a candidate pool, returning the ordered animals that carry a resolvable identity, are
@@ -752,7 +754,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                     warnNotPriceable(a)
                                 elseif a:getCanBeSold() then
                                     if RLDiseaseSaleGate.check(a) then
-                                        shortlist[#shortlist + 1] = { animal = a, price = priceOf(a, SELL_MARKUP), key = animalKey(a) }
+                                        shortlist[#shortlist + 1] = { animal = a, price = priceOf(a, SELL_MARKUP, -1), key = animalKey(a) }
                                     else
                                         Log:debug("%s rule=%s op=sell husbandry=%s: excluded sick animal uniqueId=%s farmId=%s",
                                             LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(a.uniqueId), tostring(a.farmId))
@@ -970,7 +972,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                             if not isPriceableAnimal(a, false) then
                                                 warnNotPriceable(a)
                                             else
-                                                local p = priceOf(a, buyMarkup)
+                                                local p = priceOf(a, buyMarkup, 1)
                                                 if p <= budget then
                                                     shortlist[#shortlist + 1] = { animal = a, price = p, key = animalKey(a) }
                                                 end
