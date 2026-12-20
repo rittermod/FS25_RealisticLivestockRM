@@ -823,18 +823,8 @@ function Animal:showInfo(box)
         end
 
 
-        local healthFactor = self:getHealthFactor()
-        local text = yesText
-
-        if self.age < subType.reproductionMinAgeMonth then
-            text = g_i18n:getText("rl_ui_tooYoung")
-        elseif self.isParent and self.monthsSinceLastBirth <= 2 then
-            text = g_i18n:getText("rl_ui_recoveringLastBirth")
-        elseif self.clusterSystem ~= nil and not RealisticLivestock.hasMaleAnimalInPen(self.clusterSystem.owner.spec_husbandryAnimals, name, self) and not self.isPregnant then
-            text = g_i18n:getText("rl_ui_noMaleAnimal")
-        elseif healthFactor < subType.reproductionMinHealth then
-            text = g_i18n:getText("rl_ui_unhealthy")
-        end
+        local statusKey = AnimalReproduction.getBreedingStatus(self, self.clusterSystem ~= nil)
+        local text = statusKey ~= nil and g_i18n:getText(statusKey) or yesText
 
         Log:trace("Animal:showInfo: Can reproduce line (farmId=%s uniqueId=%s value=%s)", tostring(self.farmId),
             tostring(self.uniqueId), text)

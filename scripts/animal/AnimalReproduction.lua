@@ -336,9 +336,11 @@ end
 --- Why a female cannot breed now, or nil when nothing blocks her; the pane and the Animals page info rows share it.
 --- @param animal table Animal instance (a female of a reproducing subtype)
 --- @param inPen boolean true in a pen, where the no-male arm is evaluated
+--- @param withLimit boolean|nil false skips building the limit text (the HUD shows the reason alone); nil means true
 --- @return string|nil reasonKey an l10n key, nil when nothing blocks her
 --- @return string|nil thresholdText the limit the reason names, nil when it names none
-function AnimalReproduction.getBreedingBlockReason(animal, inPen)
+function AnimalReproduction.getBreedingBlockReason(animal, inPen, withLimit)
+    withLimit = withLimit ~= false
     local subType = animal:getSubType()
     local reasonKey, thresholdText = nil, nil
 
@@ -348,22 +350,37 @@ function AnimalReproduction.getBreedingBlockReason(animal, inPen)
         reasonKey = "rl_ui_valueReason_PAST_BREEDING_AGE"
     elseif animal.age < subType.reproductionMinAgeMonth then
         reasonKey = "rl_ui_tooYoung"
-        thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth)
+        if withLimit then thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth) end
     elseif animal.isParent and animal.monthsSinceLastBirth <= 2 then
         reasonKey = "rl_ui_recoveringLastBirth"
-        thresholdText = g_i18n:formatNumMonth(3 - animal.monthsSinceLastBirth)
+        if withLimit then thresholdText = g_i18n:formatNumMonth(3 - animal.monthsSinceLastBirth) end
     elseif inPen and not RealisticLivestock.hasMaleAnimalInPen(animal.clusterSystem, subType.name, animal)
         and animal.reproduction == 0 and not animal.isPregnant then
         reasonKey = "rl_ui_noMaleAnimal"
     elseif animal:getHealthFactor() < subType.reproductionMinHealth then
         reasonKey = "rl_ui_unhealthy"
-        thresholdText = string.format("%d %%", math.floor(subType.reproductionMinHealth * 100 + 0.5))
+        if withLimit then thresholdText = string.format("%d %%", math.floor(subType.reproductionMinHealth * 100 + 0.5)) end
     end
 
-    Log:trace("AnimalReproduction.getBreedingBlockReason: farmId=%s uniqueId=%s inPen=%s -> %s (%s)",
-        tostring(animal.farmId), tostring(animal.uniqueId), tostring(inPen), tostring(reasonKey),
-        tostring(thresholdText))
+    if Log.level >= RmLogging.LOG_LEVEL.TRACE then
+        Log:trace("AnimalReproduction.getBreedingBlockReason: farmId=%s uniqueId=%s inPen=%s -> %s (%s)",
+            tostring(animal.farmId), tostring(animal.uniqueId), tostring(inPen), tostring(reasonKey),
+            tostring(thresholdText))
+    end
     return reasonKey, thresholdText
+end
+
+--- The breeding state of a female for the look-at box: pregnant first, then the reason she cannot breed, else nil.
+--- @param animal table Animal instance (a female of a reproducing subtype)
+--- @param inPen boolean true in a pen, where the no-male arm is evaluated
+--- @return string|nil statusKey an l10n key, nil when she can breed
+function AnimalReproduction.getBreedingStatus(animal, inPen)
+    if animal.isPregnant then
+        return "rl_ui_pregnant"
+    end
+
+    local reasonKey = AnimalReproduction.getBreedingBlockReason(animal, inPen, false)
+    return reasonKey
 end
 
 
