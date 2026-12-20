@@ -198,6 +198,22 @@ function RealisticLivestock_AnimalClusterSystem:readStream(_, streamId, connecti
 
     local numAnimals = streamReadUInt16(streamId)
 
+    -- farmId -> uniqueId -> country -> animal, built once so each received animal is one lookup
+    -- instead of a scan of the pen. The first animal in array order wins for a duplicate identity,
+    -- as RLAnimalUtil.find does.
+    local byIdentity = {}
+
+    local function register(animal)
+        if animal.farmId == nil or animal.uniqueId == nil or animal.birthday == nil or animal.birthday.country == nil then return end
+        local byFarm = byIdentity[animal.farmId]
+        if byFarm == nil then byFarm = {}; byIdentity[animal.farmId] = byFarm end
+        local byUnique = byFarm[animal.uniqueId]
+        if byUnique == nil then byUnique = {}; byFarm[animal.uniqueId] = byUnique end
+        if byUnique[animal.birthday.country] == nil then byUnique[animal.birthday.country] = animal end
+    end
+
+    for _, animal in ipairs(self.animals) do register(animal) end
+
     for i = 1, numAnimals do
 
         local animalTypeIndex = streamReadUInt8(streamId)
@@ -206,7 +222,7 @@ function RealisticLivestock_AnimalClusterSystem:readStream(_, streamId, connecti
         local farmId = streamReadString(streamId)
 
         local existingAnimal = false
-        local found = RLAnimalUtil.find(self.animals, farmId, uniqueId, country)
+        local found = byIdentity[farmId] and byIdentity[farmId][uniqueId] and byIdentity[farmId][uniqueId][country]
 
         if found and found.animalTypeIndex == animalTypeIndex then
             found:readStream(streamId, connection)
@@ -219,7 +235,9 @@ function RealisticLivestock_AnimalClusterSystem:readStream(_, streamId, connecti
             local animal = Animal.new()
             animal:readStream(streamId, connection)
             animal.foundThisUpdate = true
+            local count = #self.animals
             self:addCluster(animal)
+            if #self.animals > count then register(animal) end
 
         end
 
