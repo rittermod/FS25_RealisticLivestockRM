@@ -1029,7 +1029,7 @@ end
 --- self.tooltips: separate write paths are what makes the two Texts unable to clobber each
 --- other, so no precedence rule between them is needed.
 --- @param field string row field token
---- @param issue string|nil "required" | "invalid" | nil
+--- @param issue string|nil "required" | "invalid" | "empty" | nil
 function RLMenuHerdsmanFrame:applyRowReason(field, issue)
     local elem = self.reasons[field]
     if elem == nil then return end
@@ -1041,6 +1041,13 @@ function RLMenuHerdsmanFrame:applyRowReason(field, issue)
 
     if issue == "required" then
         elem:setText(g_i18n:getText("rl_menu_herdsman_detail_required"))
+        return
+    end
+
+    -- A warning, not a failure: it must be answered before the REASON_INVALID lookup, which
+    -- would print "The task will not run".
+    if issue == "empty" and field == "filter" then
+        elem:setText(g_i18n:getText("rl_menu_herdsman_detail_filterEmpty"))
         return
     end
 

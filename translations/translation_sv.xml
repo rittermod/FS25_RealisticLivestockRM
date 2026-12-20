@@ -836,6 +836,7 @@
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Värdet måste vara ett heltal mellan %d och %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Värdet måste vara ett heltal, %d eller mer"/>
         <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
+        <text name="rl_menu_herdsman_detail_filterEmpty" text="This filter has no conditions, so it matches every animal."/>
         <text name="rl_menu_herdsman_filter_select" text="Välj filter"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Välj filter"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Inga filter tillgängliga för denna uppgift."/>
