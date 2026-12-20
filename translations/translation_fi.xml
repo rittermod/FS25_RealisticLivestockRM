@@ -130,6 +130,7 @@
         <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
         <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="Tiineenä"/>
+        <text name="rl_ui_inseminated" text="Inseminated"/>
         <text name="rl_ui_lactating" text="Imettävä"/>
         <text name="rl_ui_canReproduce" text="Voi lisääntyä"/>
         <text name="rl_ui_impregnatedBy" text="Siittänyt"/>

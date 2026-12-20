@@ -370,13 +370,17 @@ function AnimalReproduction.getBreedingBlockReason(animal, inPen, withLimit)
     return reasonKey, thresholdText
 end
 
---- The breeding state of a female for the look-at box: pregnant first, then the reason she cannot breed, else nil.
+--- The breeding state of a female for the look-at box: pregnant first, then inseminated, then the reason she cannot breed, else nil.
 --- @param animal table Animal instance (a female of a reproducing subtype)
 --- @param inPen boolean true in a pen, where the no-male arm is evaluated
 --- @return string|nil statusKey an l10n key, nil when she can breed
 function AnimalReproduction.getBreedingStatus(animal, inPen)
     if animal.isPregnant then
         return "rl_ui_pregnant"
+    end
+
+    if animal.insemination ~= nil then
+        return "rl_ui_inseminated"
     end
 
     local reasonKey = AnimalReproduction.getBreedingBlockReason(animal, inPen, false)

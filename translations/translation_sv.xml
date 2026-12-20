@@ -122,6 +122,7 @@
         <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
         <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="Dräktig"/>
+        <text name="rl_ui_inseminated" text="Inseminated"/>
         <text name="rl_ui_lactating" text="Lakterar"/>
         <text name="rl_ui_canReproduce" text="Kan fortplanta sig"/>
         <text name="rl_ui_impregnatedBy" text="Dräktig med"/>
