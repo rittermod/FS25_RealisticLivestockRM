@@ -33,7 +33,7 @@ function AnimalSellEvent:readStream(streamId, connection)
 		end
 
 		-- Vanilla's sender writes both amounts with math.abs and the reader negates the fee.
-		-- Forcing the signs on read is stricter: the price is paid, the fee is taken off,
+		-- Forcing the signs is stricter than vanilla: the price is paid, the fee is taken off,
 		-- whatever the client wrote.
 		self.price = math.abs(streamReadFloat32(streamId))
 		self.transportPrice = -math.abs(streamReadFloat32(streamId))

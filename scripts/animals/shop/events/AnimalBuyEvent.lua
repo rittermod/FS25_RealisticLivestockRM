@@ -33,7 +33,7 @@ function AnimalBuyEvent:readStream(streamId, connection)
 
 		end
 
-		-- Vanilla's reader negates both amounts. Forcing the signs here is stricter: both are
+		-- Vanilla's reader negates both amounts. Forcing the signs is stricter than vanilla: both are
 		-- charged, so a client cannot send a positive fee (run recomputes the price, not the fee).
 		self.buyPrice = -math.abs(streamReadFloat32(streamId))
 		self.transportPrice = -math.abs(streamReadFloat32(streamId))
