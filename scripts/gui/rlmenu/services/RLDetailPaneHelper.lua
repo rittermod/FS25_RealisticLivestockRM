@@ -157,15 +157,15 @@ function RLDetailPaneHelper.setPenCountText(element, display)
     if element == nil then return end
 
     local text, overflow = RLDetailPaneHelper.penCountLine(display)
-    if element.textColor ~= nil and element.rlPenBaseColor == nil then
-        element.rlPenBaseColor = { unpack(element.textColor) }
+    if element.rlPenBaseColor == nil then
+        element.rlPenBaseColor = element.textColor ~= nil and { unpack(element.textColor) } or { 1, 1, 1, 1 }
     end
+    local color = element.rlPenBaseColor
     if overflow then
-        local _, color = RLSeverityIcon.resolve("warning", RLSeverityIcon.readColorBlindMode())
-        element:setTextColor(unpack(color))
-    elseif element.rlPenBaseColor ~= nil then
-        element:setTextColor(unpack(element.rlPenBaseColor))
+        local _, alert = RLSeverityIcon.resolve("warning", RLSeverityIcon.readColorBlindMode())
+        if alert ~= nil then color = alert end
     end
+    element:setTextColor(unpack(color))
     element:setText(text)
 end
 

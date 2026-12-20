@@ -156,7 +156,8 @@ function RLGestation.countDueYoung(animals, month, year, horizon)
     for _, animal in pairs(animals) do
         local pregnancy = animal.pregnancy
         if animal.isPregnant == true and pregnancy ~= nil and pregnancy.expected ~= nil
-            and pregnancy.pregnancies ~= nil
+            and type(pregnancy.pregnancies) == "table"
+            and type(pregnancy.expected.year) == "number" and type(pregnancy.expected.month) == "number"
             and pregnancy.expected.year * 12 + (pregnancy.expected.month - 1) <= last
         then
             total = total + #pregnancy.pregnancies

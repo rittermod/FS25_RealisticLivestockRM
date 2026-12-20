@@ -258,6 +258,8 @@ function RLAnimalInfoService.getHusbandryDisplay(husbandry, farmId)
         if ok and type(young) == "number" then
             dueYoung = young
             freePlaces = math.max(0, max - current)
+        else
+            Log:debug("RLAnimalInfoService.getHusbandryDisplay: due young not counted: %s", tostring(young))
         end
     end
 
