@@ -1300,6 +1300,13 @@ function Animal:updateWeight(foodFactor)
     if self.clusterSystem ~= nil and self.clusterSystem.owner ~= nil and self.clusterSystem.owner.spec_husbandryMilk ~= nil and self.isLactating then increase =
         increase * 0.75 end
 
+    if increase < 0 then
+        -- Old-age loss grows with age and had no limit, so stop it at a share of the target weight.
+        -- Starvation has its own floor below.
+        local oldAgeFloor = targetWeight * RLConstants.OLD_AGE_WEIGHT_FLOOR_FACTOR
+        increase = math.max(increase, math.min(oldAgeFloor - weight, 0))
+    end
+
     if increase > 0 then
         local multipliers, contributors = self:getDiseaseMultipliers("updateWeight")
 

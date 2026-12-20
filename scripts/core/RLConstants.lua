@@ -248,6 +248,9 @@ RLConstants.HEALTH_DECREASE_PER_HOUR = 8
 -- Share of the animal's normal weight for its age at which starvation stops taking weight.
 RLConstants.STARVATION_WEIGHT_FLOOR_FACTOR = 0.5
 
+-- Share of its target weight at which a fed animal stops losing weight to old age.
+RLConstants.OLD_AGE_WEIGHT_FLOOR_FACTOR = 0.75
+
 
 -- Severity vocabulary. Definition-only data on the message rows: never saved, never streamed,
 -- so changing a message's severity is not a savegame or wire change. The Diseases dialog
