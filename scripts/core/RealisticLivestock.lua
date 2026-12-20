@@ -933,21 +933,13 @@ function RealisticLivestock.hasMaleAnimalInPen(spec, subT, female)
             continue
         end
 
-        if animal:getIdentifiers() == fatherId then
-            Log:trace("hasMaleAnimalInPen:   skip '%s' (is father)", s.name)
-            continue
-        end
+        -- Decide eligibility first; the father check builds a string per call, so only an eligible male pays for it.
+        local eligible = false
 
         if subT == "COW_WATERBUFFALO" then
-            if s.name == "BULL_WATERBUFFALO" and animal.age < 132 then
-                Log:trace("hasMaleAnimalInPen: Found eligible buffalo bull (age=%d) for '%s'", animal.age, subT)
-                return true
-            end
+            eligible = s.name == "BULL_WATERBUFFALO" and animal.age < 132
         elseif subT == "GOAT" then
-            if s.name == "RAM_GOAT" and animal.age < 72 then
-                Log:trace("hasMaleAnimalInPen: Found eligible ram goat (age=%d) for '%s'", animal.age, subT)
-                return true
-            end
+            eligible = s.name == "RAM_GOAT" and animal.age < 72
         elseif s.name ~= "RAM_GOAT" and s.name ~= "BULL_WATERBUFFALO" then
             -- Bridge breeding compatibility check (nil = no opinion, true = compatible, false = incompatible)
             if RLMapBridge.isBreedingCompatible(s.name, subT) == false then
@@ -962,15 +954,22 @@ function RealisticLivestock.hasMaleAnimalInPen(spec, subT, female)
                     or 120
 
                 if animal.age < maxAge then
-                    Log:trace("hasMaleAnimalInPen: Found eligible male '%s' (age=%d, maxAge=%d) for female subType '%s'",
-                        s.name, animal.age, maxAge, subT)
-                    return true
+                    eligible = true
                 else
                     Log:trace("hasMaleAnimalInPen:   skip male '%s' (age=%d, too old, maxAge=%d)",
                         s.name, animal.age, maxAge)
                 end
             else
                 Log:trace("hasMaleAnimalInPen:   skip '%s' (gender=%s, not male)", s.name, animal.gender or "nil")
+            end
+        end
+
+        if eligible then
+            if animal:getIdentifiers() == fatherId then
+                Log:trace("hasMaleAnimalInPen:   skip '%s' (is father)", s.name)
+            else
+                Log:trace("hasMaleAnimalInPen: Found eligible male '%s' (age=%d) for '%s'", s.name, animal.age, subT)
+                return true
             end
         end
     end
