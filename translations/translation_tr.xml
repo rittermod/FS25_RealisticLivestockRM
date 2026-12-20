@@ -754,7 +754,7 @@
 
         <!-- Info tab detail pane -->
         <text name="rl_menu_info_pen_information" text="Ağıl Bilgisi"/>
-        <text name="rl_menu_pen_due" text="Due this month and next: up to %d young, %d free places"/>
+        <text name="rl_menu_pen_due" text="Due: up to %d young, %d free"/>
         <text name="rl_menu_info_pedigree_header" text="Soyağacı"/>
         <text name="rl_menu_info_genetics_header" text="Genetik"/>
         <text name="rl_menu_info_diseases_header" text="Hastalıklar"/>

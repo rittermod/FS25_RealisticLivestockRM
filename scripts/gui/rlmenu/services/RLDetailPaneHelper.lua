@@ -134,7 +134,9 @@ end
 -- Pen column rendering
 -- =============================================================================
 
---- The pen count line: "current/max", with the young due this month and next when there are any.
+--- The pen count line: "current/max", with the young due this month and next (the rest of the current
+--- month plus the whole next month) when there are any. The text stays short: the count profile is one
+--- line cut at 270px.
 --- The number is an upper bound: a dam can die at birth, and the pen can change before the day.
 --- @param display table getHusbandryDisplay result
 --- @return string text the line to show
