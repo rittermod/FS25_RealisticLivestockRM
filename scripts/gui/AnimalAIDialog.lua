@@ -80,6 +80,13 @@ function AnimalAIDialog:onClickOk()
 
         if dewar:getUniqueId() == uniqueId then
 
+            -- The OK button is only refreshed on a selection change, so a second press (or a
+            -- stale button) must be checked here: no straw is spent on an animal that cannot take it.
+            if not self.animal:getCanBeInseminatedByAnimal(dewar.animal) then
+                Log:trace("AnimalAIDialog:onClickOk: animal not eligible, nothing spent")
+                break
+            end
+
             -- Pattern A dialog leg: pre-mutate locally, then dispatch the live dewar node object.
             dewar:changeStraws(-1)
             self.animal:setInsemination(dewar.animal)
@@ -111,6 +118,23 @@ function AnimalAIDialog:updateDewars()
 
     self:resetButtonStates()
     self.dewarList:reloadData()
+    self:updateOkButton()
+
+end
+
+
+--- Recompute OK for the selected row. reloadData only re-fires the selection callback when the
+--- selected section became empty, so the button must be refreshed after every dewar update.
+function AnimalAIDialog:updateOkButton()
+
+    local dewar = self.dewars[self.dewarList.selectedIndex]
+
+    if dewar == nil or dewar.animal == nil or self.animal == nil then
+        self.okButton:setDisabled(true)
+        return
+    end
+
+    self.okButton:setDisabled(not self.animal:getCanBeInseminatedByAnimal(dewar.animal))
 
 end
 
