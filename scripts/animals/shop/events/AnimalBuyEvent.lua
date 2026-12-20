@@ -33,8 +33,9 @@ function AnimalBuyEvent:readStream(streamId, connection)
 
 		end
 
-		self.buyPrice = streamReadFloat32(streamId)
-		self.transportPrice = streamReadFloat32(streamId)
+		-- Signs as vanilla forces them: both the price and the fee are charged.
+		self.buyPrice = -math.abs(streamReadFloat32(streamId))
+		self.transportPrice = -math.abs(streamReadFloat32(streamId))
 
 	end
 

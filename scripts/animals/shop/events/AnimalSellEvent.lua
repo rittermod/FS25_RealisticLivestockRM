@@ -32,8 +32,9 @@ function AnimalSellEvent:readStream(streamId, connection)
 
 		end
 
-		self.price = streamReadFloat32(streamId)
-		self.transportPrice = streamReadFloat32(streamId)
+		-- Signs as vanilla forces them: the price is paid, the fee is taken off.
+		self.price = math.abs(streamReadFloat32(streamId))
+		self.transportPrice = -math.abs(streamReadFloat32(streamId))
 
 	end
 
@@ -122,6 +123,15 @@ function AnimalSellEvent:run(connection)
 					table.insert(validatedClusters, animal)
 				end
 			end
+		end
+
+		-- The price covers every listed animal, so one that is not found (already sold,
+		-- moved or dead) rejects the whole batch, as vanilla does. Nothing was removed yet.
+		if #validatedClusters == 0 or #validatedClusters ~= #self.animals then
+			Log:warning("SellEvent:run rejected batch: found %d of %d animals (userId=%s)",
+				#validatedClusters, #self.animals, tostring(userId))
+			connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_INVALID_CLUSTER))
+			return
 		end
 
 		-- Pass 2: queue all validated animals for removal, single flush.
