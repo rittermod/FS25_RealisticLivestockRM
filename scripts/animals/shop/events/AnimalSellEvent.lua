@@ -32,7 +32,9 @@ function AnimalSellEvent:readStream(streamId, connection)
 
 		end
 
-		-- Signs as vanilla forces them: the price is paid, the fee is taken off.
+		-- Vanilla's sender writes both amounts with math.abs and the reader negates the fee.
+		-- Forcing the signs on read is stricter: the price is paid, the fee is taken off,
+		-- whatever the client wrote.
 		self.price = math.abs(streamReadFloat32(streamId))
 		self.transportPrice = -math.abs(streamReadFloat32(streamId))
 
@@ -64,6 +66,11 @@ function AnimalSellEvent:writeStream(streamId, connection)
 end
 
 
+local function isFiniteAmount(x)
+	return type(x) == "number" and x == x and math.abs(x) ~= math.huge
+end
+
+
 --- Client: publish the reply code. Server: validate the whole batch, then remove and pay for it.
 ---@param connection table The sender's connection (a client when this runs on the server)
 ---@return nil
@@ -87,6 +94,14 @@ function AnimalSellEvent:run(connection)
 
 		local userId = g_currentMission.userManager:getUniqueUserIdByConnection(connection)
 		local farmId = g_farmManager:getFarmForUniqueUserId(userId).farmId
+
+		-- A NaN or infinite amount would reach addMoney and break the farm balance.
+		if not isFiniteAmount(self.price) or not isFiniteAmount(self.transportPrice) then
+			Log:warning("SellEvent:run rejected batch: amount not finite (price=%s fee=%s userId=%s)",
+				tostring(self.price), tostring(self.transportPrice), tostring(userId))
+			connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_INVALID_CLUSTER))
+			return
+		end
 
 		local clusterSystem = self.object:getClusterSystem()
 
@@ -126,10 +141,14 @@ function AnimalSellEvent:run(connection)
 		end
 
 		-- The price covers every listed animal, so one that is not found (already sold,
-		-- moved or dead) rejects the whole batch, as vanilla does. Nothing was removed yet.
-		if #validatedClusters == 0 or #validatedClusters ~= #self.animals then
-			Log:warning("SellEvent:run rejected batch: found %d of %d animals (userId=%s)",
-				#validatedClusters, #self.animals, tostring(userId))
+		-- moved or dead) or listed twice rejects the whole batch. Nothing was removed yet.
+		local distinct, numDistinct = {}, 0
+		for _, cluster in ipairs(validatedClusters) do
+			if not distinct[cluster] then distinct[cluster] = true; numDistinct = numDistinct + 1 end
+		end
+		if numDistinct == 0 or numDistinct ~= #self.animals then
+			Log:warning("SellEvent:run rejected batch: found %d distinct of %d listed animals (userId=%s)",
+				numDistinct, #self.animals, tostring(userId))
 			connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_INVALID_CLUSTER))
 			return
 		end

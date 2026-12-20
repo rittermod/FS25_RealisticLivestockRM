@@ -33,7 +33,8 @@ function AnimalBuyEvent:readStream(streamId, connection)
 
 		end
 
-		-- Signs as vanilla forces them: both the price and the fee are charged.
+		-- Vanilla's reader negates both amounts. Forcing the signs here is stricter: both are
+		-- charged, so a client cannot send a positive fee (run recomputes the price, not the fee).
 		self.buyPrice = -math.abs(streamReadFloat32(streamId))
 		self.transportPrice = -math.abs(streamReadFloat32(streamId))
 
@@ -60,6 +61,11 @@ function AnimalBuyEvent:writeStream(streamId, connection)
 	streamWriteFloat32(streamId, self.buyPrice)
 	streamWriteFloat32(streamId, self.transportPrice)
 
+end
+
+
+local function isFiniteAmount(x)
+	return type(x) == "number" and x == x and math.abs(x) ~= math.huge
 end
 
 
@@ -154,6 +160,14 @@ function AnimalBuyEvent:run(connection)
 			end
 
 			self.buyPrice = serverBuyPrice
+		end
+
+		-- A NaN or infinite amount passes the money check below and would break the farm balance.
+		if not isFiniteAmount(self.buyPrice) or not isFiniteAmount(self.transportPrice) then
+			Log:warning("AnimalBuyEvent:run: amount not finite (price=%s fee=%s), rejecting",
+				tostring(self.buyPrice), tostring(self.transportPrice))
+			connection:sendEvent(AnimalBuyEvent.newServerToClient(AnimalBuyEvent.BUY_ERROR_NOT_ENOUGH_MONEY))
+			return
 		end
 
 		phaseReset()
