@@ -4,8 +4,9 @@
 -- those rows to AI_MANAGER_* messages, one per executed or marked op.
 --
 -- Two halves, split on the dual-run seam:
---   * buildMessages(results, formatMoney) is PURE - no g_* reads, no input mutation, no logging.
---     It takes an injected formatMoney closure so money formatting is testable without g_i18n, and
+--   * buildMessages(results, formatMoney, nameOf) is PURE - no g_* reads, no input mutation, no logging.
+--     It takes injected formatMoney and nameOf closures so money formatting and the task name are
+--     testable without g_i18n or the rule service, and
 --     returns { records, skips } so emit can emit the records and log every dropped row.
 --   * emit(summary, ctx) is the thin in-game wiring: it reads g_i18n and g_server, groups the
 --     records by husbandry in first-seen order, resolves each placeable via
@@ -93,6 +94,13 @@ local ID_FAMILY = {
     },
 }
 
+--- operation -> skipReason -> the id of the refusal message. Not in ID_FAMILY: these rows are not
+--- dispatched, and the ids are deliberately not aggregatable (exceptional and actionable).
+local REFUSED_ID = {
+    buy  = { ["no-money"] = "AI_MANAGER_BUY_REFUSED_MONEY", ["no-space"] = "AI_MANAGER_BUY_REFUSED_SPACE" },
+    move = { ["no-space"] = "AI_MANAGER_MOVE_REFUSED_SPACE" },
+}
+
 -- =============================================================================
 -- Internal helpers (pure)
 -- =============================================================================
@@ -116,10 +124,36 @@ local function copyArgs(args)
     return out
 end
 
+--- The trailing args a herdsman message carries: the task's name, then the wage the row cost. Each
+--- is prefixed (RLConstants.MESSAGE_EXTRA) so RLMessageService finds it whatever the template. A
+--- nil/empty name or a wage of 0 adds nothing, so a row without them keeps its old arg list.
+---@param row table executor result row
+---@param formatMoney fun(amount:number):string
+---@param nameOf (fun(ruleId:any):string|nil)|nil
+---@return table extras array of strings, possibly empty
+local function extraArgs(row, formatMoney, nameOf)
+    local extras = {}
+    local name = nameOf ~= nil and nameOf(row.ruleId) or nil
+    if type(name) == "string" and name ~= "" then
+        extras[#extras + 1] = RLConstants.MESSAGE_EXTRA.TASK .. name
+    end
+    if isFiniteNumber(row.wage) and row.wage > 0 then
+        extras[#extras + 1] = RLConstants.MESSAGE_EXTRA.WAGE .. formatMoney(row.wage)
+    end
+    return extras
+end
+
+--- Append `extras` to `args` (in place) and return it.
+local function appendExtras(args, extras)
+    for i = 1, #extras do args[#args + 1] = extras[i] end
+    return args
+end
+
 -- Exposed for the dual-run suite.
 RLHerdsmanMessages._isFiniteNumber = isFiniteNumber
 RLHerdsmanMessages._copyArgs       = copyArgs
 RLHerdsmanMessages.ID_FAMILY       = ID_FAMILY
+RLHerdsmanMessages.REFUSED_ID      = REFUSED_ID
 
 -- =============================================================================
 -- Pure builder (data in / data out - no g_*, no logging, no input mutation)
@@ -147,9 +181,10 @@ RLHerdsmanMessages.ID_FAMILY       = ID_FAMILY
 ---@see RLHerdsmanExecutor._doBuy
 ---@param results table|nil executor summary.results (array of result rows)
 ---@param formatMoney fun(amount:number):string injected money formatter (g_i18n:formatMoney closure)
+---@param nameOf (fun(ruleId:any):string|nil)|nil injected task-name lookup (ruleService:getById closure); nil adds no task name
 ---@return table built { records = {{husbandryId,id,args,mark,count,amount,warn}, ...},
 ---  skips = {{row,reason,level}, ...} }
-function RLHerdsmanMessages.buildMessages(results, formatMoney)
+function RLHerdsmanMessages.buildMessages(results, formatMoney, nameOf)
     local records, skips = {}, {}
 
     local function addSkip(row, reason, level)
@@ -182,6 +217,21 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney)
             else
                 -- Expected, so DEBUG: carries the executor's skipReason.
                 addSkip(row, "genuine-skip:" .. tostring(row.skipReason), "debug")
+
+                -- A buy or move the executor planned and the game refused for money or room is told
+                -- to the player. Other skip reasons stay debug-only: "bad-data" and "missing-placeable"
+                -- are reused for unrelated causes, so no honest text exists for them.
+                local refusedId = REFUSED_ID[op] and REFUSED_ID[op][row.skipReason]
+                if refusedId ~= nil then
+                    records[#records + 1] = {
+                        husbandryId = row.husbandryId,
+                        id          = refusedId,
+                        args        = appendExtras({}, extraArgs(row, formatMoney, nameOf)),
+                        mark        = false,
+                        count       = 0,
+                        warn        = nil,
+                    }
+                end
             end
 
             if idSet ~= nil then
@@ -218,6 +268,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney)
                     else
                         args = single and {} or { fmtCount }
                     end
+                    appendExtras(args, extraArgs(row, formatMoney, nameOf))
 
                     records[#records + 1] = {
                         husbandryId = row.husbandryId,
@@ -243,7 +294,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney)
                     records[#records + 1] = {
                         husbandryId = row.husbandryId,
                         id          = id,
-                        args        = single and {} or { string.format("%d", sa) },
+                        args        = appendExtras(single and {} or { string.format("%d", sa) }, extraArgs(row, formatMoney, nameOf)),
                         mark        = false,
                         count       = sa,
                         warn        = nil,
@@ -259,7 +310,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney)
                     records[#records + 1] = {
                         husbandryId = row.husbandryId,
                         id          = id,
-                        args        = single and {} or { string.format("%d", ss) },
+                        args        = appendExtras(single and {} or { string.format("%d", ss) }, extraArgs(row, formatMoney, nameOf)),
                         mark        = false,
                         count       = ss,
                         warn        = nil,
@@ -278,14 +329,26 @@ end
 
 --- Emit the day-tick's records: a money record via placeable:addRLMoneyMessage, the rest via addRLMessage.
 ---@param summary table|nil executor summary ({ results = {...} }), never mutated
----@param ctx table executor ctx; only ctx.husbandryPlaceablesById is read
+---@param ctx table executor ctx; only ctx.husbandryPlaceablesById and ctx.ruleService are read
 ---@return nil
 function RLHerdsmanMessages.emit(summary, ctx)
     local results = (summary ~= nil and summary.results) or {}
     -- Bound to g_i18n so formatMoney keeps its `self`.
     local formatMoney = function(amount) return g_i18n:formatMoney(amount, 2, true, true) end
 
-    local built = RLHerdsmanMessages.buildMessages(results, formatMoney)
+    -- The task's current name; a rename later does not rewrite the saved text.
+    local ruleService = ctx ~= nil and ctx.ruleService or nil
+    local nameCache = {}
+    local nameOf = function(ruleId)
+        if ruleService == nil or ruleId == nil then return nil end
+        if nameCache[ruleId] == nil then
+            local rule = ruleService:getById(ruleId)
+            nameCache[ruleId] = (rule ~= nil and rule.name) or false
+        end
+        return nameCache[ruleId] or nil
+    end
+
+    local built = RLHerdsmanMessages.buildMessages(results, formatMoney, nameOf)
     Log:trace("%s built %d record(s), %d skip(s) from %d result row(s)",
         LOG_PREFIX, #built.records, #built.skips, #results)
 

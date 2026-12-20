@@ -76,6 +76,65 @@ local function substituteTokens(template, args)
     return table.concat(tokens, " ")
 end
 
+--- The args before the herdsman's trailing task and wage extras. A copy; the record is not touched.
+--- @param args table|nil Argument list from the raw message record
+--- @return table|nil positional args only
+local function positionalArgs(args)
+    if args == nil then
+        return nil
+    end
+
+    local taskPrefix = RLConstants.MESSAGE_EXTRA.TASK
+    local wagePrefix = RLConstants.MESSAGE_EXTRA.WAGE
+    local out = {}
+    for _, arg in ipairs(args) do
+        if not (type(arg) == "string"
+            and (string.sub(arg, 1, #taskPrefix) == taskPrefix or string.sub(arg, 1, #wagePrefix) == wagePrefix)) then
+            out[#out + 1] = arg
+        end
+    end
+    return out
+end
+
+--- Build the " (task X, wage Y)" suffix a herdsman message carries as trailing args. Finds the args
+--- by their RLConstants.MESSAGE_EXTRA prefix, so it does not depend on how many %s tokens the
+--- (possibly translated) template has. Returns "" when the message has none, as every message saved
+--- before the extras existed.
+--- @param args table|nil Argument list from the raw message record
+--- @return string suffix " (task X, wage Y)", " (task X)", " (wage Y)" or ""
+local function herdsmanSuffix(args)
+    if args == nil then
+        return ""
+    end
+
+    local taskPrefix = RLConstants.MESSAGE_EXTRA.TASK
+    local wagePrefix = RLConstants.MESSAGE_EXTRA.WAGE
+    local task, wage
+
+    for _, arg in ipairs(args) do
+        if type(arg) == "string" then
+            if string.sub(arg, 1, #taskPrefix) == taskPrefix then
+                task = string.sub(arg, #taskPrefix + 1)
+            elseif string.sub(arg, 1, #wagePrefix) == wagePrefix then
+                wage = string.sub(arg, #wagePrefix + 1)
+            end
+        end
+    end
+
+    local parts = {}
+    if task ~= nil and task ~= "" then
+        parts[#parts + 1] = string.format(g_i18n:getText("rl_message_aiManager_suffixTask"), task)
+    end
+    if wage ~= nil and wage ~= "" then
+        parts[#parts + 1] = string.format(g_i18n:getText("rl_message_aiManager_suffixWage"), wage)
+    end
+
+    if #parts == 0 then
+        return ""
+    end
+    return " (" .. table.concat(parts, ", ") .. ")"
+end
+
 --- Format one message record into a display-ready row; an unknown id falls back to a
 --- sentinel row plus a single warning.
 ---
@@ -117,7 +176,14 @@ function RLMessageService.formatMessage(message, husbandry, husbandryIndex, inse
     end
 
     local template    = g_i18n:getText("rl_message_" .. baseMessage.text)
-    local messageText = substituteTokens(template, message.args)
+    local messageText
+    if baseMessage.title == "aiManager" then
+        -- Only the positional args fill %s tokens: a template with more tokens than positional args
+        -- must not read a task or wage extra as text.
+        messageText = substituteTokens(template, positionalArgs(message.args)) .. herdsmanSuffix(message.args)
+    else
+        messageText = substituteTokens(template, message.args)
+    end
 
     return {
         severity        = baseMessage.severity,
