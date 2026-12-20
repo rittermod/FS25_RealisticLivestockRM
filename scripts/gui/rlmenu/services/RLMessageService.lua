@@ -96,12 +96,15 @@ local function positionalArgs(args)
     return out
 end
 
---- Build the " (task X, wage Y)" suffix a herdsman message carries as trailing args. Finds the args
+--- Most characters of a task name shown in a message; a longer name is cut to this many, ending in "...".
+local MAX_TASK_NAME_CHARS = 24
+
+--- Build the " (wage Y, task X)" suffix a herdsman message carries as trailing args. Finds the args
 --- by their RLConstants.MESSAGE_EXTRA prefix, so it does not depend on how many %s tokens the
 --- (possibly translated) template has. Returns "" when the message has none, as every message saved
 --- before the extras existed.
 --- @param args table|nil Argument list from the raw message record
---- @return string suffix " (task X, wage Y)", " (task X)", " (wage Y)" or ""
+--- @return string suffix " (wage Y, task X)", " (task X)", " (wage Y)" or ""
 local function herdsmanSuffix(args)
     if args == nil then
         return ""
@@ -121,12 +124,18 @@ local function herdsmanSuffix(args)
         end
     end
 
+    -- The Messages cell clips a long line at its end, so the wage goes first (money is never the part
+    -- cut) and a long task name is shortened, by characters and not bytes, so a multibyte name is
+    -- never split. The saved arg keeps the full name.
     local parts = {}
-    if task ~= nil and task ~= "" then
-        parts[#parts + 1] = string.format(g_i18n:getText("rl_message_aiManager_suffixTask"), task)
-    end
     if wage ~= nil and wage ~= "" then
         parts[#parts + 1] = string.format(g_i18n:getText("rl_message_aiManager_suffixWage"), wage)
+    end
+    if task ~= nil and task ~= "" then
+        if utf8Strlen(task) > MAX_TASK_NAME_CHARS then
+            task = utf8Substr(task, 0, MAX_TASK_NAME_CHARS - 3) .. "..."
+        end
+        parts[#parts + 1] = string.format(g_i18n:getText("rl_message_aiManager_suffixTask"), task)
     end
 
     if #parts == 0 then

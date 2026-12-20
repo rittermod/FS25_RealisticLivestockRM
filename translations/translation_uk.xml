@@ -615,9 +615,9 @@
         <text name="rl_message_aiManager_culled_multiple" text="Herdsman culled %s animals for %s"/>
         <text name="rl_message_aiManager_treated_single" text="Herdsman started treatment for 1 animal"/>
         <text name="rl_message_aiManager_treated_multiple" text="Herdsman started treatment for %s animals"/>
-        <text name="rl_message_aiManager_buyRefusedMoney" text="Herdsman could not buy animals: not enough money"/>
-        <text name="rl_message_aiManager_buyRefusedSpace" text="Herdsman could not buy animals: not enough room in the pen"/>
-        <text name="rl_message_aiManager_moveRefusedSpace" text="Herdsman could not move animals: the destination has no room"/>
+        <text name="rl_message_aiManager_buyRefusedMoney" text="Herdsman could not buy: not enough money"/>
+        <text name="rl_message_aiManager_buyRefusedSpace" text="Herdsman could not buy: no room in the pen"/>
+        <text name="rl_message_aiManager_moveRefusedSpace" text="Herdsman could not move: destination has no room"/>
         <text name="rl_message_aiManager_suffixTask" text="task %s"/>
         <text name="rl_message_aiManager_suffixWage" text="wage %s"/>
 
