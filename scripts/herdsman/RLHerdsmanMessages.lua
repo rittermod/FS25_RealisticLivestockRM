@@ -130,14 +130,15 @@ end
 ---@param row table executor result row
 ---@param formatMoney fun(amount:number):string
 ---@param nameOf (fun(ruleId:any):string|nil)|nil
+---@param withoutWage boolean|nil true for the skipped-age and skipped-sick records: the row's wage is shown once, on its main record
 ---@return table extras array of strings, possibly empty
-local function extraArgs(row, formatMoney, nameOf)
+local function extraArgs(row, formatMoney, nameOf, withoutWage)
     local extras = {}
     local name = nameOf ~= nil and nameOf(row.ruleId) or nil
     if type(name) == "string" and name ~= "" then
         extras[#extras + 1] = RLConstants.MESSAGE_EXTRA.TASK .. name
     end
-    if isFiniteNumber(row.wage) and row.wage > 0 then
+    if not withoutWage and isFiniteNumber(row.wage) and row.wage > 0 then
         extras[#extras + 1] = RLConstants.MESSAGE_EXTRA.WAGE .. formatMoney(row.wage)
     end
     return extras
@@ -294,7 +295,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney, nameOf)
                     records[#records + 1] = {
                         husbandryId = row.husbandryId,
                         id          = id,
-                        args        = appendExtras(single and {} or { string.format("%d", sa) }, extraArgs(row, formatMoney, nameOf)),
+                        args        = appendExtras(single and {} or { string.format("%d", sa) }, extraArgs(row, formatMoney, nameOf, true)),
                         mark        = false,
                         count       = sa,
                         warn        = nil,
@@ -310,7 +311,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney, nameOf)
                     records[#records + 1] = {
                         husbandryId = row.husbandryId,
                         id          = id,
-                        args        = appendExtras(single and {} or { string.format("%d", ss) }, extraArgs(row, formatMoney, nameOf)),
+                        args        = appendExtras(single and {} or { string.format("%d", ss) }, extraArgs(row, formatMoney, nameOf, true)),
                         mark        = false,
                         count       = ss,
                         warn        = nil,

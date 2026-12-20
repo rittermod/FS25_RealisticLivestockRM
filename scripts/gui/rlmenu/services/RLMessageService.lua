@@ -177,7 +177,7 @@ function RLMessageService.formatMessage(message, husbandry, husbandryIndex, inse
 
     local template    = g_i18n:getText("rl_message_" .. baseMessage.text)
     local messageText
-    if baseMessage.title == "aiManager" then
+    if baseMessage.title == "aiManager" and string.sub(message.id, 1, 11) == "AI_MANAGER_" then
         -- Only the positional args fill %s tokens: a template with more tokens than positional args
         -- must not read a task or wage extra as text.
         messageText = substituteTokens(template, positionalArgs(message.args)) .. herdsmanSuffix(message.args)
