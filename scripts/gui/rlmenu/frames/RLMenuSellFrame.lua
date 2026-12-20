@@ -735,7 +735,7 @@ function RLMenuSellFrame:updatePenHeader()
 
     self.penBox:setVisible(true)
     if self.penNameText ~= nil then self.penNameText:setText(display.name) end
-    if self.penCountText ~= nil then self.penCountText:setText(display.countText) end
+    RLDetailPaneHelper.setPenCountText(self.penCountText, display)
     if self.penIcon ~= nil then
         if display.penImageFilename ~= nil then
             self.penIcon:setImageFilename(display.penImageFilename)

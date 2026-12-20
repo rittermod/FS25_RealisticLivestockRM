@@ -133,4 +133,39 @@ function RLGestation.getDueDate(day, month, year, duration)
     return dueDay, dueMonth, dueYear
 end
 
+
+--- The months the "due soon" count covers: the current calendar month and the next one.
+RLGestation.DUE_WINDOW_MONTHS = 2
+
+
+--- The young carried by pregnancies whose birth falls in the next months, counted from the litters
+--- already stored at conception (the same number AnimalReproduction.reproduce reads as childNum).
+--- A pregnancy counts when its due month is on or before the last month of the window; an overdue one
+--- counts too, as isDue treats it as due. Pure: no g_* read.
+--- @param animals table|nil list of animals; each may carry isPregnant and pregnancy { expected, pregnancies }
+--- @param month number today's calendar month, 1..12
+--- @param year number today's calendar year
+--- @param horizon number|nil months covered, the current one included; defaults to DUE_WINDOW_MONTHS
+--- @return number young litter members due inside the window, 0 when none
+function RLGestation.countDueYoung(animals, month, year, horizon)
+    if animals == nil then return 0 end
+
+    local last = year * 12 + (month - 1) + (horizon or RLGestation.DUE_WINDOW_MONTHS) - 1
+    local total = 0
+
+    for _, animal in pairs(animals) do
+        local pregnancy = animal.pregnancy
+        if animal.isPregnant == true and pregnancy ~= nil and pregnancy.expected ~= nil
+            and pregnancy.pregnancies ~= nil
+            and pregnancy.expected.year * 12 + (pregnancy.expected.month - 1) <= last
+        then
+            total = total + #pregnancy.pregnancies
+        end
+    end
+
+    Log:trace("RLGestation.countDueYoung: %s/%s window ends index %s -> %d young", tostring(month), tostring(year),
+        tostring(last), total)
+    return total
+end
+
 Log:debug("RLGestation: loaded")

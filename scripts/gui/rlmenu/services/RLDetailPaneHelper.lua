@@ -134,6 +134,42 @@ end
 -- Pen column rendering
 -- =============================================================================
 
+--- The pen count line: "current/max", with the young due this month and next when there are any.
+--- The number is an upper bound: a dam can die at birth, and the pen can change before the day.
+--- @param display table getHusbandryDisplay result
+--- @return string text the line to show
+--- @return boolean overflow true when more young are due than free places, the line is then drawn in the alert colour
+function RLDetailPaneHelper.penCountLine(display)
+    local young, free = display.dueYoung, display.freePlaces
+    if young == nil or free == nil or young <= 0 then
+        return display.countText, false
+    end
+    local due = string.format(g_i18n:getText("rl_menu_pen_due"), young, free)
+    return display.countText .. "  " .. due, young > free
+end
+
+
+--- Write the pen count line on a Text element and colour it: the severity warning colour when more
+--- young are due than free places, the element's own colour otherwise.
+--- @param element table|nil Text element (penCountText)
+--- @param display table getHusbandryDisplay result
+function RLDetailPaneHelper.setPenCountText(element, display)
+    if element == nil then return end
+
+    local text, overflow = RLDetailPaneHelper.penCountLine(display)
+    if element.textColor ~= nil and element.rlPenBaseColor == nil then
+        element.rlPenBaseColor = { unpack(element.textColor) }
+    end
+    if overflow then
+        local _, color = RLSeverityIcon.resolve("warning", RLSeverityIcon.readColorBlindMode())
+        element:setTextColor(unpack(color))
+    elseif element.rlPenBaseColor ~= nil then
+        element:setTextColor(unpack(element.rlPenBaseColor))
+    end
+    element:setText(text)
+end
+
+
 --- Refresh the pen column from a husbandry display object. Hides the pen box
 --- when display is nil.
 --- @param frame table Frame with penBox, penNameText, penCountText, penIcon, conditionRow/Label/Value/StatusBar, foodRow/Label/Value/StatusBar etc.
@@ -158,7 +194,7 @@ function RLDetailPaneHelper.updatePenDisplay(frame, husbandry, farmId)
     frame.penBox:setVisible(true)
 
     if frame.penNameText ~= nil then frame.penNameText:setText(display.name) end
-    if frame.penCountText ~= nil then frame.penCountText:setText(display.countText) end
+    RLDetailPaneHelper.setPenCountText(frame.penCountText, display)
     if frame.penIcon ~= nil then
         if display.penImageFilename ~= nil then
             frame.penIcon:setImageFilename(display.penImageFilename)
