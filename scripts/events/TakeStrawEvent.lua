@@ -51,6 +51,18 @@ function TakeStrawEvent:run(connection)
 		return
 	end
 
+	-- Only the server judges a request. A client receiving the broadcast, and the host's own
+	-- local take (no connection), are not requests from another farm.
+	local mission = g_currentMission
+	if mission:getIsServer() and connection ~= nil then
+		local farmId = mission:getFarmId(connection)
+		if not mission.accessHandler:canFarmAccess(farmId, self.object) then
+			Log:warning("TakeStrawEvent:run refused, farm %s cannot access dewar=%s",
+				tostring(farmId), tostring(self.object:getUniqueId()))
+			return
+		end
+	end
+
 	self.object:changeStraws(-1)
 	Log:debug("TakeStrawEvent:run decremented dewar=%s", tostring(self.object:getUniqueId()))
 end

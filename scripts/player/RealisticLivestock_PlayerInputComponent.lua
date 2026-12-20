@@ -57,7 +57,7 @@ function RealisticLivestock_PlayerInputComponent:update(_)
 
                     local object = g_currentMission:getNodeObject(closestNode)
 
-                    if object ~= nil and object.isDewar == true and object.straws > 0 then
+                    if object ~= nil and object.isDewar == true and object.straws > 0 and accessHandler:canFarmAccess(self.player.farmId, object) then
 
                         self.dewar = object
 
@@ -120,6 +120,11 @@ function RealisticLivestock_PlayerInputComponent:onInputEnter()
 
     if self.dewar == nil then
         Log:trace("onInputEnter: skipped, no dewar targeted")
+        return
+    end
+
+    if not mission.accessHandler:canFarmAccess(self.player.farmId, self.dewar) then
+        Log:trace("onInputEnter: skipped, dewar belongs to another farm")
         return
     end
 
