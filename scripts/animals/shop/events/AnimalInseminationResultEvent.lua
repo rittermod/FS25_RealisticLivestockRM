@@ -47,6 +47,12 @@ end
 
 function AnimalInseminationResultEvent:run(connection)
 
+	-- The server sends this event to clients only. A copy that does not come from the server is dropped.
+	if connection == nil or not connection:getIsServer() then
+		Log:warning("AnimalInseminationResultEvent:run: not received from the server, and only the server sends this event; dropping")
+		return
+	end
+
 	if g_server ~= nil and not g_server.netIsRunning then return end
 
 	local clusterSystem = self.object:getClusterSystem()

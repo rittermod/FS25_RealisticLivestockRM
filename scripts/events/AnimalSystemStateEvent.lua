@@ -219,6 +219,12 @@ end
 
 function AnimalSystemStateEvent:run(connection)
 
+    -- The server sends this event to clients only. A copy that does not come from the server is dropped.
+    if connection == nil or not connection:getIsServer() then
+        Log:warning("AnimalSystemStateEvent:run: not received from the server, and only the server sends this event; dropping")
+        return
+    end
+
     local animalSystem = g_currentMission.animalSystem
 
     animalSystem.countries = self.countries

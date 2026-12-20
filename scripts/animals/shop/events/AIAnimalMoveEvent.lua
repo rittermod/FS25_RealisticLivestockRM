@@ -74,6 +74,12 @@ end
 --- cluster API asserts isServer, so a client must skip the mutation block entirely.
 --- @param connection table
 function AIAnimalMoveEvent:run(connection)
+    -- Only the server's herdsman sends this event. A copy that does not come from the server is dropped.
+    if connection == nil or not connection:getIsServer() then
+        Log:warning("AIAnimalMoveEvent:run: not received from the server, and only the server sends this event; dropping")
+        return
+    end
+
     RmSafeUtils.safeCall("AIAnimalMoveEvent:run", function()
         Log:trace("AIAnimalMoveEvent:run moving %d animals server=%s",
             #self.animals, tostring(g_server ~= nil))

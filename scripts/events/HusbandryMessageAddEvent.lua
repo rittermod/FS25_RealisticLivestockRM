@@ -109,6 +109,12 @@ end
 --- Insert the message on a client, verbatim and idempotently, via addRLMessageDirect.
 --- @param connection table Network connection the event arrived on
 function HusbandryMessageAddEvent:run(connection)
+    -- The server sends this event to clients only. A copy that does not come from the server is dropped.
+    if connection == nil or not connection:getIsServer() then
+        Log:warning("HusbandryMessageAddEvent:run: not received from the server, and only the server sends this event; dropping")
+        return
+    end
+
     if self.husbandry == nil or self.husbandry.spec_husbandryAnimals == nil then
         Log:warning("HusbandryMessageAddEvent:run: invalid husbandry (nil or not a livestock placeable), aborting")
         return

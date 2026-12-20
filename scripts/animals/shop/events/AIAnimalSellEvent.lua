@@ -61,6 +61,12 @@ end
 
 function AIAnimalSellEvent:run(connection)
 
+	-- Only the server's herdsman sends this event. A copy that does not come from the server is dropped.
+	if connection == nil or not connection:getIsServer() then
+		Log:warning("AIAnimalSellEvent:run: not received from the server, and only the server sends this event; dropping")
+		return
+	end
+
 	RmSafeUtils.safeCall("AIAnimalSellEvent:run", function()
 
 		Log:trace("AIAnimalSellEvent:run selling %d animals server=%s",
