@@ -5,7 +5,15 @@ function RL_Rideable:onLoad(save)
 
 	if save == nil then return end
 
-	local animal = Animal.loadFromXMLFile(save.xmlFile, save.key .. ".rideable.animal")
+	local key = save.key .. ".rideable.animal"
+
+	-- Only an RLRM save writes the subtype on the animal node; a base-game save keeps its cluster.
+	if not save.xmlFile:hasProperty(key .. "#subType") then
+		Log:debug("Rideable:onLoad: no #subType at %s, keeping base-game cluster", key)
+		return
+	end
+
+	local animal = Animal.loadFromXMLFile(save.xmlFile, key)
 
 	if animal ~= nil and animal.uniqueId ~= nil then
 		Log:debug("Rideable:onLoad: loaded RLRM animal (uniqueId=%s)", animal.uniqueId)
