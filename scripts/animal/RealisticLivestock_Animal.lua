@@ -185,17 +185,15 @@ function Animal.new(config)
     end
 
 
+    self.targetWeight = RLWeightCurve.targetWeight(targetWeight, self.genetics.metabolism)
+
     if self.weight == nil then
-        local minWeight = subType.minWeight
-        local maxWeight = subType.maxWeight
-
-        local weightPerMonth = (targetWeight - minWeight) / (subType.reproductionMinAgeMonth * 1.5)
-        self.weight = math.clamp(
-        (minWeight + (weightPerMonth * math.clamp(self.age, 0, 20))) * (math.random(85, 115) / 100), minWeight, maxWeight)
+        local curveWeight = RLWeightCurve.weightAt(subType, self.targetWeight, self.age, self.genetics.metabolism,
+            self.isCastrated)
+        self.weight = math.clamp(curveWeight * (math.random(85, 115) / 100), subType.minWeight, subType.maxWeight)
+        Log:trace("Animal.new: age=%s curve weight=%s -> weight=%s (target=%s)", tostring(self.age),
+            tostring(curveWeight), tostring(self.weight), tostring(self.targetWeight))
     end
-
-
-    self.targetWeight = targetWeight + (((targetWeight * self.genetics.metabolism) - targetWeight) / 2.5)
 
     local farmId = cfg.farmId
     self.farmId = farmId or nil
@@ -317,12 +315,10 @@ function Animal.new(config)
     self:updateInput()
     self:updateOutput(g_currentMission.environment.weather.temperatureUpdater.currentMin or 20)
 
-    self.monitor = cfg.monitor or { ["active"] = false, ["removed"] = false, ["fee"] = 5 }
+    self.monitor = cfg.monitor or { ["active"] = false, ["removed"] = false, ["fee"] = 0 }
 
-    local animalType = g_currentMission.animalSystem.types[self.animalTypeIndex]
-
-    self.monitor.fee = animalType == nil and 5 or
-    math.max(animalType.navMeshAgentAttributes.height * animalType.navMeshAgentAttributes.radius * 15, 0.25)
+    -- Monitors are free until monitor pricing is reworked.
+    self.monitor.fee = 0
 
     return self
 end
@@ -365,7 +361,7 @@ function Animal:readStream(streamId, connection)
     return AnimalSerialization.readStream(self, streamId, connection)
 end
 
--- Delegates (backward compatibility - remove in future cleanup)
+-- Delegates to RLAnimalUtil.
 function Animal:writeStreamIdentifiers(streamId, connection)
     Log:trace("DELEGATE: Animal:writeStreamIdentifiers called - use RLAnimalUtil.writeStreamIdentifiers directly")
     return RLAnimalUtil.writeStreamIdentifiers(self, streamId, connection)
@@ -437,8 +433,16 @@ function Animal:getBirthday()
     return self.birthday
 end
 
+--- Replace the genetics and set the target weight from the new metabolism.
+---@param genetics table genetics table, metabolism required
 function Animal:setGenetics(genetics)
     self.genetics = genetics
+    local subType = self:getSubType()
+    local subTypeTarget = subType ~= nil and subType.targetWeight or 0
+    self.targetWeight = RLWeightCurve.targetWeight(subTypeTarget, genetics.metabolism)
+    Log:trace("setGenetics: farm=%s animal=%s subType=%s metabolism=%s subTypeTarget=%s -> targetWeight=%s",
+        tostring(self.farmId), tostring(self.uniqueId), tostring(self.subType), tostring(genetics.metabolism),
+        tostring(subTypeTarget), tostring(self.targetWeight))
 end
 
 function Animal:getGenetics()
@@ -492,7 +496,7 @@ function Animal:setUniqueId(farmId)
     end
 end
 
--- Delegate (backward compatibility - remove in future cleanup)
+-- Delegate to RLAnimalUtil.
 function Animal:getHash()
     Log:trace("DELEGATE: Animal:getHash called - use RLAnimalUtil.getHash directly")
     return RLAnimalUtil.getHash(self)
@@ -629,10 +633,8 @@ end
 --- Populate the info rows for this animal.
 --- @param infos table   Appended with stat rows (mutated in place).
 --- @param forceShowAll? boolean  When true, unhide monitor-gated fields
----        (Health, Weight, Lactation). Used by the Buy tab so dealer animals
----        expose full stats at purchase time even though they carry no
----        monitor. Defaults to false; existing callers (Info / Move / Sell
----        via husbandry:getAnimalInfos) behave unchanged.
+---        (Health, Weight, Lactation) on an animal without a monitor.
+---        Defaults to false: the monitor-gated rows stay hidden unless asked for.
 function Animal:addInfos(infos, forceShowAll)
     local subType = self:getSubType()
 
@@ -656,28 +658,17 @@ function Animal:addInfos(infos, forceShowAll)
         self.infoReproduction.title = self.infoReproduction.titleOrg
 
         if self.infoReproduction.disabled then
-            local reasonText, thresholdText = nil, nil
-
-            if self.age < subType.reproductionMinAgeMonth then
-                reasonText = g_i18n:getText("rl_ui_tooYoung")
-                thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth)
-            elseif self.isParent and self.monthsSinceLastBirth <= 2 then
-                reasonText = g_i18n:getText("rl_ui_recoveringLastBirth")
-                thresholdText = g_i18n:formatNumMonth(3 - self.monthsSinceLastBirth)
-            elseif not RealisticLivestock.hasMaleAnimalInPen(self.clusterSystem, subType.name, self) and self.reproduction == 0
-                and not self.isPregnant then
-                reasonText = g_i18n:getText("rl_ui_noMaleAnimal")
-                thresholdText = "0"
-            elseif healthFactor < subType.reproductionMinHealth then
-                reasonText = g_i18n:getText("rl_ui_unhealthy")
-                thresholdText = string.format("%d %%", subType.reproductionMinHealth)
-            end
+            local reasonKey, thresholdText = AnimalReproduction.getBreedingBlockReason(self, true)
 
             Log:trace("Animal:addInfos: animal=%s cannot reproduce, reason=%s (pregnant=%s reproduction=%s)",
-                tostring(self.uniqueId), tostring(reasonText), tostring(self.isPregnant), tostring(self.reproduction))
+                tostring(self.uniqueId), tostring(reasonKey), tostring(self.isPregnant), tostring(self.reproduction))
 
-            if reasonText ~= nil then
-                self.infoReproduction.valueText = string.format("%s (< %s)", reasonText, thresholdText)
+            if reasonKey ~= nil and thresholdText ~= nil then
+                self.infoReproduction.valueText = string.format("%s (< %s)", g_i18n:getText(reasonKey), thresholdText)
+            elseif reasonKey ~= nil then
+                Log:trace("Animal:addInfos: animal=%s reason %s carries no limit", tostring(self.uniqueId),
+                    reasonKey)
+                self.infoReproduction.valueText = g_i18n:getText(reasonKey)
             end
         end
 
@@ -693,10 +684,19 @@ function Animal:addInfos(infos, forceShowAll)
         end
 
 
+        -- The bar is the weight against the normal weight for its age, full at or above normal.
+        local normalWeight = self:getNormalWeight()
         self.infoWeight.value = 1
-        self.infoWeight.ratio = self.weight / self.targetWeight
-        self.infoWeight.valueText = string.format("%.2f", self.weight) ..
-        "kg / " .. string.format("%.2f", self.targetWeight) .. "kg"
+        if normalWeight > 0 then
+            self.infoWeight.ratio = math.min((self.weight or 0) / normalWeight, 1)
+            Log:trace("Animal:addInfos: uniqueId=%s weight %s of normal %s, bar %s", tostring(self.uniqueId),
+                tostring(self.weight), tostring(normalWeight), tostring(self.infoWeight.ratio))
+        else
+            Log:trace("Animal:addInfos: uniqueId=%s normal weight %s not above 0, full weight bar",
+                tostring(self.uniqueId), tostring(normalWeight))
+            self.infoWeight.ratio = 1
+        end
+        self.infoWeight.valueText = RLAnimalDisplayHelper.formatWeightWithNormal(self.weight or 0, normalWeight)
 
         table.insert(infos, self.infoWeight)
     end
@@ -1201,21 +1201,22 @@ function Animal:showMonitorInfo(box)
                 self.isLactating and g_i18n:getText("rl_ui_yes") or g_i18n:getText("rl_ui_no")) end
     end
 
-    box:addLine(g_i18n:getText("rl_ui_weight"), string.format("%.2f", self.weight) .. "kg")
-    box:addLine(g_i18n:getText("rl_ui_targetWeight"), string.format("%.2f", self.targetWeight) .. "kg")
+    box:addLine(g_i18n:getText("rl_ui_weight"),
+        RLAnimalDisplayHelper.formatWeightWithNormal(self.weight or 0, self:getNormalWeight()))
     box:addLine(g_i18n:getText("rl_ui_valuePerKilo"),
         g_i18n:formatMoney(self:getSellPrice() / self.weight, 2, true, true))
 
+    local litreUnit = g_i18n:getVolumeUnit()
     for fillType, amount in pairs(self.input) do
         box:addLine(g_i18n:getText("rl_ui_input_" .. fillType),
-            RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth))
+            RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, litreUnit))
     end
 
+    local subType = self:getSubType()
     for fillType, amount in pairs(self.output) do
         local title
 
         if fillType == "pallets" then
-            local subType = self:getSubType()
             local pallets = subType ~= nil and subType.output ~= nil and subType.output.pallets or nil
             local fillTypeTitle = nil
             if pallets ~= nil and pallets.fillType ~= nil then
@@ -1228,7 +1229,10 @@ function Animal:showMonitorInfo(box)
             title = g_i18n:getText("rl_ui_output_" .. fillType)
         end
 
-        box:addLine(title, RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth))
+        local unit = RLAnimalDisplayHelper.getOutputUnit(subType, fillType)
+        Log:trace("Animal:showMonitorInfo: uniqueId=%s output=%s unit='%s'",
+            tostring(self.uniqueId), tostring(fillType), tostring(unit))
+        box:addLine(title, RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth, unit))
     end
 end
 
@@ -1267,84 +1271,79 @@ function Animal:getCanReproduce() return AnimalReproduction.getCanReproduce(self
 
 function Animal:updateHealth(foodFactor) AnimalHealth.updateHealth(self, foodFactor) end
 
--- The disease multiplier scales positive growth only: an age-driven loss and the decrease terms
--- stay exactly as a healthy animal's.
---- Advance this animal's weight by one hour of growth, overweight regression and starvation.
----@param foodFactor number The pen's 0..1 food factor
----@return nil
+--- The normal weight for this animal's live (fractional) age on its weight-for-age curve.
+---@return number normalWeight kg; 0 or below only for a pack subtype whose target is not above its birth weight
+function Animal:getNormalWeight()
+    local liveAge = (self.age or 0) + RLCalendar.getMonthFraction(g_currentMission.environment, self.birthday)
+    local normalWeight = RLWeightCurve.weightAt(self:getSubType(), self.targetWeight, liveAge,
+        self.genetics.metabolism, self.isCastrated)
+    Log:trace("Animal:getNormalWeight: farmId=%s uniqueId=%s age=%s -> %s", tostring(self.farmId),
+        tostring(self.uniqueId), tostring(liveAge), tostring(normalWeight))
+    return normalWeight
+end
+
+-- The disease multiplier scales positive gain only; the correction and starvation loss are never scaled.
+--- One hour toward the weight-for-age curve, losing weight below the health threshold; then the health trim.
+---@param foodFactor number The pen's raw 0..1 food factor
 function Animal:updateWeight(foodFactor)
     local subType = self:getSubType()
-    local minWeight = subType.minWeight
-    local targetWeight = self.targetWeight
-    local weight = self.weight
-    local metabolism = self.genetics.metabolism
-    local adultMonth = subType.reproductionMinAgeMonth * 1.5
-    local daysPerPeriod = g_currentMission.environment.daysPerPeriod
+    local environment = g_currentMission.environment
+    local age = self.age + RLCalendar.getMonthFraction(environment, self.birthday)
 
-    local baseIncrease = ((targetWeight - minWeight) / adultMonth) / (24 * daysPerPeriod)
-    local increase = baseIncrease * (self.gender == "female" and 0.6 or 1.0) * (1 + ((adultMonth - self.age) / 75)) *
-    math.min(foodFactor * 1.25, 1)
+    local inMilkPen = self.clusterSystem ~= nil and self.clusterSystem.owner ~= nil
+        and self.clusterSystem.owner.spec_husbandryMilk ~= nil
+    local lactation = (inMilkPen and self.isLactating) and 0.75 or 1
 
-    if increase < 0 then
-        metabolism = 1 + (1 - metabolism)
-
-        Log:trace("updateWeight: animal=%s/%s age-driven loss (age=%s adultMonth=%s), metabolism inverted to %s",
-            tostring(self.farmId), tostring(self.uniqueId), tostring(self.age), tostring(adultMonth),
-            tostring(metabolism))
-    end
-
-    increase = increase * metabolism
-
-    if self.isCastrated then increase = increase * 1.15 end
-
-    if self.clusterSystem ~= nil and self.clusterSystem.owner ~= nil and self.clusterSystem.owner.spec_husbandryMilk ~= nil and self.isLactating then increase =
-        increase * 0.75 end
-
-    if increase > 0 then
+    local weight, detail = RLWeightCurve.stepHour({
+        subType = subType, targetWeight = self.targetWeight, weight = self.weight, age = age,
+        metabolism = self.genetics.metabolism, isCastrated = self.isCastrated, food = foodFactor,
+        daysPerPeriod = environment.daysPerPeriod, lactation = lactation,
+    }, function()
         local multipliers, contributors = self:getDiseaseMultipliers("updateWeight")
-
-        if multipliers ~= nil then
-            local healthyIncrease = increase
-            increase = increase * multipliers.weightGain
-
-            if contributors > 0 then
-                Log:trace("updateWeight: animal=%s/%s disease weightGain=%s increase %s -> %s (contributors=%s)",
-                    tostring(self.farmId), tostring(self.uniqueId), tostring(multipliers.weightGain),
-                    tostring(healthyIncrease), tostring(increase), tostring(contributors))
-            end
+        if multipliers == nil then return nil end
+        if contributors > 0 then
+            Log:trace("updateWeight: animal=%s/%s disease weightGain=%s (contributors=%s)", tostring(self.farmId),
+                tostring(self.uniqueId), tostring(multipliers.weightGain), tostring(contributors))
         end
+        return multipliers.weightGain
+    end)
+
+    if detail.gain > 0 then
+        Log:trace("updateWeight: animal=%s/%s gain=%s (slope=%s catchUp=%s pace=%s food=%s->%s lactation=%s) curve=%s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(detail.gain), tostring(detail.slope),
+            tostring(detail.catchUp), tostring(detail.pace), tostring(foodFactor), tostring(detail.foodScale),
+            tostring(lactation), tostring(detail.curve))
+    else
+        Log:trace("updateWeight: animal=%s/%s no gain (slope=%s catchUp=%s pace=%s food=%s->%s) curve=%s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(detail.slope), tostring(detail.catchUp),
+            tostring(detail.pace), tostring(foodFactor), tostring(detail.foodScale), tostring(detail.curve))
     end
 
-    local decrease = 0
-    if weight > targetWeight then decrease = (weight - targetWeight) / (metabolism * 25 * daysPerPeriod) end
-
-    if foodFactor == 0 then
-        local weightForAge = minWeight +
-            ((targetWeight - minWeight) / adultMonth) * math.clamp(self.age, 0, adultMonth)
-        local starvationFloor = weightForAge * RLConstants.STARVATION_WEIGHT_FLOOR_FACTOR
-        local starvationLoss = baseIncrease * metabolism
-        local headroom = math.max(weight - starvationFloor, 0)
-        local outcome = "full"
-        if headroom <= 0 then
-            outcome = "under-floor"
-        elseif headroom < starvationLoss then
-            outcome = "capped"
-        end
-
-        Log:trace("updateWeight: animal=%s/%s/%s typeIndex=%s starving (%s), weight=%s targetWeight=%s"
-            .. " loss=%s floor=%s",
-            tostring(self.farmId), tostring(self.uniqueId), tostring(self.birthday.country),
-            tostring(self.animalTypeIndex), outcome, tostring(weight), tostring(targetWeight),
-            tostring(starvationLoss), tostring(starvationFloor))
-
-        decrease = decrease + math.min(starvationLoss, headroom)
+    if detail.correction > 0 then
+        Log:trace("updateWeight: animal=%s/%s over curve, correction=%s (weight=%s curve=%s)",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(detail.correction), tostring(self.weight),
+            tostring(detail.curve))
     end
 
-    self.weight = math.max(self.weight + increase - decrease, 0.001)
+    if detail.share > 0 then
+        Log:trace("updateWeight: animal=%s/%s/%s typeIndex=%s starving (%s), food=%s threshold=%s share=%s"
+            .. " weight=%s targetWeight=%s pace=%s loss=%s floor=%s", tostring(self.farmId), tostring(self.uniqueId),
+            tostring(self.birthday.country), tostring(self.animalTypeIndex), detail.starvationOutcome,
+            tostring(foodFactor), tostring(detail.threshold), tostring(detail.share), tostring(self.weight),
+            tostring(self.targetWeight), tostring(detail.pace), tostring(detail.starvation),
+            tostring(RLWeightCurve.starvationFloor(detail.curve)))
+    end
 
-    local minWeightForAge = minWeight * (math.min(self.age, subType.reproductionMinAgeMonth * 1.5) + 0.5) * 0.5
-    if self.weight < minWeightForAge then self.health = math.clamp(
-        self.health - (((minWeightForAge - self.weight) / minWeightForAge) * 0.2), 0, 100) end
+    self.weight = weight
+
+    local trim = RLWeightCurve.healthTrim(self.weight, detail.curve)
+    if trim > 0 then
+        local healthBefore = self.health
+        self.health = math.clamp(self.health - trim, 0, 100)
+        Log:trace("updateWeight: animal=%s/%s under the trim weight %s, health %s -> %s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(RLWeightCurve.healthTrimWeight(detail.curve)),
+            tostring(healthBefore), tostring(self.health))
+    end
 end
 
 --- Advance post-birth recovery by one period: bump monthsSinceLastBirth and,
@@ -1794,28 +1793,184 @@ function Animal:getFleeceAmount() return AnimalAlpaca.getFleeceAmount(self) end
 --- @param state number the fleece state to set, clamped to 0-100
 function Animal:setFleeceState(state) AnimalAlpaca.setFleeceState(self, state) end
 
---- The sale price: the type's getSellPrice hook after the disease fold, or the standard formula when it answers nil.
---- @return number price
-function Animal:getSellPrice()
-    local meatFactor = self.genetics.quality
-    local sellPrice, weightFactor = RLSellPrice.basePrice(self:getSubType(), self.age, self.weight, self.targetWeight,
-        meatFactor, self.isCastrated)
+--- Fold this animal's diseases into one value; nil stays nil.
+--- @param animal table Animal instance
+--- @param value number|nil the value
+--- @return number|nil folded
+local function foldDiseases(animal, value)
+    if value == nil then return nil end
+    for _, disease in ipairs(animal.diseases) do value = disease:modifyValue(value) end
+    return value
+end
 
-    for _, disease in pairs(self.diseases) do sellPrice = disease:modifyValue(sellPrice) end
+--- The value env and inputs of this animal, built once through RLAnimalValueInputs.build.
+--- @param animal table Animal instance
+--- @return table env { subType, animalType, valueData, monthFraction, fillTypeManager, typeModule }
+--- @return table inputs the value inputs
+local function buildValueInputs(animal)
+    local animalSystem = g_currentMission.animalSystem
+    local subType = animal:getSubType()
+    local env = {
+        subType = subType,
+        animalType = animalSystem.types[animal.animalTypeIndex],
+        valueData = RLValueData.get(subType, animalSystem),
+        monthFraction = RLCalendar.getMonthFraction(g_currentMission.environment, animal.birthday),
+        fillTypeManager = g_fillTypeManager,
+        typeModule = animal:getTypeModule()
+    }
+    return env, RLAnimalValueInputs.build(animal, env)
+end
 
-    local typeModule = self:getTypeModule()
-    if typeModule ~= nil and typeModule.getSellPrice ~= nil then
-        local hooked = typeModule.getSellPrice(self, sellPrice, meatFactor, weightFactor)
-        if hooked ~= nil then
-            Log:trace("Animal:getSellPrice: the type's price hook (farmId=%s uniqueId=%s)", tostring(self.farmId),
-                tostring(self.uniqueId))
-            return hooked
-        end
-        Log:trace("Animal:getSellPrice: the type's price hook kept the base formula (farmId=%s uniqueId=%s)",
-            tostring(self.farmId), tostring(self.uniqueId))
+--- The sale formula fallback for an animal with no meat value, disease-folded.
+--- @param animal table Animal instance
+--- @param inputs table the value inputs from buildValueInputs
+--- @return number|nil value
+local function foldedFallback(animal, inputs)
+    return foldDiseases(animal, (RLAnimalValue.getMeatValue(nil, inputs)))
+end
+
+local VALUE_PARTS = { "meat", "breeding", "production" }
+
+-- Recursion guard: animals whose pack adjustment is running; a nested value read of one gets RLRM's own values.
+local adjustingAnimals = setmetatable({}, { __mode = "k" })
+
+-- One WARNING per cause per map load; later occurrences log at DEBUG.
+local warnedAdjustment = {}
+
+--- Log a pack-adjustment fault: WARNING the first time per cause, DEBUG after.
+--- @param cause string "raised", "noTable" or "badPart"
+--- @param format string the log format
+--- @param ... any the format arguments
+local function warnAdjustment(cause, format, ...)
+    if warnedAdjustment[cause] then
+        Log:debug(format, ...)
+        return
+    end
+    warnedAdjustment[cause] = true
+    Log:warning(format .. " (further ones at DEBUG)", ...)
+end
+
+--- True for a value a pack may return: a finite number, 0 or above (NaN fails every comparison).
+--- @param value any
+--- @return boolean
+local function isAcceptedValue(value)
+    return type(value) == "number" and value >= 0 and value < math.huge
+end
+
+--- Hand RLRM's unfolded parts to RealisticLivestockAPI.adjustAnimalValues and write back what it may change.
+--- @param animal table Animal instance
+--- @param values table the getAllValues table; its meat, breeding and production cells are updated in place
+local function applyPackAdjustment(animal, values)
+    local api = RealisticLivestockAPI
+    if api == nil then
+        Log:trace("Animal:getValues: farmId=%s uniqueId=%s no RealisticLivestockAPI, no pack adjustment",
+            tostring(animal.farmId), tostring(animal.uniqueId))
+        return
     end
 
-    return RLSellPrice.finalPrice(sellPrice, weightFactor, self:getHealthFactor(), self.isLactating, self.isPregnant)
+    if adjustingAnimals[animal] then
+        Log:trace("Animal:getValues: farmId=%s uniqueId=%s recursion guard: read inside a pack adjustment, no hook",
+            tostring(animal.farmId), tostring(animal.uniqueId))
+        return
+    end
+
+    adjustingAnimals[animal] = true
+    local ok, result = pcall(function()
+        local plain = { meat = values.meat.value, breeding = values.breeding.value,
+            production = values.production.value }
+        return api.adjustAnimalValues(animal, plain, api.describeAnimal(animal))
+    end)
+    adjustingAnimals[animal] = nil
+    if not ok or type(result) ~= "table" then
+        warnAdjustment(ok and "noTable" or "raised",
+            "Animal:getValues: farmId=%s uniqueId=%s a value adjustment %s, RLRM's values kept: %s",
+            tostring(animal.farmId), tostring(animal.uniqueId), ok and "returned no table" or "raised",
+            tostring(result))
+        return
+    end
+
+    local rejected = {}
+    for _, part in ipairs(VALUE_PARTS) do
+        local cell, given = values[part], result[part]
+        if cell.value == nil then
+            if given ~= nil then
+                Log:debug("Animal:getValues: farmId=%s uniqueId=%s %s ignored, RLRM has no %s value (%s)",
+                    tostring(animal.farmId), tostring(animal.uniqueId), tostring(given), part, tostring(cell.reason))
+            end
+        elseif isAcceptedValue(given) then
+            if given ~= cell.value then
+                Log:trace("Animal:getValues: farmId=%s uniqueId=%s %s %s -> %s by a pack", tostring(animal.farmId),
+                    tostring(animal.uniqueId), part, tostring(cell.value), tostring(given))
+            end
+            cell.value = given
+        else
+            table.insert(rejected, string.format("%s=%s", part, tostring(given)))
+        end
+    end
+    if #rejected > 0 then
+        warnAdjustment("badPart",
+            "Animal:getValues: farmId=%s uniqueId=%s a value adjustment returned %s, RLRM's kept for each",
+            tostring(animal.farmId), tostring(animal.uniqueId), table.concat(rejected, " "))
+    end
+end
+
+--- Every value of this animal after any pack adjustment, the herd recomposed, disease-folded, plus best.
+--- @return table values { meat, breeding, production, herd, best }; each part disease-folded, nil kept nil
+function Animal:getValues()
+    local env, inputs = buildValueInputs(self)
+    local values = RLAnimalValue.getAllValues(env.valueData, inputs)
+
+    applyPackAdjustment(self, values)
+    local herdValue, herdReason, herdPart = RLAnimalValue.composeHerd(values.breeding.value,
+        values.breeding.reason, values.production.value, inputs.careRole)
+    values.herd = { value = herdValue, reason = herdReason, part = herdPart }
+
+    local meat = foldDiseases(self, values.meat.value)
+    local herd = foldDiseases(self, values.herd.value)
+    values.meat.value = meat
+    values.herd.value = herd
+    values.breeding.value = foldDiseases(self, values.breeding.value)
+    values.production.value = foldDiseases(self, values.production.value)
+
+    -- Herd beats meat only when strictly higher; a missing value is never compared.
+    if meat == nil and herd == nil then
+        values.best = { value = foldedFallback(self, inputs), part = "meat" }
+        Log:trace("Animal:getValues: farmId=%s uniqueId=%s no meat or herd value, sale formula fallback %s",
+            tostring(self.farmId), tostring(self.uniqueId), tostring(values.best.value))
+    elseif meat == nil or (herd ~= nil and herd > meat) then
+        values.best = { value = herd, part = values.herd.part }
+    else
+        values.best = { value = meat, part = "meat" }
+    end
+
+    Log:trace("Animal:getValues: farmId=%s uniqueId=%s meat=%s breeding=%s production=%s herd=%s (%s) -> best %s %s",
+        tostring(self.farmId), tostring(self.uniqueId), tostring(meat), tostring(values.breeding.value),
+        tostring(values.production.value), tostring(herd), tostring(values.herd.part),
+        tostring(values.best.part), tostring(values.best.value))
+    return values
+end
+
+--- The sale price: the best of the meat value and the herd value, each disease-folded (Animal:getValues).
+--- @return number price
+function Animal:getSellPrice()
+    return self:getValues().best.value
+end
+
+--- The meat value, disease-folded; with no meat value the folded sale formula fallback, never the herd value.
+--- @return number|nil value
+function Animal:getMeatValue()
+    local meat = self:getValues().meat.value
+    if meat ~= nil then
+        Log:trace("Animal:getMeatValue: farmId=%s uniqueId=%s meat %s", tostring(self.farmId),
+            tostring(self.uniqueId), tostring(meat))
+        return meat
+    end
+
+    local _, inputs = buildValueInputs(self)
+    local fallback = foldedFallback(self, inputs)
+    Log:trace("Animal:getMeatValue: farmId=%s uniqueId=%s no meat value, sale formula fallback %s",
+        tostring(self.farmId), tostring(self.uniqueId), tostring(fallback))
+    return fallback
 end
 
 function Animal:getDailyRidingTime() return AnimalHorse.getDailyRidingTime(self) end
@@ -1872,9 +2027,8 @@ function Animal.onSettingChanged(name, state)
     Animal[name] = state
 end
 
---- Pure daily-food formula extracted from Animal:updateInput so both the live
---- path and the pen feed forecast (RLPenFeedForecast) share one source of truth.
---- Mirrors the legacy `if fillType == "food"` branch verbatim.
+--- Pure daily-food formula, so both the live path (Animal:updateInput)
+--- and the pen feed forecast (RLPenFeedForecast) share one source of truth.
 ---@param age number               Animal age in months (reserved; not used yet -- kept for symmetry with forecast scratch state).
 ---@param isLactating boolean      Lactation flag.
 ---@param reproduction number|nil  Reproduction counter [0, 100].
@@ -2038,8 +2192,8 @@ function Animal:updateOutput(temp)
 
         if isMilk then
             -- litersPerDay is now the FINAL value (post lactation gate AND disease).
-            -- TRACE the full breakdown for every cow every recompute; there is no
-            -- debugger, so this is the only way to see why a lactating cow yields no milk.
+            -- TRACE the full breakdown for every cow every recompute, to show why a
+            -- lactating cow yields no milk.
             Log:trace("updateOutput[milk]: animal=%s/%s subType=%s age=%d curve(l/day)=%.3f isLactating=%s isParent=%s months=%s factor=%.3f productivity=%.3f diseases=%d diseaseMilk=%s -> preDisease l/h=%.4f final l/h=%.4f",
                 tostring(self.farmId), tostring(self.uniqueId), tostring(subType.name), self.age or -1,
                 milkCurve, tostring(self.isLactating), tostring(self.isParent),
@@ -2047,7 +2201,7 @@ function Animal:updateOutput(temp)
                 tostring(multipliers ~= nil and multipliers.milk or nil),
                 milkPreDisease / 24, litersPerDay / 24)
 
-            -- Smoking-gun DEBUG: client shows "lactating" but the FINAL server output is 0.
+            -- DEBUG when the client shows "lactating" but the FINAL server output is 0.
             -- reason= attributes it - "disease" (gate produced milk, a disease zeroed it)
             -- vs a specific gate term. Surfaces at the default dev level.
             if self.isLactating and litersPerDay <= 0 then
@@ -2082,8 +2236,8 @@ function Animal:getHasName()
 end
 
 -- Silent by contract: a cured notification belongs to the transition that cures. Matching is
--- by title over an unordered walk, so two records of one title lose an UNSPECIFIED one - which
--- is why `Animal:onDiseaseTick`, with no production caller left here, removes by INDEX.
+-- by title over an unordered walk, so two records of one title lose an UNSPECIFIED one, so
+-- `Animal:onDiseaseTick` removes by INDEX instead.
 --- Detach the first record carrying `title`, silently.
 ---
 --- The dirty flag LEADS `table.remove`, and only inside the match branch. Leading is the
@@ -2096,8 +2250,7 @@ end
 ---@param title string Disease type title to remove.
 function Animal:removeDisease(title)
     for i, disease in pairs(self.diseases) do
-        -- The record carries its own title, so this no longer reaches through to the registry
-        -- entry to ask what it is called.
+        -- The record carries its own title, so no registry lookup is needed.
         if disease.title == title then
             Log:trace("removeDisease: removing record (disease=%s farmId=%s uniqueId=%s remaining=%d)",
                 tostring(title), tostring(self.farmId), tostring(self.uniqueId), #self.diseases - 1)
@@ -2114,9 +2267,8 @@ function Animal:removeDisease(title)
         tostring(title), tostring(self.uniqueId))
 end
 
--- The flag leads the insert, for `removeDisease`'s reason. Safe only because `setDirty` defers the flush to the
--- placeable's next update: never flush synchronously between them. Sale, dealer and AI animals have no cluster
--- system, so their flag goes nowhere. No message: the surfacing tick or `contractDisease` announces the record.
+-- The flag leads the insert, for `removeDisease`'s reason; nothing between the two may flush the pen. Sale, dealer
+-- and AI animals have no cluster system, so their flag goes nowhere. No message: the surfacing tick or `contractDisease` announces the record.
 --- Attach a new disease record to this animal.
 ---@param model table Disease model entry from the disease manager's registry.
 ---@param isCarrier boolean|nil True for an asymptomatic carrier record.

@@ -1,6 +1,6 @@
 -- RLConstants.lua
 -- Shared constants used across the mod (area codes, days per month, marks,
--- etc.). Extracted from RealisticLivestock.lua to break reverse dependency.
+-- etc.), in their own file so no module depends on RealisticLivestock.lua for them.
 
 RLConstants = {}
 
@@ -205,10 +205,9 @@ RLConstants.DEWAR_QUANTITIES = {
 -- Genetics domain bounds. Every genetics trait value the mod generates, stores
 -- or transports lives in [GENETICS_MIN, GENETICS_MAX]. This is the intended one
 -- home for the domain: RLGeneticsDraw reads these rather than carrying its own
--- copies, and new consumers are expected to do the same. Retrofitting the
--- literals that predate this constant is tracked separately and NOT done yet,
--- so hardcoded 0.25 / 1.75 / 1.5 still survive across the tree. GENETICS_SPAN is
--- DERIVED, never a literal, so it cannot drift from the bounds it summarises.
+-- copies, and new consumers are expected to do the same. Older code still
+-- holds the literals 0.25 / 1.75 / 1.5. GENETICS_SPAN is DERIVED, never a
+-- literal, so it cannot drift from the bounds it summarises.
 RLConstants.GENETICS_MIN = 0.25
 RLConstants.GENETICS_MAX = 1.75
 RLConstants.GENETICS_SPAN = RLConstants.GENETICS_MAX - RLConstants.GENETICS_MIN
@@ -219,11 +218,9 @@ RLConstants.GENETICS_SPAN = RLConstants.GENETICS_MAX - RLConstants.GENETICS_MIN
 -- only stable key; the caller resolves the name and passes it.
 --
 -- The same numbers already appear in the old-age death mechanic, in two places:
--- AnimalHealth.getOldAgeMonthlyDeathChance and
--- RealisticLivestock.calculateOldAgeMonthlyAnimalDeaths. This table is a THIRD
--- copy and nothing compares the three - both of those hold their numbers inline
--- in an if/elseif chain, and a test reads only the getter's resulting chance -
--- so a change here has to be made in all three by hand.
+-- AnimalHealth.getOldAgeRange and
+-- RealisticLivestock.calculateOldAgeMonthlyAnimalDeaths. Nothing compares the
+-- three copies, so a change here has to be made in all three by hand.
 --
 -- A type absent from this table has no entry rather than a default, matching
 -- what the two authorities do with an unrecognised type: they leave it at a
@@ -283,7 +280,7 @@ RLConstants.SEVERITY_STYLE = {
         profile = "rlMenu_severityTriangle",
         color = {
             [false] = { 0.8, 0.4, 0, 1 },               -- colorOrange preset
-            [true] = { 0.3, 0.15, 0, 1 }                -- dark colour-blind orange, no preset
+            [true] = { 0.53328, 0.06301, 0.00335, 1 }   -- fs25_colorOrangeDark preset
         }
     },
     warning = {
@@ -291,9 +288,46 @@ RLConstants.SEVERITY_STYLE = {
         profile = "rlMenu_severityTriangle",
         color = {
             [false] = { 0.8069, 0.0097, 0.0097, 1 },    -- colorRed preset
-            [true] = { 0.9473, 0.5271, 0, 1 }           -- bright colour-blind orange, no preset
+            [true] = { 1, 0.8632, 0.0232, 1 }           -- colour-blind yellow, no preset
         }
     }
+}
+
+-- Genetics tier colours, keyed by RLGeneticsFormatter colour key, then by the colour-blind setting.
+-- The low tiers share the warning and notice colours; high to extremelyHigh run green to blue in both modes.
+RLConstants.GENETICS_COLOR = {
+    infertile = RLConstants.SEVERITY_STYLE.warning.color,
+    extremelyLow = RLConstants.SEVERITY_STYLE.warning.color,
+    veryLow = RLConstants.SEVERITY_STYLE.warning.color,
+    low = RLConstants.SEVERITY_STYLE.notice.color,
+    average = {
+        [false] = { 1, 1, 1, 1 },
+        [true] = { 1, 1, 1, 1 }
+    },
+    high = {
+        [false] = { 0.1171, 0.4820, 0.0932, 1 },
+        [true] = { 0.1171, 0.4820, 0.0932, 1 }
+    },
+    veryHigh = {
+        [false] = { 0, 0.4981, 0.4431, 1 },
+        [true] = { 0, 0.4981, 0.4431, 1 }
+    },
+    extremelyHigh = {
+        [false] = { 0.0742, 0.4341, 0.6939, 1 },        -- colorBlue preset
+        [true] = { 0.0742, 0.4341, 0.6939, 1 }
+    }
+}
+
+-- Details pane value levels by rule name. Below `warningBelow` reads warning, below `noticeBelow` notice, and at or
+-- above `noticeFrom` notice. Health and the care rows compare the whole percent the row shows; weight compares the
+-- animal's weight as a share of its normal weight for its age.
+RLConstants.PANE_LEVEL_THRESHOLDS = {
+    health = { warningBelow = 50, noticeBelow = 80 },
+    weight = { warningBelow = 0.60, noticeBelow = 0.85 },
+    cleanliness = { noticeBelow = 50 },
+    happiness = { noticeBelow = 50 },
+    fitness = { noticeBelow = 50 },
+    fleece = { noticeFrom = 100 }
 }
 
 

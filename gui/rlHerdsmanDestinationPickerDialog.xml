@@ -5,9 +5,7 @@
     husbandry picker with the SINGLE-select SHAPE of the filter picker (fs25_dialogBg shell, one
     SmoothList + slider, buttonsPC OK/Cancel, name-only ListItem). The frame supplies the already
     type-gated, source-excluded, alpha-sorted candidate list; this dialog only renders it and
-    returns one uniqueId (or nil). Inline list-item profiles (rl_herdDest*) follow the filter-picker
-    precedent - the "no new rlMenu_* profile" boundary is scoped to the destination ROW in the
-    frame, not this dialog.
+    returns one uniqueId (or nil). Its list-item profiles (rl_herdDest*) are declared inline.
 -->
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
 	<GuiElement profile="newLayer"/>

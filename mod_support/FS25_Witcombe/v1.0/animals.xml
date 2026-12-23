@@ -49,17 +49,16 @@
            Hereford appearance. The bridge keeps only the per-visual image
            attribute to surface Witcombe's custom dealer-menu thumbnails;
            visualAnimalIndex is omitted so RLRM's Phase-1 indices win
-           (RLMapBridge.lua:1300-1314 reads index and image independently).
+           (RLMapBridge.applySubTypeOverrides reads index and image independently).
 
          Highland Cattle: NO override at all. RLRM's Phase-1 indices 19/20/21
            already point at the real Highland models (cattleHighland.i3d).
            Witcombe's map-level animals.xml declares Highland at 16/17/18,
-           but Phase-2 loadSubTypes (AnimalSystem.lua:511-515) skips already-
+           but Phase-2 RealisticLivestock_AnimalSystem:loadSubTypes skips already-
            existing subtype names, so the map's <visual> block is dead code
            at runtime. Any bridge override here would point at non-Highland
            slots in RLRM's bundle (16/17/18 = Angus-mesh-with-Hereford-tile,
-           NOT Highland) - so the override is dropped and no subType blocks
-           are needed for Highland here.
+           NOT Highland), so add no Highland subType block here.
          ====================================================================== -->
     <animal type="COW">
         <!-- COW_HEREFORD: leaner heritage beef breed, premium pricing, and a young-beef
@@ -81,16 +80,17 @@
                  distinct from the RLRM-bundle's anomalously lower calf=65 for this
                  breed). 12m midpoint 280 matches the donor curve since the breed
                  adult/donor adult ratio = 1.0. Adult 380 agreed by both sources.
+               transportPrice: the map cow's fee share of the sale price at each age.
 
              RL universal modernisation kept (NOT overridden in this block):
                reproduction.minAgeMonth=12 (universal cattle maturity gate)
-               transportPrice 40/100/200 (universal RLRM cattle modernisation)
                milk 0/0/190/190/265/265/125 dual-purpose curve (intentional uniform
                  RLRM design for beef breeds; not removed)
 
              BULL_HEREFORD has its own per-block override below (see comment
              at the BULL_HEREFORD subType element). -->
         <subType subType="COW_HEREFORD">
+            <valueAnchor meat="2244" herd="3132"/>
             <!-- visualAnimalIndex intentionally omitted - keeps RLRM Phase-1 indices
                  18/17/16/16 (Angus mesh + Hereford texture tile + node-hiding) which
                  produce the correct white-face Hereford appearance. Image attributes
@@ -102,6 +102,7 @@
                 <visual minAge="18" image="map/config/cows/store_cowHereford.png"/>
             </visuals>
             <reproduction durationMonth="9"/>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="300"/>
                 <key ageMonth="24" value="3000"/>
@@ -113,6 +114,11 @@
                 <key ageMonth="36" value="2600"/>
                 <key ageMonth="60" value="1500"/>
             </sellPrice>
+            <transportPrice>
+                <key ageMonth="0" value="50"/>
+                <key ageMonth="12" value="80"/>
+                <key ageMonth="18" value="100"/>
+            </transportPrice>
             <input>
                 <straw>
                     <key ageMonth="0" value="15"/>
@@ -151,7 +157,7 @@
                sellPrice 5-key 365/3000/4200/3035/1930 at 0/18/24/36/60m:
                  young-beef shape with 18m premium and a 36m peak typical for
                  heritage beef bulls
-               transportPrice 40/150/500: heavy-livestock transport rates
+               transportPrice: the map cow's fee share of the bull's sale price at each age
                straw 15/100: leaner adult bedding consistent with the leaner-frame
                  heritage signature
                water 40/100: leaner adult demand. Calf 40 reflects calf-stage demand
@@ -163,6 +169,7 @@
                  cow-equivalent values
                (no milk produced - bulls do not lactate) -->
         <subType subType="BULL_HEREFORD">
+            <valueAnchor meat="2647"/>
             <!-- visualAnimalIndex intentionally omitted - same rationale as COW_HEREFORD. -->
             <visuals>
                 <visual minAge="0" image="map/config/cows/store_cowHerefordBaby.png"/>
@@ -171,6 +178,7 @@
                 <visual minAge="18" image="map/config/cows/store_cowHereford.png"/>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="375"/>
                 <key ageMonth="24" value="3375"/>
@@ -183,9 +191,14 @@
                 <key ageMonth="60" value="1930"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="73"/>
+                <key ageMonth="1" value="72"/>
+                <key ageMonth="3" value="74"/>
+                <key ageMonth="12" value="97"/>
+                <key ageMonth="18" value="120"/>
+                <key ageMonth="24" value="120"/>
+                <key ageMonth="36" value="117"/>
+                <key ageMonth="60" value="129"/>
             </transportPrice>
             <input>
                 <straw>
@@ -216,19 +229,18 @@
 
         <!-- COW_HIGHLAND_CATTLE / BULL_HIGHLAND_CATTLE: no override needed.
              RLRM Phase-1 indices 19/20/21/21 already point at the real Highland
-             models (cattleHighland.i3d). A previous bridge override remapped
-             Highland to indices 16/17/18 - the slots RLRM uses for Hereford
-             (Angus mesh + Hereford texture tile + node-hiding), not Highland -
-             which made adult Highlands render as the small Angus calf model.
-             That override is no longer present. -->
+             models (cattleHighland.i3d). Do not remap Highland to 16/17/18:
+             RLRM uses those slots for Hereford (Angus mesh + Hereford texture
+             tile + node-hiding), so adult Highlands would render as the small
+             Angus calf model. -->
 
         <!-- COW_JERSEY: small-frame, drought-efficient heritage dairy. Override applies
              these adjustments (each value chosen to preserve breed signature endpoints):
                reproduction.minAgeMonth 12: matches universal cattle maturity gate.
                  Single-attribute override leaves durationMonth=9 + minHealthFactor=0.75
                  intact (equal to RLRM's cattle default).
-               transportPrice 40/100/200 at 0m/12m/18m: full curve replace; no
-                 transport signature on this breed.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                water 32/75 at 0m/18m: calf 32 derived as 0.577 x donor calf-realism
                  value 55, where 0.577 = breed adult 75 / donor adult 130. Adult 75
                  preserves the drought-efficiency signature.
@@ -246,13 +258,20 @@
                sellPrice 250/2000/2800/2200/1200 (young-market peak + fast-aging)
                straw 15/75 (lower bedding need)
                manure 25/150, liquidManure 40/130 -->
-        <subType subType="COW_JERSEY" breed="JERSEY">
+        <subType subType="COW_JERSEY" breed="JERSEY" minWeight="26.5" targetWeight="450.0" maxWeight="675.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="1432" herd="2113"/>
             <reproduction minAgeMonth="12"/>
-            <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="100"/>
-                <key ageMonth="18" value="200"/>
-            </transportPrice>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="2" value="0.07"/>
+                <key ageMonth="6" value="0.23"/>
+                <key ageMonth="12" value="0.44"/>
+                <key ageMonth="18" value="0.62"/>
+                <key ageMonth="24" value="0.79"/>
+                <key ageMonth="41.5" value="0.95"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <input>
                 <water>
                     <key ageMonth="0" value="32"/>
@@ -284,7 +303,7 @@
                buyPrice 375/2800: heritage-premium pricing for breeding-stock bull
                sellPrice 5-key 365/2400/3360/2570/1540 at 0/18/24/36/60m:
                  young-market shape with 18m early-sale premium
-               transportPrice 40/150/500: heavy-livestock transport rates
+               transportPrice: the map cow's fee share of the bull's sale price at each age
                straw 15/75: low bedding need
                water 32/75: drought-efficient adult. Calf 32 = (75/130) x 55,
                  scaling species-typical calf-stage demand to the breed's
@@ -297,7 +316,9 @@
                (no milk produced - bulls do not lactate) -->
         <subType subType="BULL_JERSEY" fillTypeName="BULL_JERSEY"
                  gender="male" breed="JERSEY"
-                 minWeight="35.0" targetWeight="700.0" maxWeight="1200.0">
+                 minWeight="26.5" targetWeight="650.0" maxWeight="1200.0">
+            <valueMeat family="dairy"/>
+            <valueAnchor meat="1911"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="5" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/cow/store_cowSwissBrownBaby.png"
@@ -321,6 +342,17 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="12"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.4" value="0.02"/>
+                <key ageMonth="5" value="0.16"/>
+                <key ageMonth="8.2" value="0.32"/>
+                <key ageMonth="13" value="0.59"/>
+                <key ageMonth="18" value="0.69"/>
+                <key ageMonth="24" value="0.74"/>
+                <key ageMonth="48" value="1"/>
+            </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="375"/>
                 <key ageMonth="24" value="2800"/>
@@ -333,9 +365,14 @@
                 <key ageMonth="60" value="1540"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="12" value="150"/>
-                <key ageMonth="18" value="500"/>
+                <key ageMonth="0" value="73"/>
+                <key ageMonth="2" value="73"/>
+                <key ageMonth="4" value="77"/>
+                <key ageMonth="12" value="97"/>
+                <key ageMonth="18" value="120"/>
+                <key ageMonth="24" value="120"/>
+                <key ageMonth="36" value="117"/>
+                <key ageMonth="60" value="128"/>
             </transportPrice>
             <input>
                 <straw>
@@ -372,8 +409,8 @@
     <animal type="PIG">
         <!-- PIG_GLOUCESTERSHIRE_OLD_SPOT: heritage slow-breeder, slow-grow, premium-priced
              pig. Override applies these adjustments (each preserves the breed signature):
-               transportPrice 30/50/150 at 0m/6m/12m: 12m endpoint added; 0m/6m
-                 preserved as authored. No transport signature on this breed.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                water 3/15 at 0m/8m: calf 3 derived as 0.429 x donor calf-realism
                  value 8, where 0.429 = breed adult 15 / donor adult 35. Adult 15
                  and stop-at-8m end-age preserved (slow-grow signature).
@@ -395,12 +432,17 @@
                buyPrice 250/1500 (heritage premium calf + base-vintage adult ceiling)
                sellPrice 125/2500 (heritage premium calf + base-vintage adult)
                straw 5/25 at 0m/8m (slow-grow extension + higher end-value signatures) -->
-        <subType subType="PIG_GLOUCESTERSHIRE_OLD_SPOT" breed="GLOUCESTERSHIRE_OLD_SPOT">
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="6" value="50"/>
-                <key ageMonth="12" value="150"/>
-            </transportPrice>
+        <subType subType="PIG_GLOUCESTERSHIRE_OLD_SPOT" breed="GLOUCESTERSHIRE_OLD_SPOT" minWeight="1.5" targetWeight="253.5" maxWeight="385.0">
+            <valueAnchor meat="374" herd="1686"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.06"/>
+                <key ageMonth="5.9" value="0.31"/>
+                <key ageMonth="9.3" value="0.44"/>
+                <key ageMonth="18" value="0.8"/>
+                <key ageMonth="24" value="0.88"/>
+                <key ageMonth="32" value="1"/>
+            </growth>
             <input>
                 <water>
                     <key ageMonth="0" value="3"/>
@@ -433,11 +475,7 @@
                buyPrice 295/1900: heritage-premium pricing for breeding-stock boar
                sellPrice 155/2950 at 0m/24m: heritage-premium 2-key sell shape
                  (no 6m midpoint - matches the sow's authored 2-key structure)
-               transportPrice 40/125/250 at 0m/6m/12m: heavy-livestock transport
-                 rates applied across the whole curve (the sow side preserved
-                 lower BASE-vintage rates at 0m/6m for breed-character reasons;
-                 the bull side uses the modernised rates for all three keyframes
-                 since transport is shape-agnostic)
+               transportPrice: the map sow's fee share of the boar's sale price at each age
                straw 5/25 at 0m/8m: slow-grow age extension preserved on the male
                  side; same 8m end-age as the sow
                water 3/15 at 0m/8m: heritage-frame demand. Calf 3 reflects
@@ -452,7 +490,8 @@
                (no milk produced - this species does not lactate in any source) -->
         <subType subType="BOAR_GLOUCESTERSHIRE_OLD_SPOT" fillTypeName="BOAR_GLOUCESTERSHIRE_OLD_SPOT"
                  gender="male" breed="GLOUCESTERSHIRE_OLD_SPOT"
-                 minWeight="1.75" targetWeight="250.0" maxWeight="1200.0">
+                 minWeight="1.5" targetWeight="311.0" maxWeight="470.0">
+            <valueAnchor meat="544"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="4" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/pig/store_pigBlackPiedBaby.png"
@@ -471,6 +510,16 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="8"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.05"/>
+                <key ageMonth="5.9" value="0.25"/>
+                <key ageMonth="12" value="0.68"/>
+                <key ageMonth="18" value="0.8"/>
+                <key ageMonth="24" value="0.88"/>
+                <key ageMonth="33" value="1"/>
+            </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="295"/>
                 <key ageMonth="12" value="1900"/>
@@ -480,9 +529,8 @@
                 <key ageMonth="24" value="2950"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="40"/>
-                <key ageMonth="6" value="125"/>
-                <key ageMonth="12" value="250"/>
+                <key ageMonth="0" value="37"/>
+                <key ageMonth="6" value="59"/>
             </transportPrice>
             <input>
                 <straw>
@@ -514,14 +562,14 @@
 
     <!-- ======================================================================
          SHEEP: New male subtypes + breed overrides for map-specific breeds
-         Texel uses Steinschaf models (4/5/6), Suffolk and BFL use Landrace models (1/2/3)
+         Suffolk uses Steinschaf models (4/5/6), Texel and BFL use Landrace models (1/2/3)
          ====================================================================== -->
     <animal type="SHEEP">
         <!-- SHEEP_TEXEL: heavier-frame meat sheep with early-market lamb peak,
              stops-at-8m maturity-aligned input curves, and low wool peak. Override
              adds the universal sheep field-additions scoped to the breed's 8m maturity:
-               transportPrice 30/50/150 at 0m/8m/18m: 18m endpoint added; 0m/8m
-                 preserved as authored.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                straw added: 3/20 at 0m/8m. End-age 8m matches the breed's other input
                  curves; do not extend to 18m senescence (would break stop-at-8m
                  consistency).
@@ -530,20 +578,24 @@
              Witcombe-source signatures preserved (NOT overridden in this block):
                reproduction 8/5/0.75
                buyPrice 250/1800 (heritage premium)
-               sellPrice 120/600/1200 at 0m/8m/8m (early-market lamb 5-key shape:
-                 step-jump from 600 to 1200 at 8m maturity)
+               sellPrice 120/600/1200 at 0m/8m/36m (rises from 600 at 8m to 1200 at 36m;
+                 no step - only the ram jumps at 8m)
                water 5/30 at 0m/8m (heavier-frame adult; calf already above the
                  universal calf-realism baseline, no scaled raise needed)
                food 10/75 at 0m/8m (same reasoning as water)
                wool 0/0/10/25 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism: production stays at zero before 6m. Peak 25 is the
                  meat-breed-low-wool signature.) -->
-        <subType subType="SHEEP_TEXEL" breed="TEXEL">
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="50"/>
-                <key ageMonth="18" value="150"/>
-            </transportPrice>
+        <subType subType="SHEEP_TEXEL" breed="TEXEL" minWeight="4.9" targetWeight="85.0" maxWeight="127.5">
+            <valueAnchor meat="280" herd="1483"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.25"/>
+                <key ageMonth="3.9" value="0.53"/>
+                <key ageMonth="6" value="0.63"/>
+                <key ageMonth="18" value="0.94"/>
+                <key ageMonth="30" value="1"/>
+            </growth>
             <input>
                 <straw>
                     <key ageMonth="0" value="3"/>
@@ -561,8 +613,8 @@
         <!-- SHEEP_SUFFOLK: fast-breeder (minAgeMonth=6) medium-frame meat sheep with
              early-market lamb peak. Override adds the universal sheep field-additions
              scoped to the breed's 6m maturity:
-               transportPrice 30/50/150 at 0m/8m/18m: 18m endpoint added; 0m/8m
-                 preserved as authored.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                straw added: 3/20 at 0m/6m. End-age 6m matches the breed's other input
                  curves (do not extend to 18m senescence).
                manure added: 5/16 at 0m/6m. Same end-age scoping as straw.
@@ -576,12 +628,16 @@
                food 8/70 at 0m/6m (same reasoning as water)
                wool 0/0/8/35 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism; peak 35 is the meat-breed signature) -->
-        <subType subType="SHEEP_SUFFOLK" breed="SUFFOLK">
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="50"/>
-                <key ageMonth="18" value="150"/>
-            </transportPrice>
+        <subType subType="SHEEP_SUFFOLK" breed="SUFFOLK" minWeight="4.9" targetWeight="85.0" maxWeight="127.5">
+            <valueAnchor meat="272" herd="1454"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="3.2" value="0.34"/>
+                <key ageMonth="6" value="0.63"/>
+                <key ageMonth="18" value="0.79"/>
+                <key ageMonth="24" value="0.89"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
             <input>
                 <straw>
                     <key ageMonth="0" value="3"/>
@@ -600,8 +656,8 @@
              buy-high-sell-low economic signature, shorter gestation, and light-frame
              inputs. Override adds the universal sheep field-additions scoped to the
              breed's 6m maturity:
-               transportPrice 30/50/150 at 0m/8m/18m: 18m endpoint added; 0m/8m
-                 preserved as authored.
+               transportPrice: not overridden; the map's own row stands, as RLRM's fee
+                 rule takes a bridge row's fee share from the map's own female row.
                straw added: 3/20 at 0m/6m. End-age 6m matches the breed's other input
                  curves (do not extend to 18m senescence).
                manure added: 5/16 at 0m/6m. Same end-age scoping as straw.
@@ -618,12 +674,15 @@
                  efficiency signature - lower than the genus baseline)
                wool 0/0/6/30 at 0m/6m/6m/18m (4-key shape preserves lamb-shearing-
                  onset realism; peak 30 is the dual-purpose-leaning signature) -->
-        <subType subType="SHEEP_BLUE_FACED_LEICESTER" breed="BLUE_FACED_LEICESTER">
-            <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="50"/>
-                <key ageMonth="18" value="150"/>
-            </transportPrice>
+        <subType subType="SHEEP_BLUE_FACED_LEICESTER" breed="BLUE_FACED_LEICESTER" minWeight="4.5" targetWeight="80.0" maxWeight="120.0">
+            <valueAnchor meat="208" herd="1120"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.58"/>
+                <key ageMonth="18" value="0.79"/>
+                <key ageMonth="24" value="0.89"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
             <input>
                 <straw>
                     <key ageMonth="0" value="3"/>
@@ -645,8 +704,7 @@
                buyPrice 300/2400: heritage-premium pricing for breeding-stock ram
                sellPrice 5-key 150/720/1440 at 0m/8m/8m: early-market lamb peak
                  with step-jump from 720 to 1440 at 8m maturity
-               transportPrice 30/65/200 at 0m/8m/18m: 0m matches the breed's
-                 baseline; mid + end include small bull-side raises
+               transportPrice: the map ewe's fee share of the ram's sale price at each age
                straw 3/20 at 0m/8m: end-age 8m matches the breed's other input
                  curves (slow-grow signature preserved on the male side)
                water 5/33 at 0m/8m: heavier-frame adult; small bull-side raise
@@ -660,7 +718,8 @@
                  this breed -->
         <subType subType="RAM_TEXEL" fillTypeName="RAM_TEXEL"
                  gender="male" breed="TEXEL"
-                 minWeight="5.5" targetWeight="75.0" maxWeight="150.0">
+                 minWeight="4.9" targetWeight="120.0" maxWeight="180.0">
+            <valueAnchor meat="321"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/sheep/store_sheepLandraceBaby.png"
@@ -679,6 +738,15 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="5"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="1.8" value="0.17"/>
+                <key ageMonth="3.9" value="0.37"/>
+                <key ageMonth="6" value="0.5"/>
+                <key ageMonth="18" value="0.91"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="300"/>
                 <key ageMonth="36" value="2400"/>
@@ -689,9 +757,13 @@
                 <key ageMonth="8" value="1440"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="65"/>
-                <key ageMonth="18" value="200"/>
+                <key ageMonth="0" value="38"/>
+                <key ageMonth="7" value="57"/>
+                <key ageMonth="8" value="120"/>
+                <key ageMonth="13" value="102"/>
+                <key ageMonth="20" value="84"/>
+                <key ageMonth="27" value="71"/>
+                <key ageMonth="36" value="60"/>
             </transportPrice>
             <input>
                 <straw>
@@ -729,8 +801,7 @@
                  stock ram
                sellPrice 3-key 140/660/1330 at 0m/6m/36m: early-market 6m peak
                  shape with 36m senescence
-               transportPrice 30/65/200 at 0m/8m/18m: 0m matches breed baseline;
-                 mid + end include small bull-side raises
+               transportPrice: the map ewe's fee share of the ram's sale price at each age
                straw 3/20 at 0m/6m: end-age 6m matches the breed's stops-at-6m
                  input signature
                water 4/31 at 0m/6m: medium-frame adult; small bull-side raise
@@ -743,7 +814,8 @@
                  shared by both sexes of this breed -->
         <subType subType="RAM_SUFFOLK" fillTypeName="RAM_SUFFOLK"
                  gender="male" breed="SUFFOLK"
-                 minWeight="5.0" targetWeight="70.0" maxWeight="150.0">
+                 minWeight="4.9" targetWeight="136.5" maxWeight="205.0">
+            <valueAnchor meat="353"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="4" name="$l10n_animal_visual_baby"
                         image="$dataS/character/animals/domesticated/sheep/store_sheepSteinschafBaby.png"
@@ -762,6 +834,14 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="5"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="3.2" value="0.2"/>
+                <key ageMonth="6" value="0.49"/>
+                <key ageMonth="18" value="0.76"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="265"/>
                 <key ageMonth="36" value="2125"/>
@@ -772,9 +852,9 @@
                 <key ageMonth="36" value="1330"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="65"/>
-                <key ageMonth="18" value="200"/>
+                <key ageMonth="0" value="38"/>
+                <key ageMonth="6" value="54"/>
+                <key ageMonth="8" value="60"/>
             </transportPrice>
             <input>
                 <straw>
@@ -814,8 +894,7 @@
                  sheep group (breeding-stock acquisition)
                sellPrice 3-key 125/300/860 at 0m/6m/36m: modest sell despite
                  premium acquisition (breeding-stock economics)
-               transportPrice 30/65/200 at 0m/8m/18m: 0m matches breed baseline;
-                 mid + end include small bull-side raises
+               transportPrice: the map ewe's fee share of the ram's sale price at each age
                straw 3/20 at 0m/6m: end-age 6m matches the breed's stops-at-6m
                  input signature
                water 3/22 at 0m/6m: light-frame adult with small bull-side raise
@@ -827,7 +906,8 @@
                  signature shared by both sexes of this breed -->
         <subType subType="RAM_BLUE_FACED_LEICESTER" fillTypeName="RAM_BLUE_FACED_LEICESTER"
                  gender="male" breed="BLUE_FACED_LEICESTER"
-                 minWeight="4.5" targetWeight="55.0" maxWeight="150.0">
+                 minWeight="4.5" targetWeight="115.0" maxWeight="175.0">
+            <valueAnchor meat="334"/>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1" name="$l10n_animal_visual_baby"
                         image="map/config/sheep/store_sheepBlueFacedLeicesterBaby.png"
@@ -846,6 +926,14 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="5"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="7" value="0.58"/>
+                <key ageMonth="18" value="0.79"/>
+                <key ageMonth="24" value="0.89"/>
+                <key ageMonth="36" value="1"/>
+            </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="360"/>
                 <key ageMonth="36" value="3325"/>
@@ -856,9 +944,10 @@
                 <key ageMonth="36" value="860"/>
             </sellPrice>
             <transportPrice>
-                <key ageMonth="0" value="30"/>
-                <key ageMonth="8" value="65"/>
-                <key ageMonth="18" value="200"/>
+                <key ageMonth="0" value="38"/>
+                <key ageMonth="6" value="54"/>
+                <key ageMonth="8" value="60"/>
+                <key ageMonth="36" value="61"/>
             </transportPrice>
             <input>
                 <straw>
@@ -892,8 +981,7 @@
     <!-- ======================================================================
          RABBIT: New male subtype + pregnancy/weight + doe-input overrides.
 
-         The overrides in this section are pre-release bork-fixes, NOT a
-         modernisation pass. They address concrete gameplay bugs:
+         The overrides in this section fix concrete gameplay bugs only:
            - navMesh h=0.3, r=0.2 yields absurd derived weights: max=45,
              target=18. Real domestic rabbits: 2-5kg. Weight override
              corrects this.
@@ -906,20 +994,16 @@
            - Type-level pregnancy avg=4 / max=8 sets a sensible litter
              distribution.
 
-         Modernisation runbook does NOT apply to RABBIT, by design:
+         No other RABBIT values are tuned here, by design:
            - The RLRM bundle defines no rabbit subtype, so there is no
              RL donor pattern to scale toward.
            - Base-game vanilla also defines no rabbit (Witcombe-defined
              species).
-           - Cross-species mass-ratio scaling (e.g. rabbit_straw =
-             0.055 x sheep_straw) is forbidden: numbers must come from a
-             real source XML, not an invented ratio.
-           - Adding rabbit output curves (manure / liquidManure / wool /
-             meat) is a feature change, not a modernisation. Out of scope.
-
-         Future agents: do not "modernise" this section by inventing
-         scaled-from-cross-species values. If a future RLRM release adds
-         authoritative rabbit data, re-evaluate at that point.
+           - Never scale from another species by mass (such as rabbit_straw
+             = 0.055 x sheep_straw): numbers must come from a real source
+             XML, not an invented ratio.
+           - RLRM adds no rabbit output curves (manure / liquidManure / wool /
+             meat).
          ====================================================================== -->
     <animal type="RABBIT">
         <pregnancy average="4" max="8"/>
@@ -927,8 +1011,8 @@
         <!-- Type-level fertility curve. Witcombe's map/config/animals.xml defines no
              <fertility> block for the RABBIT type, and RLRM's bundle xml/animals.xml
              only ships curves for COW / PIG / SHEEP / HORSE / CHICKEN, so without this
-             override animalType.fertility:get(age) returns 0 and natural conception
-             never produces childNum > 0 (no does ever get pregnant).
+             override the type takes the loader's default fertility curve, and does first
+             conceive at about 13 months, far later than real rabbits.
 
              Curve derived from real domestic-rabbit husbandry references:
                - USU Extension (Basic Rabbit Selection and Breeding Considerations):
@@ -957,7 +1041,17 @@
         <!-- Override: fix existing RABBIT (female) weights, breed, and consumption rates.
              Witcombe map's original input is sheep-scaled (16.5 L water/day, 15 L food/day adult)
              which collapses doe Health to 0% within hours. Mirror the buck's rabbit-scale rates. -->
-        <subType subType="RABBIT" breed="RABBIT" minWeight="0.1" targetWeight="2.5" maxWeight="5.0">
+        <subType subType="RABBIT" breed="RABBIT" minWeight="0.055" targetWeight="4.75" maxWeight="7.15">
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.02"/>
+                <key ageMonth="0.9" value="0.12"/>
+                <key ageMonth="1.4" value="0.24"/>
+                <key ageMonth="1.9" value="0.34"/>
+                <key ageMonth="2.5" value="0.46"/>
+                <key ageMonth="5.5" value="0.8"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
             <input>
                 <water>
                     <key ageMonth="0" value="0.1"/>
@@ -973,7 +1067,7 @@
         <!-- New: RABBIT_MALE -->
         <subType subType="RABBIT_MALE" fillTypeName="RABBIT_MALE"
                  gender="male" breed="RABBIT"
-                 minWeight="0.1" targetWeight="3.0" maxWeight="5.5">
+                 minWeight="0.055" targetWeight="4.5" maxWeight="6.75">
             <visuals>
                 <visual minAge="0" visualAnimalIndex="2" name="$l10n_animal_visual_baby"
                         image="map/config/rabbits/store_baby_rabbit.png"
@@ -987,6 +1081,17 @@
                 </visual>
             </visuals>
             <reproduction supported="false" minAgeMonth="4"/>
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="0.5" value="0.03"/>
+                <key ageMonth="0.9" value="0.13"/>
+                <key ageMonth="1.4" value="0.26"/>
+                <key ageMonth="1.9" value="0.36"/>
+                <key ageMonth="2.8" value="0.46"/>
+                <key ageMonth="4.6" value="0.65"/>
+                <key ageMonth="7" value="1"/>
+            </growth>
+            <!-- RLRM does not read buyPrice; it stays for the base game and other mods. -->
             <buyPrice>
                 <key ageMonth="0" value="18"/>
                 <key ageMonth="36" value="70"/>

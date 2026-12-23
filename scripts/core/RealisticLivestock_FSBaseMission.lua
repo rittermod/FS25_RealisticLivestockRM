@@ -190,7 +190,7 @@ local function fixInGameMenu(frame, pageName, uvs, position, predicateFunc)
 end
 
 
---- Mission start: re-bind the AnimalScreen GUI, read the visual-animal cap and register every RLRM dialog.
+--- Mission start: re-bind the AnimalScreen GUI, read the visual-animal cap, report load fixes, register RLRM dialogs.
 function RealisticLivestock_FSBaseMission:onStartMission()
 
     -- Reload the screen so the redirect takes effect; without it the redirect silently never
@@ -281,6 +281,16 @@ function RealisticLivestock_FSBaseMission:onStartMission()
         Log:info("onStartMission: repaired %d animal(s) with fallback IDs (load-order race)", fallbackRepairCount)
     end
 
+    if isServer then
+        local capCount = AnimalPersistence.loadWeightCapCount
+        if capCount > 0 then
+            Log:info("onStartMission: capped %d animal(s) loaded above their subtype maxWeight", capCount)
+        else
+            Log:trace("onStartMission: no loaded weight was above its subtype maxWeight")
+        end
+        AnimalPersistence.loadWeightCapCount = 0
+    end
+
     local guiOk, guiErr = pcall(function()
         local realisticLivestockFrame = RealisticLivestockFrame.new()
         g_gui:loadGui(modDirectory .. "gui/RealisticLivestockFrame.xml", "RealisticLivestockFrame", realisticLivestockFrame, true)
@@ -312,25 +322,22 @@ function RealisticLivestock_FSBaseMission:sendInitialClientState(connection, _, 
     connection:sendEvent(AnimalSystemStateEvent.new(animalSystem.countries, animalSystem.animals, animalSystem.aiAnimals))
     connection:sendEvent(HusbandryMessageStateEvent.new(g_currentMission.husbandrySystem.placeables))
 
-    -- P4: push the authoritative saveable-filter state to the new client so
+    -- Push the authoritative saveable-filter state to the new client so
     -- late-joiners converge with the server. Empty-set (count=0) is a valid
     -- state event and still sends so clients see a deterministic "clear".
     --
     -- Routes through the static `RLFilterStateEvent.sendEvent` dispatcher
     -- (not `connection:sendEvent(...new(...))` directly) so the
-    -- `g_server == nil` + nil-connection guards live on a single code path.
-    -- The review-triage chose this over mirroring the neighbouring
-    -- AnimalSystem/HusbandryMessage sends so a future refactor of this
-    -- function cannot leak the state event as a client-originated send.
+    -- `g_server == nil` + nil-connection guards live on a single code path
+    -- and a client can never send the state event.
     --
     -- Ordering note: this whole function is registered via
     -- `Utils.prependedFunction` below, so it runs BEFORE the wrapped
-    -- function's own body. That ordering is fine TODAY because
-    -- `RLFilterStateEvent:run` on the receiver only touches
-    -- `g_rlFilterService` (initialised at mod load). If a future phase
-    -- ever validates against `g_farmManager` or `g_currentMission.userManager`
-    -- on the receiver, switch to `Utils.appendedFunction` so the wrapped
-    -- body's state events arrive first.
+    -- function's own body, whose state events arrive later. So
+    -- `RLFilterStateEvent:run` on the receiver must touch only
+    -- `g_rlFilterService` (initialised at mod load), never `g_farmManager`
+    -- or `g_currentMission.userManager`. A receiver that needs those takes
+    -- `Utils.appendedFunction` here instead.
     if g_rlFilterService ~= nil then
         local filters = g_rlFilterService:list()
         RLFilterStateEvent.sendEvent(filters, connection)
@@ -380,10 +387,8 @@ function RealisticLivestock_FSBaseMission:sendInitialClientState(connection, _, 
     -- one: the AnimalSystemStateEvent pushed near the top of this function carries only
     -- countries + animals + aiAnimals, never subTypes. `subTypes` is built by the
     -- receiving peer's OWN map load (`loadMapData` -> `loadSubTypes`), which has
-    -- completed before this runs - a joining client finishes loading the map before
-    -- the server sends it any initial state, and the sim is paused for that handshake.
-    -- If a future phase makes the receiver depend on state that IS established by an
-    -- event in this function, switch to `Utils.appendedFunction`.
+    -- completed before this runs. A receiver that depends on state the wrapped body
+    -- sends needs `Utils.appendedFunction` instead.
     --
     -- Note the resulting order: on JOIN the dealer flags arrive AFTER the stock,
     -- the reverse of the change path, which broadcasts flags BEFORE re-rolling.

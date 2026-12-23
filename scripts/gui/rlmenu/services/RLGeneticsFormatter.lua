@@ -5,9 +5,8 @@
 
     Banding is NOT owned here: RLGenetics owns both ladders and the domain entries, and this
     module re-exports its constants and forwards its resolvers, so every consumer bands
-    identically by construction. REMAINING DUPLICATE: Animal:addGeneticsInfo still carries
-    its own copy of these numbers, outside the locked-numbers tripwire in RLGeneticsTests,
-    so the two can drift silently.
+    identically by construction. ONE DUPLICATE: Animal:addGeneticsInfo carries its own copy
+    of these numbers that no test compares, so the two can drift silently.
 
     Engine-free - no g_*, no GUI - but NOT side-effect-free: the fertility resolver forwards
     into RLGenetics, which logs and flips a warn latch on a rejected value.
@@ -48,19 +47,19 @@ RLGeneticsFormatter.OVERALL_TIER_THRESHOLDS = RLGenetics.OVERALL_THRESHOLDS
 RLGeneticsFormatter.FERTILITY_INFERTILE_KEY = RLGenetics.INFERTILE_KEY
 
 -- =============================================================================
--- Color keys (consumed by frame; frame maps key -> RGBA tuple for setTextColor)
+-- Color keys (RLDetailPaneHelper.geneticsColor maps a key to its RLConstants.GENETICS_COLOR tuple)
 -- =============================================================================
 
 --- Color keys grouped by tier. Returned from format() as row.colorKey.
 RLGeneticsFormatter.COLOR_KEY = {
-    INFERTILE     = "infertile",     -- red
-    EXTREMELY_LOW = "extremelyLow",  -- red
-    VERY_LOW      = "veryLow",       -- red-orange
-    LOW           = "low",           -- orange
-    AVERAGE       = "average",       -- yellow
-    HIGH          = "high",          -- yellow-green
-    VERY_HIGH     = "veryHigh",      -- green
-    EXTREMELY_HIGH = "extremelyHigh",-- bright green
+    INFERTILE     = "infertile",
+    EXTREMELY_LOW = "extremelyLow",
+    VERY_LOW      = "veryLow",
+    LOW           = "low",
+    AVERAGE       = "average",
+    HIGH          = "high",
+    VERY_HIGH     = "veryHigh",
+    EXTREMELY_HIGH = "extremelyHigh",
 }
 
 --- Map from value-key suffix to display color key.
@@ -172,8 +171,7 @@ end
 function RLGeneticsFormatter.format(genetics, animalTypeIndex, subTypeName, isCastrated)
     if genetics == nil then return {} end
 
-    -- An all-nil-stats table is no data, not five "Extremely Low" rows: zero-init genetics
-    -- reach here from fresh imports and pallet animals.
+    -- An all-nil-stats table is no data, not five "Extremely Low" rows.
     if genetics.metabolism == nil
         and genetics.health == nil
         and genetics.fertility == nil
@@ -207,8 +205,8 @@ function RLGeneticsFormatter.format(genetics, animalTypeIndex, subTypeName, isCa
         RLGeneticsFormatter.OVERALL_TIER_THRESHOLDS,
         RLGeneticsFormatter.OVERALL_TIER_KEYS
     )
-    -- The overall numeric uses the stat AVERAGE so it matches the in-game name tag's
-    -- [NN-...] figure in AnimalScreenBase.
+    -- The overall numeric uses the stat AVERAGE so it matches the [NN-...] figure that
+    -- RLAnimalDisplayHelper.formatDisplayName puts in the animal's name.
     local overallAvg = (statCount > 0) and (overallSum / statCount) or 0
     table.insert(rows, {
         labelKey     = "rl_ui_overall",

@@ -99,6 +99,36 @@
         <text name="rl_ui_noMaleAnimal" text="无合适雄性动物"/>
         <text name="rl_ui_recoveringLastBirth" text="上次分娩后恢复中"/>
         <text name="rl_ui_tooYoung" text="过于年幼"/>
+        <text name="rl_ui_none" text="None"/>
+        <text name="rl_ui_ready" text="Ready"/>
+        <text name="rl_ui_pane_health" text="Health"/>
+        <text name="rl_ui_pane_disease" text="Disease"/>
+        <text name="rl_ui_pane_offspring" text="Offspring"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Has given birth"/>
+        <text name="rl_ui_pane_pregnancy" text="Pregnancy"/>
+        <text name="rl_ui_pane_breeding" text="Breeding"/>
+        <text name="rl_ui_pane_due" text="due %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccine due"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
+        <text name="rl_ui_pane_meatValue" text="Meat"/>
+        <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_perDay" text="Per day"/>
+        <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
+        <text name="rl_ui_pane_productionValue" text="Production stock"/>
+        <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_salePrice" text="Sale price"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_pane_monitorHint" text="?: apply a monitor to see these values"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="No output"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Has never given birth"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Too young to produce"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="怀孕"/>
         <text name="rl_ui_lactating" text="哺乳期"/>
         <text name="rl_ui_canReproduce" text="可繁殖"/>
@@ -114,6 +144,7 @@
         <text name="rl_ui_male" text="雄性"/>
         <text name="rl_ui_female" text="雌性"/>
         <text name="rl_ui_weight" text="体重"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="目标体重"/>
         <text name="rl_ui_value" text="价值"/>
         <text name="rl_ui_valuePerKilo" text="每公斤价值"/>
@@ -206,7 +237,7 @@
         <text name="rl_ui_output_pallets_goatMilk" text="羊奶"/>
         <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
         <text name="rl_ui_output_pallets" text="Pallets"/>
-        <text name="rl_ui_amountPerDay" text="%sL / day" tag="format"/>
+        <text name="rl_ui_amountPerDay" text="%s / day" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s / month" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>
 
@@ -484,7 +515,7 @@
         <text name="rl_help_monitors_title" text="监测器"/>
         <text name="rl_help_monitors_1" text="要查看动物的大部分统计数据，您需要为其安装监测标签，这可以通过动物菜单（购买和出售动物的地方）完成。监测标签也会在动物身上显示，位于左耳ID标签旁边。"/>
         <text name="rl_help_monitors_2" text="监测标签将为您显示重要信息，包括健康状况、体重、哺乳期、产量以及垫草、饲料和饮水需求。"/>
-        <text name="rl_help_monitors_3" text="为动物安装标签将根据动物物种收取少量月费。如果您选择移除标签，将在下个月初移除。"/>
+        <text name="rl_help_monitors_3" text="监测标签免费。如果您选择移除标签，将在下个月初移除。"/>
 
         <text name="rl_help_pregnancy_title" text="妊娠"/>
         <text name="rl_help_pregnancy_1" text="所有雌性动物都需要至少1头雄性动物才能怀孕。两种动物都必须达到合适的月龄和健康状况，并且必须属于同一物种。允许不同品种间繁殖（例如：荷斯坦奶牛和安格斯公牛）。"/>
@@ -704,14 +735,11 @@
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s version %s has not been tested with version %s of Realistic Livestock. Using config '%s'. If you experience issues with exotic animals, please report them at %s."/>
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Conflict detected. Two or more bridges/packs replaced configuration for the same animal type. Last-loaded mod wins. If you continue you will have visual glitches and ghost animals."/>
         <text name="rl_bridge_configoverride_conflict_line" text="%s: applied by %s"/>
-        <text name="rl_menu_info_children" text="Children"/>
         <text name="rl_menu_info_diseases_header" text="Diseases"/>
         <text name="rl_menu_info_empty_no_animals" text="No animals in this husbandry"/>
         <text name="rl_menu_info_empty_no_husbandries" text="You need at least one husbandry to view animals"/>
         <text name="rl_menu_info_filter_button" text="Filter"/>
         <text name="rl_menu_info_genetics_header" text="Genetics"/>
-        <text name="rl_menu_info_input_header" text="Input (monitored)"/>
-        <text name="rl_menu_info_output_header" text="Output (monitored)"/>
         <text name="rl_menu_info_pedigree_header" text="Pedigree"/>
         <text name="rl_menu_info_pen_information" text="Pen Information"/>
         <text name="rl_menu_info_title" text="Manage"/>

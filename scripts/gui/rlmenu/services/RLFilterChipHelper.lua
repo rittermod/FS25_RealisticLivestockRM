@@ -39,8 +39,8 @@ end
 ---   both active    -> { visible = true, textKey = "rl_menu_filter_chip_quick_plus_saved",
 ---                       savedName = <name or unnamed fallback> }
 ---
---- An empty-string saved name resolves to the unnamed fallback, not just a nil one, so it can
---- no longer render as "Filter: " with a trailing space.
+--- An empty-string saved name resolves to the unnamed fallback, as a nil one does, so the
+--- chip never renders as "Filter: " with nothing after it.
 ---
 --- No logging in this function; callers log the chosen branch at their own prefix.
 ---

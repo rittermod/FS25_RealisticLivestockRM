@@ -4,9 +4,7 @@
     Single-select filter picker for a herdsman rule. Mirrors AnimalMoveDestinationDialog.xml
     (fs25_dialogBg shell, single-select SmoothList + slider, buttonsPC OK/Cancel) with a
     name-only list item. The frame supplies the already-scoped + alpha-sorted candidate list;
-    this dialog only renders it. Inline list-item profiles (rl_herdFilter*) follow the
-    move-dialog precedent - the "no new rlMenu_* profile" boundary is scoped to the Filter
-    ROW in the frame, not this dialog.
+    this dialog only renders it. Its list-item profiles (rl_herdFilter*) are declared inline.
 -->
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
 	<GuiElement profile="newLayer"/>
@@ -33,7 +31,7 @@
 				<Slider profile="fs25_listSlider" size="6px 542px" dataElementId="filterList"/>
 			</ThreePartBitmap>
 
-			<!-- "Current filter unavailable" hint (M4): shown when the rule's current binding is
+			<!-- "Current filter unavailable" hint: shown when the rule's current binding is
 			     not in the operation-scoped list (e.g. a chicken filter on a castrate rule), so the
 			     picker requires an explicit pick instead of silently preselecting row 1. Hidden by
 			     default; populated via showHint. Sits below the list, above the action bar. -->

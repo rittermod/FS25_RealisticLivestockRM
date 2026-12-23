@@ -60,19 +60,40 @@ Each Le Mechet breed has its own personality on the farm - different feed needs,
 
 | Breed | Distinctive in-game character |
 |---|---|
-| **Charolais** | French beef breed. Carries calves longer than the rest (14-month gestation vs the standard 9), so first calves arrive around 27 months - the slowest of the four. Premium pricing throughout: sale value peaks at 7,800 at 36 months. Heavy appetite - eats about two-thirds more than a Vosgienne does. RLRM gives it a dual-purpose milk curve peaking at 265 L/month, nearly double Montbeliarde's 140, but the breed character is "buy for beef, milk is bonus". |
-| **Montbeliarde** | PDO Comte dairy breed. Standard 9-month gestation, first calf at 22 months (matches Holstein). Modest pricing (sale value peaks at 1,500 at 36 months) and a solid milk output peaking at 140 L/month. The most feed-efficient of the four - a lean dairy breed that delivers a modest milk yield on a small feed bill, the "lean dairy that also makes great cheese milk" angle. |
-| **Simmental** | Dual-purpose Fleckvieh with the standard 9-month gestation, so first calves arrive around 22 months. Pricing sits between dairy and beef (sale value peaks at 2,500 at 36 months). Mid-range feed needs and a moderate milk peak (100 L/month). The compromise breed - works for either career path. |
-| **Vosgienne** | Mountain dairy - the rare endangered Vosges breed. Standard 9-month gestation, first calf at 22 months. Sale value peaks at 2,250 at 36 months. Milk peak ~85 L/month - the "small farm efficiency" character. |
+| **Charolais** | French beef breed. Carries calves longer than the rest (14-month gestation vs the standard 9), so first calves arrive around 27 months - the slowest of the four. Beef pricing: a cow sells for about 2,530 at 36 months, and a grown bull for about 4,150, level with the Simmental bull. Heavy appetite - eats about two-thirds more than a Vosgienne does. RLRM gives it a dual-purpose milk curve peaking at 265 L/month, nearly double Montbeliarde's 140, but the breed character is "buy for beef, milk is bonus". |
+| **Montbeliarde** | PDO Comte dairy breed. Standard 9-month gestation, first calf at 22 months (matches Holstein). Modest pricing (a cow sells for about 1,980 from 24 months) and a solid milk output peaking at 140 L/month. The most feed-efficient of the four - a lean dairy breed that delivers a modest milk yield on a small feed bill, the "lean dairy that also makes great cheese milk" angle. |
+| **Simmental** | Dual-purpose Fleckvieh with the standard 9-month gestation, so first calves arrive around 22 months. The most valuable cow of the four: she sells for about 2,960 from 24 months, ahead of the Charolais. Mid-range feed needs and a moderate milk peak (100 L/month). The compromise breed - works for either career path. |
+| **Vosgienne** | Mountain dairy - the rare endangered Vosges breed. Standard 9-month gestation, first calf at 22 months. The lowest prices of the four: a cow sells for about 1,840 from 24 months. Milk peak ~85 L/month - the "small farm efficiency" character. |
 | **Hereford** | **Hidden** in the Animal Dealer on this map. Le Mechet ships no Hereford 3D model, so RLRM removes the buy option to avoid scrambled visuals. If you switch it back on in **Choose Animals For Sale**, the Hereford you buy shows another breed's model on this map. On any other map, Hereford is in the dealer as usual. |
-| **Highland** *(DLC)* | Behaves the same as Highland on any other map - the standard RLRM Highland (12-month maturity, standard cattle transport fee, dual-purpose milk). RLRM corrects the visuals so the shaggy coat displays right on Le Mechet's husbandry. |
+| **Highland** *(DLC)* | Behaves the same as Highland on any other map - the standard RLRM Highland (12-month maturity, a transport fee that follows the animal's value, dual-purpose milk). RLRM corrects the visuals so the shaggy coat displays right on Le Mechet's husbandry. |
 | **Brahman** *(DLC)* | **Hidden** in the Animal Dealer on this map, as Hereford is. Le Mechet's husbandry has no Brahman 3D model, so RLRM removes the buy option to avoid wrong visuals. If you switch it back on in **Choose Animals For Sale**, the Brahman you buy shows another breed's model on this map. On any other map, Brahman is in the dealer as usual. |
 
 *Food, water, straw and production figures are per in-game month, whatever your month length. The animal's info box shows them per day, so with 3 days per month it shows a third of these figures.*
 
-Prices on this page are sale values. The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal, so a breed that sells high also costs more to buy. Buying into a trailer at the dealer has no transport fee.
+Prices on this page are sale values for an average animal in full health, and for a cow that is not pregnant. The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal, so a breed that sells high also costs more to buy. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. Buying into a trailer at the dealer has no transport fee.
 
 Bulls added by the mod mirror the cow of the same breed - see [Breeding Notes](#breeding-notes) below.
+
+### Breed sizes
+
+Each breed weighs and grows like the real breed:
+
+| Breed | Cow birth / adult / maximum | Bull birth / adult / maximum | Fully grown |
+|-------|-----------------------------|------------------------------|-------------|
+| Charolais | 45.85 / 720 / 1,080 kg | 48.9 / 1,150 / 1,725 kg | cow 72 months, bull 54 |
+| Montbeliarde | 41 / 690 / 1,035 kg | 41 / 1,025 / 1,540 kg | cow 60 months, bull 54 |
+| Simmental | 40.2 / 750 / 1,125 kg | 42.5 / 1,150 / 1,725 kg | cow 60 months, bull 54 |
+| Vosgienne | 40.35 / 650 / 975 kg | 42.05 / 850 / 1,400 kg | cow 60 months, bull 54 |
+
+With the Highland DLC off, Le Mechet's own Highland cow weighs and grows like the mod's Highland cow (25 / 475 / 715 kg,
+fully grown at 60 months).
+
+Fully grown ages are for an intact animal of average metabolism. Metabolism also moves each animal's own adult weight and how fast it gets there, and castrated animals grow faster than intact males.
+
+**Older saves:** cows from before this update were all one size; they keep their saved weight (never more than their
+breed's new maximum) and move toward their breed's weight, selling above or below their value meanwhile - for many
+months for the larger breeds. Bulls likewise sell above or below their value until they reach their new weights. Saved
+filters and herdsman rules with a Weight condition may need new values.
 
 ---
 

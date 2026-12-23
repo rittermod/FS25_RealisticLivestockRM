@@ -6,9 +6,8 @@
     of husbandry messages for a farm; it's read-only and safe on both
     server and client (clients receive messages via HusbandryMessageStateEvent).
 
-    deleteMessages is the mutation path, using Pattern A
-    (caller mutates local state first, then dispatches
-    HusbandryMessageDeleteEvent for rebroadcast).
+    deleteMessages is the mutation path: it mutates local state
+    first, then dispatches HusbandryMessageDeleteEvent for rebroadcast.
 ]]
 
 RLMessageService = {}
@@ -295,7 +294,7 @@ function RLMessageService.deleteMessages(husbandry, uniqueIds)
     Log:debug("RLMessageService.deleteMessages: husbandry='%s' count=%d",
         tostring(husbandry:getName()), #uniqueIds)
 
-    -- 1. Mutate local state first (caller-mutates-first per Pattern A).
+    -- 1. Mutate local state first.
     for i = 1, #uniqueIds do
         husbandry:deleteRLMessage(uniqueIds[i])
     end

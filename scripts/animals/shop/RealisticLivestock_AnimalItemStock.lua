@@ -22,8 +22,6 @@ function RealisticLivestock_AnimalItemStock.new(animal)
 	local subType = g_currentMission.animalSystem:getSubTypeByIndex(animal.subTypeIndex)
 	self.title = g_fillTypeManager:getFillTypeTitleByIndex(subType.fillTypeIndex)
 
-	self.cachedSellPrice = animal:getSellPrice()
-
 	local genetics = animal.getGenetics and animal:getGenetics() or nil
 	if genetics ~= nil then
 		local total = 0
@@ -170,9 +168,13 @@ function AnimalItemStock:getDisplayName()
 end
 
 
+--- The listing price: the animal's live sale price.
+--- @return number price
 function AnimalItemStock:getPrice()
 
-	return self.cachedSellPrice
+	local price = self.cluster:getSellPrice()
+	Log:trace("AnimalItemStock:getPrice: uniqueId=%s price=%s", tostring(self.cluster.uniqueId), tostring(price))
+	return price
 
 end
 

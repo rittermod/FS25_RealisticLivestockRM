@@ -2,7 +2,7 @@
     RLFilterCreateEvent.lua
     Network event for creating a saveable filter record.
 
-    Pattern A: the caller (RLFilterService:create) MUST mutate local state BEFORE calling
+    The caller (RLFilterService:create) MUST mutate local state BEFORE calling
     sendEvent; run() applies the mutation on every receiver that is not the original
     sender, and the server rebroadcasts with ignoreConnection=sender.
 
