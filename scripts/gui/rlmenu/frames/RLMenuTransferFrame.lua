@@ -60,9 +60,9 @@ function RLMenuTransferFrame.new()
     -- selection-gated, not request-gated, so nothing else blocks a duplicate submit.
     self.movePending       = false
 
-    -- World-counterpart refresh hook. The world redirect skips the legacy controller
-    -- set, so the trailer's controller slot is nil and nothing refreshes the world list
-    -- when its trigger contents change; this frame claims the slot while open.
+    -- World-counterpart refresh hook. Opening from a world trigger sets no controller on
+    -- the trailer, so nothing would refresh the world list when its trigger contents
+    -- change; this frame claims the slot while open.
     self.worldRefreshHookInstalled  = false
     self.priorAnimalScreenController = nil
 
@@ -242,7 +242,7 @@ end
 
 
 -- =============================================================================
--- World-counterpart refresh hook (Bug A)
+-- World-counterpart refresh hook
 -- =============================================================================
 
 --- Whether self.trailer is a live, controller-capable livestock trailer. Guards every
@@ -533,9 +533,8 @@ end
 
 
 --- Wrap the trailer's live contents into AnimalItemStock items, skipping
---- non-loadable clusters (numAnimals < 1, e.g. riding-mission horses) and
---- unresolvable subtypes (props / vanilla items) - mirrors the legacy
---- AnimalScreenTrailer:initSourceItems validity gate.
+--- non-loadable clusters (numAnimals < 1, such as riding-mission horses) and
+--- unresolvable subtypes (props / vanilla items).
 --- @return table items
 function RLMenuTransferFrame:buildTrailerItems()
     local refs = RLTrailerEndpointService.getContents(self.trailer)
@@ -559,8 +558,8 @@ function RLMenuTransferFrame:buildTrailerItems()
 end
 
 
---- Whether a trailer cluster is a loadable animal (legacy initSourceItems
---- parity). Rejects numAnimals < 1 and an unresolvable subTypeIndex.
+--- Whether a trailer cluster is a loadable animal. Rejects numAnimals < 1 and
+--- an unresolvable subTypeIndex.
 --- @param ref table|nil  a live cluster from getContents
 --- @return boolean loadable
 function RLMenuTransferFrame:isLoadableTrailerCluster(ref)

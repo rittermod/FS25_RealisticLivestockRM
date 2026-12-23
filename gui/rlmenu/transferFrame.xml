@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
     transferFrame.xml
-    RL Tabbed Menu Transfer tab (Phase 8).
+    RL Tabbed Menu Transfer tab.
 
     Chrome mirrors infoFrame.xml (sidebar container + dot box + multi-section
     SmoothList); the data row borrows moveFrame.xml's checkbox cell for

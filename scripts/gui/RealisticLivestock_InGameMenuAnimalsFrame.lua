@@ -146,9 +146,8 @@ function RealisticLivestock_InGameMenuAnimalsFrame:reloadList(superFunc)
     -- position but a different animal may now occupy that slot.
     local selectedAnimal = getSelectedAnimal(self)
 
-    -- Prevent superFunc from calling reloadData() with unsorted data.
-    -- The base game's reloadList() seems to call list:reloadData() internally,
-    -- which would scroll and fire selection events based on wrong order.
+    -- Prevent superFunc from reloading the list with unsorted data, which would
+    -- scroll and fire selection events in the wrong order.
     local tSuperStart = getTimeSec()
     local origReloadData = self.list.reloadData
     self.list.reloadData = function() end
@@ -352,7 +351,7 @@ local function ensureIconSlots(cell)
         local slot = BitmapElement.new()
         slot:loadProfile(profile, true)
         slot.name = name
-        -- A profile-loaded bitmap shares its UV tables with every other one, so a slice set on one draws on all.
+        -- Give each slot its own UV tables; without this, setting one slot's icon changes the others.
         for _, suffix in pairs(GuiOverlay.OVERLAY_STATE_SUFFIXES) do
             local uvs = slot.overlay["uvs" .. suffix]
             if uvs ~= nil then
@@ -451,12 +450,12 @@ function RealisticLivestock_InGameMenuAnimalsFrame:onUpdateMenuButtons()
         text = g_i18n:getText("rl_ui_openAnimalScreen"),
         callback = function()
             -- Open the standalone RLMenu in MODE_FULL, anchored to this pen (page 4,
-            -- the own-pen landing). Call openFromBridge DIRECTLY (not via the
-            -- AnimalScreen.show parity seam) so this in-game-menu-originated open can
+            -- the own-pen landing). Call openFromBridge DIRECTLY (not via
+            -- AnimalScreen.show) so this in-game-menu-originated open can
             -- carry the one-shot fromInGameMenu flag: it makes Esc/Back return to the
-            -- in-game menu (Animals page) instead of closing to gameplay, restoring the
-            -- affordance the vanilla animal screen had. The flag is consumed on Back and
-            -- cleared on every other open path, so no other RLMenu open is affected.
+            -- in-game menu (Animals page) instead of closing to gameplay. The flag is
+            -- consumed on Back and cleared on every other open path, so no other
+            -- RLMenu open is affected.
             Log:debug("AnimalsFrame: opening RLMenu from in-game menu (fromInGameMenu=true, husbandry=%s)",
                 tostring(selectedHusbandry))
             RLMenu.openFromBridge(4, RLMenu.MODE_FULL, { husbandry = selectedHusbandry, fromInGameMenu = true })

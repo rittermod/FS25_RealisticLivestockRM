@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
     buyFrame.xml
-    RL Tabbed Menu Buy tab (Phase 1 shell only - cart label rebind + value
-    population land in Phase 2; buy logic lands in Phase 3).
+    RL Tabbed Menu Buy tab.
 
-    Structure is a verbatim copy of sellFrame.xml: sidebar + multi-section
-    SmoothList of animal cards + detail pane. The cart subtree and per-row
-    price cell carry over unchanged; Phase 1 Lua does not populate them, so
-    cart rows render with Sell-cart l10n labels and empty values until
-    Phase 2 rebinds the labels and wires value population.
+    Same structure as sellFrame.xml: sidebar + multi-section SmoothList of
+    animal cards + detail pane, with a cart in the middle column.
 
     Differences from sellFrame.xml:
       - Header icon is rlMenu.buy_animal (not sell_animal)
@@ -39,8 +35,8 @@
         <BoxLayout profile="fs25_subCategorySelectorBox" id="subCategoryDotBox"/>
         <RoundCorner profile="fs25_subCategorySelectorDot" id="subCategoryDotTemplate"/>
 
-        <!-- Filter chip: readonly readout of currently-active saved filter
-            . Positioned in the 30px empty strip between
+        <!-- Filter chip: readonly readout of currently-active saved filter.
+             Positioned in the 30px empty strip between
              the dot indicators (bottom at y=-115) and the animal list
              container (top at y=-145). X=28 lines the chip up with the selector's left-arrow button
              (measured in game). -->

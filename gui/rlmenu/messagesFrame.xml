@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
     messagesFrame.xml
-    RL Tabbed Menu Phase 1 - Messages tab.
+    RL Tabbed Menu Messages tab.
 
     Single full-width SmoothList showing all messages from all husbandries on
-    the player's farm, sorted newest-first. Read-only - no row interaction,
-    no delete, no mark-read.
+    the player's farm, sorted newest-first. A player with permission
+    can delete one message or all of them.
 
-    Content width is 1540px to match Fresh's statsFrame convention. The
-    fs25_menuContainer content area is ~1560px wide on the standard menu
-    layout; wider elements would render outside the visible area.
+    Content width is 1540px; wider elements would render outside the
+    visible area.
 -->
 <GUI name="RLMenuMessagesFrame">
     <GuiElement profile="fs25_menuContainer">

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
     moveFrame.xml
-    RL Tabbed Menu Move tab (Phase 3).
+    RL Tabbed Menu Move tab.
 
-    Structure mirrors infoFrame.xml (Phase 2a/2b1):
+    Structure mirrors infoFrame.xml:
       - Left sidebar: husbandry picker + dot indicators + animal SmoothList
       - Right detailsBox: header + pen column + separator + animal column
 
@@ -35,8 +35,8 @@
         <BoxLayout profile="fs25_subCategorySelectorBox" id="subCategoryDotBox"/>
         <RoundCorner profile="fs25_subCategorySelectorDot" id="subCategoryDotTemplate"/>
 
-        <!-- Filter chip: readonly readout of currently-active saved filter
-            . Positioned in the 30px empty strip between
+        <!-- Filter chip: readonly readout of currently-active saved filter.
+             Positioned in the 30px empty strip between
              the dot indicators (bottom at y=-115) and the animal list
              container (top at y=-145). X=28 lines the chip up with the selector's left-arrow button
              (measured in game). -->

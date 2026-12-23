@@ -148,8 +148,8 @@ function RLMenuSellFrame:onFrameOpen()
         if shared.animalIdentity ~= nil then
             self.selectedIdentity = shared.animalIdentity
         end
-        -- Saved-filter sharing across Info/Move/Sell (tab-switch
-        -- preservation fix). BuyFrame is isolated and never touches this.
+        -- Saved-filter sharing across Info/Move/Sell, so a tab switch
+        -- keeps it. BuyFrame is isolated and never touches this.
         if shared.activeFilterId ~= nil then
             self.activeFilterId = shared.activeFilterId
             self.activeFilter = g_rlFilterService ~= nil
@@ -242,8 +242,7 @@ function RLMenuSellFrame:onFrameClose()
 end
 
 
---- MONEY_CHANGED handler. Clients publish it locally once the balance arrives from the
---- server, so the header refreshes in MP without polling.
+--- MONEY_CHANGED handler: refresh the header balance, in multiplayer too.
 function RLMenuSellFrame:onMoneyChanged()
     if not self.isFrameOpen then return end
     Log:trace("RLMenuSellFrame:onMoneyChanged: refreshing money display")
@@ -708,8 +707,8 @@ end
 -- =============================================================================
 
 --- Populate the pen header (name, count, icon) directly from husbandry display
---- data. Replaces RLDetailPaneHelper.updatePenDisplay for the sell frame since
---- the conditions/food XML was replaced with cart elements.
+--- data. RLDetailPaneHelper.updatePenDisplay does not fit here: this pen column
+--- holds cart elements instead of conditions/food.
 function RLMenuSellFrame:updatePenHeader()
     if self.penBox == nil then return end
 
@@ -1281,7 +1280,7 @@ function RLMenuSellFrame:onClickSell()
 
     -- Trailer-dealer context: the held trailer is the sell SOURCE. Route single +
     -- bulk through the same survivor-filtered flow (filter -> survivor confirm ->
-    -- dispatch), mirroring the Buy slice's startTrailerBuyFlow.
+    -- dispatch), mirroring RLMenuBuyFrame:startTrailerBuyFlow.
     if self:getTrailerDealerContext() ~= nil then
         Log:debug("RLMenuSellFrame:onClickSell: trailer-dealer context, routing single to startTrailerSellFlow")
         self:startTrailerSellFlow({ animal })
@@ -1339,7 +1338,7 @@ function RLMenuSellFrame:onSellConfirmed(clickYes)
 
     if not clickYes then
         -- Cancel preserves self.selectedAnimals so a rejected partial-confirm does
-        -- not force the user to rebuild the selection (Buy-slice parity).
+        -- not force the user to rebuild the selection.
         self:clearPendingSellState()
         return
     end
@@ -1388,8 +1387,8 @@ function RLMenuSellFrame:onSellConfirmed(clickYes)
     self:clearPendingSellState()
 
     -- Trailer dispatch fires AnimalSellEvent.new(trailer, survivors, grossPrice, 0)
-    -- via the unchanged sellAnimals (-totalFee makes 0 round-trip) - mutation
-    -- parity with legacy AnimalScreenDealerTrailer:applyTarget/applyTargetBulk.
+    -- via sellAnimals (-totalFee makes 0 round-trip): a trailer sale carries no
+    -- transport fee.
     if isTrailer then
         Log:info("RLMenuSellFrame:onSellConfirmed: trailer-sell dispatch '%s' (%d animals)",
             tostring(source.getName and source:getName()), #animals)

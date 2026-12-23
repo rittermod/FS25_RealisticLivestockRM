@@ -9,9 +9,8 @@
     Browsable dealer frame with isolated selection (no shared state with
     Info/Move/Sell), Diseased-first + per-subtype sectioning, per-row
     dealer-marked-up prices, and a running cart summary (count + price +
-    transport fee + total). Buy / Buy Selected action buttons are disabled
-    placeholders pending buy-logic integration with RLAnimalBuyService and a
-    destination picker.
+    transport fee + total). Buy / Buy Selected pick a destination, confirm the
+    price and dispatch through RLAnimalBuyService.
 ]]
 
 RLMenuBuyFrame = {}
@@ -201,8 +200,7 @@ function RLMenuBuyFrame:onFrameClose()
 end
 
 
---- MONEY_CHANGED handler. Clients publish it locally once the balance arrives from the
---- server, so the header refreshes in MP without polling.
+--- MONEY_CHANGED handler: refresh the header balance, in multiplayer too.
 function RLMenuBuyFrame:onMoneyChanged()
     if not self.isFrameOpen then return end
     Log:trace("RLMenuBuyFrame:onMoneyChanged: refreshing money display")
@@ -665,7 +663,7 @@ function RLMenuBuyFrame:onClickBuySelected()
     end
 
     local totalPrice, totalFee, _, count = RLAnimalBuyService.computeBulkTotal(animals)
-    -- Trailer-dealer buys carry no transport fee (legacy parity); the confirmation is price-only.
+    -- Trailer-dealer buys carry no transport fee; the confirmation is price-only.
     if self:getTrailerDealerContext() ~= nil then totalFee = 0 end
     local confirmText = RLAnimalBuyService.buildBulkConfirmationText(count, totalPrice, totalFee)
 
@@ -1041,7 +1039,7 @@ function RLMenuBuyFrame:computeCartTotals()
     local totalPrice = 0
     local totalFee = 0
     local count = 0
-    -- Trailer-dealer buys carry no transport fee (legacy parity); the cart total is price-only.
+    -- Trailer-dealer buys carry no transport fee; the cart total is price-only.
     local includeFee = self:getTrailerDealerContext() == nil
 
     for _, sectionKey in ipairs(self.sectionOrder) do

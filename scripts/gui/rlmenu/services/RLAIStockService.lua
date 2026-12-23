@@ -5,8 +5,7 @@
       * list AI stock bulls for a given species
       * group into SmoothList sections (per-subtype; no "Diseased" section -
         AI stock bulls are never sick in normal play)
-      * overall-quality label computation for the row (carries forward legacy
-        behavior - the overall-quality label in the "price" slot of each row)
+      * overall-quality label computation for the "price" slot of each row
       * per-quantity semen price computation for the middle-column display
         (the quantity stepper drives the quantity argument)
 
@@ -84,8 +83,7 @@ function RLAIStockService._wrapBull(animal)
 end
 
 --- Return AI-stock items for the given species, sorted by subTypeIndex
---- ascending then age descending (mirrors the legacy comparator). Empty for
---- unknown / empty species.
+--- ascending then age descending. Empty for unknown / empty species.
 --- @param typeIndex number
 --- @return table items
 function RLAIStockService.listBullsForSpecies(typeIndex)
@@ -116,8 +114,6 @@ function RLAIStockService.listBullsForSpecies(typeIndex)
         end
     end
 
-    -- Legacy comparator:
-    --   (a.subTypeIndex == b.subTypeIndex) and (a.age > b.age) or (a.subTypeIndex < b.subTypeIndex)
     -- Same subtype -> older first; different subtype -> lower subtype first.
     table.sort(items, function(a, b)
         local aSub = a.cluster and a.cluster.subTypeIndex or 0
@@ -293,7 +289,7 @@ function RLAIStockService.getPriceForQuantity(animal, quantity)
 end
 
 -- =============================================================================
--- Favourite toggle (local-only; mirrors the legacy favourite handler)
+-- Favourite toggle (local-only)
 -- =============================================================================
 
 --- Toggle the local player's favourite mark on a bull. The bit is stored per player and
@@ -323,7 +319,6 @@ function RLAIStockService.toggleFavourite(animal)
         animal.favouritedBy = {}
     end
 
-    -- Collapse legacy's three-branch nil/true/false logic into one write.
     -- Both nil -> true and false -> true land on true; true -> false.
     local newState = not (animal.favouritedBy[uniqueId] == true)
     animal.favouritedBy[uniqueId] = newState
@@ -337,9 +332,7 @@ end
 
 --- Resolve the Favourite button's i18n key for the given favourite state.
 --- Shared by selection-change (read) and toggle (post-write) call sites so
---- both fall through the same mapping. Mirrors the label choice in the legacy
---- selection handler (the only site legacy gets right; the legacy toggle site
---- has a latent bug we deliberately do not replicate).
+--- both show the same label.
 --- @param isFavourite boolean|nil
 --- @return string i18nKey  Pass to g_i18n:getText
 function RLAIStockService.getFavouriteButtonText(isFavourite)

@@ -15,9 +15,9 @@ local modDirectory = g_currentModDirectory
 -- Editor-side cmp gate: `in`/`notin` reach ENUM fields only, through
 -- RLFilterValueSetDialog. STRING stays scalar-only.
 local UNSUPPORTED_CMPS_BY_TYPE = {
-    number = { ["in"] = true, ["notin"] = true },  -- multi-value numeric editor never specced
+    number = { ["in"] = true, ["notin"] = true },  -- no multi-value numeric editor
     bool   = {},                                    -- BOOL_CMPS = {"=="} only; no exclusions needed
-    enum   = {},                                    -- In/notin now editable
+    enum   = {},                                    -- in/notin go through RLFilterValueSetDialog
     string = { ["in"] = true, ["notin"] = true },  -- substring cmps only
 }
 
@@ -194,7 +194,7 @@ end
 -- =============================================================================
 
 --- Filter newField.cmps down to the editable subset per field type.
---- ENUM now exposes `in`/`notin`; STRING and NUMBER keep the
+--- ENUM exposes `in`/`notin`; STRING and NUMBER keep the
 --- multi-value cmps gated. The catalog has full cmp lists per field type;
 --- this gate is the dialog's view of what it can actually edit.
 local function editableCmpsFor(field)
@@ -731,7 +731,7 @@ end
 --- internal keys (drifted keys already stripped by the value-set dialog).
 --- Clears valueDrifted on a non-nil commit (the explicit re-commit
 --- contract: only an explicit OK from the value-set dialog can clear the
---- drift flag, per spec Boundaries Always #4).
+--- drift flag).
 function RLFilterConditionDialog:onValueSetCommitted(list)
     if list == nil then
         Log:trace("RLFilterConditionDialog:onValueSetCommitted: cancel")
@@ -740,7 +740,7 @@ function RLFilterConditionDialog:onValueSetCommitted(list)
     self.workingValue = list
     -- Explicit re-commit through the value-set dialog clears the unified
     -- drift flag (only path that does so for list-mode; scalar mode clears
-    -- via onValueEnumChanged at :535).
+    -- via onValueEnumChanged).
     self.valueDrifted = false
     self:clearHint()
     Log:debug("RLFilterConditionDialog:onValueSetCommitted: %d key(s)", #list)
@@ -755,7 +755,7 @@ function RLFilterConditionDialog:onValueBoolChanged(state, _widget)
         tostring(self.workingValue))
 end
 
---- Post-triage: any keystroke in the value TextInput (number or
+--- Any keystroke in the value TextInput (number or
 --- string variant) clears the reject hint so it tracks current input.
 --- Both XML elements wire `onTextChanged="onTextChanged"`.
 function RLFilterConditionDialog:onTextChanged(_element, _text)
@@ -788,12 +788,9 @@ end
 
 --- Validate working state, build coerced newCondition, deliver to caller, close.
 ---
---- Note: an earlier draft intercepted Enter-on-valueSetButton
---- here via a focused-element check, but that guard could also hijack a
---- real mouse click on OK when focus had not yet moved off the button. The
---- guard has been removed; Enter on the multi-value picker button relies
---- on FocusManager's default activation. If that doesn't activate the
---- button in-game, the case is tracked as a follow-up enhancement.
+--- Do not intercept Enter on valueSetButton here with a focused-element
+--- check: it would also hijack a real mouse click on OK while focus is
+--- still on that button. inputEvent handles that key.
 function RLFilterConditionDialog:onClickOk()
     local field = RLFilterFieldCatalog.get(self.workingField)
     if field == nil then
@@ -846,7 +843,7 @@ function RLFilterConditionDialog:onClickOk()
         local ok, bounds = RLFilterFieldCatalog.isValueInRange(field, num)
         if not ok then
             local minB, maxB = bounds and bounds.min or nil, bounds and bounds.max or nil
-            -- Bounds rendering matches AC: table-style with the nil side dropped
+            -- Bounds render table-style with the nil side dropped
             -- for one-sided bounds (so weight rejects log `bounds={min=0}` not
             -- `bounds={min=0,max=nil}`).
             local boundsStr
@@ -1008,15 +1005,14 @@ end
 --- matches the mouse path.
 ---
 --- Gates (all required, in order):
----   1. `not eventUsed`                                  upstream layer hasn't claimed it
+---   1. `not eventUsed`                                  nothing else has used the event
 ---   2. `action == InputAction.MENU_ACCEPT`              only Enter, never affects other actions
 ---   3. focused element is `valueNumberInput` /          only the three value widgets that need it;
 ---      `valueStringInput` / `valueSetButton`            every other focused widget falls through
----   4a. TextInput case: `not focused.forcePressed`      skip when IME is already active so the
----                                                       existing IME-Enter (commit) path is not
----                                                       interrupted by a forcePressed toggle
----   4b. Button case: `focused:getIsActive() and guarantee activation will fire a
----                    focused.onClickCallback ~= nil`    callback (no dead-key activation)
+---   4a. TextInput case: `not focused.forcePressed`      skip while text entry is active, so
+---                                                       Enter still commits the typed value
+---   4b. Button case: `focused:getIsActive()` and        the key always runs a callback
+---                    `focused.onClickCallback ~= nil`
 ---
 --- On match: DEBUG log + `focused:onFocusActivate()` + return true.
 --- On any miss: fall through via super so the dialog's default Enter
@@ -1044,9 +1040,8 @@ function RLFilterConditionDialog:inputEvent(action, value, eventUsed)
         if focused == self.valueNumberInput or focused == self.valueStringInput then
             -- TextInput: only intercept when (a) the widget is visible /
             -- enabled (getIsActive guards stale identity if focus survives
-            -- a refreshValueWidget swap) and (b) IME is inactive. When
-            -- the IME is already active, Enter is delivered through the
-            -- TextInput's own callback path (our onEnterPressed handler).
+            -- a refreshValueWidget swap) and (b) text entry is inactive.
+            -- While it is active, Enter reaches onEnterPressed instead.
             intercept = focused ~= nil
                         and focused.getIsActive ~= nil
                         and focused:getIsActive()
@@ -1072,12 +1067,11 @@ function RLFilterConditionDialog:inputEvent(action, value, eventUsed)
     return RLFilterConditionDialog:superClass().inputEvent(self, action, value, eventUsed)
 end
 
---- Enter raised by a TextInputElement callback. `dismiss=true` is the
---- IME-closing gesture (suppresses commit so the user can review the
---- typed value); `dismiss=false`/`nil` is the IME-complete commit path.
+--- Enter from a text input. `dismiss=true` closes text entry without
+--- committing, so the user can review the typed value; otherwise commit.
 --- Mirrors NameInputDialog:onEnterPressed.
 ---@param _ any unused (the TextInputElement raising the callback)
----@param dismiss boolean|nil true on IME-close gesture, false/nil on commit
+---@param dismiss boolean|nil true to close without committing, false/nil to commit
 ---@return boolean true to consume the event, false to fall through
 function RLFilterConditionDialog:onEnterPressed(_, dismiss)
     Log:trace("RLFilterConditionDialog:onEnterPressed: dismiss=%s", tostring(dismiss))

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
     infoFrame.xml
-    RL Tabbed Menu Info tab (Phase 2a selector + Phase 2b1 detail pane).
+    RL Tabbed Menu Info tab: husbandry selector, animal list and detail pane.
 
     Structure: fs25_subCategoryContainerBg (ThreePartBitmap background)
     and fs25_subCategoryContainer (Bitmap content) are SIBLINGS at the GUI
@@ -45,8 +45,8 @@
         <BoxLayout profile="fs25_subCategorySelectorBox" id="subCategoryDotBox"/>
         <RoundCorner profile="fs25_subCategorySelectorDot" id="subCategoryDotTemplate"/>
 
-        <!-- Filter chip: readonly readout of currently-active saved filter
-            . Positioned in the 30px empty strip between
+        <!-- Filter chip: readonly readout of currently-active saved filter.
+             Positioned in the 30px empty strip between
              the dot indicators (bottom at y=-115) and the animal list
              container (top at y=-145). X=28 lines the chip up with the selector's left-arrow button
              (measured in game). -->
@@ -103,7 +103,7 @@
     </Bitmap>
 
     <!--
-        Right side: detail pane (Phase 2b1).
+        Right side: detail pane.
 
         Two-column layout:
           fs25_animalInfoContainer (narrow, stretching-Y-left)  = PEN info
@@ -119,8 +119,7 @@
         <!--
             Header panel (icon + "Info" title + balance box).
             Money box lives INSIDE the header panel so it inherits the panel's
-            anchors - as a top-level child of detailsBox it floated without
-            anchors.
+            anchors; as a top-level child of detailsBox it would have none.
         -->
         <GuiElement profile="fs25_menuHeaderPanel" position="0px 74px">
             <Bitmap profile="fs25_menuHeaderIconBg">

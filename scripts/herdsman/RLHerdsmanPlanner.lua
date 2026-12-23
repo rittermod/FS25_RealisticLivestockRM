@@ -23,7 +23,7 @@
 --     buyMarkup           = number,                        -- active dealer-quality markup
 --     diseaseManager      = <real DiseaseManager>,         -- getHerdsmanDosesFor (vaccinate), diseasesEnabled (treat)
 --     butcherAgeWindows   = { [eppUniqueId] = { [animalTypeIndex] = { minimumAge, maximumAge } } },
---   }                                                      -- optional; nil or {} plans every move as before
+--   }                                                      -- optional; nil or {} plans every move without a butcher check
 -- `buyMarkup` is a STRUCTURAL dep, deliberately unguarded and undefaulted: any default this module
 -- could pick would be the one wrong number that reading the preset exists to eliminate, so a ctx
 -- missing it RAISES on the buy arithmetic rather than pricing every automated purchase at a stale
@@ -750,7 +750,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
         if op == "sell" then
             -- A missing animalSystem is a wiring error: fail closed rather than crash the tick.
             if type(animalSystem) ~= "table" then
-                Log:warning("%s rule=%s op=sell skipped: ctx.animalSystem missing (T4 wiring)", LOG_PREFIX, tostring(rule.id))
+                Log:warning("%s rule=%s op=sell skipped: ctx.animalSystem missing (day-tick wiring)", LOG_PREFIX, tostring(rule.id))
             else
                 local maxN = normalizeMaxAnimals(rule, params)
                 if maxN ~= nil then
@@ -854,7 +854,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                             local matched = matchFromPool(pool, filter, false, claimed)
                             -- A butcher that has a window for this pen's type takes only animals
                             -- RLButcherAcceptance accepts; refused ones stay unclaimed in the pool for
-                            -- later rules. No window table, or no entry for the type, plans as before.
+                            -- later rules. No window table, or no entry for the type, refuses none.
                             local destWindows = butcherAgeWindows[dest]
                             local window = type(destWindows) == "table" and destWindows[h.animalTypeIndex] or nil
                             if type(window) == "table" then
@@ -923,7 +923,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
 
         elseif op == "buy" then
             if type(animalSystem) ~= "table" then
-                Log:warning("%s rule=%s op=buy skipped: ctx.animalSystem missing (T4 wiring)", LOG_PREFIX, tostring(rule.id))
+                Log:warning("%s rule=%s op=buy skipped: ctx.animalSystem missing (day-tick wiring)", LOG_PREFIX, tostring(rule.id))
             else
                 local maxN = normalizeMaxAnimals(rule, params)
                 -- Gate on maxAnimals FIRST, and validate the budget only for a rule that would
@@ -1213,7 +1213,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
             -- counts as named). No cap, no mark. A missing name system is a wiring error -> fail
             -- closed, mirroring the sell/buy guard.
             if type(animalNameSystem) ~= "table" or type(animalNameSystem.getNamesAlphabetical) ~= "function" then
-                Log:warning("%s rule=%s op=naming skipped: ctx.animalNameSystem missing/invalid (T4 wiring)", LOG_PREFIX, tostring(rule.id))
+                Log:warning("%s rule=%s op=naming skipped: ctx.animalNameSystem missing/invalid (day-tick wiring)", LOG_PREFIX, tostring(rule.id))
             else
                 -- "random" -> random; anything else -> alphabetical, warning when it is not literally
                 -- "alphabetical" (stale "" / "legacy" / nil).
@@ -1301,7 +1301,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
             end
 
         elseif op == "ai" then
-            -- Owned-herd, non-end-task, the LAST op. Deliberate genetics-first deviation: this
+            -- Owned-herd, non-end-task, the LAST op. Deliberately genetics-first: this
             -- planner collects compatible dewars straw-IGNORANT, sorts candidates genetics-desc
             -- FIRST, then greedily assigns scarce straws best-first against the planner-wide ledger.
             -- Because greedy straw assignment is an order-dependent bipartite matching, in the rare

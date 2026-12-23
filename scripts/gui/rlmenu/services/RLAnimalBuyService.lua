@@ -228,8 +228,8 @@ end
 function RLAnimalBuyService.filterBuyableAnimals(destination, animals, ownerFarmId, validate)
     local result = { valid = {}, rejected = {}, firstErrorCode = nil }
 
-    -- NET-NEW nil guard (the mirrored filters do not guard nil): a caller whose
-    -- trailer context resolved no animals gets the empty result, never a crash.
+    -- A caller whose trailer context resolved no animals gets the empty result,
+    -- never a crash.
     if animals == nil then
         Log:debug("RLAnimalBuyService.filterBuyableAnimals: nil animals -> empty result")
         return result
@@ -242,7 +242,7 @@ function RLAnimalBuyService.filterBuyableAnimals(destination, animals, ownerFarm
             Log:warning("RLAnimalBuyService.filterBuyableAnimals: animal '%s' has nil subTypeIndex, skipping",
                 tostring(label))
         else
-            -- Negated price + numAnimals = 1, exactly as legacy applySource/applySourceBulk.
+            -- The validator takes the price negated, and one animal per call.
             local price = -RLAnimalBuyService.computeBuyPrice(animal)
             local errorCode = validate(destination, animal.subTypeIndex, animal.age, 1, price, 0, ownerFarmId)
 

@@ -93,7 +93,7 @@ function AnimalSellEvent:run(connection)
 
 		-- Pass 1: pre-validate all animals before removing any (prevents partial removal on
 		-- blocked batch). Collect cluster references here so pass 2 doesn't repeat the
-		-- getClusterById linear scan (S2 micro-opt from review).
+		-- getClusterById linear scan.
 		local validatedClusters = {}
 		local serverPrice = 0
 		for i, identifier in pairs(self.animals) do

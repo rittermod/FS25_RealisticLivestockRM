@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
     aiFrame.xml
-    RL Tabbed Menu AI tab (Phase 1 shell only - quantity stepper + buy logic
-    land in Phase 2).
+    RL Tabbed Menu AI tab.
 
-    Structure cloned from buyFrame.xml with three adaptations:
+    Same structure as buyFrame.xml, with three differences:
       1. Left-column animal list drops the checkbox column (single-bull
          selection only; no multi-select).
       2. Middle column replaces the cart subtree with `aiPurchasePanel`:
          Average Success + Quantity + stepper + total price. The container
-         is visibility-toggled on bull-selection to avoid rendering nil-animal
-         state (mirrors the legacy aiInfoContainer hide-until-selection).
+         stays hidden until a bull is selected, so it never renders
+         without an animal.
       3. Header icon is rlMenu.manage_animal; title is rl_menu_ai_title.
 
-    Right-side detail pane + pen-info placeholder are copied verbatim from
-    buyFrame.xml so RLDetailPaneHelper works unchanged with nil husbandry.
+    Right-side detail pane + pen-info placeholder match buyFrame.xml, so RLDetailPaneHelper works unchanged with nil husbandry.
     The pen-info row is permanently hidden in RLMenuAIFrame:initialize().
 
     FS25 GUI XML has no Include mechanism, so detail-pane XML is duplicated
@@ -57,9 +55,8 @@
 
                 <!--
                     Data row (no checkbox column - single-bull selection).
-                    The `price` cell holds the overall-quality label
-                    (e.g. "Very good", "Extremely good") per legacy parity,
-                    NOT a money amount.
+                    The `price` cell holds the overall-quality label (such as
+                    "Very good" or "Extremely good"), NOT a money amount.
                 -->
                 <ListItem profile="fs25_subCategoryListItem" name="defaultCell">
                     <Bitmap profile="fs25_subCategoryListItemIcon" name="icon"/>
@@ -83,7 +80,7 @@
 
     <!--
         Right side: detail pane.
-        Structure copied verbatim from buyFrame.xml (pen column + separator + animal column).
+        Same structure as buyFrame.xml (pen column + separator + animal column).
         Only header icon/title differ.
     -->
     <GuiElement profile="fs25_menuContentContainer" id="detailsBox">
@@ -119,9 +116,8 @@
             <Bitmap profile="rlMenu_penIcon" id="penIcon"/>
 
             <!--
-                AI Purchase Panel (Phase 1: middle-column display only - stepper
-                state-change callback is wired in Phase 2). Reuses the cart
-                BoxLayout profile for consistent sizing within the narrow column.
+                AI purchase panel. Reuses the cart BoxLayout profile for
+                consistent sizing within the narrow column.
             -->
             <BoxLayout profile="fs25_animalRequirementsLayout" id="aiPurchasePanel" position="0px -350px">
 

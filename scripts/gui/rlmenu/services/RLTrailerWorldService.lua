@@ -6,10 +6,9 @@
 
     Load and unload dispatch is SEQUENTIAL - one base-game AnimalLoadEvent /
     AnimalUnloadEvent in flight at a time, advancing on each reply and aggregated into one
-    completion. That is forced: base-game replies publish a class-keyed message with NO
-    correlation id and code 0 means SUCCESS rather than nil, so concurrent dispatch could
-    not attribute replies. Every engaged path reaches onComplete EXACTLY ONCE, so the
-    frame's movePending lock never strands. convertRideableCluster and errorKey dual-run;
+    completion. That is forced: a reply cannot be matched to the request it answers, so
+    concurrent dispatch could not attribute replies. Every engaged path reaches onComplete
+    EXACTLY ONCE, so the frame's movePending lock never strands. convertRideableCluster and errorKey dual-run;
     the source-item builders, the dispatchers and getErrorText are in-game only.
 ]]
 
@@ -18,7 +17,7 @@ RLTrailerWorldService = {}
 local Log = RmLogging.getLogger("RLRM")
 
 -- =============================================================================
--- Error-code -> i18n KEY mapping (mirrors base-game AnimalScreenTrailer)
+-- Error-code -> i18n KEY mapping
 -- =============================================================================
 -- Built at load from the real event constants, never magic numbers. The SUCCESS code is
 -- DELIBERATELY OMITTED from both tables, so a successful reply yields no error text. The
@@ -178,8 +177,8 @@ function RLTrailerWorldService.buildSourceItems(trailer)
         local cluster = RLTrailerWorldService.convertRideableCluster(rideable, animalSystem, g_farmManager)
         if cluster ~= nil then
             -- Bucket by animal type for a stable flat order. An already-converted animal
-            -- whose subtype later vanished crashes here rather than being skipped -
-            -- inherited behaviour, and the lookup never returns a sentinel to guard on.
+            -- whose subtype later vanished crashes here rather than being skipped:
+            -- the lookup never returns a sentinel to guard on.
             local animalTypeIndex = animalSystem:getTypeIndexBySubTypeIndex(cluster.subTypeIndex)
             if byType[animalTypeIndex] == nil then
                 byType[animalTypeIndex] = {}
@@ -296,8 +295,7 @@ local function runSequential(trailer, items, onComplete, isLoad, EventClass, suc
     processNext()
 end
 
---- Load N trigger rideables into the trailer, one base-game AnimalLoadEvent in flight
---- at a time (each byte-identical to one legacy AnimalScreenTrailer:applySource send),
+--- Load N trigger rideables into the trailer, one AnimalLoadEvent in flight at a time,
 --- pre-validating with AnimalLoadEvent.validate(trailer, rideable, ownerFarmId). Fires
 --- onComplete(success, errorText) exactly once. IN-GAME only (MP wire / g_messageCenter).
 --- @param trailer table
@@ -311,9 +309,8 @@ function RLTrailerWorldService.loadRideables(trailer, rideables, onComplete)
         function(t, rideable) return AnimalLoadEvent.new(t, rideable) end)
 end
 
---- Unload N trailer clusters back to the trailer's spawn places, one base-game
---- AnimalUnloadEvent in flight at a time (each byte-identical to one legacy
---- AnimalScreenTrailer:applyTarget send), pre-validating with AnimalUnloadEvent.validate
+--- Unload N trailer clusters back to the trailer's spawn places, one AnimalUnloadEvent
+--- in flight at a time, pre-validating with AnimalUnloadEvent.validate
 --- (trailer, clusterId). Fires onComplete(success, errorText) exactly once. IN-GAME only.
 --- @param trailer table
 --- @param clusterIds table       the selected clusters' ids

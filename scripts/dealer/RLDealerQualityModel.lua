@@ -4,8 +4,8 @@
     per-animal outlier chance) plus the reshape math the dealer generation path composes.
 
     Pure data-in / data-out. The module holds NO state, reads NO setting and never touches
-    game globals, GUI, XML or the network - resolving the ACTIVE preset belongs to the
-    generation slice, so every entry point takes `presetIndex` as a parameter. The one engine
+    game globals, GUI, XML or the network - resolving the ACTIVE preset belongs to
+    RLDealerQualityResolver, so what depends on a preset takes `presetIndex`. The one engine
     dependency is the GIANTS `math.clamp` extension.
 
     The preset ARRAY is a CODE CONSTANT and is APPEND-ONLY: only the chosen INDEX is savegame
@@ -31,7 +31,7 @@ local Log = RmLogging.getLogger("RLRM")
 -- Constants
 -- =============================================================================
 
--- Re-exported from RLConstants rather than re-declared, so the sibling dealer-quality slices
+-- Re-exported from RLConstants rather than re-declared, so the other dealer-quality modules
 -- have one name to consume without a second DECLARATION of the bounds existing anywhere.
 RLDealerQualityModel.GENETICS_MIN  = RLConstants.GENETICS_MIN
 RLDealerQualityModel.GENETICS_MAX  = RLConstants.GENETICS_MAX
@@ -46,8 +46,8 @@ RLDealerQualityModel.MARKUP_FLOOR = 1.00
 RLDealerQualityModel.DEFAULT_INDEX = 2
 
 -- Ascending in quality. The INDEX is the persisted setting value, so this array is
--- APPEND-ONLY: never reorder, never insert. The bounds stay LITERAL because this is the
--- locked-numbers artifact; assertPresetTable checks them against the constants at load.
+-- APPEND-ONLY: never reorder, never insert. The bounds stay LITERAL so this table
+-- pins the numbers; assertPresetTable checks them against the constants at load.
 RLDealerQualityModel.PRESETS = {
     [1] = { key = "budget",   lo = 0.25, hi = 1.00, markup = 1.01,  outlierChance = 0.075 },
     [2] = { key = "standard", lo = 0.25, hi = 1.75, markup = 1.075, outlierChance = 0.075 },
@@ -252,7 +252,7 @@ function RLDealerQualityModel.applyBand(rolled, lo, hi)
                 _warnedInvalidRolledBanded = true
             end
             -- The BAND floor, not the domain minimum: handing the domain's worst genetics
-            -- to a premium animal is the defect this closes. An outlier keeping a sub-band
+            -- to a premium animal would be wrong. An outlier keeping a sub-band
             -- roll is a deliberate skip, not a contradiction - only malformed INPUT lands here.
             return lo
         end

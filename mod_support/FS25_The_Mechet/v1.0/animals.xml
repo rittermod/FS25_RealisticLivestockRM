@@ -7,14 +7,14 @@
       - COW_SIMMENTAL    (dual-purpose Fleckvieh; visualAnimalIndex 25/26/27)
       - COW_VOSGIENNE    (small mountain dairy; visualAnimalIndex 28/29/30)
 
-    The map registers these subtypes in maps/animals/animals.xml at lines 500/579/663/747.
+    The map registers these subtypes in maps/animals/animals.xml.
     The custom 3D models live in maps/animals/cow/{CharolaiseEtSimmental,MontbeliardeEtVosgienne}/
     referenced from maps/animals/cow/animals.xml at indices 19-30 (note: 1-based).
 
     This bridge file:
 
-      1. CONFIG OVERRIDE: points the engine at Mechet's own cow husbandry XML so the
-         C++ side loads the 30-entry animals[] array (vs RLRM bundle's 21 entries).
+      1. CONFIG OVERRIDE: points at Mechet's own cow husbandry XML, so all 30 of its
+         animals[] entries load (RLRM's bundle has 21).
          This is necessary because i3d files cannot be reached from inside RLRM
          (FS25 has no cross-mod path substitution). Side effect: RLRM's deliberate
          Hereford-via-Angus-mesh-with-tile pattern at idx 16-18 and Highland-shifted-
@@ -27,14 +27,14 @@
 
       3. PROPERTY OVERRIDES on the four new cow subtypes:
          a. Modernised milk curve - 3-stage 7-key shape scaled to author's bumped peak.
-            Author admitted in source comments (`valeur realiste = X` at lines 651/735/
-            819) that milk peaks are bumped above realism for game balance; we keep
-            those peaks and apply RLRM's 3-stage modernisation.
+            The map's own comments (`valeur realiste = X`) say its milk peaks are
+            above realism for game balance; we keep those peaks and apply RLRM's
+            3-stage modernisation.
          b. No transportPrice override: Mechet's own cow fee stands, and the bulls
             take their fee share from it (RLRM's fee rule for bridge rows).
          c. Charolaise gets RLRM's modest beef-breed milk curve 0/0/190/190/265/265/125
-            even though source has none - per project_rl_beef_cattle_milk_intentional
-            memory and Witcombe Hereford precedent.
+            even though source has none: every RLRM beef breed gives some milk by
+            design.
          d. Author's calf and adult input values for water/food/straw/manure/
             liquidManure are PRESERVED VERBATIM - the deliberately low calf inputs
             are a breed-character signature.
@@ -53,7 +53,7 @@
          f. Author's buyPrice/sellPrice curves preserved verbatim - heritage premium
             signatures are signal-bearing.
 
-      4. HEREFORD REGRESSION REPAIR (decision 1 = hide-on-Mechet): canBeBought=false
+      4. HEREFORD HIDDEN FROM THE BUY MENU: canBeBought=false
          on all four COW_HEREFORD/BULL_HEREFORD visual stages. Existing Hereford
          pens degrade visually but do not crash; no new Hereford appears in dealer.
 
@@ -565,8 +565,7 @@
         </subType>
 
         <!-- ======================================================================
-             COW_HEREFORD / BULL_HEREFORD: HIDE on Mechet maps.
-             Decision 1 chose hide-from-buy-menu over Angus visual fallback.
+             COW_HEREFORD / BULL_HEREFORD: HIDE on Mechet maps, not shown as Angus.
              configOverride to Mechet's husbandry breaks RLRM's Angus-mesh-with-
              Hereford-tile pattern (RLRM bundle had idx 16-18 = Hereford via tile;
              Mechet's idx 16-18 = Highland models). canBeBought=false on all four
