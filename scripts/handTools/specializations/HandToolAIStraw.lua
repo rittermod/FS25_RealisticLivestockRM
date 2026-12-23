@@ -256,7 +256,7 @@ function HandToolAIStraw:updateStraw(dT)
 
         if object ~= nil and object.isDewar == true then
 
-			if self:getBelongsToDewar(object) then
+			if self:getBelongsToDewar(object) and g_currentMission.accessHandler:canFarmAccess(player.farmId, object) then
 				
 				spec.targetedDewar = object
 				spec.actionContext = "return"
