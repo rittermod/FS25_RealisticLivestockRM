@@ -39,7 +39,7 @@ xychart-beta
 
 Nothing in the mod pulls animals back towards a population average: offspring always centre on their own parents. The one limit is the top of the scale. Parents up there have little room above them and plenty below.
 
-In the mod, breeding two "Extremely High" productivity cows will produce calves that are above average - but many of them will be "Very High" rather than "Extremely High." A calf that would land above the ceiling stops there, so the calves of such a pair average a little below their parents. A mid-range herd has no such limit: its average stays where it is and the animals just spread wider.
+In the mod, breeding two "Extremely high" productivity cows will produce calves that are above average - but many of them will be "Very high" rather than "Extremely high." A calf that would land above the ceiling stops there, so the calves of such a pair average a little below their parents. A mid-range herd has no such limit: its average stays where it is and the animals just spread wider.
 
 ### Where you'll notice it first
 

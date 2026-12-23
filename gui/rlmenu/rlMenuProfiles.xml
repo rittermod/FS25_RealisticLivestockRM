@@ -221,18 +221,18 @@
 
     <!-- One pool row of the details pane table: a full-width, fixed-height flow cell, no backdrop. -->
     <Profile name="rlMenu_paneRow" extends="emptyPanel" with="anchorTopLeft">
-        <size value="720px 28px"/>
+        <size value="773px 28px"/>
     </Profile>
 
     <!-- A band header inside a pane row, one per half: the section header's text style on a fixed half width. -->
     <Profile name="rlMenu_paneHeader" extends="fs25_textDefault" with="anchorTopLeft">
-        <size value="345px 28px"/>
+        <size value="365px 28px"/>
         <textBold value="true"/>
         <textSize value="16px"/>
         <textUpperCase value="true"/>
         <textAlignment value="left"/>
         <textVerticalAlignment value="middle"/>
-        <textMaxWidth value="345px"/>
+        <textMaxWidth value="365px"/>
         <textMaxNumLines value="1"/>
     </Profile>
 
@@ -293,11 +293,13 @@
     -->
     <Profile name="rlMenu_animalStatLabel" extends="fs25_animalInfoTitle">
         <textSize value="14px"/>
+        <textUpperCase value="false"/>
         <textMaxWidth value="145px"/>
     </Profile>
     <Profile name="rlMenu_animalStatValue" extends="fs25_animalInfoValue">
         <textSize value="14px"/>
-        <textMaxWidth value="200px"/>
+        <textUpperCase value="false"/>
+        <textMaxWidth value="220px"/>
     </Profile>
 
     <!--
@@ -355,11 +357,12 @@
             the bottom edge 70px above the parent's, clear of the footer / action
             bar, and puts the top at the parent's top edge, below the balance box.
 
-            Position X = -105 shifts the column slightly toward the pen
+            Position X = -65 shifts the column slightly toward the pen
             column without overlapping it.
         -->
         <absoluteSizeOffset value="0px 70px"/>
-        <position value="-105px 35px"/>
+        <position value="-65px 35px"/>
+        <width value="753px"/>
     </Profile>
 
     <!--

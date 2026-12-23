@@ -14,7 +14,7 @@ Each animal you buy or breed is tracked individually. They have a name tag, a bi
 
 ### Genetics
 
-Every animal is born with genetic traits rated from Extremely Low to Extremely High - five for most species, four for pigs and horses, which have no Productivity trait:
+Every animal is born with genetic traits rated from Extremely low to Extremely high - five for most species, four for pigs and horses, which have no Productivity trait:
 
 - **Health** - Surviving a disease, daily health, and longevity
 - **Fertility** - Breeding success rate
