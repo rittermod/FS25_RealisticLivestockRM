@@ -173,7 +173,7 @@ Override specific properties on existing breeds. Only the properties you specify
 | Money anchors | `<valueAnchor meat="..." herd="..."/>` | Money per head; see [Value data](#value-data) |
 | Value data | `<valueMeat>`, `<valueClass>`, `<valueOldAge>`, `<valueHerdCurve>`, `<valueIndex>`, `<valueHerd>` | Overrides the type's value data for this breed; see [Value data](#value-data) |
 
-> **`<buyPrice>` has no effect on what the dealer charges.** The dealer's price is the animal's own sale value plus a markup that depends on the **Dealer Animal Quality** setting, plus the transport fee. To change what an animal costs at the dealer, override `<sellPrice>`, and `<transportPrice>` for the fee. RLRM keeps the `<buyPrice>` curves in its own files because the base game and other mods may still read them.
+> **`<buyPrice>` has no effect on what the dealer charges.** The dealer's price is the animal's own sale value plus a markup that depends on the **Dealer Animal Quality** setting, plus the transport fee. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. To change what an animal costs at the dealer, override `<sellPrice>`, and `<transportPrice>` for the fee. RLRM keeps the `<buyPrice>` curves in its own files because the base game and other mods may still read them.
 
 #### Overridable type-level properties
 

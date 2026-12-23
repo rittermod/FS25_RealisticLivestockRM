@@ -95,7 +95,7 @@ Better productivity genetics and better health raise the value of milk, wool, eg
 
 ## Where the Values Are Used
 
-- **Buying:** the dealer asks the animal's highest value plus a markup. The [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting decides the markup.
+- **Buying:** the dealer asks the animal's highest value plus a markup. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. The [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting decides the markup.
 - **Transport:** a transport fee per animal is added when you buy and taken off when you sell. There is no fee when you trade with a livestock trailer at the dealer.
 - **Sick animals:** a sick animal is worth less in all three ways, and you cannot sell it until it recovers.
 - **Culls and accidents:** both pay a third of the meat value, even for a valuable breeding animal. Chickens pay nothing.

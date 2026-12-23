@@ -1035,14 +1035,14 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                             for _, item in ipairs(selectedItems) do
                                                 local a = item.animal
                                                 local sell = a:getSellPrice()
-                                                local _, part = RLDealerAsk.price(a, buyMarkup)
+                                                local ask, part = RLDealerAsk.price(a, buyMarkup)
                                                 Log:debug("%s rule=%s op=buy husbandry=%s bought uniqueId=%s "
                                                     .. "farmId=%s subType=%s age=%s sellPrice=%.4f part=%s "
-                                                    .. "markup=%.3f fee=%.2f total=%.4f",
+                                                    .. "markup=%.3f ask=%.4f fee=%.2f total=%.4f",
                                                     LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(a.uniqueId),
                                                     tostring(a.farmId), tostring(a.subTypeIndex), tostring(a.age),
-                                                    sell, tostring(part), buyMarkup,
-                                                    item.price - sell * buyMarkup, item.price)
+                                                    sell, tostring(part), buyMarkup, ask,
+                                                    item.price - ask, item.price)
                                             end
                                         end
                                         if n > 0 then
