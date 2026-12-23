@@ -49,7 +49,8 @@ function AnimalHealth.updateHealth(animal, foodFactor)
 
     local factor, delta, geneticsTerm, branch
 
-    if healthThresholdFactor < healthFactor then
+    -- Food at the threshold gains by 0, and a threshold of 1 loses by 0 at full food, so no branch divides by zero.
+    if healthThresholdFactor <= healthFactor and healthThresholdFactor < 1 then
         factor = (healthFactor - healthThresholdFactor) / (1 - healthThresholdFactor)
         delta = subType.healthIncreaseHour
         geneticsTerm = healthGenetics
