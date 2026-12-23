@@ -25,7 +25,9 @@ Cattle are the most diverse livestock in Realistic Livestock RM, with 8 breeds r
 
 > **Breed-locking:** Water Buffalo bulls can only breed with Water Buffalo cows. All other bull breeds can breed with any non-Water-Buffalo cow.
 
-> **Hereford on Witcombe:** When playing on the [Witcombe](map-witcombe.md) map, Hereford uses a heritage profile with premium sell prices, an earlier sell-price peak at 24 months (vs 36 months for other beef breeds), and lower water and straw needs. The values shown above are the standard RLRM Hereford used on every other map.
+> **Hereford on Witcombe:** When playing on the [Witcombe](map-witcombe.md) map, Hereford uses a heritage profile with lower water and straw needs. It sells for the same as the standard RLRM Hereford on this page.
+
+> **With the Cow Breeds Pack:** ConGan98's [Cow Breeds Pack](guide-animal-packs.md#available-packs) sets its own prices for the built-in breeds, except Brahman and Water Buffalo. The prices on this page do not hold with it.
 
 > **Hereford and Brahman on Le Mechet:** When playing on the [Le Mechet](map-le-mechet.md) map, Hereford and Brahman *(DLC)* are hidden from the Animal Dealer (the map ships no Hereford or Brahman 3D model). Le Mechet adds four French breeds in the dealer instead - Charolais, Montbeliarde, Simmental, and Vosgienne - see the map page for their breed character.
 
@@ -67,7 +69,7 @@ xychart-beta
 
 ## Sell Prices by Breed
 
-An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A young heifer of the dairy breeds or the Water Buffalo, and a newborn Highland heifer, is worth most as breeding stock; from about three years an open cow, and a bull of average genetics at every age, sells on its meat value, which grows with weight, so bulls are worth more than cows from 24 months. Limousin bulls are worth the most.
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A cow that is pregnant or has calved in the last 4 months usually sells for her breeding value. From about 30 months an open cow sells for her meat value, as does a bull of average genetics at every age. The meat value grows with weight, so bulls are worth more than open cows from 24 months. Limousin bulls are worth the most. A cow's milk does not set her price, because her meat or breeding value is higher. See the [Animal Values Guide](guide-animal-values.md).
 
 ### Typical Sell Prices ($)
 
@@ -96,18 +98,18 @@ An animal sells for the higher of its meat value and its breeding or production 
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher meat value |
-| Weight | Well-fed animals near the normal weight for their age are worth more |
+| Weight | The meat value follows weight, so a heavier animal sells for more. Weight does not change a cow's breeding value |
+| Quality genetics | Better genetics -> noticeably higher meat value, and a higher breeding value |
+| Productivity genetics | Better milk production -> higher breeding value for a cow. It is the biggest genetic factor in her breeding value, above all for the dairy breeds |
 | Health | Healthy animals sell for significantly more |
-| Breeding and production | A female's breeding value, or the value of her milk while she is in milk, can lift her price above her meat value |
-| Pregnancy | A pregnancy raises a female's breeding value |
+| Pregnancy and calving | A cow that is pregnant or has calved in the last 4 months usually sells for noticeably more than an open cow |
 | Males | An intact male with better than average genetics has a breeding value; any other male sells on his meat value |
 | Castration | A castrated male has no breeding value |
 | Diseases | A sick animal cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
 
-The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. Buying into a trailer at the dealer has no transport fee.
+The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. Buying into a trailer at the dealer has no transport fee.
 
 The transport fee follows the breed's usual value at each age. You pay it when you sell too, unless you bring the animals to the dealer in a trailer.
 
@@ -265,7 +267,7 @@ Cattle can be vaccinated against BRD and footrot, and cows against mastitis - se
 
 1. **Dairy farming:** Holstein cows produce the most milk by far. Keep them breeding regularly - non-lactating cows produce zero milk.
 
-2. **Beef farming:** Limousin and Angus sell for the highest prices. Highland and Brahman cattle *(DLC)* retain good value even in old age, making them lower-maintenance for long-term herds.
+2. **Beef farming:** Limousin bulls sell for the most, followed by Hereford and Angus. Among open cows, Hereford comes first. An open cow or a bull of any breed holds its price until 10 years and then drops, so sell before that. Highland and Brahman cattle *(DLC)* sell for less than the other beef breeds, but eat the least as adults.
 
 3. **CVM carriers:** CVM carrier cows give considerably more milk while the **Diseases** setting is on. Breed them with non-carriers: two carriers bred together give no more carrier calves than a carrier and a non-carrier, only about a quarter affected calves on top, which are sick and, with **Animal Death** on, die within a few months.
 

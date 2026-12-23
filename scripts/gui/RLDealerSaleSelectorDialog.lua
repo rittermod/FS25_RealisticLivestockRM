@@ -46,7 +46,7 @@ end
 --- toggles never leak into this one.
 ---@param callback function fn(target, result) - result is the checked in-scope for-sale set (array of {subTypeName, minAge}, possibly {}) on OK, or nil on cancel
 ---@param target table|nil callback target (the caller frame); may be nil
----@param catalog table|nil B1 catalog: RLDealerSaleCatalog.enumerate() result
+---@param catalog table|nil RLDealerSaleCatalog.enumerate() result
 function RLDealerSaleSelectorDialog.show(callback, target, catalog)
     if RLDealerSaleSelectorDialog.INSTANCE == nil then
         RLDealerSaleSelectorDialog.register()
@@ -129,16 +129,13 @@ function RLDealerSaleSelectorDialog:onOpen()
     if self.okButton ~= nil then self.okButton:setDisabled(not hasRows) end
     if self.selectButton ~= nil then self.selectButton:setDisabled(not hasRows) end
     if self.selectAllButton ~= nil then self.selectAllButton:setDisabled(not hasRows) end
-    -- The two select-all buttons close by different routes. SPACE is a menu navigation action
-    -- and reaches its button through the dialog's own dispatch, which skips a disabled button.
-    -- A mod action is not in that navigation set and keeps firing whatever the button's state,
-    -- so what closes the section key on an empty catalog is the `hasRows` registration gate.
+    -- Disabling a button stops SPACE but not the mod's own section key, so the `hasRows`
+    -- registration gate below closes that key on an empty catalog.
     if self.selectSectionButton ~= nil then self.selectSectionButton:setDisabled(not hasRows) end
 
-    -- RL_SELECT (KEY_a) / RL_SELECT_SECTION (KEY_s): custom mod actions do not fire from a
-    -- profile binding alone in a dialog context; register explicitly + clean up in onClose.
-    -- Only with rows to toggle. Never added to Gui.NAV_ACTIONS - a permanently-registered
-    -- action collides with the map frame's scroll axis.
+    -- RL_SELECT (KEY_a) / RL_SELECT_SECTION (KEY_s): registered here and removed in onClose,
+    -- only with rows to toggle. Never register them permanently: they then conflict with
+    -- scrolling on the map page.
     if hasRows and g_inputBinding ~= nil and InputAction ~= nil then
         g_inputBinding:registerActionEvent(
             InputAction.RL_SELECT, self, self.onClickSelect,
@@ -161,15 +158,13 @@ function RLDealerSaleSelectorDialog:onOpen()
 
     if hasRows and self.dealerSaleList ~= nil then
         self.dealerSaleList:reloadData()
-        -- Re-anchor focus on each open: the singleton reuses the SmoothList, and reloadData
-        -- only clamps a stale index into range rather than resetting it, so a prior open's
+        -- Re-anchor focus on each open: the dialog reuses its list, so a prior open's
         -- focused section would otherwise leak in.
         self.dealerSaleList:setSelectedItem(1, 1)
     end
 
-    -- Seed both labels after the reload and re-anchor: setSelectedItem fires
-    -- onListSelectionChanged only when the index actually changed, so on a repeat open to the
-    -- same position the delegate never runs and stale labels would survive.
+    -- Seed both labels after the reload and re-anchor: a repeat open at the same position
+    -- would otherwise keep stale labels.
     self:_refreshListWideLabel()
     self:_refreshSectionLabel()
 

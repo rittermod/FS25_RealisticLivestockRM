@@ -98,9 +98,8 @@ end
 --- delivered to the target. Caller is responsible for the eventual
 --- updateNow() commit.
 ---
---- Extracted from :run's EPP branch so the staged-flush behavior can be
---- exercised by unit tests without stubbing the entire :run execution
---- context.
+--- Separate from :run's EPP branch so unit tests can exercise the staged
+--- flush without stubbing the entire :run execution context.
 ---
 --- @param clusterSystemSource table Source cluster system retrieved from sourceObject:getClusterSystem()
 --- @param deliveredList table Subset of transferList that the target accepted

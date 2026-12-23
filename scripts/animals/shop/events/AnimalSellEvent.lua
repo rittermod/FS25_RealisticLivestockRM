@@ -63,7 +63,7 @@ function AnimalSellEvent:writeStream(streamId, connection)
 end
 
 
---- Client: publish the reply code. Server: validate the whole batch, then remove and pay for it.
+--- Client: publish the reply code. Server: validate the whole batch, then remove it and pay the server's price.
 ---@param connection table The sender's connection (a client when this runs on the server)
 ---@return nil
 function AnimalSellEvent:run(connection)
@@ -93,36 +93,50 @@ function AnimalSellEvent:run(connection)
 
 		-- Pass 1: pre-validate all animals before removing any (prevents partial removal on
 		-- blocked batch). Collect cluster references here so pass 2 doesn't repeat the
-		-- getClusterById linear scan (S2 micro-opt from review).
+		-- getClusterById linear scan.
 		local validatedClusters = {}
+		local serverPrice = 0
 		for i, identifier in pairs(self.animals) do
 			local key = RLAnimalUtil.toKeyFromIdentifiers(identifier)
 			Log:trace("SellEvent:run pass1 [%d] key=%s", i, tostring(key))
-			if key ~= nil then
-				local animal = self.object:getClusterById(key)
-				Log:trace("SellEvent:run pass1 [%d] found=%s name=%s canBeSold=%s getCanBeSold=%s",
-					i, tostring(animal ~= nil), animal and (animal.name or "?") or "nil",
-					tostring(animal and animal.canBeSold), tostring(animal and animal:getCanBeSold()))
-				if animal ~= nil and not animal:getCanBeSold() then
-					Log:warning("SellEvent:run blocked sell of non-sellable animal (name=%s, uniqueId=%s, farmId=%s)",
-						animal.name or "?", animal.uniqueId or "?", animal.farmId or "?")
-					connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_CANNOT_BE_SOLD))
-					return
-				end
-				if animal ~= nil then
-					-- The client leaves sick animals out, but its disease view can be stale.
-					local saleOk, saleReason = RLDiseaseSaleGate.check(animal)
-					if not saleOk then
-						Log:warning("SellEvent:run blocked sick animal (uniqueId=%s farmId=%s reason=%s userId=%s object=%s)",
-							tostring(animal.uniqueId), tostring(animal.farmId), tostring(saleReason), tostring(userId),
-							tostring(self.object.getName ~= nil and self.object:getName() or self.object))
-						connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_CANNOT_BE_SOLD))
-						return
-					end
-					table.insert(validatedClusters, animal)
-				end
+			local animal = key ~= nil and self.object:getClusterById(key) or nil
+			if animal == nil then
+				-- Another player can have sold or moved it while this client's confirmation was open.
+				Log:warning("SellEvent:run refused, animal not found (uniqueId=%s farmId=%s userId=%s object=%s)",
+					tostring(identifier.uniqueId), tostring(identifier.farmId), tostring(userId),
+					tostring(self.object.getName ~= nil and self.object:getName() or self.object))
+				connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_INVALID_CLUSTER))
+				return
 			end
+			if not animal:getCanBeSold() then
+				Log:warning("SellEvent:run blocked sell of non-sellable animal (name=%s, uniqueId=%s, farmId=%s)",
+					animal.name or "?", animal.uniqueId or "?", animal.farmId or "?")
+				connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_CANNOT_BE_SOLD))
+				return
+			end
+			-- The client leaves sick animals out, but its disease view can be stale.
+			local saleOk, saleReason = RLDiseaseSaleGate.check(animal)
+			if not saleOk then
+				Log:warning("SellEvent:run blocked sick animal (uniqueId=%s farmId=%s reason=%s userId=%s object=%s)",
+					tostring(animal.uniqueId), tostring(animal.farmId), tostring(saleReason), tostring(userId),
+					tostring(self.object.getName ~= nil and self.object:getName() or self.object))
+				connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_CANNOT_BE_SOLD))
+				return
+			end
+			table.insert(validatedClusters, animal)
+			serverPrice = serverPrice + animal:getSellPrice()
+			Log:trace("SellEvent:run pass1 [%d] accepted uniqueId=%s farmId=%s, server price so far %.2f",
+				i, tostring(animal.uniqueId), tostring(animal.farmId), serverPrice)
 		end
+
+		-- The client's price can be outdated, so it is only logged. It arrives as a Float32: compare with a margin.
+		if math.abs(serverPrice - self.price) > 1 then
+			Log:debug("SellEvent:run: client price %.2f differs from the server's %.2f, paying the server's",
+				self.price, serverPrice)
+		else
+			Log:trace("SellEvent:run: client price agrees with the server's (%.2f)", serverPrice)
+		end
+		local total = serverPrice + self.transportPrice
 
 		-- Pass 2: queue all validated animals for removal, single flush.
 		local ok, err = pcall(function()
@@ -140,26 +154,26 @@ function AnimalSellEvent:run(connection)
 			return
 		end
 
-		g_currentMission:addMoney(self.price + self.transportPrice, farmId, MoneyType.SOLD_ANIMALS, true, true)
+		g_currentMission:addMoney(total, farmId, MoneyType.SOLD_ANIMALS, true, true)
 		connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_SUCCESS))
 
 		-- Object may be a trailer on trailer-based dealer sales; only husbandry
 		-- placeables carry addRLMoneyMessage.
 		if self.object.addRLMoneyMessage ~= nil then
-			local amount = math.abs(self.price + self.transportPrice)
+			local amount = math.abs(total)
 			local money = g_i18n:formatMoney(amount, 2, true, true)
-			if #self.animals == 1 then
+			if #validatedClusters == 1 then
 				self.object:addRLMoneyMessage("SOLD_ANIMALS_SINGLE", nil, { money }, amount)
-			elseif #self.animals > 0 then
-				self.object:addRLMoneyMessage("SOLD_ANIMALS_MULTIPLE", nil, { #self.animals, money }, amount)
+			elseif #validatedClusters > 0 then
+				self.object:addRLMoneyMessage("SOLD_ANIMALS_MULTIPLE", nil, { #validatedClusters, money }, amount)
 			end
 		else
 			Log:trace("SellEvent:run: skipping addRLMoneyMessage"
-				.. " (object has no husbandryAnimals spec, likely trailer sale) N=%d", #self.animals)
+				.. " (object has no husbandryAnimals spec, likely trailer sale) N=%d", #validatedClusters)
 		end
 
 		Log:debug("SellEvent:run: sold %d animals farmId=%s total=%s",
-			#validatedClusters, tostring(farmId), tostring(self.price + self.transportPrice))
+			#validatedClusters, tostring(farmId), tostring(total))
 
 	end)
 

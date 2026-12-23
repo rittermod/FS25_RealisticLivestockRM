@@ -37,7 +37,7 @@
                 Explicit size + textAlignment="right" so all
                 three labels right-align toward the widget column at x=50px.
                 Without an explicit width, textAlignment has no bounding box
-                to align within and the change is a no-op.
+                to align within and has no effect.
             -->
             <Text profile="fs25_dialogText" id="fieldLabel"
                   size="160px 28px"
@@ -52,8 +52,8 @@
             </MultiTextOption>
 
             <!--
-                Row 2: Comparator. Editable cmps filtered to exclude
-                in / notin (multi-value editor deferred).
+                Row 2: Comparator. Only the cmps this dialog can edit for
+                the field's type are listed.
             -->
             <Text profile="fs25_dialogText" id="cmpLabel"
                   size="160px 28px"
@@ -106,7 +106,7 @@
                 Enum value picker (gender / subType single-pick). Shares
                 the value-row slot with the number / bool widgets; Lua toggles
                 visibility per catalog type. Reuses the same rl_filterDialog_picker
-                profile as the field/cmp pickers (no new profile per spec).
+                profile as the field/cmp pickers.
             -->
             <MultiTextOption profile="rl_filterDialog_picker" id="valueEnumPicker"
                              position="50px -230px"
@@ -157,8 +157,7 @@
             <!--
                 Inline hint surface for reject paths (empty-string,
                 subType-domain-empty refuse). Hidden by default; populated via
-                RLFilterConditionDialog:showHint(l10nKey). Also unblocks the
-                 deferred silent-numeric-reject hint.
+                RLFilterConditionDialog:showHint(l10nKey).
             -->
             <Text profile="fs25_dialogText" id="hintText"
                   position="0px -290px"

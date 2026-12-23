@@ -36,7 +36,7 @@ function RLHerdsmanFilterPickerDialog.new(target, customMt)
     self.callback          = nil
     self.callbackTarget    = nil
     self.currentFilterId   = nil
-    self.currentUnavailable = false  -- M4: current binding dropped by the operation scope
+    self.currentUnavailable = false  -- current binding dropped by the operation scope
     self.selectedIndex     = nil
 
     return self
@@ -148,7 +148,7 @@ function RLHerdsmanFilterPickerDialog:onOpen()
         self.filterList:reloadData()
 
         if self.currentUnavailable then
-            -- M4: the rule's current filter is not in the operation-scoped list (e.g. a chicken
+            -- The rule's current filter is not in the operation-scoped list (e.g. a chicken
             -- filter on a castrate rule). Do NOT preselect row 1 - that would silently rebind on
             -- OK. Clear the list selection (mirror the empty-state clear in
             -- RLMenuHerdsmanFrame:selectInitialRule) + keep selectedIndex nil, so an immediate OK
@@ -224,7 +224,7 @@ end
 function RLHerdsmanFilterPickerDialog:onListClick(_list, _section, index, _cell)
     self.selectedIndex = index
     if self.confirmButton ~= nil then self.confirmButton:setDisabled(false) end
-    -- An explicit pick resolves the M4 "current unavailable" state: drop the hint + the flag so
+    -- An explicit pick resolves the "current unavailable" state: drop the hint + the flag so
     -- onClickConfirm reads this row, not the suppressed preselect.
     self.currentUnavailable = false
     self:clearHint()

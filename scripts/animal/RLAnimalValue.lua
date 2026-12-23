@@ -65,16 +65,6 @@ RLAnimalValue.PRODUCTION_REASON = {
     PAST_OUTPUT_END = "PAST_OUTPUT_END"
 }
 
--- Fields each meat mode's formula reads; a mode missing one returns nil.
-local CLASS_FIELDS = {
-    status = { "female", "male", "bullFromMonth" },
-    slide = { "primeEndMonth", "cullFromMonth", "female", "male" }
-}
-local OLD_AGE_FIELDS = {
-    step = { "fromMonth", "factor" },
-    window = { "startMonth", "endMonth", "floor" }
-}
-
 
 --- Clamp to [lo, hi] with explicit comparisons.
 local function clamp(x, lo, hi)
@@ -90,17 +80,6 @@ end
 -- ============================================================
 -- Meat value helpers
 -- ============================================================
-
---- The first field of names that tbl lacks, or nil when it carries all of them.
-local function firstMissing(tbl, names)
-    for _, name in ipairs(names or {}) do
-        if tbl[name] == nil then
-            return name
-        end
-    end
-    return nil
-end
-
 
 --- Size: the weight share to the young exponent below the finish weight, linear at or above it.
 local function sizeTerm(wRel, exponent)
@@ -153,7 +132,7 @@ local function slideClass(class, age, intact)
 end
 
 
---- Old age: step multiplies from fromMonth; window moves the class toward floor across the window.
+--- Old age: step multiplies from fromMonth; window lowers the class toward floor, never raises it.
 local function oldAgeClass(oldAge, age, value)
     if oldAge.mode == "step" then
         if age >= oldAge.fromMonth then
@@ -164,41 +143,17 @@ local function oldAgeClass(oldAge, age, value)
             tostring(oldAge.fromMonth))
         return value
     elseif oldAge.mode == "window" then
+        if oldAge.floor >= value then
+            Log:trace("RLAnimalValue: old-age window skipped, class %s not above floor %s", tostring(value),
+                tostring(oldAge.floor))
+            return value
+        end
         local tOld = clamp((age - oldAge.startMonth) / (oldAge.endMonth - oldAge.startMonth), 0, 1)
         Log:trace("RLAnimalValue: old-age window t=%s floor=%s", tostring(tOld), tostring(oldAge.floor))
         return value + (oldAge.floor - value) * tOld
     end
     Log:trace("RLAnimalValue: no old-age mode, no old-age term")
     return value
-end
-
-
---- The reason incomplete value data cannot be priced for meat, or nil when it can.
-local function meatRefusal(valueData)
-    if valueData.meatAnchor == nil then
-        return "no meat anchor"
-    end
-    if not (valueData.finishWeight ~= nil and valueData.finishWeight > 0) then
-        return "finishWeight not above 0: " .. tostring(valueData.finishWeight)
-    end
-    local class, oldAge = valueData.class, valueData.oldAge
-    local missing = firstMissing(class, CLASS_FIELDS[class.mode])
-    if missing ~= nil then
-        return "class mode " .. tostring(class.mode) .. " lacks " .. missing
-    end
-    if class.mode == "slide" and not (class.cullFromMonth - class.primeEndMonth > 0) then
-        return "class span not above 0: cullFromMonth " .. tostring(class.cullFromMonth) .. " primeEndMonth "
-            .. tostring(class.primeEndMonth)
-    end
-    missing = firstMissing(oldAge, OLD_AGE_FIELDS[oldAge.mode])
-    if missing ~= nil then
-        return "old-age mode " .. tostring(oldAge.mode) .. " lacks " .. missing
-    end
-    if oldAge.mode == "window" and not (oldAge.endMonth - oldAge.startMonth > 0) then
-        return "old-age span not above 0: endMonth " .. tostring(oldAge.endMonth) .. " startMonth "
-            .. tostring(oldAge.startMonth)
-    end
-    return nil
 end
 
 
@@ -264,17 +219,6 @@ local function curveAt(curve, fertility, age, noTail)
     end
     Log:trace("RLAnimalValue: tail past %s, fertility ratio %s", tostring(last.time), tostring(ratio))
     return last[1] * ratio
-end
-
-
---- Age of the first curve key whose value is at or above 1, or nil.
-local function firstFullAge(curve)
-    for _, key in ipairs(curve.keyframes) do
-        if key[1] >= 1 then
-            return key.time
-        end
-    end
-    return nil
 end
 
 
@@ -393,41 +337,16 @@ local function curveStartsLater(curve, age)
 end
 
 
---- The reason incomplete value data cannot be valued for breeding or production, or nil when it can.
+--- The reason a livestock animal cannot be valued for breeding or production, or nil when it can.
 local function herdRefusal(r, h, female, inputs)
-    if r.herdCurve == nil then
-        return "no herd curve"
+    local fault = RLValueData.herdFault(r, female)
+    if fault ~= nil or not female then
+        return fault
     end
-    if r.herdReference == nil then
-        return "no herd reference"
-    end
-    if female then
-        if r.herdAnchor == nil then
-            return "no herd anchor"
-        end
-        if r.herdAnchorAgeMonth == nil then
-            return "no herd anchor age"
-        end
-        if h.uplift ~= "full" then
-            if r.meatAnchor == nil then
-                return "no meat anchor"
-            end
-            if h.upliftFromMonth == nil then
-                return "no upliftFromMonth in ramp mode"
-            end
-        end
-        local atAnchor = r.herdReference * curveAt(r.herdCurve, inputs.fertility, r.herdAnchorAgeMonth,
-            h.layingEndMonth ~= nil)
-        if not (atAnchor > 0) then
-            return "reference x curve at the anchor age not above 0: " .. tostring(atAnchor)
-        end
-    else
-        if r.meatAnchor == nil then
-            return "no meat anchor"
-        end
-        if h.maleHerdScale ~= nil and firstFullAge(r.herdCurve) == nil then
-            return "maleHerdScale set but no curve key at or above 1"
-        end
+    local atAnchor = r.herdReference * curveAt(r.herdCurve, inputs.fertility, r.herdAnchorAgeMonth,
+        h.layingEndMonth ~= nil)
+    if not (atAnchor > 0) then
+        return "reference x curve at the anchor age not above 0: " .. tostring(atAnchor)
     end
     return nil
 end
@@ -534,7 +453,7 @@ local function livestockBreeding(valueData, inputs)
             reference = reference * h.dairyMale
         end
         if h.maleHerdScale ~= nil then
-            local fullAge = firstFullAge(r.herdCurve)
+            local fullAge = RLValueData.firstFullAge(r.herdCurve)
             if fullAge < 1 then
                 fullAge = 1
             end
@@ -667,7 +586,7 @@ function RLAnimalValue.getMeatValue(valueData, inputs)
         return fallback, nil
     end
 
-    local reason = meatRefusal(valueData)
+    local reason = RLValueData.meatFault(valueData)
     if reason ~= nil then
         Log:trace("RLAnimalValue.getMeatValue: nil (%s)", reason)
         return nil, nil

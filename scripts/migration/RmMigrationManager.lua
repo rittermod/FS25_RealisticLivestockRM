@@ -84,7 +84,7 @@ end
     against its own modset. FS25 enforces identical mod sets in MP, so each
     peer effectively sees the same partition.
 
-    Log levels per docs/conventions/logging-levels.md:
+    Log levels:
     - Per-warn: WARNING (advisory; not fatal but the user should know)
     - Block summary: ERROR (save-data/MP-corruption hazard; dediserver has no
       dialog surface so the log line is the admin-visible signal)

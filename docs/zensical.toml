@@ -19,6 +19,7 @@ nav = [
   ] },
   { "Guides" = [
     { "Genetics" = "guide-genetics.md" },
+    { "Animal Values" = "guide-animal-values.md" },
     { "Breeding & Reproduction" = "guide-breeding.md" },
     { "Diseases" = "guide-diseases.md" },
     { "Saved Filters" = "guide-saved-filters.md" },
@@ -26,10 +27,10 @@ nav = [
     { "Animal Packs" = "guide-animal-packs.md" },
   ] },
   { "Maps" = [
-    { "Hof Bergmann" = "map-hof-bergmann.md" },
     { "Witcombe" = "map-witcombe.md" },
     { "Le Mechet" = "map-le-mechet.md" },
     { "Geistal" = "map-geistal.md" },
+    { "Hof Bergmann" = "map-hof-bergmann.md" },
   ] },
   { "Customize" = [
     { "Creating Animal Packs" = "guide-creating-packs.md" },

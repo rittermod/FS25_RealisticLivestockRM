@@ -306,8 +306,8 @@ AnimalClusterSystem.getClusterById = Utils.overwrittenFunction(AnimalClusterSyst
 
 
 --- Add an animal to self.animals (local-only). External callers MUST go
---- through addPendingAddCluster + updateNow; the only callers of this method are now
---- updateClusters' queue-processing and readStream.
+--- through addPendingAddCluster + updateNow; only updateClusters' queue-processing
+--- and readStream call this method.
 --- Includes the invalid-uniqueId early-return guard before the table insert.
 --- @param superFunc function Overwritten-function predecessor (unused; replaced wholesale)
 --- @param animal table Animal entity to add (must have valid uniqueId)
@@ -329,11 +329,10 @@ AnimalClusterSystem.addCluster = Utils.overwrittenFunction(AnimalClusterSystem.a
 --- Visual-counter side effects (clusterHusbandry.husbandryIdsToVisualAnimalCount,
 --- visualAnimalCount, removeHusbandryAnimal callback) still run per-animal and are
 --- order-independent (per-animal increments). External callers MUST go through
---- addPendingRemoveCluster + updateNow; the only callers of this method are now
---- updateClusters' queue-processing and readStream.
---- Numeric out-of-range is a silent no-op. Non-numeric keys
---- log Log:warning with stack trace for telemetry and no-op - the legacy string-key
---- linear-scan branch was deleted (no remaining callers).
+--- addPendingRemoveCluster + updateNow; only updateClusters' queue-processing and
+--- readStream call this method.
+--- Numeric out-of-range is a silent no-op. A non-numeric key logs a warning with a
+--- stack trace and is a no-op too.
 --- @param _ function Overwritten-function predecessor (unused; replaced wholesale)
 --- @param animalIndex number Numeric index into self.animals
 function RealisticLivestock_AnimalClusterSystem:removeCluster(_, animalIndex)
@@ -585,12 +584,9 @@ function RealisticLivestock_AnimalClusterSystem:updateClusters(superFunc)
 
     -- Publish + broadcast tail. Gated on the local isDirty accumulator
     -- which captures per-animal animal.isDirty work plus add/remove
-    -- activity. The direct self.owner:updatedClusters(...) call previously inside
-    -- updateIdMapping is removed; the publish below triggers the existing
-    -- AnimalClusterUpdateEvent subscriber installed by the husbandry placeable, so
-    -- updatedClusters fires exactly once per flush. Fixes the pre-existing
-    -- double-fire (server) / triple-fire (client receive via readStream) of
-    -- updatedClusters that the per-call updateIdMapping path produced.
+    -- activity. The publish below is the one change notification per dirty
+    -- flush. Never notify the husbandry separately here or in updateIdMapping,
+    -- or it refreshes twice.
     if isDirty and g_server ~= nil then
         g_server:broadcastEvent(AnimalClusterUpdateEvent.new(self.owner, self.animals))
     end
@@ -705,11 +701,7 @@ end
 AnimalClusterSystem.getPendingDelta = RealisticLivestock_AnimalClusterSystem.getPendingDelta
 
 
---- Rebuild self.idToIndex from self.animals. Pure index rebuild:
---- the publish + broadcast + direct owner.updatedClusters call previously embedded
---- here moved to the tail of updateClusters (gated on the local isDirty accumulator).
---- Removing the direct call also fixes the pre-existing double-fire of updatedClusters
---- server-side and triple-fire client-side that the per-call path produced.
+--- Rebuild self.idToIndex from self.animals. Pure index rebuild: updateClusters publishes and broadcasts.
 --- @param superFunc function Overwritten-function predecessor (unused; replaced wholesale)
 function RealisticLivestock_AnimalClusterSystem:updateIdMapping(superFunc)
     self.idToIndex = {}

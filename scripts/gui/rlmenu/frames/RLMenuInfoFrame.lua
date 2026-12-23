@@ -14,7 +14,7 @@ local Log = RmLogging.getLogger("RLRM")
 local modDirectory = g_currentModDirectory
 
 -- Detail pane constants + rendering logic live in RLDetailPaneHelper (shared
--- with RLMenuMoveFrame and future Buy/Sell frames). This frame delegates
+-- with the other animal frames). This frame delegates
 -- pen/animal column rendering to that helper.
 
 -- Mark uses MENU_EXTRA_1 (X), Castrate uses MENU_EXTRA_2 (C) to avoid
@@ -150,8 +150,8 @@ function RLMenuInfoFrame:onFrameOpen()
         if shared.animalIdentity ~= nil then
             self.selectedIdentity = shared.animalIdentity
         end
-        -- Saved-filter sharing across Info/Move/Sell (tab-switch
-        -- preservation fix). BuyFrame is isolated and never touches this.
+        -- Saved-filter sharing across Info/Move/Sell, so a tab switch
+        -- keeps it. BuyFrame is isolated and never touches this.
         if shared.activeFilterId ~= nil then
             self.activeFilterId = shared.activeFilterId
             self.activeFilter = g_rlFilterService ~= nil

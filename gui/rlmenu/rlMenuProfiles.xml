@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
     rlMenuProfiles.xml
-    GUI profiles for the RL Tabbed Menu (new standalone menu system).
-    Separate from gui/guiProfiles.xml to keep the migration boundary clean.
+    GUI profiles for the RL Tabbed Menu. Profiles that other screens use too
+    are in gui/guiProfiles.xml.
 
-    Profiles are namespaced rlMenu_* table profile family.
+    Profile names start with rlMenu_.
 -->
 <GUIProfiles>
 
@@ -103,14 +103,8 @@
     </Profile>
 
     <!--
-        Phase 2b1: pen icon profile for the Info tab.
-
-        Override resizes and repositions the icon to sit inside the Info
-        tab's narrow column.
-    -->
-    <!--
         Pen icon for the Info tab: square, anchored top-center, below the pen
-        name + count text rows.
+        name + count text rows, sized for the tab's narrow column.
     -->
     <Profile name="rlMenu_penIcon" extends="baseReference" with="anchorTopCenter">
         <size value="220px 220px"/>
@@ -120,7 +114,7 @@
 
     <!--
         "PEN INFORMATION" header: default text, uppercase, centered. A larger
-        left-aligned header did not fit the narrow column.
+        left-aligned header does not fit the narrow column.
     -->
     <Profile name="rlMenu_penInfoHeader" extends="fs25_textDefault" with="anchorTopCenter">
         <width value="350px"/>
@@ -165,11 +159,10 @@
 
     <!--
         AI tab quantity stepper. Extends the `fs25_animalAmountSelector`
-        profile (the same profile the legacy AI screen uses with an inline
-        `width="100%"` override to fill the parent column). This profile
-        encapsulates that override so the frame XML stays clean.
+        profile and fills the parent column, so the frame XML needs no
+        inline size.
 
-        Additional overrides:
+        Overrides:
           - `anchorTopStretchingX`
             spans the parent's full horizontal width. `anchorTopCenter` would
             place the widget in the right half of the parent, not centered
@@ -221,18 +214,18 @@
 
     <!-- One pool row of the details pane table: a full-width, fixed-height flow cell, no backdrop. -->
     <Profile name="rlMenu_paneRow" extends="emptyPanel" with="anchorTopLeft">
-        <size value="720px 28px"/>
+        <size value="773px 28px"/>
     </Profile>
 
     <!-- A band header inside a pane row, one per half: the section header's text style on a fixed half width. -->
     <Profile name="rlMenu_paneHeader" extends="fs25_textDefault" with="anchorTopLeft">
-        <size value="345px 28px"/>
+        <size value="365px 28px"/>
         <textBold value="true"/>
         <textSize value="16px"/>
         <textUpperCase value="true"/>
         <textAlignment value="left"/>
         <textVerticalAlignment value="middle"/>
-        <textMaxWidth value="345px"/>
+        <textMaxWidth value="365px"/>
         <textMaxNumLines value="1"/>
     </Profile>
 
@@ -293,11 +286,13 @@
     -->
     <Profile name="rlMenu_animalStatLabel" extends="fs25_animalInfoTitle">
         <textSize value="14px"/>
+        <textUpperCase value="false"/>
         <textMaxWidth value="145px"/>
     </Profile>
     <Profile name="rlMenu_animalStatValue" extends="fs25_animalInfoValue">
         <textSize value="14px"/>
-        <textMaxWidth value="200px"/>
+        <textUpperCase value="false"/>
+        <textMaxWidth value="220px"/>
     </Profile>
 
     <!--
@@ -355,11 +350,12 @@
             the bottom edge 70px above the parent's, clear of the footer / action
             bar, and puts the top at the parent's top edge, below the balance box.
 
-            Position X = -105 shifts the column slightly toward the pen
+            Position X = -65 shifts the column slightly toward the pen
             column without overlapping it.
         -->
         <absoluteSizeOffset value="0px 70px"/>
-        <position value="-105px 35px"/>
+        <position value="-65px 35px"/>
+        <width value="753px"/>
     </Profile>
 
     <!--
@@ -590,8 +586,7 @@
         Single-line Text profile used as the row content for the conditions
         list. The row template is a read-only display of the formatted
         condition ("age >= 30"); editing routes through RLFilterConditionDialog
-        instead of inline widgets. White-on-grey, left-aligned, indent-friendly
-        (Phase 2 group depth applies a left position offset). Selection
+        instead of inline widgets. White-on-grey, left-aligned. Selection
         highlight is handled by the parent rlMenu_filterConditionRow's
         imageSelectedColor. The width is the row's less the element's 20px left
         inset and an 8px right margin.
@@ -643,7 +638,7 @@
     </Profile>
 
     <!-- Per-row help line for the herdsman rule editor (RLMenuHerdsmanFrame). Lives as a
-         child of each row's value WIDGET (the legacy rl_aiTooltip home in AnimalScreen.xml), NOT the
+         child of each row's value WIDGET, NOT the
          row container (which clips to its bounds). Extends the base tooltip profile and overrides
          ONLY the position (into the right margin past the editor's value column) and a narrower width
          so the help wraps inside the editor's widened right margin instead of running off one line.

@@ -5,8 +5,7 @@
     When a trailer is triggered standalone (no pen, no dealer), the Transfer frame's
     other side is the free rideables in the trailer's trigger zone. This adapter ROUTES
     the 4-method seam to RLTrailerWorldService and never builds events or mutates state
-    itself; dispatch fires the SAME AnimalLoadEvent / AnimalUnloadEvent the legacy
-    AnimalScreenTrailer fired.
+    itself; dispatch fires AnimalLoadEvent / AnimalUnloadEvent.
 
     Tier: IN-GAME (derefs RLTrailerWorldService, g_i18n and the engine getters). Stateless
     - it reads everything from the passed context. Registered at load into

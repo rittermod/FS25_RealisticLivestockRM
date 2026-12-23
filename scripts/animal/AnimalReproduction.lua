@@ -1,6 +1,6 @@
 --[[
     AnimalReproduction.lua
-    Reproduction, fertility, and insemination logic extracted from Animal.lua.
+    Reproduction, fertility, and insemination logic for Animal.
 
     Provides helper functions for pregnancy creation, birth processing,
     fertility management, and insemination. Animal.lua retains one-liner
@@ -212,13 +212,13 @@ end
 --- Restoring the invariant `isPregnant <=> pregnancy ~= nil` at the source
 --- prevents the MP wire-side compound-bool guard
 --- (streamWriteBool(streamId, animal.isPregnant and animal.pregnancy ~= nil))
---- from ever needing to defend against the orphaned state. Receiver and sender
---- agree on isPregnant because the orphaned window no longer exists.
+--- from ever needing to defend against the orphaned state, so receiver and
+--- sender always agree on isPregnant.
 ---
 --- Module-level on purpose: called from this file's local advancePregnancy
 --- (one consumer in-file) AND from RLAnimalFactory.build (the
---- second consumer in another file). Both call sites delegate; no inline
---- four-field assignment remains anywhere in the codebase.
+--- second consumer in another file). An orphan repair clears the four fields
+--- only through this function, so the two cannot drift apart.
 ---
 --- The orphanReason parameter is forwarded to the debug log untouched (the
 --- helper does not re-evaluate which subcondition fired); callers compute it
@@ -247,7 +247,7 @@ end
 
 
 -- =============================================================================
--- FERTILITY GETTERS/SETTERS (from Animal.lua)
+-- FERTILITY GETTERS/SETTERS
 -- =============================================================================
 
 --- Get reproduction progress as a 0-1 factor.
@@ -430,7 +430,7 @@ end
 
 
 -- =============================================================================
--- CORE REPRODUCTION METHODS (from Animal.lua)
+-- CORE REPRODUCTION METHODS
 -- =============================================================================
 
 --- Create a pregnancy for an animal with the given number of offspring.
@@ -847,8 +847,7 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
     end
 
     -- Clamp animalsToSell to [0, litterSize] so a negative freeSlots from a
-    -- legacy-overshoot save cannot drive childNum negative (root cause for
-    -- the negative accumulator symptom).
+    -- legacy-overshoot save cannot drive childNum negative.
     local clampedSell = math.max(0, math.min(animalsToSell, #pregnancies))
     if clampedSell ~= animalsToSell then
         Log:debug("reproduce: animalsToSell clamped from %d to %d (litterSize=%d)",
@@ -1153,7 +1152,7 @@ end
 
 
 -- =============================================================================
--- INSEMINATION METHODS (from Animal.lua)
+-- INSEMINATION METHODS
 -- =============================================================================
 
 --- Check if this animal can be inseminated by the given straw/semen record.
@@ -1203,7 +1202,7 @@ end
 
 
 -- =============================================================================
--- DAILY PROCESSING (consolidated from Animal:onDayChanged)
+-- DAILY PROCESSING
 -- =============================================================================
 
 --- Process daily reproduction logic: insemination resolution, pregnancy
