@@ -1,9 +1,9 @@
 --[[
     DewarData.lua
 
-    Vehicle specialization for the dewar (semen container).
-    Replaces the old PhysicsObject-based Dewar.lua with a proper Vehicle/pallet
-    that gets engine-provided physics, network sync, pickup, and persistence for free.
+    Vehicle specialization for the dewar (semen container). As a Vehicle/pallet
+    it gets physics, pickup, and its own sync and persistence from the engine.
+    The straw count and the semen record are saved and synced here.
 
     Requires parent type "pallet" (Pallet specialization).
 

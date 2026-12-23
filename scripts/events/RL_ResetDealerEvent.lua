@@ -2,9 +2,9 @@
     RL_ResetDealerEvent.lua
     Network event for resetting the animal dealer or AI animal pool.
 
-    Implements a client-to-server REQUEST pattern (NOT Pattern A).
-    The server generates new random animals, so the client cannot
-    mutate-first. The client sends a request, the server validates
+    A client-to-server REQUEST: the server generates new random
+    animals, so the client cannot change its own state first.
+    The client sends a request, the server validates
     admin (masterUser) permission, executes the reset, and broadcasts
     the resulting state to all clients via AnimalSystemStateEvent.
 

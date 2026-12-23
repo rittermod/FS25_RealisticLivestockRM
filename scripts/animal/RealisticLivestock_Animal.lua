@@ -361,7 +361,7 @@ function Animal:readStream(streamId, connection)
     return AnimalSerialization.readStream(self, streamId, connection)
 end
 
--- Delegates (backward compatibility - remove in future cleanup)
+-- Delegates to RLAnimalUtil.
 function Animal:writeStreamIdentifiers(streamId, connection)
     Log:trace("DELEGATE: Animal:writeStreamIdentifiers called - use RLAnimalUtil.writeStreamIdentifiers directly")
     return RLAnimalUtil.writeStreamIdentifiers(self, streamId, connection)
@@ -496,7 +496,7 @@ function Animal:setUniqueId(farmId)
     end
 end
 
--- Delegate (backward compatibility - remove in future cleanup)
+-- Delegate to RLAnimalUtil.
 function Animal:getHash()
     Log:trace("DELEGATE: Animal:getHash called - use RLAnimalUtil.getHash directly")
     return RLAnimalUtil.getHash(self)
@@ -2027,9 +2027,8 @@ function Animal.onSettingChanged(name, state)
     Animal[name] = state
 end
 
---- Pure daily-food formula extracted from Animal:updateInput so both the live
---- path and the pen feed forecast (RLPenFeedForecast) share one source of truth.
---- Mirrors the legacy `if fillType == "food"` branch verbatim.
+--- Pure daily-food formula, so both the live path (Animal:updateInput)
+--- and the pen feed forecast (RLPenFeedForecast) share one source of truth.
 ---@param age number               Animal age in months (reserved; not used yet -- kept for symmetry with forecast scratch state).
 ---@param isLactating boolean      Lactation flag.
 ---@param reproduction number|nil  Reproduction counter [0, 100].
@@ -2193,8 +2192,8 @@ function Animal:updateOutput(temp)
 
         if isMilk then
             -- litersPerDay is now the FINAL value (post lactation gate AND disease).
-            -- TRACE the full breakdown for every cow every recompute; there is no
-            -- debugger, so this is the only way to see why a lactating cow yields no milk.
+            -- TRACE the full breakdown for every cow every recompute, to show why a
+            -- lactating cow yields no milk.
             Log:trace("updateOutput[milk]: animal=%s/%s subType=%s age=%d curve(l/day)=%.3f isLactating=%s isParent=%s months=%s factor=%.3f productivity=%.3f diseases=%d diseaseMilk=%s -> preDisease l/h=%.4f final l/h=%.4f",
                 tostring(self.farmId), tostring(self.uniqueId), tostring(subType.name), self.age or -1,
                 milkCurve, tostring(self.isLactating), tostring(self.isParent),
@@ -2202,7 +2201,7 @@ function Animal:updateOutput(temp)
                 tostring(multipliers ~= nil and multipliers.milk or nil),
                 milkPreDisease / 24, litersPerDay / 24)
 
-            -- Smoking-gun DEBUG: client shows "lactating" but the FINAL server output is 0.
+            -- DEBUG when the client shows "lactating" but the FINAL server output is 0.
             -- reason= attributes it - "disease" (gate produced milk, a disease zeroed it)
             -- vs a specific gate term. Surfaces at the default dev level.
             if self.isLactating and litersPerDay <= 0 then
@@ -2237,8 +2236,8 @@ function Animal:getHasName()
 end
 
 -- Silent by contract: a cured notification belongs to the transition that cures. Matching is
--- by title over an unordered walk, so two records of one title lose an UNSPECIFIED one - which
--- is why `Animal:onDiseaseTick`, with no production caller left here, removes by INDEX.
+-- by title over an unordered walk, so two records of one title lose an UNSPECIFIED one, so
+-- `Animal:onDiseaseTick` removes by INDEX instead.
 --- Detach the first record carrying `title`, silently.
 ---
 --- The dirty flag LEADS `table.remove`, and only inside the match branch. Leading is the
@@ -2251,8 +2250,7 @@ end
 ---@param title string Disease type title to remove.
 function Animal:removeDisease(title)
     for i, disease in pairs(self.diseases) do
-        -- The record carries its own title, so this no longer reaches through to the registry
-        -- entry to ask what it is called.
+        -- The record carries its own title, so no registry lookup is needed.
         if disease.title == title then
             Log:trace("removeDisease: removing record (disease=%s farmId=%s uniqueId=%s remaining=%d)",
                 tostring(title), tostring(self.farmId), tostring(self.uniqueId), #self.diseases - 1)

@@ -169,7 +169,7 @@ RLDiseaseRecord.RECOVERY_EXITS = {
 
 --- Is this ordered pair of states a legal transition?
 ---
---- Takes exactly TWO arguments as a contract: the exit rule landed beside this
+--- Takes exactly TWO arguments as a contract: the exit rule sits beside this
 --- predicate rather than inside it, so no arm here reads `endpoint`.
 --- @param from string|nil A STATE value. TRUSTED INTERNAL input - not validated; an
 ---        unrecognised value, nil or NaN is refused rather than raising.
@@ -365,7 +365,7 @@ function RLDiseaseRecord.new(model, title)
 
         -- All four counters start at 0, never nil - a nil would drop the key and give
         -- the endpoint shapes different key sets. Two are advanced in this file;
-        -- `monthsElapsed` and `immunityMonthsRemaining` belong to later slices.
+        -- RLDiseaseProgression advances `monthsElapsed` and `immunityMonthsRemaining`.
         ["incubationTicksRemaining"] = 0,
         ["monthsElapsed"] = 0,
         ["treatmentMonthsRemaining"] = 0,

@@ -212,8 +212,8 @@ RLMessage = {
 		["title"] = "aiManager",
 		["severity"] = RLConstants.SEVERITY.INFO
 	},
-	-- Herdsman move op (count-only, no money). Net-new herdsman family (the legacy day-tick emits no
-	-- move message); separate from the player-path MOVED_ANIMALS_SOURCE_*/TARGET_* movement ids.
+	-- Herdsman move op (count-only, no money); separate from the player-path
+	-- MOVED_ANIMALS_SOURCE_*/TARGET_* movement ids.
 	["AI_MANAGER_MOVED_SINGLE"] = {
 		["text"] = "aiManager_movedAnimals_single",
 		["title"] = "aiManager",
@@ -235,7 +235,7 @@ RLMessage = {
 		["severity"] = RLConstants.SEVERITY.INFO
 	},
 	-- Herdsman horse-care op (count-only, no money - the wage is charged by the executor and never
-	-- reported here). Net-new herdsman family with no mark variant: horse care is perform-only.
+	-- reported here). No mark variant: horse care is perform-only.
 	["AI_MANAGER_HORSE_CARE_SINGLE"] = {
 		["text"] = "aiManager_horseCare_single",
 		["title"] = "aiManager",
@@ -332,7 +332,7 @@ RLMessage = {
 		["title"] = "movement",
 		["severity"] = RLConstants.SEVERITY.INFO
 	},
-	-- New herdsman daily summaries (M-Tick T5). title="aiManager" groups them with the
+	-- Herdsman daily summaries. title="aiManager" groups them with the
 	-- per-op herdsman messages.
 	["DAILY_CASTRATIONS_SUMMARY"] = {
 		["text"] = "dailyCastrationsSummary",

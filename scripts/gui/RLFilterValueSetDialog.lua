@@ -134,7 +134,7 @@ function RLFilterValueSetDialog:onOpen()
     RLFilterValueSetDialog:superClass().onOpen(self)
 
     -- Resolve domain. animalType==nil triggers the cross-species union path
-    -- for subType (per design decision #3); gender stays fixed and
+    -- for subType; gender stays fixed and
     -- ignores the scope.
     if self.fieldKey == "subType" and self.animalType == nil then
         self.domain = RLFilterFieldDisplay.getEnumDomainForUnscopedFilter("subType")
@@ -227,10 +227,9 @@ function RLFilterValueSetDialog:_resolveLabel(internalKey)
 end
 
 --- Look up which animalType owns a given subType.name. Walks the global
---- subTypes array (each subType carries a `.typeIndex` linking it to its
---- then delegates label resolution to RLAnimalUtil.getAnimalTypeDisplayName
---- (cascade: groupTitle -> title -> ui_<name>s -> name -> "?"). Same helper
---- used by AnimalScreen, sell service, dewar data, AI straw inspector.
+--- subTypes array (each subType's `.typeIndex` links it to its type), then
+--- delegates label resolution to RLAnimalUtil.getAnimalTypeDisplayName
+--- (cascade: groupTitle -> title -> ui_<name>s -> name -> "?").
 function RLFilterValueSetDialog:_resolveAnimalTypePrefixFor(subTypeName)
     if g_currentMission == nil or g_currentMission.animalSystem == nil then return "" end
     local subTypes = g_currentMission.animalSystem.subTypes or {}
@@ -349,7 +348,6 @@ end
 --- Update the SELECT ALL / SELECT NONE button label to reflect the current
 --- selection state. Mirrors RLMenuSellFrame's selectAllButtonInfo pattern:
 --- selected>0 -> "Select none", else "Select all".
---- Translation keys both already shipped (sell-frame uses them).
 function RLFilterValueSetDialog:_refreshSelectAllLabel()
     if self.selectAllButton == nil or g_i18n == nil then return end
     local key = self:_getSelectedCount() > 0 and "rl_ui_selectNone" or "rl_ui_selectAll"
@@ -398,7 +396,7 @@ end
 --- order (deterministic). Drifted keys in self.selected (those no longer in
 --- the resolved domain) are stripped here + WARN-logged - this is the
 --- explicit re-commit path that clears the condition dialog's valueDrifted
---- flag (per spec finding #4 fix).
+--- flag.
 function RLFilterValueSetDialog:onClickOk()
     RmSafeUtils.safeCall("RLFilterValueSetDialog:onClickOk", function()
         -- Collect selected keys that survive the domain check (drift-strip).

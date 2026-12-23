@@ -1,7 +1,7 @@
 --[[
     RLTrailerEndpointService.lua
     Read-only query service: reads a base-game livestock trailer as an animal-collection
-    endpoint for the transfer frame's pen / dealer / world slices.
+    endpoint for the menu's pen, dealer and world counterparts.
 
     Wraps the LivestockTrailer getters into plain shapes - numbers, booleans, strings and
     live Animal-ref arrays. Stateless module table, no .new; the trailer is passed in, so
@@ -11,7 +11,7 @@
 
     Structural support (getSupportsAnimalType) and the current-load lock
     (getCurrentAnimalType) stay DISTINCT: a trailer can structurally support a type it is
-    not currently locked to. The fit predicate mirrors legacy applySourceBulk exactly.
+    not currently locked to.
 ]]
 
 RLTrailerEndpointService = {}
@@ -45,8 +45,8 @@ end
 -- =============================================================================
 
 --- Capacity predicate: room exists when free slots strictly exceed the already-queued
---- count. The operator is `>` and not `>=` because legacy applySourceBulk rejects when
---- `free <= queued`, so the slot a queued item will occupy is not offered to the next one.
+--- count. The operator is `>` and not `>=`, so the slot a queued item will occupy is not
+--- offered to the next one.
 --- @param freeSlots number
 --- @param alreadyQueued number
 --- @return boolean room
@@ -140,7 +140,7 @@ function RLTrailerEndpointService.supportsType(trailer, typeIndex)
 end
 
 --- Whether a subtype can still be added given a running queued count, wrapping
---- `getNumOfFreeAnimalSlots(subTypeIndex)` through hasRoom for legacy parity.
+--- `getNumOfFreeAnimalSlots(subTypeIndex)` through hasRoom.
 --- @param trailer table|nil
 --- @param subTypeIndex number
 --- @param alreadyQueued number|nil  running count already committed this transfer (default 0)
@@ -208,9 +208,8 @@ function RLTrailerEndpointService.isEmpty(trailer)
 end
 
 --- Whether the trailer is at capacity for its current load; an empty or unlocked trailer
---- is never full. `used >= total` is exactly `getNumOfFreeAnimalSlots(currentSubType) <= 0`
---- without needing a subtype handle, which would mean reaching the animalSystem this
---- service deliberately never touches.
+--- is never full. `used >= total` needs no subtype handle, so this service never touches
+--- the animalSystem.
 --- @param trailer table|nil
 --- @return boolean full
 function RLTrailerEndpointService.isFull(trailer)

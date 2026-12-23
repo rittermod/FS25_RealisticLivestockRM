@@ -56,8 +56,8 @@ end
 --- animals are removed before the handler returns; cluster bookkeeping is
 --- never mutated.
 ---
---- Pair with the FS25_AnimalCapProbe RLRM pack to push every per-type config
---- past 32 slots so the cap can be observed.
+--- Needs a test pack that pushes every per-type config past 32 slots, so the
+--- cap can be observed.
 ---@param maxIdxStr string|nil  upper bound for probe idx (default 127)
 ---@return string                confirmation message printed to the console
 function RLConsoleCommandManager:testAnimalConfigCap(maxIdxStr)
@@ -169,13 +169,13 @@ end
 ---
 --- Both legs:
 ---   - borrow navNode, raycastDistance, collisionMask from an active COW placeable's clusterHusbandry
----   - call createAnimalHusbandry directly (same engine primitive
----     RealisticLivestock_AnimalClusterHusbandry:create uses)
+---   - call createAnimalHusbandry directly, as
+---     RealisticLivestock_AnimalClusterHusbandry:create does
 ---   - probe addHusbandryAnimal idx 0..maxIdx on the new husbandry
 ---   - cleanup: removeHusbandryAnimal each spawned + delete(husbandryId)
 ---
---- Requires the FS25_AnimalCapProbe mod loaded - it ships
---- models/heritage/animals.xml (78 cow rows) used by both legs.
+--- Requires a test pack that provides models/heritage/animals.xml, used by
+--- both legs.
 ---@param maxIdxStr string|nil  upper bound for probe idx (default 63)
 ---@return string                confirmation message printed to the console
 function RLConsoleCommandManager:testAnimalConfigCapFresh(maxIdxStr)
@@ -205,7 +205,7 @@ function RLConsoleCommandManager:testAnimalConfigCapFresh(maxIdxStr)
     end
 
     -- Heritage XML path is derived from the COW donor's xmlFilename
-    -- (heritage config lives next to cow config in the AnimalCapProbe pack).
+    -- (heritage config lives next to cow config in the test pack).
     local cowDonor = findDonor("COW")
     if cowDonor == nil then
         Log:warning("[CapProbe-Fresh] no active COW placeable; cannot derive heritage XML path")
@@ -230,10 +230,8 @@ function RLConsoleCommandManager:testAnimalConfigCapFresh(maxIdxStr)
     --   FreshSameType_CowNav      cow donor's navMesh + new typeName=COW
     --   FreshNewTypeName_CowNav   cow donor's navMesh + new typeName=COW_HERITAGE
     --   FreshNewTypeName_SheepNav sheep donor's navMesh + new typeName=COW_HERITAGE
-    -- The third leg disambiguates: if cap is per-navMesh, sheep navMesh has
-    -- ~7 sheep templates pre-rendered, so probe should yield ~25. If cap is
-    -- per-engine-process, results carry over across probes. If cap is
-    -- per-placeable-type, sheep navMesh with cow templates yields ~32.
+    -- The third leg separates a cap per navMesh from a cap per process or
+    -- per placeable type.
     local probes = {
         { label = "FreshSameType_CowNav",       donorType = "COW",   newTypeName = "COW",          xmlPath = heritageXml },
         { label = "FreshNewTypeName_CowNav",    donorType = "COW",   newTypeName = "COW_HERITAGE", xmlPath = heritageXml },
@@ -595,8 +593,7 @@ function RLConsoleCommandManager:createHerdsmanRules()
 	-- render with a filter summary. It need not resolve to a real saved filter for the
 	-- list to render; the filter summary reads "missing" until pointed at one.
 	local filterId = "rlHerdsmanDev_filter"
-	-- Per-operation params mirror the legacy AIAnimalManager defaults
-	-- (AIAnimalManager.new, removed 1.3.2.0) so the rules pass RLHerdsmanRuleSerialization's
+	-- Per-operation params are complete, so the rules pass RLHerdsmanRuleSerialization's
 	-- PARAMS_CODECS completeness gate and actually persist - the service validity
 	-- floor accepts empty params, but saveToXMLFile skips incomplete ones.
 	-- enabled=false keeps them inert regardless.

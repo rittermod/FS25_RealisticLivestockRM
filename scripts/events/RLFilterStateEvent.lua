@@ -3,7 +3,7 @@
     Full-state filter snapshot, server -> client only.
 
     Dispatched from `sendInitialClientState` for every connecting client, and the
-    reconciliation path when a Pattern A delta mutation is rejected server-side: the
+    reconciliation path when a client's delta mutation is rejected server-side: the
     next state event wipes and re-applies, converging divergent local state.
 
     Wire format -- a UInt16 count prefix, then N filters through the recursive

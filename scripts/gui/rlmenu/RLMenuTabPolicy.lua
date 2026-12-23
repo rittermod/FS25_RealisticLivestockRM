@@ -55,8 +55,8 @@ local DEALER_VISIBLE = {
     -- move / messages / herdsman / settings hidden in dealer mode
 }
 
---- Trailer-mode visibility, split by counterpart: dealer shows {Buy, Sell}, with in-tab detail
---- panes carrying Info parity for that placement; pen, world and epp show {Transfer} only, the
+--- Trailer-mode visibility, split by counterpart: dealer shows {Buy, Sell}, whose detail panes
+--- replace the hidden Info tab; pen, world and epp show {Transfer} only, the
 --- butcher sink sharing that branch with an adapter that enumerates nothing. Any other or nil
 --- counterpart shows nothing.
 ---@param pageKey string

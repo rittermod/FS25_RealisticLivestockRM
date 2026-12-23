@@ -6,7 +6,7 @@
     AI-stock bull cards, a middle `aiPurchasePanel` (Average Success + Quantity + stepper +
     total price), and a right-hand detail pane reusing RLDetailPaneHelper (bulls have no
     husbandry). The cell's "price" slot carries the overall-QUALITY label, not a money
-    amount - legacy parity.
+    amount.
 
     Footer wiring: the quantity stepper recomputes the total price, the Favourite toggle is
     local with no network event, and Buy dispatches SemenBuyEvent then spawns via
@@ -54,8 +54,7 @@ function RLMenuAIFrame.new()
     self.backButtonInfo = { inputAction = InputAction.MENU_BACK }
 
     -- Action bar button definitions. Buttons are enabled when a bull is
-    -- focused; the gating mirrors the legacy AI screen's selection-only check
-    -- (see RealisticLivestock_AnimalScreen:onAIListSelectionChanged).
+    -- focused.
     self.favouriteButtonInfo = {
         inputAction = InputAction.MENU_EXTRA_1,
         text = g_i18n:getText("rl_ui_favourite"),
@@ -133,8 +132,7 @@ function RLMenuAIFrame:initialize()
         Log:warning("RLMenuAIFrame:initialize: aiQuantitySelector or DEWAR_QUANTITIES unavailable")
     end
 
-    -- Middle column hidden until a bull is selected (mirrors the legacy
-    -- aiInfoContainer hide-until-selection behaviour).
+    -- Middle column hidden until a bull is selected.
     if self.aiPurchasePanel ~= nil then
         self.aiPurchasePanel:setVisible(false)
     end
@@ -442,7 +440,7 @@ function RLMenuAIFrame:onBullSelectionChanged()
     -- and stepper-click share a single render path.
     self:updateMiddleColumn(animal)
 
-    -- Favourite button label (legacy parity).
+    -- Favourite button label.
     self:refreshFavouriteButtonLabel(animal)
 
     self:updateButtonVisibility()
@@ -474,8 +472,8 @@ function RLMenuAIFrame:updateMiddleColumn(animal)
         self.aiQuantitySelector:setState(1)
     end
 
-    -- Average Success: legacy pattern. math.round (not %d) matches the
-    -- rounding used in DewarData and AnimalAIDialog.
+    -- Average Success: math.round (not %d) matches the rounding used in
+    -- DewarData and AnimalAIDialog.
     if self.averageSuccessValue ~= nil then
         local successPct = math.round((animal.success or 0) * 100)
         self.averageSuccessValue:setText(string.format("%s%%", tostring(successPct)))
@@ -629,8 +627,8 @@ function RLMenuAIFrame:onClickFavourite()
         self.animalList:reloadData()
     end
 
-    -- Label refresh. Fixes legacy's latent bug by binding from the fresh
-    -- return value. menuButtonInfo is marked dirty so the footer redraws.
+    -- Bind the label from the fresh return value, so it shows the new state.
+    -- menuButtonInfo is marked dirty so the footer redraws.
     if self.favouriteButtonInfo ~= nil then
         self.favouriteButtonInfo.text =
             g_i18n:getText(RLAIStockService.getFavouriteButtonText(isFav))
@@ -896,7 +894,7 @@ function RLMenuAIFrame:populateCellForItemInSection(list, section, index, cell)
         nameCell:setVisible(hasBaseName)
     end
 
-    -- "price" cell: overall-quality label (legacy parity, not money).
+    -- "price" cell: overall-quality label, not money.
     local priceCell = cell:getAttribute("price")
     if priceCell ~= nil then
         local qualityKey = RLAIStockService.getQualityLabel(cluster)

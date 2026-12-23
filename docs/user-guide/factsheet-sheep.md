@@ -67,7 +67,7 @@ Goats produce milk **only while lactating** (10 months after giving birth). Goat
 
 ## Sell Prices by Breed
 
-An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A lamb and most rams are worth their wool, so a ram sells for the same as or less than a ewe; a goat buck sells on his meat value.
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. Most lambs and rams are worth their wool, so a grown ram sells for the same as or less than a ewe. A goat buck sells for his meat value.
 
 ### Typical Sell Prices ($)
 
@@ -90,18 +90,21 @@ An animal sells for the higher of its meat value and its breeding or production 
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher meat value |
-| Weight | Well-fed animals near the normal weight for their age are worth more |
+| Productivity genetics | Better wool or milk production -> considerably higher price for ewes, rams and does. The biggest genetic factor; it does nothing for a goat buck |
+| Quality genetics | Better genetics -> noticeably higher meat value, and a slightly higher breeding value |
+| Weight | Only the meat value follows weight. It matters for goat bucks and some lambs; most sheep and does sell for their wool or breeding value, which weight does not change |
 | Health | Healthy animals sell for significantly more |
-| Breeding and production | A female's breeding value, a goat's milk while she is in milk, or an animal's wool can lift its price above its meat value |
-| Pregnancy | A pregnancy raises a female's breeding value |
+| Breeding and production | A female's breeding value or an animal's wool can lift its price above its meat value |
+| Pregnancy | A pregnant ewe or doe usually sells for considerably more than an open one |
 | Males | An intact male with better than average genetics has a breeding value; otherwise a ram sells on his wool and a goat buck on his meat value |
 | Castration | A castrated male has no breeding value |
 | Diseases | A sick animal cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
 
-The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. Buying into a trailer at the dealer has no transport fee.
+The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. Buying into a trailer at the dealer has no transport fee.
+
+You pay the transport fee when you sell too, unless you bring the animals to the dealer in a trailer.
 
 ---
 
@@ -137,6 +140,15 @@ Genetics significantly affect how much each animal eats - some are naturally muc
 | **Goat** | 2 -> 20 | 2 -> 23 |
 
 *Goats drink very little water compared to sheep. Lactating goats drink considerably more water than usual, and water rises through a pregnancy as well.*
+
+### Straw Consumption (L/month, newborn -> adult)
+
+| Breed | Female | Male |
+|-------|--------|------|
+| **All sheep breeds** | 3 -> 40 | 3 -> 40 |
+| **Goat** | 3 -> 40 | 3 -> 40 |
+
+*Straw is not affected by genetics, pregnancy or lactation.*
 
 ---
 
@@ -218,7 +230,7 @@ Sheep and goats can be vaccinated against pulpy kidney, and the lambs and kids o
 
 ## Tips
 
-1. **Wool vs price trade-off:** Black Welsh produce far more wool than Swiss Mountain, but Swiss Mountain sell for double. Choose based on whether you want wool income or sell income.
+1. **Wool or breeding ewes:** Black Welsh produce far more wool than Swiss Mountain, their rams sell for the most, and ewes and rams both hold their price as they age. A Swiss Mountain ewe sells for somewhat more at 3 years, but loses that lead as she gets too old to breed. Choose wool income or the sale of breeding ewes.
 
 2. **Twins are the norm.** Sheep and goats produce twins more often than singles, at any age. Budget pen space for 2 lambs per ewe per cycle.
 
@@ -226,4 +238,4 @@ Sheep and goats can be vaccinated against pulpy kidney, and the lambs and kids o
 
 4. **Seasonal wool.** Wool is only produced on days whose lowest temperature stays at 12C or above, so a warm day after a cold night gives none. In cold climates with long winters, wool income will be seasonal. Plan accordingly.
 
-5. **Short lifespan.** Sheep can start dying of old age at 10 years - right when they stop breeding. Sell ageing sheep before they die of old age to recover value.
+5. **Short lifespan.** Sheep can start dying of old age at 10 years - right when they stop breeding. An open ewe or doe loses her breeding value earlier, at 7 years, so sell the ones you do not breed before then.

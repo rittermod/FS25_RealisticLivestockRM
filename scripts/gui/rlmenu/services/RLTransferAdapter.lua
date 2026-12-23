@@ -46,8 +46,7 @@ RLTransferAdapter.MOVE_TO_TRAILER_KEY     = "shop_moveToTrailer"
 RLTransferAdapter.MOVE_TO_FARM_KEY        = "shop_moveToFarm"
 -- The world counterpart unloads rideables back to their spawn place, so its
 -- unload label reads the base-game "move to spawn place" string instead of the
--- pen's "move to farm" (base-game AnimalScreenTrailer.L10N_SYMBOL.MOVE_TO_SPAWN_PLACE;
--- ships in every locale, so no new translation key).
+-- pen's "move to farm" (it ships in every locale, so no new translation key).
 RLTransferAdapter.MOVE_TO_SPAWN_PLACE_KEY = "shop_moveToSpawnPlace"
 
 -- The world counterpart's sidebar display name (free rideables in the trigger
@@ -138,7 +137,7 @@ function RLTransferAdapter.resolveMovePlan(direction)
     return nil
 end
 
---- The legacy-parity i18n KEY for a pen transfer's footer action label. Loading
+--- The i18n KEY for a pen transfer's footer action label. Loading
 --- the trailer reads "move to trailer"; unloading reads "move to farm". Returns
 --- the KEY (the frame resolves it); an unknown / nil direction defaults to the
 --- move-to-trailer key (mirrors actionLabelKey's load default). Pure: dual-run.

@@ -4,8 +4,8 @@
 
     When a trailer is triggered at an animal pen, the Transfer frame's other side is that
     pen. This adapter reads the husbandry from context.counterpartHandle and routes a
-    confirmed transfer to RLAnimalMoveService.moveAnimals - the SAME AnimalMoveEvent the
-    legacy trailer-at-pen controller fired. It ROUTES; it never constructs the event.
+    confirmed transfer to RLAnimalMoveService.moveAnimals, which fires AnimalMoveEvent. It
+    ROUTES; it never constructs the event.
 
     Tier: IN-GAME (derefs RLAnimalQuery, RLAnimalMoveService and the engine husbandry
     getters). Stateless - it reads everything from the passed context. Registered at load
@@ -39,8 +39,8 @@ function RLTransferPenAdapter:getDisplayData(context)
 end
 
 --- Enumerate the pen's animals as sorted AnimalItemStock items, via the same helper the
---- shipped Move frame uses. No pre-filter by the trailer's locked type (legacy
---- initTargetItems parity - the move service is the type and capacity gate).
+--- Move frame uses. No pre-filter by the trailer's locked type: the move service is
+--- the type and capacity gate.
 --- @param context table  { counterpartHandle = <husbandry placeable>, ... }
 --- @return table items
 function RLTransferPenAdapter:enumerate(context)

@@ -194,9 +194,8 @@ local function buildPlannerCtx(farm, husbandriesById, env, eppPlaceablesById)
             -- AIAnimalBuyEvent.validate's space gate.
             freeSlots = placeable:getNumOfFreeAnimalSlots(),
         }
-        -- Reserved-exclusion: nothing sets `animal.reserved` TRUE any more, so this filter removes
-        -- nothing today - `AnimalSystem:onDayChanged` only clears it. Kept as a cheap guard in case
-        -- a reservation producer returns; removing it is a deliberate call, not a tidy-up.
+        -- Keep reserved dealer animals out, even though nothing sets `animal.reserved` TRUE
+        -- today (`AnimalSystem:onDayChanged` only clears it): a cheap guard, not dead code.
         if dealerAnimalsByType[typeIndex] == nil then
             local pool = {}
             for _, animal in pairs(env.rawDealerAnimals(typeIndex)) do
@@ -311,7 +310,7 @@ function RLHerdsmanDayTick.run(env)
     -- the one diagnostic that names it. This does not gate the tick - the fail-loud placement is
     -- the planner's buy arithmetic.
     if type(env.buyMarkup) ~= "number" then
-        Log:warning("%s dealer-quality buy markup is %s, not a number - a T4 wiring bug; buy rules will fail loud once one prices a candidate",
+        Log:warning("%s dealer-quality buy markup is %s, not a number - a day-tick wiring bug; buy rules will fail loud once one prices a candidate",
             LOG_PREFIX, tostring(env.buyMarkup))
     else
         Log:debug("%s dealer-quality buy markup=%.3f (preset %s)",
@@ -436,13 +435,10 @@ function RLHerdsmanDayTick.buildEnv()
         buyMarkup          = RLDealerQualityResolver.getMarkup(),
         dealerQualityIndex = RLDealerQualityResolver.getActiveIndex(),
         -- The horse-care deferral seam. The care write sets riding = 100, and
-        -- @see AnimalHorse.processRidingUpdate grades fitness from riding and then zeroes it for
-        -- the day. Both run off DAY_CHANGED and the order between this tick and a given husbandry
-        -- placeable is placement-dependent, so an inline write is correct on one barn and silently
-        -- zeroed on another. A zero-delay oneshot re-queues the write behind every DAY_CHANGED
-        -- subscriber and still lands in the same frame. Same seam as
-        -- @see RLMessageAggregator.initialize. Injected rather than read inside the executor,
-        -- which documents no g_* reads.
+        -- @see AnimalHorse.processRidingUpdate zeroes riding on the day change. Written inline, the
+        -- care is lost on some pens, so a zero-delay timer writes it after the pens' day update.
+        -- Same seam as @see RLMessageAggregator.initialize. Injected, because the executor
+        -- reads no g_*.
         defer              = function(fn) Timer.createOneshot(0, fn) end,
         -- A VALUE read inside the DAY_CHANGED handler, like buyMarkup: main.lua sources the disease
         -- modules AFTER this one, so a file-scope reference would read nil.
