@@ -19,6 +19,7 @@ nav = [
   ] },
   { "Guides" = [
     { "Genetics" = "guide-genetics.md" },
+    { "Animal Values" = "guide-animal-values.md" },
     { "Breeding & Reproduction" = "guide-breeding.md" },
     { "Diseases" = "guide-diseases.md" },
     { "Saved Filters" = "guide-saved-filters.md" },

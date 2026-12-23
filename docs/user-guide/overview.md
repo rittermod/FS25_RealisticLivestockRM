@@ -26,6 +26,12 @@ Offspring inherit traits from their parents, so selective breeding pays off over
 
 See the [Genetics Guide](guide-genetics.md) for the full rating scale and breeding tips.
 
+### Animal Values
+
+Every animal is valued as meat, as breeding stock and as production stock, and it sells for the highest of the three. Weight, age, genetics, health and pregnancy all move the values, and the animal details show them.
+
+See the [Animal Values Guide](guide-animal-values.md) for what moves each value and when to sell.
+
 ### Realistic Breeding
 
 Reproduction requires a male and female of the same species in the same pen. Each species has different breeding ages, gestation periods, and litter sizes:
@@ -173,6 +179,7 @@ Each species has a detailed factsheet with breed comparisons, production ranges,
 ## Guides
 
 - [Genetics Guide](guide-genetics.md) - Trait ratings, breeding strategy, the CVM dilemma
+- [Animal Values Guide](guide-animal-values.md) - Meat, breeding and production values, and when to sell
 - [Disease Guide](guide-diseases.md) - Prevention, treatment, and immunity
 - [Breeding Guide](guide-breeding.md) - Fertility windows, offspring tables, lactation
 - [Saved Filters](guide-saved-filters.md) - Build reusable animal filters and use them in-game

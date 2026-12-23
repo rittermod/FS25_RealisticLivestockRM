@@ -75,6 +75,7 @@ Per-species reference with breeds, production, prices, breeding, and lifespan da
 In-depth explanations of the mod's core systems:
 
 - [Genetics](guide-genetics.md) - How traits work, inheritance, and the CVM gene
+- [Animal Values](guide-animal-values.md) - Meat, breeding and production values, and when to sell
 - [Breeding & Reproduction](guide-breeding.md) - Breeding requirements, gestation, lactation, and complications
 - [Diseases](guide-diseases.md) - How diseases spread, treatment, immunity, and prevention
 - [Saved Filters](guide-saved-filters.md) - Build reusable animal filters and use them in-game
