@@ -12,7 +12,7 @@ Every animal in Realistic Livestock RM is born with a unique set of genetic trai
 |-------|---------------|---------|------------|
 | **Health** | Health | Surviving a disease, longevity | All animals |
 | **Fertility** | Fertility | Breeding success rate | All animals |
-| **Productivity** | Milk production / Wool production / Egg production / Fleece production | Production output amount | Cows, Sheep, Goats, Chickens, Alpacas |
+| **Productivity** | Milk production / Wool production / Egg production / Fleece production | Production output amount, and the price of an animal sold for breeding or for its output | Cows, Sheep, Goats, Chickens, Alpacas |
 | **Quality** | Quality or Meat quality | Sell price and meat value | All animals |
 | **Metabolism** | Metabolism | Food consumption and weight gain | All animals |
 
@@ -71,14 +71,17 @@ Fertility has one additional rating:
 - Directly scales production output (milk, wool, eggs, goat milk, fleece)
 - An animal with Extremely high productivity produces many times more than one with Extremely low
 - The large production ranges shown in each factsheet are primarily driven by this trait
+- Raises the breeding value of cows, ewes, goats and hens more than any other trait, and the value of wool, eggs and fleece
 - **Impact:** The single biggest factor in milk, wool, fleece and egg output
 
 *Pigs and horses don't have productivity - they have no special production output.*
 
 ### Quality
 
-- Raises the meat value, so it moves the sell price of every animal that sells on its meat value
-- **Impact:** An animal that sells on its production value instead, such as a hen or a ram worth his wool, feels it little
+- Raises the meat value noticeably, so it moves the sell price of every animal that sells for its meat value
+- Also raises the breeding value, except for chickens. For cows, ewes and goats, productivity counts for more
+- The biggest factor in the price of [horses](factsheet-horses.md) and [alpacas](factsheet-alpacas.md)
+- **Impact:** An animal that sells for its production value instead, such as a hen or a ram worth his wool, feels it little
 
 ### Metabolism
 

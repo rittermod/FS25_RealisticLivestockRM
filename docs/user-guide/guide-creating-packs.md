@@ -173,7 +173,7 @@ Override specific properties on existing breeds. Only the properties you specify
 | Money anchors | `<valueAnchor meat="..." herd="..."/>` | Money per head; see [Value data](#value-data) |
 | Value data | `<valueMeat>`, `<valueClass>`, `<valueOldAge>`, `<valueHerdCurve>`, `<valueIndex>`, `<valueHerd>` | Overrides the type's value data for this breed; see [Value data](#value-data) |
 
-> **`<buyPrice>` has no effect on what the dealer charges.** The dealer's price is the animal's own sale value plus a markup that depends on the **Dealer Animal Quality** setting, plus the transport fee. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. To change what an animal costs at the dealer, override `<sellPrice>`, and `<transportPrice>` for the fee. RLRM keeps the `<buyPrice>` curves in its own files because the base game and other mods may still read them.
+> **`<buyPrice>` has no effect on what the dealer charges.** The dealer's price is the animal's own sale value plus a markup that depends on the **Dealer Animal Quality** setting, plus the transport fee. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. To change what an animal costs at the dealer, change its [value data](#value-data), and `<transportPrice>` for the fee. RLRM keeps the `<buyPrice>` curves in its own files because the base game and other mods may still read them.
 
 #### Overridable type-level properties
 
@@ -252,6 +252,40 @@ Every number must be above 0 (a weight, `floor`, and a curve key's age and value
 
 > **Note:** goat values are on the `GOAT` and `RAM_GOAT` subtype blocks, because goats are subtypes of the `SHEEP` type. A new goat breed under `SHEEP` takes the sheep values unless its own block carries the goat elements.
 
+### Changing Values from a Script
+
+Value data sets what a breed is worth. To change what a single animal is worth, for example by its genetics or its weight, add a Lua script to your pack (in `extraSourceFiles` in `modDesc.xml`) and override `RealisticLivestockAPI.adjustAnimalValues`. RLRM calls it every time it reads an animal's values, so sales, the dealer's asking price, cull and accident payouts, the animal details and the CSV export all show the change.
+
+```lua
+MyPackValues = {}
+
+local function adjust(animal, superFunc, values, info)
+    values = superFunc(animal, values, info)
+    -- An intact Angus bull is worth 20% more as breeding stock.
+    if info.subType == "BULL_ANGUS" and values.breeding ~= nil then
+        values.breeding = values.breeding * 1.2
+    end
+    return values
+end
+
+function MyPackValues:loadMap()
+    local api = RealisticLivestockAPI
+    if api == nil or api.API_VERSION < 2 then
+        return
+    end
+    api.adjustAnimalValues = Utils.overwrittenFunction(api.adjustAnimalValues, adjust)
+end
+
+addModEventListener(MyPackValues)
+```
+
+- `values` holds `meat`, `breeding` and `production`. Each is a money amount, or `nil` when the animal has no such value. Leave a `nil` as it is.
+- `info` describes the animal: `type`, `subType`, `gender`, `age` (months), `weight`, `targetWeight` and `normalWeight` (kg), `health`, `pregnant`, `lactating`, `castrated`, `diseased`, and `genetics` with one multiplier per trait from 0.25 to 1.75. Changing `info` does nothing.
+- Return the values before any disease discount. RLRM applies the discount afterwards, and sells the animal for the highest value.
+- Install the override in `loadMap`, on every map load and on every machine in multiplayer. Call `superFunc` first, so that several packs can work together.
+- A result that is not a number, or is negative, keeps RLRM's own value and logs a warning.
+
+> **Do not wrap `Animal:getSellPrice`.** A wrapper changes the sale and the dealer's price, but not the three values, so the animal details show a separate **Sale price** line.
 
 ### Adding New Subtypes
 
@@ -268,6 +302,17 @@ To add a new breed, define a full subtype within the appropriate animal type. Ne
         <subType subType="COW_MYBREED" fillTypeName="COW_MYBREED"
                  gender="female" breed="MYBREED"
                  minWeight="40.0" targetWeight="600.0" maxWeight="1200.0">
+            <!-- A dairy breed; leave this out for a beef breed -->
+            <valueMeat family="dairy"/>
+            <!-- Worth as meat when finished (18 months for cattle), and as breeding stock at 4 years -->
+            <valueAnchor meat="1750" herd="2500"/>
+            <!-- The share of the way to the target weight at each age -->
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="12" value="0.45"/>
+                <key ageMonth="24" value="0.75"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1"
                         image="images/store_myBreedBaby.dds"
@@ -282,8 +327,8 @@ To add a new breed, define a full subtype within the appropriate animal type. Ne
                     <description>$l10n_animal_descriptionMature</description>
                 </visual>
             </visuals>
-            <reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
-            <!-- No effect on the dealer's price, which follows sellPrice -->
+            <reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+            <!-- No effect on the dealer's price, which follows the animal's sale value -->
             <buyPrice>
                 <key ageMonth="0" value="200"/>
                 <key ageMonth="24" value="2500"/>

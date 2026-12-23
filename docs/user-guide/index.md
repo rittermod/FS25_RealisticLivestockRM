@@ -7,7 +7,8 @@ A Farming Simulator 25 mod that replaces the default animal cluster system with 
 ## Key Features
 
 - **Individual animals** - Every animal is unique with its own identity, genetics, and history
-- **Genetics system** - Traits like productivity and size are inherited from parents with natural variation
+- **Genetics system** - Traits like productivity and fertility are inherited from parents with natural variation
+- **Realistic prices** - Every animal has a meat, breeding and production value, and sells for the highest
 - **Realistic breeding** - Gestation periods, offspring genetics, breeding age limits, and pregnancy complications
 - **Disease simulation** - Species-specific diseases that make animals sick and cut production and value - most spread through a pen and can be treated
 - **Lifecycle & aging** - Animals age, peak in productivity, grow old, and eventually die
@@ -43,10 +44,10 @@ If you previously used the original [FS25 Realistic Livestock](https://github.co
 
 RLRM works on virtually any map out of the box - it does not need to be on a supported list. The maps below are the ones that add their own custom animal types or breeds; for those, the mod auto-detects the map and its installed version and loads matching support so the custom animals also get full genetics and breeding.
 
-- **[Hof Bergmann](map-hof-bergmann.md)** - Ducks, geese, cats, rabbits, alpacas, and quail fully supported with breeding, genetics, and reproduction
 - **[Witcombe](map-witcombe.md)** - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) fully supported with breeding, genetics, and reproduction. Hereford also gets a heritage breed profile. Adds rabbit keeping with breeding support.
 - **[Le Mechet](map-le-mechet.md)** - French breeds (Charolais, Montbeliarde, Simmental, Vosgienne) with their map-native 3D models, fully supported with breeding, genetics, and reproduction
 - **[Geistal](map-geistal.md)** - drakes so ducks breed with drakes instead of roosters, rabbit breeding and litters, and realistic duck and rabbit weights
+- **[Hof Bergmann](map-hof-bergmann.md)** - Ducks, geese, cats, rabbits, alpacas, and quail fully supported with breeding, genetics, and reproduction
 
 If a map updates to an untested version, you'll see a warning at game start - you're encouraged to report any issues.
 
@@ -83,10 +84,10 @@ In-depth explanations of the mod's core systems:
 
 ### Map Support
 
-- [Hof Bergmann](map-hof-bergmann.md) - Exotic animals, supported versions, and known limitations
 - [Witcombe](map-witcombe.md) - UK breeds, supported versions, and the Hereford heritage profile
 - [Le Mechet](map-le-mechet.md) - French breeds, supported versions, and the Hereford-hidden / Highland-remap caveats
 - [Geistal](map-geistal.md) - ducks and drakes, rabbits, supported versions, and what an older save sees
+- [Hof Bergmann](map-hof-bergmann.md) - Exotic animals, supported versions, and known limitations
 
 ### Customization
 

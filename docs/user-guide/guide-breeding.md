@@ -18,6 +18,20 @@ For reproduction to occur, ALL of the following must be true:
 6. Female is not the **daughter of that specific male** (inbreeding prevention)
 7. Mother has **recovered from her last birth**: a mother cannot conceive again for 3 months after giving birth. Lactation does not block conception.
 
+### Why an Animal Cannot Breed
+
+The **Breeding** row in the animal details says what stands in the way. **Ready** means that nothing does.
+
+| The Row Says | What It Means |
+|--------------|---------------|
+| **Too young** | It has not reached its minimum breeding age, shown beside the text |
+| **Recovering from last birth** | She gave birth less than 3 months ago. The time left is shown beside the text |
+| **No suitable male animal** | The pen has no male who can father her young: none of a breed that can mate with her, none in the breeding age, or only her own father |
+| **Too unhealthy** | Her health is below the minimum shown, 75% for most animals |
+| **Past breeding age** | It is too old to breed |
+| **Infertile** | It can never breed |
+| **Castrated** | He can never breed |
+
 ---
 
 ## Breeding Ages & Gestation
@@ -260,7 +274,7 @@ When a cow gives birth to a litter with both male and female calves, each female
 
 ## Pen Capacity
 
-If a pen is at maximum capacity when offspring are born, **excess newborns are automatically sold**. Make sure your pens have room for new arrivals, especially:
+If a pen is at maximum capacity when offspring are born, **excess newborns are automatically sold**, the cheapest first, so you keep the most valuable ones. Make sure your pens have room for new arrivals, especially:
 
 - Pig pens (litters of around 12)
 - Sheep pens (frequent twins)

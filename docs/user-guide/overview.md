@@ -18,8 +18,8 @@ Every animal is born with genetic traits rated from Extremely low to Extremely h
 
 - **Health** - Surviving a disease, daily health, and longevity
 - **Fertility** - Breeding success rate
-- **Productivity** - Milk, egg, wool, and fleece output (cows, sheep, goats, chickens, alpacas only)
-- **Quality** - Sell price and meat value
+- **Productivity** - Milk, egg, wool, and fleece output, and the price of a breeding female (cows, sheep, goats, chickens, alpacas only)
+- **Quality** - Meat value, breeding value, and above all the price of horses and alpacas
 - **Metabolism** - Food consumption, weight gain and target weight. Too little or too poor a feed slows growth, growth stops while food is at or below the level where health starts to fall, and below that level animals lose weight, more the further their food falls short
 
 Offspring inherit traits from their parents, so selective breeding pays off over time. Dealer animals vary widely, and occasionally you'll find an exceptional one - or a dud.
@@ -55,7 +55,7 @@ See the [Breeding Guide](guide-breeding.md) for full details per species.
 
 Individual animals can be monitored, marked, and castrated:
 
-- **Monitoring** - Put a monitor on an animal to see its health, weight, food, water and straw use, and production. Without one, these stay hidden on the Manage tab, on the HUD and in the CSV export. Monitors are free. A removed monitor comes off at the start of the next month. The **Monitor** page in the ESC menu lists your pens with their monitored animals, fees and totals, and can apply or remove monitors for a whole pen.
+- **Monitoring** - Put a monitor on an animal to see its health, weight, food, water and straw use, and production. Without one, the animal details show **?** in their place, and the HUD and the CSV export leave them out. Monitors are free. A removed monitor comes off at the start of the next month. The **Monitor** page in the ESC menu lists your pens with their monitored animals and totals, and can apply or remove monitors for a whole pen.
 - **Marking** - Mark animals for visual identification in your herd
 - **Castration** - Castrate males to stop them breeding. Castrated animals grow faster but cannot breed; castrating a male with better than average genetics removes his breeding value for good. They keep their genetics; only their fertility reads Infertile. Roosters cannot be castrated.
 - **HUD boxes** - Look at an animal in a pen to see its details on the HUD, with a **Genetics** box, a **Diseases** box if it is showing symptoms, and a **Monitor** box if it has a monitor.
@@ -120,7 +120,7 @@ Open the **RL Menu** with **Right Shift + O** in-game - or, from the ESC menu's 
 - **Buy** - Purchase animals from the dealer with full genetics preview
 - **Sell** - Sell animals back to the dealer
 - **Move** - Transfer animals between your husbandries, or deliver them to a butcher (an Extended Production Point). A butcher refuses sick animals and animals outside its age range.
-- **Manage** - The animal details show the animal's breed, or its own name if it has one, with its overall genetics beneath, then its condition (health, age, weight against the normal weight for its age, disease, offspring) beside its production (breeding, which for a pregnant animal shows the litter size and due date, then lactation and output), what it is worth as meat, as breeding stock and as production stock, its genetics, its diseases, and what it eats, drinks and produces per day. Health, weight, lactation, output and the per-day amounts show only on an animal with a monitor; the Buy and AI tabs show them all, and the Buy tab adds the asking price. When another mod changes an animal's sale price without changing its values, the other tabs also show the sale price. Values that need attention soon show in orange, and values that need action now in red; these colours and the pen's food colours follow the game's colour-blind setting. The pen pane also estimates how many months the pen's food will last, and turns orange, then red, when only a day or two of feed is left.
+- **Manage** - See each animal's details: its condition, breeding and output, what it is worth, its genetics and its diseases. [Reading the Animal Details](guide-animal-values.md#reading-the-animal-details) explains every row and colour. This is also where you monitor, mark, rename, castrate, inseminate and treat animals. The pen pane estimates how many months the pen's food will last, and turns orange, then red, when only a day or two of feed is left; the colours follow the game's colour-blind setting.
 - **Artificial Insemination** - Browse and buy stored semen for artificial breeding without keeping males
 - **Messages** - Track births, deaths, diseases, and other events. A red triangle marks a problem you can still act on, such as a disease showing, a treatment that failed or an overcrowded pen; an orange one marks a setback such as a death or a failed insemination; a green circle marks good news such as births and cures. Routine entries have no icon, and the colours follow the game's colour-blind setting.
 - **Herdsman** - Automate daily herd chores with rules: sell, move, buy, cull, treat, vaccinate, castrate, name, inseminate, or look after your horses - applied to the animals a saved filter picks, in the pens you choose. See the [Herdsman guide](guide-herdsman.md).
@@ -152,10 +152,10 @@ The menu shows fewer tabs when you open it somewhere else. At the animal dealer 
 
 RLRM works on virtually any map out of the box - it does not need to be on a list. The maps below are special only because they add their own custom animal types or breeds; for those, the mod includes built-in support and auto-detects the installed map version so the custom animals also get full breeding and reproduction. On any other map, the standard animals just work.
 
-- **[Hof Bergmann](map-hof-bergmann.md)** - Ducks, geese, cats, rabbits, alpacas, and quail fully supported with breeding, genetics, and reproduction. See the [dedicated page](map-hof-bergmann.md) for supported versions and known limitations (pasture bulls, dogs).
 - **[Witcombe](map-witcombe.md)** - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) plus rabbit keeping, fully supported with breeding, genetics, and reproduction. See the [dedicated page](map-witcombe.md) for supported versions and the Hereford heritage profile.
 - **[Le Mechet](map-le-mechet.md)** - French breeds (Charolais, Montbeliarde, Simmental, Vosgienne) fully supported with breeding, genetics, and reproduction, using the map's native 3D models. See the [dedicated page](map-le-mechet.md) for supported versions and caveats.
 - **[Geistal](map-geistal.md)** - a drake so ducks breed with drakes instead of roosters, rabbit breeding and litters, and realistic duck and rabbit weights. See the [dedicated page](map-geistal.md) for supported versions and what an older save sees.
+- **[Hof Bergmann](map-hof-bergmann.md)** - Ducks, geese, cats, rabbits, alpacas, and quail fully supported with breeding, genetics, and reproduction. See the [dedicated page](map-hof-bergmann.md) for supported versions and known limitations (pasture bulls, dogs).
 
 If a map updates to a version that hasn't been tested yet, you'll see a warning dialog when the game starts. The dialog includes a link to report any problems.
 
@@ -184,10 +184,10 @@ Each species has a detailed factsheet with breed comparisons, production ranges,
 - [Breeding Guide](guide-breeding.md) - Fertility windows, offspring tables, lactation
 - [Saved Filters](guide-saved-filters.md) - Build reusable animal filters and use them in-game
 - [Herdsman Automation](guide-herdsman.md) - Automate selling, buying, moving, and more with daily rules
-- [Hof Bergmann Map Support](map-hof-bergmann.md) - Exotic animals, supported versions, known limitations
 - [Witcombe Map Support](map-witcombe.md) - UK breeds, supported versions, and the Hereford heritage profile
 - [Le Mechet Map Support](map-le-mechet.md) - French breeds, supported versions, and caveats
 - [Geistal Map Support](map-geistal.md) - ducks and drakes, rabbits, supported versions, and what an older save sees
+- [Hof Bergmann Map Support](map-hof-bergmann.md) - Exotic animals, supported versions, known limitations
 - [Animal Packs](guide-animal-packs.md) - Installing and using third-party animal packs
 - [Breeding Reference](reference-breeding.md) - Per-breed breeding ages, gestation, and litter sizes
 - [Settings Reference](reference-settings.md) - Every configurable option explained

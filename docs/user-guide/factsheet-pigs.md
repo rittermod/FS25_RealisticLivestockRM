@@ -1,6 +1,6 @@
 # Pigs Factsheet
 
-Pigs are the most prolific breeders in Realistic Livestock RM, with litters of up to 16 piglets. They produce no special outputs (just manure), so their value comes entirely from selling offspring. The breeds differ in price: Landrace sells highest, while Berkshire sows and Black Pied boars sell lowest.
+Pigs are the most prolific breeders in Realistic Livestock RM, with litters of up to 16 piglets. They produce no special outputs (just manure), so their value comes entirely from selling offspring. Landrace sells highest and Black Pied boars lowest, but until 3 years the sows of all three breeds sell for much the same.
 
 > **Note:** This documentation was generated with AI assistance and may contain inaccuracies. If you spot an error, please [open an issue](https://github.com/rittermod/FS25_RealisticLivestockRM/issues).
 
@@ -8,13 +8,13 @@ Pigs are the most prolific breeders in Realistic Livestock RM, with litters of u
 
 ## Breeds at a Glance
 
-| Breed | Type | Target Weight (sow / boar) | Sell Value | Character |
-|-------|------|---------------------------|------------|-----------|
-| **Berkshire** | Premium | 210 / 265 kg | Lowest for sows | Premium breed |
-| **Landrace** (German Landrace in game) | Standard | 272.5 / 321 kg | Highest | Balanced mid-range |
-| **Black Pied** (Bentheim Black Pied in game) | Economy | 180 / 250 kg | Lowest for boars | Economy breed |
+| Breed | Target Weight (sow / boar) | Sell Value | Character |
+|-------|---------------------------|------------|-----------|
+| **Berkshire** | 210 / 265 kg | Medium | Eats the most and makes the most manure |
+| **Landrace** (German Landrace in game) | 272.5 / 321 kg | Highest | The heaviest breed |
+| **Black Pied** (Bentheim Black Pied in game) | 180 / 250 kg | Lowest for boars and older sows | The lightest breed, and the cheapest to feed |
 
-*Boars are heavier than sows, but a sow's breeding value puts her above a boar of average genetics. Berkshire pigs eat the most.*
+*Boars are heavier than sows, but until about 3 years a sow's breeding value puts her above a boar of average genetics.*
 
 ---
 
@@ -36,18 +36,18 @@ Pigs produce only manure and liquid manure - no milk, wool, or eggs. Their value
 
 ## Sell Prices by Breed
 
-An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A sow is worth most as breeding stock; a boar of average genetics sells on his meat value.
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A sow sells for her breeding value until 3 years. After that an open sow sells for her meat value, while a pregnant one still sells for her breeding value. A boar of average genetics sells for his meat value.
 
 ### Typical Sell Prices ($)
 
-| Breed | | Newborn | 6 mo | 24 mo |
-|-------|---|---------|------|-------|
-| **Berkshire** | Sow (open) | 85 | 550 | 920 |
-| | Boar (intact) | 60 | 485 | 595 |
-| **Landrace** | Sow (open) | 85 | 585 | 975 |
-| | Boar (intact) | 55 | 530 | 665 |
-| **Black Pied** | Sow (open) | 85 | 570 | 950 |
-| | Boar (intact) | 60 | 460 | 505 |
+| Breed | | Newborn | 6 mo | 24 mo | 36 mo |
+|-------|---|---------|------|-------|-------|
+| **Berkshire** | Sow (open) | 85 | 550 | 920 | 635 |
+| | Boar (intact) | 60 | 485 | 595 | 660 |
+| **Landrace** | Sow (open) | 85 | 585 | 975 | 730 |
+| | Boar (intact) | 55 | 530 | 665 | 710 |
+| **Black Pied** | Sow (open) | 85 | 570 | 950 | 515 |
+| | Boar (intact) | 60 | 460 | 505 | 560 |
 
 *Each price is for an average animal: every gene average, full health, the normal weight for its age, no disease. A female is open (not pregnant, not in milk, never given birth) and a male is intact. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
 
@@ -55,13 +55,13 @@ An animal sells for the higher of its meat value and its breeding or production 
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher meat value |
-| Weight | Well-fed animals near the normal weight for their age are worth more |
+| Weight | The meat value follows weight, so a heavier pig sells for more. Weight does not change a sow's breeding value |
+| Quality genetics | Better genetics -> noticeably higher meat value, and a higher breeding value |
+| Fertility genetics | Better genetics raise a sow's breeding value about as much as quality does |
 | Health | Healthy animals sell for significantly more |
-| Breeding and production | A sow's breeding value can lift her price above her meat value |
-| Pregnancy | A pregnancy raises a female's breeding value |
+| Pregnancy | A pregnant sow of 18 months to 3 years sells for about twice as much as an open one |
 | Males | An intact male with better than average genetics has a breeding value; any other male sells on his meat value |
-| Castration | A castrated male has no breeding value |
+| Castration | A castrated male has no breeding value, but a pig castrated young keeps a better price per kg than a boar |
 | Diseases | A sick animal cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
@@ -190,8 +190,8 @@ Pigs can be vaccinated against PED, and the piglets of a protected sow are born 
 
 2. **Replace boars early.** Boars stop breeding at just 4 years - half the sow's fertile period. Buy young boars regularly or use artificial insemination.
 
-3. **Berkshire for profit, Black Pied for volume.** Berkshire piglets sell for noticeably more but eat more. Black Pied are cheaper to maintain for large-scale operations.
+3. **Landrace for price, Black Pied for cheap feeding.** Newborn piglets of all three breeds sell for about the same, but grown Landrace sell for the most. Berkshire eat the most, and Black Pied are the cheapest to feed.
 
 4. **Watch for PED.** Newborn piglets catch it most often and young piglets are the most at risk, so treat every case at once ($150). Vaccinate your sows ($15) so the protection still runs when they farrow: their piglets are then born protected for that first month. If it keeps recurring, a lower **Diseases** setting can protect your investment.
 
-5. **Pen capacity matters.** If a pen is full when piglets are born, the excess are automatically sold. Make sure you have room for a full litter of around 12 piglets.
+5. **Pen capacity matters.** If a pen is full when piglets are born, the excess are automatically sold, the cheapest first. Make sure you have room for a full litter of around 12 piglets.

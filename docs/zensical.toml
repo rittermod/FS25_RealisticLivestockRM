@@ -27,10 +27,10 @@ nav = [
     { "Animal Packs" = "guide-animal-packs.md" },
   ] },
   { "Maps" = [
-    { "Hof Bergmann" = "map-hof-bergmann.md" },
     { "Witcombe" = "map-witcombe.md" },
     { "Le Mechet" = "map-le-mechet.md" },
     { "Geistal" = "map-geistal.md" },
+    { "Hof Bergmann" = "map-hof-bergmann.md" },
   ] },
   { "Customize" = [
     { "Creating Animal Packs" = "guide-creating-packs.md" },

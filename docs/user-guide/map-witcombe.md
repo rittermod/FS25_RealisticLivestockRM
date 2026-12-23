@@ -74,7 +74,7 @@ Each Witcombe breed has its own personality on the farm - different feed needs, 
 
 *Food, water, straw and production figures are per in-game month, whatever your month length. The animal's info box shows them per day, so with 3 days per month it shows a third of these figures.*
 
-Prices on this page are sale values. The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal, so a breed that sells high also costs more to buy. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. Buying into a trailer at the dealer has no transport fee.
+Prices on this page are sale values for an average animal in full health, and for a female that is not pregnant. The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal, so a breed that sells high also costs more to buy. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. Buying into a trailer at the dealer has no transport fee.
 
 Bulls, boars, and rams added by the mod mirror the female of the same breed - see [Breeding Notes](#breeding-notes) below.
 
@@ -114,7 +114,7 @@ Hereford exists in RLRM out of the box, but Witcombe ships its own Hereford visu
 **Heritage breed character.** On Witcombe, Hereford also feels like a traditional UK heritage breed:
 
 - **The same prices as RLRM's own Hereford** - a calf about 320 and a 24-month cow about 2,560.
-- **Leaner appetite** - lower feed, water, and manure rates than other beef cattle.
+- **Leaner upkeep** - less water and manure than other beef cattle, and less feed than Angus and Limousin.
 
 The bull mirrors the cow's lean efficiency. RLRM's standard cattle behaviour also applies on top - 12-month breeding age, a transport fee that follows the animal's value, and RLRM's dual-purpose milk, which peaks at about 265 L/month for this breed.
 
@@ -138,7 +138,7 @@ So a Jersey cow on Witcombe is rendered as a Swiss Brown cow - both in the Anima
 
 This is the same approach RLRM uses for its own bundled subtypes that lack dedicated models. It's the lightest way to give a new breed full RLRM treatment when nobody is shipping custom 3D textures for it.
 
-> **Want breed-distinct visuals?** Install an animal pack that ships its own textures. The `FS25_CowBreedsRLRM` pack is one example - it bakes a custom cattle texture atlas (Jersey, Red Holstein, Ayrshire, Guernsey, Hereford, Charolais, and more) onto the base-game meshes, so each of its breeds renders in its own coat colour. It adds its own Jersey beside Witcombe's as a separate breed, and it covers cattle only, so Witcombe's pigs and sheep keep their shared models. See [Animal Packs](guide-animal-packs.md) for installation and compatibility notes.
+> **Want breed-distinct visuals?** Install an animal pack that ships its own textures. The `FS25_CowBreedsRLRM` pack is one example - it bakes a custom cattle texture atlas (Jersey, Red Holstein, Ayrshire, Guernsey, Hereford, Charolais, and more) onto the base-game meshes, so each of its breeds renders in its own coat colour. It adds its own Jersey beside Witcombe's as a separate breed. The `FS25_SheepBreedsRLRM` pack gives Witcombe's Texel, Suffolk and Blue Faced Leicester their own look, and also its own weights, wool, feed and prices in place of the ones on this page. See [Animal Packs](guide-animal-packs.md) for installation and compatibility notes.
 
 ---
 

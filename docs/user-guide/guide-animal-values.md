@@ -49,6 +49,8 @@ An animal has a breeding value from birth until it is past breeding age. Castrat
 
 An alpaca's breeding value follows its age, quality genetics, health, weight and happiness. The rules below are for the other species.
 
+For cows, ewes, goats and hens, **productivity** is the trait that counts most. Fertility and health genetics count for all of them, quality genetics for all but chickens, and metabolism for pigs, chickens and beef cattle.
+
 ### Females
 
 A cow, sow, ewe or goat is worth the most as breeding stock when she is pregnant or has recently given birth. An open female (not pregnant) loses breeding value as she gets older:
@@ -81,13 +83,47 @@ Roosters have a breeding value even with average genetics.
 
 Better productivity genetics and better health raise the value of milk, wool, eggs and fleece.
 
+A cow's milk rarely decides what she sells for, because her meat or breeding value is higher. Wool and eggs do: most rams sell for their wool, and both the breeding and the production value of a hen follow her eggs.
+
+---
+
+## Reading the Animal Details
+
+Select an animal in any list of the RL Menu to see its details. The **Animals** page in the ESC menu shows the main facts and the overall genetics too.
+
+| Part | What It Shows |
+|------|---------------|
+| **Top** | The animal's name, or its breed if it has none, with its overall genetics beneath |
+| **Condition** (left) | Health, age, weight with the normal weight for its age, disease and number of offspring. Horses add cleanliness, alpacas happiness |
+| **Production** (right) | **Breeding**: the litter size and due date of a pregnant animal, **Ready**, or [why it cannot breed](guide-breeding.md#why-an-animal-cannot-breed). Then whether it is lactating and what it produces. Horses add daily riding and fitness, alpacas fleece |
+| **Value as** | The meat, breeding and production value. The Buy tab adds the **Asking price**. A **Sale price** line shows only when another mod changes the price of an animal without changing its values |
+| **Per day** | The food, water and straw it uses, and the manure it makes, per day |
+| **Genetics** | A score from 0 to 99 and a rating for each trait - see the [Genetics Guide](guide-genetics.md#rating-scale) |
+| **Diseases** | Each disease with its status, and vaccines that are due. Hidden while the **Diseases** setting is **Off** |
+
+**A question mark** in place of a value means that the animal has no monitor. Press **M** on the Manage tab to put one on; it is free. Health, weight, lactation, output and the per-day amounts need a monitor. The Buy and Artificial Insemination tabs show them for every animal.
+
+### What the Colours Mean
+
+| Row | Orange | Red |
+|-----|--------|-----|
+| **Health** | Below 80% | Below 50% |
+| **Weight** | Below 85% of the normal weight for its age | Below 60% |
+| **Age** | Old enough to die of old age | - |
+| **Disease** | Treatment paused, a carrier, or a vaccine is due | Not treated |
+| **Breeding** | Infertile, past breeding age, too unhealthy, or no suitable male in the pen | - |
+| **Cleanliness, fitness, happiness** | Below 50% | - |
+| **Fleece** | A full coat, ready to shear | - |
+
+In colour-blind mode, orange becomes dark orange and red becomes yellow. The genetics ratings have [colours of their own](guide-genetics.md#rating-scale).
+
 ---
 
 ## When to Sell
 
-- **Fattening for meat:** sell pigs, lambs and goat kids before their price per kg has fallen far. Steers keep a good price for longer.
+- **Fattening for meat:** sell pigs, lambs and goat kids before their price per kg has fallen far. Steers keep a good price for longer. A male pig castrated young keeps a better price per kg than a boar.
 - **Selling breeding females:** sell them pregnant, not open.
-- **Selling a dairy cow or goat:** her production value is highest early in the lactation.
+- **Selling a dairy cow or goat:** sell her pregnant, or within 4 months after she gives birth. Her price drops once that time has passed and she is not pregnant again.
 - **Selling breeding males:** sell the best ones young and intact. Castrating a male with better than average genetics removes his breeding value for good.
 - **Old animals:** values fall in old age, so sell an animal you no longer need before then.
 
