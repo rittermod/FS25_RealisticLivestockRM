@@ -2,7 +2,7 @@
     HusbandryMessageDeleteEvent.lua
     Network event for deleting one or more RL messages from a husbandry.
 
-    Pattern A: the caller (RLMessageService.deleteMessages) MUST mutate local state
+    The caller (RLMessageService.deleteMessages) MUST mutate local state
     BEFORE calling sendEvent; run() applies the mutation on every receiver that is not
     the original sender, which its own broadcastEvent excludes via ignoreConnection.
 

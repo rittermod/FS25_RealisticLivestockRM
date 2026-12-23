@@ -96,7 +96,7 @@ quail cocks, lighter than their new weights, sell below their value until they c
 they are far behind. Saved filters and herdsman rules with a Weight condition may need new values: a
 quail hen is now 0.22 kg, not 36 kg.
 
-Geese, quail, wild ducks, rabbits, cats and dogs sell for their meat value.
+Geese, quail, wild ducks, rabbits, cats, dogs and pasture bulls sell for their meat value. So do the map's own alpacas while the Beans & Alpacas Expansion is not active.
 
 ---
 
@@ -168,6 +168,10 @@ The pasture bull still gets individual tracking, a name, and genetics - it just 
 Hof Bergmann includes 8 dog breeds (4 Labrador variants, 4 Border Collie variants). In base FS25, dogs are companion animals with special behaviour.
 
 RLRM tracks dogs as individuals with names and genetics, but does not add breeding or reproduction. Dogs remain companion animals that behave the same as in vanilla FS25.
+
+### Breed Packs for Horses and Chickens
+
+Hof Bergmann has its own horse, chicken and duck models. A pack that adds horse or chicken breeds replaces them, so the Horse Breeds Pack and the Chicken Breeds Pack do not work here. See [Animal Packs](guide-animal-packs.md#not-all-packs-are-safe-to-combine).
 
 ### Bundled Animal Transport Pack
 

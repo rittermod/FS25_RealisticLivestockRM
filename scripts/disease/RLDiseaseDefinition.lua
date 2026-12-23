@@ -8,7 +8,7 @@
     ONE FORMAT, ALL OR NOTHING: an absent or refused `<model>` drops the whole disease. A
     `genetic` archetype REQUIRES a `<model><genetic>` block and every other one FORBIDS it.
     WARNINGS ARE RETURNED, NEVER LOGGED HERE, as structured `{ title, rule, detail }`
-    values in document order, because a logger spy is banned portfolio-wide and that is
+    values in document order, because tests must not spy on the logger, and that is
     what makes every authoring rule a value assertion.
     THE ONE MODULE-LOAD GLOBAL READ IS `RLDiseaseRecord.ENDPOINT`, so that file MUST be
     sourced first, in `main.lua` and in the headless env alike; the headless tier cannot
@@ -111,11 +111,10 @@ local PREREQUISITE_VALUE_TYPES = {
     ["String"] = true
 }
 
---- The `<model>` scalars that are ALWAYS required. There are no defaults: a silent
---- default in a contract the later slices read is worse than a warning, and the
---- design archive names the endpoint specifically as a field that must be declared
---- rather than inferred from absence - an absent attribute is indistinguishable
---- from a typo. The duration pair and the recovery chance are required separately,
+--- The `<model>` scalars that are ALWAYS required. There are no defaults: an absent
+--- attribute is indistinguishable from a typo, so it warns instead of being filled
+--- in silently. That holds for the endpoint above all: declare it, never infer it
+--- from absence. The duration pair and the recovery chance are required separately,
 --- selected by `endpoint`.
 local MODEL_REQUIRED_SCALARS = {
     "archetype", "endpoint", "cullRequired", "incubationTicks",
@@ -210,8 +209,8 @@ end
 --- Read an `<output>` list against `RLDiseaseEffects.OUTPUT_CHANNELS`; refuse unlisted, incomplete, negative rows.
 ---
 --- The carrier profile and the base effects profile are read by THIS function
---- against different base keys, which is what makes the class of bug it repairs -
---- a carrier block silently reading the wrong subtree - hard to reintroduce.
+--- against different base keys, so a carrier block cannot silently read the
+--- wrong subtree.
 ---
 --- A modifier MAY exceed 1 (PED gives four times the slurry), so this is "what the
 --- disease does to output" rather than a penalty channel. It may not be negative:
@@ -683,9 +682,8 @@ local function buildModelEntry(xmlFile, key, title, deps, warnings)
 
     local modelKey = key .. ".model"
 
-    -- Row-fatal. One format, all or nothing: the legacy engine that could have run
-    -- a model-less disease is gone, so a row with no <model> describes nothing any
-    -- consumer can read.
+    -- Row-fatal. One format, all or nothing: a row with no <model> describes
+    -- nothing any consumer can read.
     if not xmlFile:hasProperty(modelKey) then
         warn(warnings, title, "missing-model",
             "no <model> block; the definition file carries one format and a disease "

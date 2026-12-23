@@ -30,7 +30,7 @@
         <MultiTextOption profile="fs25_subCategorySelectorTabbed" id="subCategoryPaging"
                          position="0px -10px" onClick="updateSubCategoryPages"/>
 
-        <!-- Page 1: General (mirrors legacy in-game settings page contents) -->
+        <!-- Page 1: General (the mod's own settings) -->
         <GuiElement profile="fs25_subCategorySelectorTabbedContainer" id="subCategoryPages[1]">
 
             <!-- ScrollingLayout uses fs25_settingsLayout. Rows render in
@@ -207,7 +207,7 @@
 
             </ScrollingLayout>
 
-            <!-- SliderBox moved out to top level under
+            <!-- SliderBox sits at top level under
                  <GUI>; see end-of-file. Visibility toggle in
                  RLMenuSettingsFrame.lua (updateSubCategoryPages) hides
                  it on the Filters tab. -->
@@ -263,8 +263,8 @@
                                  position="0px 0px">
 
                     <!-- Row 1: Name. Canonical settings-row TextInput pattern:
-                         fs25_settingsTextInput profile (anchorMiddleRight so
-                         the input lands on the right of the row like the
+                         fs25_settingsTextInput profile (the input sits
+                         on the right of the row like the
                          MultiTextOption widgets below) plus the three required
                          children (bg ThreePartBitmap, icon box with edit
                          pencil). imeDescription / imeTitle drive the on-screen

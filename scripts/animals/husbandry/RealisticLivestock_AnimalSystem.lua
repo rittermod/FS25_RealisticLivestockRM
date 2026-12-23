@@ -56,7 +56,7 @@ local saleRotationWarnLatches = {
 --
 -- Why this exists: the restock loop calls createNewSaleAnimal up to
 -- math.random(10, maxDealerAnimals) times an hour and only checks for nil, so
--- every decline looked identical from the log. The hourly summary reports
+-- without these every decline looks identical in the log. The hourly summary reports
 -- "restocked 0 of N attempted", which says generation produced nothing but not
 -- WHICH of the three declines fired - and that distinction is the whole
 -- diagnosis.
@@ -371,14 +371,11 @@ function RealisticLivestock_AnimalSystem:loadAnimals(_, xmlFile, directory, cust
 					tostring(name), tostring(declaredClass))
 			end
 
-			-- Skip dataS-prefixed config reloads: RLRM ships its own bundled
-			-- animal configs (the superset of every base-game + DLC animal type),
-			-- and reloading the shipped dataS config over the top would drop
-			-- RLRM's additional models. Only clear+reload for map-mod overrides
-			-- (non-dataS configs).
-			-- ASSUMES: RLRM bundles configs for every base-game + DLC animal type.
-			-- If a new DLC adds an animal type, RLRM must update its bundled
-			-- configs to include it.
+			-- Skip dataS-prefixed config reloads: RLRM bundles its own config for
+			-- each of these types, and reloading the shipped one over the top would
+			-- drop RLRM's additional models. Only clear+reload for map-mod
+			-- overrides (non-dataS configs).
+			-- If a DLC adds an animal type, add its config to RLRM's bundle.
 			if string.startsWith(configFilename, "dataS") then
 				Log:trace("loadAnimals: skipping base game config reload for existing type '%s' (keeping %d models)",
 					name, #animalType.animals)
@@ -921,7 +918,7 @@ function RealisticLivestock_AnimalSystem:loadVisualData(superFunc, animalType, x
 
     -- Registry populate (Phase 1: RL bundle) or fill (Phase 2/3: map / bridge).
     -- The scope flag captures Phase-1 semantics regardless of where the bundle lives
-    -- on disk, so RLSettings.customAnimals power-users get the same fix as default users.
+    -- on disk, so RLSettings.customAnimals gets the same treatment as the default bundle.
     local typeName = animalType ~= nil and animalType.name or nil
     local idx = visualData.visualAnimalIndex
     if typeName ~= nil and idx ~= nil then
@@ -1661,9 +1658,7 @@ function AnimalSystem:_pickSaleAnimalAge(subType, averageBuyAge, maxBuyAge, rand
     Log:trace("_pickSaleAnimalAge: subType=%s union segments=%d avg=%s max=%s",
         subType.name, #union, tostring(averageBuyAge), tostring(maxBuyAge))
 
-    -- 2. Three skew buckets with today's weights and boundary formulae.
-    --    math.floor matches Lua 5.1 trunc-to-int semantics used by the
-    --    legacy inline picker (math.random(a, b) coerces via tonumber+floor).
+    -- 2. Three skew buckets. math.floor gives math.random whole-month bounds.
     local nearLo = math.floor(averageBuyAge * 0.85)
     local nearHi = math.floor(averageBuyAge * 1.15)
     local buckets = {
@@ -2055,7 +2050,7 @@ end
 ---   `listed-today` keep. Reads no genetics and consumes no roll.
 ---   `age`          rotate. At or over the absolute cap, whatever the genetics
 ---                  say. Consumes no roll.
----   `genetics`     the inherited retention roll, arithmetic unchanged.
+---   `genetics`     the retention roll: better genetics rotate off sooner.
 ---
 --- Malformed is tested BEFORE the AGE CAP on purpose: the cap alone would evict
 --- an unevaluable listing after two days with no diagnostic at all, which is
@@ -2140,9 +2135,8 @@ function AnimalSystem._shouldRotateSaleAnimal(animal, day, bandMidpoint, randomF
         return true, "malformed"
     end
 
-    -- Numeric traits only. The inherited loop tested `value ~= nil`, which `pairs`
-    -- can never falsify, so it admitted anything - and a string or table trait then
-    -- raised inside the arithmetic. Skipping non-numbers keeps a corrupt entry from
+    -- Numeric traits only: a string or table trait would raise inside the
+    -- arithmetic. Skipping non-numbers keeps a corrupt entry from
     -- taking the tick down, at the cost of computing the mean over the survivors; a
     -- table with NO numeric trait still lands in the malformed branch below.
     local geneticQuality = 0
@@ -2182,10 +2176,9 @@ function AnimalSystem._shouldRotateSaleAnimal(animal, day, bandMidpoint, randomF
         return true, "age"
     end
 
-    -- Inherited retention roll, arithmetic deliberately untouched. The 1.45 factor
-    -- is exactly the premium band's midpoint, which makes the expression a double
-    -- normalisation under that preset; that is inherited too, and retuning it is not
-    -- what bounds the runaway - the cap above is.
+    -- Retention roll. The 1.45 factor is exactly the premium band's midpoint, which
+    -- makes the expression a double normalisation under that preset. Do not retune it
+    -- to bound how long stock stays: the cap above does that.
     local threshold = (saleDay / day) / ((averageGenetics / bandMidpoint) * 1.45)
     local roll = (randomFn or math.random)()
     local shouldRotate = roll >= threshold
@@ -2236,7 +2229,7 @@ function AnimalSystem:onHourChanged()
                     -- Per-listing containment. This handler's whole body is one
                     -- safeCall xpcall, so an unguarded raise here would abort
                     -- rotation, restock AND the broadcast for every animal type -
-                    -- a harder freeze than the one being fixed, and a silent one.
+                    -- a silent freeze of the whole dealer.
                     -- Two defaults, not one: the failure branch returns them
                     -- positionally, so a single-element default would hand the
                     -- summary below a nil reason to special-case. The failure

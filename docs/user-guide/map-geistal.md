@@ -69,3 +69,4 @@ Animals already at the dealer stay for up to about 2 days. To get drakes and you
 - AI straws ignore breeding groups, so a rooster straw works on a duck and a drake straw on a hen.
 - 'Impregnatable animals in pen' can count females the male can't breed with, or show a count for a male that is too old.
 - The corrected rabbit descriptions are English in every language.
+- Geistal has its own chicken and duck models, so a pack that adds chicken breeds, such as the Chicken Breeds Pack, does not work here. See [Animal Packs](guide-animal-packs.md#not-all-packs-are-safe-to-combine).

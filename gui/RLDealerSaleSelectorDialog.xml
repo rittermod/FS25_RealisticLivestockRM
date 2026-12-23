@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!--
     RLDealerSaleSelectorDialog.xml
-    Dealer sale-availability selector (B2): a sectioned, single-line checkbox list.
+    Dealer sale-availability selector: a sectioned, single-line checkbox list.
     One SECTION header per subType; each ROW is one age stage: a small icon + age-range text
     ("N-M months") + checkbox (checked = currently buyable). OK returns the checked in-scope
     for-sale set; Back returns nil. Selection-out only - the dialog never mutates the
@@ -19,7 +19,7 @@
     MENU_ACTIVATE (Space, drives the LIST-WIDE select all/none), rlButtonSelectSection ->
     RL_SELECT_SECTION (KEY_s, the focused section only), buttonOK -> MENU_ACCEPT, buttonBack ->
     MENU_CANCEL. Geometry mirrors the husbandry picker's list/slider proportion, scaled to a taller
-    dialog (long list); confirmed by the per-open onOpen measurement log + the dev opener hot-reload.
+    dialog (long list); the onOpen log measures it on each open.
 -->
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
     <GuiElement profile="newLayer"/>
@@ -86,7 +86,7 @@
              these buttons size to their label text, so every toggle re-flows the row - the widest
              English state needs 740.8px against the 800px this box gets from an 850px dialog. The
              per-open geometry log measures the span against the container so a longer translation
-             cannot overflow it unnoticed. A second flow was tried and rejected: the base dialog
+             cannot overflow it unnoticed. Do not split it into two rows: the base dialog
              chrome reserves one row's height, so two rows fight it. -->
         <BoxLayout profile="fs25_dialogButtonBox" id="buttonsPC">
             <Button profile="rlButtonSelect" text="$l10n_button_select"

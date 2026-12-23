@@ -435,9 +435,9 @@ function RLFilterSerialization.readFilter(xmlFile, filterKey)
     local farmId = xmlFile:getInt(filterKey .. "#farmId")
     local version = xmlFile:getInt(filterKey .. "#version", 1)
 
-    -- usage axis: absent attr is the legacy-save case (#4) - silent default
+    -- usage axis: absent attr is the legacy-save case - silent default
     -- to ANY. Present-but-unknown attr is a corrupt-save or version-skew
-    -- case (#14 inbound boundary) - coerce to ANY + WARN via the validator.
+    -- case - coerce to ANY + WARN via the validator.
     local usageRaw = xmlFile:getString(filterKey .. "#usage")
     local usage
     if usageRaw == nil then

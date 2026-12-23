@@ -789,7 +789,7 @@
 
         All RLRM cow breeds carry a milk curve by design (beef breeds a smaller one), so all get
         cans - excluding a breed would silently drop it for a player who relies on it. The pallets
-        path is not lactation-gated (parity with base-HB cluster pallets): a dry or nulliparous
+        path is not lactation-gated, as on HB without RLRM: a dry or nulliparous
         adult cow still spawns cans. MILK and BUFFALOMILK already exist in HB's cow palletSpawner.
     -->
     <animal type="COW">
@@ -1069,7 +1069,7 @@
     <!--
         Config overrides: update animalType.configFilename for types where the map's
         3D model config has additional models beyond the base game config.
-        Without this, the C++ engine only loads base game models and map-specific
+        Without this, only the base game models load and map-specific
         visual indices (e.g. duck models at index 5-6) cause "invalid animal subtype" errors.
     -->
     <configOverrides>

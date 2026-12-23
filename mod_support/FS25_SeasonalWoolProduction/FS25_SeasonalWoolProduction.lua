@@ -29,7 +29,6 @@ ShimWoolCompat = {}
 --- top-level globals live at realGlobal[modName]; we read SWP through that
 --- because bare `g_seasonalWoolProduction` from inside RLRM's modEnv would
 --- never see SWP's write (SWP writes to its own modEnv, not realGlobal).
---- See wiki/patterns/sandbox-global-access.md + cross-mod-overrides.md.
 --- @return table|nil swp SWP's env table, or nil if SWP not loaded
 local function swpEnv()
     return _G[SWP_NAMESPACE]
@@ -77,11 +76,11 @@ function ShimWoolCompat.overwriteBody(self, superFunc, animals)
         -- A stable rate is required because SWP's seasonal payout formula
         -- expects per-sample rates that don't fluctuate hour-to-hour;
         -- handing it RLRM's volatile per-animal output (temp-gated, drifts
-        -- with individual ages, and gets wiped on save/load) caused SWP
-        -- to under-shoot wildly on observed shearing days. Trade-off: wool
-        -- yield no longer reflects per-animal genetics under this compat;
+        -- with individual ages, and gets wiped on save/load) would make
+        -- SWP under-shoot wildly on observed shearing days. Trade-off: wool
+        -- yield ignores per-animal genetics under this compat;
         -- every mature sheep contributes the same per-hour rate regardless
-        -- of breed quality. See spec Change Log for rationale.
+        -- of breed quality.
         local clusterSystem = self.spec_husbandryAnimals
             and self.spec_husbandryAnimals.clusterSystem
         local totalLitersPerHour = 0
@@ -166,13 +165,13 @@ function ShimWoolCompat.lateInstall(bridge)
     -- Save original BEFORE patching so tests + same-process scenarios can
     -- restore via RLModBridge.restoreOriginals(MOD_NAME).
     --
-    -- We DON'T patch calcHealthAdjustedRate anymore: SWP's
+    -- calcHealthAdjustedRate needs no patch: SWP's
     -- calcHealthAdjustedRate iterates animalsSpec.clusterSystem.clusters
     -- (the field), which RLRM keeps empty (per-individual animals live in
     -- clusterSystem.animals via the overridden :getClusters() method).
     -- With clusters empty, calcHealthAdjustedRate's loop iterates nothing,
     -- totalAnimals stays 0, and the function returns rawRate unchanged -
-    -- it self-degrades to identity. One less foreign function to maintain.
+    -- it self-degrades to identity.
     bridge.originalRefs[MOD_NAME] = {
         countMatureAnimals = swp.SeasonalWoolProduction.countMatureAnimals,
         _restoreMap = {
@@ -219,9 +218,8 @@ end
 Log:debug("ShimWoolCompat: source-loaded; spec-chain install pending")
 
 -- =====================================================================
--- LAST LINE: install the spec-registration append. Per the install-last
--- discipline (docs/architecture/mod-support-bridge.md), this line goes
--- AT THE END so any earlier source-time throw leaves zero partial install.
+-- LAST LINE: install the spec-registration append. It goes AT THE END so
+-- any earlier source-time throw leaves zero partial install.
 -- =====================================================================
 PlaceableHusbandryPallets.registerOverwrittenFunctions = Utils.appendedFunction(
     PlaceableHusbandryPallets.registerOverwrittenFunctions,

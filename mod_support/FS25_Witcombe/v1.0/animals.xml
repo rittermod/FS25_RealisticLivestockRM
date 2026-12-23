@@ -49,17 +49,16 @@
            Hereford appearance. The bridge keeps only the per-visual image
            attribute to surface Witcombe's custom dealer-menu thumbnails;
            visualAnimalIndex is omitted so RLRM's Phase-1 indices win
-           (RLMapBridge.lua:1300-1314 reads index and image independently).
+           (RLMapBridge.applySubTypeOverrides reads index and image independently).
 
          Highland Cattle: NO override at all. RLRM's Phase-1 indices 19/20/21
            already point at the real Highland models (cattleHighland.i3d).
            Witcombe's map-level animals.xml declares Highland at 16/17/18,
-           but Phase-2 loadSubTypes (AnimalSystem.lua:511-515) skips already-
+           but Phase-2 RealisticLivestock_AnimalSystem:loadSubTypes skips already-
            existing subtype names, so the map's <visual> block is dead code
            at runtime. Any bridge override here would point at non-Highland
            slots in RLRM's bundle (16/17/18 = Angus-mesh-with-Hereford-tile,
-           NOT Highland) - so the override is dropped and no subType blocks
-           are needed for Highland here.
+           NOT Highland), so add no Highland subType block here.
          ====================================================================== -->
     <animal type="COW">
         <!-- COW_HEREFORD: leaner heritage beef breed, premium pricing, and a young-beef
@@ -230,11 +229,10 @@
 
         <!-- COW_HIGHLAND_CATTLE / BULL_HIGHLAND_CATTLE: no override needed.
              RLRM Phase-1 indices 19/20/21/21 already point at the real Highland
-             models (cattleHighland.i3d). A previous bridge override remapped
-             Highland to indices 16/17/18 - the slots RLRM uses for Hereford
-             (Angus mesh + Hereford texture tile + node-hiding), not Highland -
-             which made adult Highlands render as the small Angus calf model.
-             That override is no longer present. -->
+             models (cattleHighland.i3d). Do not remap Highland to 16/17/18:
+             RLRM uses those slots for Hereford (Angus mesh + Hereford texture
+             tile + node-hiding), so adult Highlands would render as the small
+             Angus calf model. -->
 
         <!-- COW_JERSEY: small-frame, drought-efficient heritage dairy. Override applies
              these adjustments (each value chosen to preserve breed signature endpoints):
@@ -983,8 +981,7 @@
     <!-- ======================================================================
          RABBIT: New male subtype + pregnancy/weight + doe-input overrides.
 
-         The overrides in this section are pre-release bork-fixes, NOT a
-         modernisation pass. They address concrete gameplay bugs:
+         The overrides in this section fix concrete gameplay bugs only:
            - navMesh h=0.3, r=0.2 yields absurd derived weights: max=45,
              target=18. Real domestic rabbits: 2-5kg. Weight override
              corrects this.
@@ -997,20 +994,16 @@
            - Type-level pregnancy avg=4 / max=8 sets a sensible litter
              distribution.
 
-         Modernisation runbook does NOT apply to RABBIT, by design:
+         No other RABBIT values are tuned here, by design:
            - The RLRM bundle defines no rabbit subtype, so there is no
              RL donor pattern to scale toward.
            - Base-game vanilla also defines no rabbit (Witcombe-defined
              species).
-           - Cross-species mass-ratio scaling (e.g. rabbit_straw =
-             0.055 x sheep_straw) is forbidden: numbers must come from a
-             real source XML, not an invented ratio.
-           - Adding rabbit output curves (manure / liquidManure / wool /
-             meat) is a feature change, not a modernisation. Out of scope.
-
-         Future agents: do not "modernise" this section by inventing
-         scaled-from-cross-species values. If a future RLRM release adds
-         authoritative rabbit data, re-evaluate at that point.
+           - Never scale from another species by mass (such as rabbit_straw
+             = 0.055 x sheep_straw): numbers must come from a real source
+             XML, not an invented ratio.
+           - RLRM adds no rabbit output curves (manure / liquidManure / wool /
+             meat).
          ====================================================================== -->
     <animal type="RABBIT">
         <pregnancy average="4" max="8"/>

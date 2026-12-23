@@ -1,6 +1,5 @@
 -- RmFontManager.lua
 -- Adapted from FS25_FontLibrary - 3D linked text subset only.
--- All 2D rendering, UI, and settings code removed.
 
 RmFontManager = {}
 

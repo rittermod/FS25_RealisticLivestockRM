@@ -808,9 +808,9 @@ function RLMenuHerdsmanFrame:refreshRuleDetail(stored)
     setRowVisible(self.ruleBudgetPercentageRow, bvis.percentage)
 
     -- Re-seat the toggles now that visibility is final. The value pushes above ran while the
-    -- rows still carried the PREVIOUS rule's visibility, and setState short-circuits on an
-    -- unchanged state, so a hidden or same-value push leaves the slider stranded. A hidden
-    -- toggle is left alone: it gets no update(dt), and re-seats when it next shows.
+    -- rows still carried the PREVIOUS rule's visibility, and a push to a hidden toggle, or of
+    -- an unchanged state, leaves the slider stranded. A hidden toggle is left alone: it
+    -- re-seats when it next shows.
     local seatWasPopulating = self.isPopulating
     self.isPopulating = true
     local seatOk, seatErr = pcall(function()
@@ -946,9 +946,8 @@ function RLMenuHerdsmanFrame:refreshRuleDetail(stored)
         self:applyRowReason(field, issue)
         if issue ~= nil then reasonMarks[#reasonMarks + 1] = field .. "=" .. issue end
     end
-    -- ORDER IS LOAD-BEARING and pinned outside this file: the reason marks reach the debug
-    -- line in the order these calls run, and an ordered log assertion requires husbandries
-    -- before filter. Reordering for readability turns that red with no signal here.
+    -- ORDER MATTERS: the reason marks reach the debug line in the order these calls run.
+    -- Keep husbandries before filter.
     tip("operation")
     tip("name")
     tip("enabled", enabledState)
@@ -2183,8 +2182,8 @@ end
 --- Refresh only when the frame is currently open. Called by the RLHerdsmanRule{Create,Update,
 --- Delete,State}Event:run handlers AND the RLFilter{Create,Update,Delete}Event:run handlers
 --- (a remote filter rename/delete changes rule filter-summaries) so remote mutations re-render
---- without reopening the menu. Idempotent (Pattern-A guarantees the originator never enters its
---- own CRUD run()). Mirrors RLMenuSettingsFrame:refreshIfOpen.
+--- without reopening the menu. Idempotent (the originator never enters its own CRUD run()).
+--- Mirrors RLMenuSettingsFrame:refreshIfOpen.
 function RLMenuHerdsmanFrame:refreshIfOpen()
     if self.isFrameOpen then
         Log:debug("RLMenuHerdsmanFrame:refreshIfOpen: refreshing")

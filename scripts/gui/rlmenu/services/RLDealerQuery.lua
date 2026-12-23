@@ -5,9 +5,8 @@
       * list sale animals currently available at the dealer for a given type
       * group into SmoothList sections (diseased-first + per-subtype)
 
-    Mirrors the shape of RLAnimalQuery (husbandry-side) without depending on
-    it, so Buy can diverge in small ways (e.g., Animal-object items instead
-    of AnimalItemStock cluster wrappers).
+    Independent of RLAnimalQuery (husbandry-side). List items are
+    AnimalItemStock wrappers around the dealer's Animal objects.
 ]]
 
 RLDealerQuery = {}

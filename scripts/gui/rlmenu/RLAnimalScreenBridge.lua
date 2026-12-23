@@ -2,7 +2,7 @@ local Log = RmLogging.getLogger("RLRM")
 
 --- Routing seam for every `AnimalScreen.show` shape, the standalone trailer activatable, and
 --- any direct `showGui` open - the EPP butcher among them, which bypasses `show` and so is
---- caught at `onOpen`. Lives OUTSIDE the legacy monolith so the redirects outlive its teardown.
+--- caught at `onOpen`.
 ---
 --- NO VANILLA FALLBACK: every path attempts an RLMenu open and none calls `superFunc`, with
 --- anything unrecognized landing on the default view. A nil `g_rlMenu` is the only state
@@ -35,10 +35,9 @@ local function openDefaultView(reason, context)
 end
 
 
---- Make the displaced screen CLOSABLE before anything tries to close it. Base-game onClose
---- calls `controller:reset()` first, so a duck-typed controller with no `reset` raises there
---- and skips the input restore below it, stranding the player on a screen neither the
---- redirect nor Esc can clear - both travel that same onClose. Injecting a no-op onto the
+--- Make the displaced screen CLOSABLE before anything tries to close it. Closing it with a
+--- duck-typed controller that has no `reset` raises an error and strands
+--- the player on a screen neither the redirect nor Esc can clear. Injecting a no-op onto the
 --- caller's table is the smallest fix; a real subclass resolves `reset` through its
 --- metatable, so the nil test never fires for one.
 --- @param controller table|nil  whatever the foreign caller pre-assigned
@@ -90,7 +89,7 @@ end
 --- @param husbandry table|nil animal-husbandry placeable (own-pen / pen-trailer shapes)
 --- @param vehicle table|nil livestock-trailer vehicle (trailer shapes)
 --- @param isDealer boolean|nil true for the dealer trailer walk-up; ignored for the
----   husbandry-present and no-argument leaves, as the trigger ignores it there too
+---   husbandry-present and no-argument leaves
 function RLAnimalScreenBridge.show(husbandry, vehicle, isDealer)
     if g_rlMenu == nil then
         Log:warning("AnimalScreen.show: g_rlMenu nil, no-op (never vanilla)")
@@ -100,7 +99,7 @@ function RLAnimalScreenBridge.show(husbandry, vehicle, isDealer)
     if husbandry ~= nil then
         if vehicle ~= nil then
             -- Pen-trailer: a livestock trailer triggered AT a real animal pen. Opens the Transfer
-            -- tab, firing the same AnimalMoveEvent legacy did.
+            -- tab.
             if vehicle.spec_livestockTrailer ~= nil and husbandry.spec_husbandryAnimals ~= nil then
                 Log:info("AnimalScreen.show: pen-trailer -> RLMenu (mode=trailer counterpart=pen)")
                 RLMenu.openFromBridge(nil, RLMenu.MODE_TRAILER,
@@ -125,16 +124,15 @@ function RLAnimalScreenBridge.show(husbandry, vehicle, isDealer)
             return
         end
     elseif vehicle ~= nil then
-        -- Trailer at a dealer, or a standalone world trigger: the Transfer tab against the
-        -- matching counterpart, firing the same events legacy did. A non-livestock vehicle falls
-        -- to the default view below.
+        -- Trailer at a dealer, or a standalone world trigger: opens against the matching
+        -- counterpart. A non-livestock vehicle falls to the default view below.
         if vehicle.spec_livestockTrailer ~= nil then
             openTrailerCounterpart(vehicle, isDealer, "no-husbandry trailer shape")
             return
         end
     else
         -- Dealer shape: the shop "Buy Animals" button and the on-foot no-husbandry trigger.
-        -- Anchors the Buy tab in dealer mode; same AnimalBuyEvent legacy fired.
+        -- Anchors the Buy tab in dealer mode.
         Log:info("AnimalScreen.show: dealer-shape -> RLMenu (page=1 mode=dealer)")
         RLMenu.openFromBridge(1, RLMenu.MODE_DEALER)
         return
@@ -186,8 +184,7 @@ function RLAnimalScreenBridge.onOpen(self, _superFunc, ...)
 
     -- BEFORE any branch below, because every one of them ends with this screen displaced - the
     -- successful swap closes it through `showGui("RLMenu")` and both refusal paths through
-    -- `closeVanillaScreen`. All three travel base `onClose`, so a controller without `reset`
-    -- strands the player whichever way this call goes.
+    -- `closeVanillaScreen`. A controller without `reset` strands the player on all three.
     ensureDisplacedScreenCanClose(controller)
 
     if not RLAnimalScreenBridge.isEPPControllerShape(controller) then

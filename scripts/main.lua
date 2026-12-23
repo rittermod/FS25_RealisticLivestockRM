@@ -271,7 +271,7 @@ source(modDirectory .. "scripts/gui/rlmenu/services/RLTrailerWorldService.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLTransferWorldAdapter.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLTransferEppAdapter.lua")
 source(modDirectory .. "scripts/gui/rlmenu/RLMenu.lua")
--- Last in 13b: the sole installer of the AnimalScreen.show and LivestockTrailerActivatable.run
+-- Last in this section: the sole installer of the AnimalScreen.show and LivestockTrailerActivatable.run
 -- overrides, and it reads RLMenu's constants at load.
 source(modDirectory .. "scripts/gui/rlmenu/RLAnimalScreenBridge.lua")
 
@@ -325,6 +325,7 @@ source(modDirectory .. "scripts/events/AnimalMonitorEvent.lua")
 source(modDirectory .. "scripts/events/AnimalNameChangeEvent.lua")
 source(modDirectory .. "scripts/events/AnimalPregnancyEvent.lua")
 source(modDirectory .. "scripts/events/AnimalUpdateEvent.lua")
+source(modDirectory .. "scripts/events/AnimalConditionEvent.lua")
 source(modDirectory .. "scripts/events/RL_BroadcastSettingsEvent.lua")
 source(modDirectory .. "scripts/events/RL_ResetDealerEvent.lua")
 

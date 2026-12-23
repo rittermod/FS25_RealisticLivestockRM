@@ -2,7 +2,7 @@
     RLFilterUpdateEvent.lua
     Network event for whole-object replacement of a saveable filter.
 
-    Pattern A: the caller (RLFilterService:update) MUST mutate local state BEFORE calling
+    The caller (RLFilterService:update) MUST mutate local state BEFORE calling
     sendEvent; run() applies the mutation on every receiver that is not the original
     sender, and the server rebroadcasts with ignoreConnection=sender.
 

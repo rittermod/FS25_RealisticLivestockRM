@@ -12,10 +12,9 @@
     reserves the header band - so keeping it preserves the editor's anchor
     context and the list/editor's clearance below the header.
 
-    The list binds to the real rule registry (F3) and the right pane hosts the
-    rule editor (F4b: name / operation / enabled / op-params + read-only filter
-    and husbandries summaries), with the filter / husbandry pickers and the
-    action bar wired.
+    The list binds to the rule registry. The right pane hosts the rule editor:
+    name, operation, op-params, the button rows that open the filter, husbandry
+    and destination pickers, and the enabled toggle.
 -->
 <GUI name="RLMenuHerdsmanFrame">
     <GuiElement profile="fs25_menuContainer">
@@ -31,9 +30,7 @@
 
         <!-- Content wrapper (the kept subCategoryPages[2]-role container). No
              tab bar sits above it, so the master-detail occupies the band the
-             tab-bar chrome held in the Settings frame. Final top offset is
-             confirmed by the onFrameOpen measurement log and tuned with the
-             dev hot-reload, not eyeballed. -->
+             tab-bar chrome held in the Settings frame. -->
         <GuiElement profile="rlMenu_herdsmanContentContainer" id="herdsmanContentContainer">
 
             <!-- Master: rule list sidebar (410px). Mirrors filtersListContainer. -->
@@ -70,34 +67,30 @@
                  rlMenu_filterEditorContainer profile, which stretches both
                  axes inside this wrapper and trims width by the sidebar's
                  410px so the right edge aligns with the wrapper's right edge.
-                 Shell carries only the empty-state text; the editor rows and
-                 conditions list are a later slice. -->
+                 Holds the empty-state text and the editor rows. -->
             <GuiElement profile="rlMenu_filterEditorContainer" id="ruleEditorContainer">
                 <Text profile="fs25_animalListEmptyText"
                       id="ruleEditorEmpty"
                       text="$l10n_rl_menu_herdsman_empty_editor"/>
 
-                <!-- Rule editor (D4 order). Mirrors settingsFrame.xml
+                <!-- Rule editor. Mirrors settingsFrame.xml
                      filterEditorLayout SHAPE: a fs25_settingsLayout ScrollingLayout of
-                     fs25_multiTextOptionContainer rows, each wrapping ONE base-game
-                     settings widget + its title. Each row container carries an id so
+                     fs25_multiTextOptionContainer rows, each wrapping ONE settings
+                     widget + its title. Each row container carries an id so
                      RLMenuHerdsmanFrame:refreshRuleDetail can setVisible the whole ROW
                      (widget + title together) from getParamVisibility - hiding the bare
-                     widget would leave its title dangling. The Filter row is an in-row
-                     rl_settingsButton (button-as-value) that opens the single-select filter
-                     picker; the Husbandries row stays a read-only value Text right-aligned in
-                     the widget column (its picker is a later slice). Both keep the settings-row
-                     style so they tint + align with the editable rows.
+                     widget would leave its title dangling. The Filter, Husbandries and
+                     Destination rows are in-row rl_settingsButtons (button-as-value) that open
+                     their pickers. They keep the settings-row style so they tint + align with
+                     the other rows.
                      Fills the right pane (100% height); with per-operation visibility only
-                     ~8 rows show at once, so it rarely scrolls. Exact vertical fit is
-                     confirmed by the onFrameOpen / refresh measurement log + the dev hot-
-                     reload (RLMenu.DEV_RELOAD_XML), not eyeballed. -->
+                     ~8 rows show at once, so it rarely scrolls. -->
                 <ScrollingLayout profile="fs25_settingsLayout" id="ruleEditorLayout"
                                  size="100% 100%"
                                  position="0px 0px">
 
                     <!-- Per-row help line: each row's tooltip Text lives INSIDE its value
-                         widget (the legacy rl_aiTooltip home in AnimalScreen.xml) - the row container
+                         widget - the row container
                          clips to its own bounds, so the right-margin tooltip must hang off the
                          non-clipping widget, not the row. rlMenu_herdsmanRowTooltip (anchorMiddleRight)
                          pins it to the widget's right edge + a margin offset; the frame grabs it
@@ -121,7 +114,7 @@
                         <Text profile="fs25_settingsMultiTextOptionTitle" text="$l10n_rl_menu_filters_editor_title_name"/>
                     </Bitmap>
 
-                    <!-- Operation (5-state; reuses F3's section labels) -->
+                    <!-- Operation: its option texts reuse the rule list's section labels -->
                     <Bitmap profile="fs25_multiTextOptionContainer" id="ruleOperationRow">
                         <MultiTextOption profile="fs25_settingsMultiTextOption" id="ruleOperationSelector" onClick="onRuleOperationChanged">
                             <Text profile="rlMenu_herdsmanRowTooltip" name="tooltip"/>
