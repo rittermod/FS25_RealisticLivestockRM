@@ -39,8 +39,7 @@ local LOG_PREFIX = "[herdsmanMessages]"
 ---
 --- Every id here is one link of a three-link chain - ID_FAMILY -> RLMessage[id] ->
 --- rl_message_<text> - and nothing in the runtime gates it: a break at the second link discards the
---- player's saved messages at load, a break at the third renders the missing-key fallback. The
---- registry cross-check in the dual-run suite walks this table and asserts both links.
+--- player's saved messages at load, a break at the third renders the missing-key fallback.
 local ID_FAMILY = {
     sell = {
         exec = { single = "AI_MANAGER_SOLD_SINGLE",   multiple = "AI_MANAGER_SOLD_MULTIPLE",   amountField = "amountGained" },
@@ -150,7 +149,7 @@ local function appendExtras(args, extras)
     return args
 end
 
--- Exposed for the dual-run suite.
+-- Exposed for tests.
 RLHerdsmanMessages._isFiniteNumber = isFiniteNumber
 RLHerdsmanMessages._copyArgs       = copyArgs
 RLHerdsmanMessages.ID_FAMILY       = ID_FAMILY
@@ -246,7 +245,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney, nameOf)
                 elseif n < 1 then
                     addSkip(row, "count-below-one:" .. tostring(countSource), "debug")
                 else
-                    local count = math.floor(n)         -- fractional (corrupt) -> floor; legacy counts are integers
+                    local count = math.floor(n)         -- fractional (corrupt) -> floor; a valid count is an integer
                     local single = count == 1
                     local id = single and idSet.single or idSet.multiple
                     -- The count rides as a STRING, the canonical RL message arg type: readStream

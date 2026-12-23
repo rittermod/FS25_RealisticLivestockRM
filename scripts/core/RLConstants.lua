@@ -1,6 +1,6 @@
 -- RLConstants.lua
 -- Shared constants used across the mod (area codes, days per month, marks,
--- etc.). Extracted from RealisticLivestock.lua to break reverse dependency.
+-- etc.), in their own file so no module depends on RealisticLivestock.lua for them.
 
 RLConstants = {}
 
@@ -205,10 +205,9 @@ RLConstants.DEWAR_QUANTITIES = {
 -- Genetics domain bounds. Every genetics trait value the mod generates, stores
 -- or transports lives in [GENETICS_MIN, GENETICS_MAX]. This is the intended one
 -- home for the domain: RLGeneticsDraw reads these rather than carrying its own
--- copies, and new consumers are expected to do the same. Retrofitting the
--- literals that predate this constant is tracked separately and NOT done yet,
--- so hardcoded 0.25 / 1.75 / 1.5 still survive across the tree. GENETICS_SPAN is
--- DERIVED, never a literal, so it cannot drift from the bounds it summarises.
+-- copies, and new consumers are expected to do the same. Older code still
+-- holds the literals 0.25 / 1.75 / 1.5. GENETICS_SPAN is DERIVED, never a
+-- literal, so it cannot drift from the bounds it summarises.
 RLConstants.GENETICS_MIN = 0.25
 RLConstants.GENETICS_MAX = 1.75
 RLConstants.GENETICS_SPAN = RLConstants.GENETICS_MAX - RLConstants.GENETICS_MIN
@@ -220,10 +219,8 @@ RLConstants.GENETICS_SPAN = RLConstants.GENETICS_MAX - RLConstants.GENETICS_MIN
 --
 -- The same numbers already appear in the old-age death mechanic, in two places:
 -- AnimalHealth.getOldAgeRange and
--- RealisticLivestock.calculateOldAgeMonthlyAnimalDeaths. This table is a THIRD
--- copy and nothing compares the three - both of those hold their numbers inline
--- in an if/elseif chain, and a test reads only the getter's resulting chance -
--- so a change here has to be made in all three by hand.
+-- RealisticLivestock.calculateOldAgeMonthlyAnimalDeaths. Nothing compares the
+-- three copies, so a change here has to be made in all three by hand.
 --
 -- A type absent from this table has no entry rather than a default, matching
 -- what the two authorities do with an unrecognised type: they leave it at a

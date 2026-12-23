@@ -418,9 +418,8 @@ RLAnimalQuery.SLOT_NAMES = {
     "statusIcon4", "statusIcon5", "statusIcon6",
 }
 
---- Dev-only: emit every icon on every row, so a layout spike can measure a full row
---- without hunting for an animal in each state, and a misspelled slot shows up as a gap.
---- Never commit true - the suite enforces that, since the asserts redden while it is set.
+--- Dev-only: emit every icon on every row, to check the full-row layout; a misspelled
+--- slot shows up as a gap. Keep false in releases.
 RLAnimalQuery.DEV_FORCE_ALL_ICONS = false
 
 --- Resolve 0-5 status icons for a row, ordered for right-justified rendering: disease,
@@ -509,8 +508,8 @@ function RLAnimalQuery.applyStatusIconSlots(cell, slotNames, icons)
                 slot:setImageSlice(GuiOverlay.STATE_SELECTED, def.slice)
                 slot:setImageSlice(GuiOverlay.STATE_HIGHLIGHTED, def.slice)
                 slot:setImageColor(GuiOverlay.STATE_NORMAL, def.r, def.g, def.b)
-                -- Bitmap gamma workaround: 0.015/0.017/0.015 produces #212321
-                -- matching card text (preset_fs25_colorMainDark renders #0E0E0D via bitmaps).
+                -- Matches the card text: preset_fs25_colorMainDark comes out too dark
+                -- on a bitmap.
                 slot:setImageColor(GuiOverlay.STATE_SELECTED, 0.015, 0.017, 0.015)
                 slot:setImageColor(GuiOverlay.STATE_HIGHLIGHTED, 0.015, 0.017, 0.015)
                 slot:setVisible(true)

@@ -39,7 +39,7 @@ xychart-beta
 
 Nothing in the mod pulls animals back towards a population average: offspring always centre on their own parents. The one limit is the top of the scale. Parents up there have little room above them and plenty below.
 
-In the mod, breeding two "Extremely High" productivity cows will produce calves that are above average - but many of them will be "Very High" rather than "Extremely High." A calf that would land above the ceiling stops there, so the calves of such a pair average a little below their parents. A mid-range herd has no such limit: its average stays where it is and the animals just spread wider.
+In the mod, breeding two "Extremely high" productivity cows will produce calves that are above average - but many of them will be "Very high" rather than "Extremely high." A calf that would land above the ceiling stops there, so the calves of such a pair average a little below their parents. A mid-range herd has no such limit: its average stays where it is and the animals just spread wider.
 
 ### Where you'll notice it first
 
@@ -179,7 +179,7 @@ Ritter can do part 2 but not part 1. The animal pack system makes it possible fo
 
 ### Map-based animals
 
-When a map includes its own animal types or breeds, the mod can add built-in support with full breeding and reproduction. **[Hof Bergmann](map-hof-bergmann.md)** adds exotic animal *species* (ducks, geese, cats, rabbits, alpacas, quail). **[Witcombe](map-witcombe.md)** instead adds new *breeds* within the standard cow, pig, sheep, and rabbit types (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) - and corrects Hereford on the map with a heritage profile. **[Le Mechet](map-le-mechet.md)** adds French cattle breeds (Charolais, Montbeliarde, Simmental, Vosgienne). **[Geistal](map-geistal.md)** adds a drake for its ducks and corrects rabbit breeding.
+When a map includes its own animal types or breeds, the mod can add built-in support with full breeding and reproduction. **[Witcombe](map-witcombe.md)** adds new *breeds* within the standard cow, pig, sheep, and rabbit types (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester) - and corrects Hereford on the map with a heritage profile. **[Le Mechet](map-le-mechet.md)** adds French cattle breeds (Charolais, Montbeliarde, Simmental, Vosgienne). **[Geistal](map-geistal.md)** adds a drake for its ducks and corrects rabbit breeding. **[Hof Bergmann](map-hof-bergmann.md)** instead adds exotic animal *species* (ducks, geese, cats, rabbits, alpacas, quail).
 
 The mod uses **version-aware map support**. It detects which version of a supported map you have installed and loads the matching configuration automatically. This means:
 
@@ -238,6 +238,32 @@ A few things worth knowing:
 - **In multiplayer it is server-wide and admin-only** - other players see the setting but cannot change it.
 
 Don't confuse this with **Genetics Display**, which only changes whether genetics numbers are shown in animal names. It has no effect on what the dealer offers.
+
+---
+
+## How do I buy many animals of the same kind?
+
+**Short answer:** There is no order for a fixed number of one breed, but you can fill the dealer with the kind you want and buy many at once.
+
+1. Open RL Menu -> **Settings** and set **Max Dealer Animals** to 200. The limit counts for each animal type.
+2. Press **Choose Animals For Sale** and untick the breeds and age groups you don't want. When you press **OK**, the dealer restocks with only the kinds you left ticked.
+3. On the **Buy** tab, tick the animals you want with **A** and buy them together.
+
+In multiplayer, only an admin can change these settings, and they change the dealer for everyone.
+
+To keep buying over time, give the [Herdsman](guide-herdsman.md) a **Buy** task. It buys animals that match a saved filter every day, up to the number and the budget you set.
+
+---
+
+## Why did my animals' weights and prices change after I updated to version 1.5?
+
+**Short answer:** Version 1.5 gave every breed its real weight and growth, and a new way to set prices. Animals from an older save need time to reach their new weights.
+
+- **Weights:** animals in your pens move toward the new normal weight for their age. Some take many months. Until then, those that sell for meat sell above or below what they will be worth. Animals at the dealer keep their old weight until they are sold or replaced.
+- **Prices:** an animal now sells for the highest of its meat, breeding and production value. The fixed extras for pregnancy, lactation and castration are gone. See the [Animal Values Guide](guide-animal-values.md).
+- **Horses and alpacas:** their prices now follow real prices by age, and fall in old age.
+- **Filters and tasks:** saved filters and Herdsman tasks with a **Weight** condition may need new numbers.
+- **Animal packs:** a pack made before 1.5 can give its breeds odd weights and prices - see [Packs made before version 1.5](guide-animal-packs.md#packs-made-before-version-15).
 
 ---
 

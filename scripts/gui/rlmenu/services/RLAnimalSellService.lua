@@ -100,8 +100,8 @@ function RLAnimalSellService.getAnimalName(animal)
 end
 
 
---- Build the single-animal confirmation text using base-game namedFormat pattern.
---- Packs type + name into {animalType} to match AnimalScreenDealerFarm:getApplyTargetConfirmationText.
+--- Build the single-animal confirmation text. Packs type + name into {animalType}, because
+--- the text has no placeholder for the name.
 --- @param animal table Animal/cluster object
 --- @param price number Sell price (positive)
 --- @param fee number Transportation fee (positive)
@@ -202,8 +202,8 @@ end
 function RLAnimalSellService.filterSellableAnimals(source, animals, validate)
     local result = { valid = {}, rejected = {}, firstErrorCode = nil }
 
-    -- Net-new nil guard (mirror the Buy filter): a caller whose trailer context
-    -- resolved no animals gets the empty result, never a crash.
+    -- A caller whose trailer context resolved no animals gets the empty result,
+    -- never a crash.
     if animals == nil then
         Log:debug("RLAnimalSellService.filterSellableAnimals: nil animals -> empty result")
         return result

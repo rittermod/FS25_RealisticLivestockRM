@@ -17,8 +17,8 @@ local Log = RmLogging.getLogger("RLRM")
 -- Store mod directory at source time (g_currentModDirectory only valid during source())
 local modDirectory = g_currentModDirectory
 
---- Dev-only layout spike: cycle every severity down the rows so each icon shape is on screen.
---- Never commit true.
+--- Development only: cycle every severity down the rows so each icon shape is on screen.
+--- Keep false in releases.
 RLMenuMessagesFrame.DEV_FORCE_ALL_SEVERITIES = false
 
 --- Row-index cycle the dev switch uses, one of each severity.
@@ -96,15 +96,14 @@ function RLMenuMessagesFrame:onFrameOpen()
 
     -- Acknowledge unread state for every pen on the local farm. Iterating
     -- all placeables (not just rows that contributed to the list) is
-    -- intentional - saves carrying the pre-fix stale flag (flag=true,
+    -- intentional - saves carrying a stale flag (flag=true,
     -- spec.messages empty) auto-heal on first open.
     Log:trace("RLMenuMessagesFrame:onFrameOpen: clearing unread flags for farmId=%s",
         tostring(self.farmId))
     RLMessageService.markAllReadForFarm(self.farmId)
 
-    -- Explicit focus required for multi-tab TabbedMenu navigation (Fresh
-    -- mod pattern). Without this, FocusManager auto-layout can resolve
-    -- arrow keys to elements in other tabs' frames.
+    -- Explicit focus required for multi-tab navigation: without it the arrow
+    -- keys can move to elements in other tabs' frames.
     if self.messagesList ~= nil then
         FocusManager:setFocus(self.messagesList)
     end

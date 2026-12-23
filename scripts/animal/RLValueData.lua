@@ -4,7 +4,8 @@
     genetics-index weights) and per-subtype money anchors, read from the value* elements of an animals XML.
     One reader serves the bundle, map, map-bridge and pack layers; each layer merges onto the current data,
     and a refused value never overwrites. resolve() overlays type and subtype data for one subtype and
-    derives a missing anchor from its sellPrice curve. Pure: no g_* reads; RLAnimCurveLoader and
+    derives a missing anchor from its sellPrice curve. meatFault() and herdFault() are the one completeness check:
+    resolve() warns from it and RLAnimalValue refuses from it. Pure: no g_* reads; RLAnimCurveLoader and
     RLWeightCurve are read at call time.
 ]]
 
@@ -28,6 +29,17 @@ local HERD_ATTRS = { { "anchorAgeMonth" }, { "premium" }, { "openFromMonth" }, {
     { "openCow" }, { "openNoBidMonth" }, { "youngAtFootMonths" }, { "youngAtFoot" }, { "upliftFromMonth" },
     { "layingEndMonth" }, { "maleHerdScale" }, { "dairyMale" }, { "producerShare" } }
 local ANCHOR_ATTRS = { "meat", "herd" }
+
+-- Fields each mode's formula reads; a mode missing one cannot be priced.
+local CLASS_FIELDS = {
+    status = { "female", "male", "bullFromMonth" },
+    slide = { "primeEndMonth", "cullFromMonth", "female", "male" }
+}
+local OLD_AGE_FIELDS = {
+    step = { "fromMonth", "factor" },
+    window = { "startMonth", "endMonth", "floor" }
+}
+local NO_MEAT_ANCHOR = "no meat anchor"
 
 
 local function isFinite(v)
@@ -310,7 +322,130 @@ local function overlay(dst, src)
 end
 
 
---- Resolve one subtype: type data overlaid by subtype data, the finish weight and both anchors.
+--- The first field of names that tbl lacks, or nil when it carries all of them.
+local function firstMissing(tbl, names)
+    for _, name in ipairs(names or {}) do
+        if tbl[name] == nil then
+            return name
+        end
+    end
+    return nil
+end
+
+
+--- Age of the first curve key whose value is at or above 1, or nil.
+---@param curve table a herd curve
+---@return number|nil ageMonth the key's age in months
+function RLValueData.firstFullAge(curve)
+    for _, key in ipairs(curve.keyframes) do
+        if key[1] >= 1 then
+            return key.time
+        end
+    end
+    return nil
+end
+
+
+--- The first gap that stops a resolved table being priced for meat; RLAnimalValue refuses on it.
+---@param r table the resolved table
+---@return string|nil fault the element and field at fault, or nil when it can be priced
+function RLValueData.meatFault(r)
+    if r.meatAnchor == nil then
+        return NO_MEAT_ANCHOR
+    end
+    if not (r.finishWeight ~= nil and r.finishWeight > 0) then
+        return "finish weight not above 0: " .. tostring(r.finishWeight)
+    end
+    local class, oldAge = r.class, r.oldAge
+    local missing = firstMissing(class, CLASS_FIELDS[class.mode])
+    if missing ~= nil then
+        return "valueClass mode " .. tostring(class.mode) .. " lacks " .. missing
+    end
+    if class.mode == "slide" and not (class.cullFromMonth - class.primeEndMonth > 0) then
+        return "valueClass span not above 0: cullFromMonth " .. tostring(class.cullFromMonth) .. ", primeEndMonth "
+            .. tostring(class.primeEndMonth)
+    end
+    missing = firstMissing(oldAge, OLD_AGE_FIELDS[oldAge.mode])
+    if missing ~= nil then
+        return "valueOldAge mode " .. tostring(oldAge.mode) .. " lacks " .. missing
+    end
+    if oldAge.mode == "window" and not (oldAge.endMonth - oldAge.startMonth > 0) then
+        return "valueOldAge span not above 0: endMonth " .. tostring(oldAge.endMonth) .. ", startMonth "
+            .. tostring(oldAge.startMonth)
+    end
+    return nil
+end
+
+
+--- The first gap that stops a resolved table being valued for breeding or production; RLAnimalValue refuses on it.
+---@param r table the resolved table
+---@param female boolean whether the animal is a female
+---@return string|nil fault the element and field at fault, or nil when it can be valued
+function RLValueData.herdFault(r, female)
+    local herd = r.herd or {}
+    if r.herdCurve == nil then
+        return "no valueHerdCurve for its sex and family"
+    end
+    if r.herdReference == nil then
+        return "valueHerdCurve lacks reference"
+    end
+    if female then
+        if r.herdAnchor == nil then
+            return "no herd anchor"
+        end
+        if r.herdAnchorAgeMonth == nil then
+            return "valueHerd lacks anchorAgeMonth"
+        end
+        if herd.uplift ~= "full" then
+            if r.meatAnchor == nil then
+                return NO_MEAT_ANCHOR
+            end
+            if herd.upliftFromMonth == nil then
+                return "valueHerd uplift ramp lacks upliftFromMonth"
+            end
+        end
+    else
+        if r.meatAnchor == nil then
+            return NO_MEAT_ANCHOR
+        end
+        if herd.maleHerdScale ~= nil and RLValueData.firstFullAge(r.herdCurve) == nil then
+            return "valueHerd maleHerdScale needs a valueHerdCurve key at or above 1"
+        end
+    end
+    return nil
+end
+
+
+--- The faults resolve() warns about, leaving out a missing anchor, which has its own warning.
+---@param r table the resolved table
+---@param female boolean whether the subtype is a female
+---@return string|nil meatFault the meat side's fault, or nil
+---@return string|nil herdFault the herd side's fault, or nil
+function RLValueData.reportableFaults(r, female)
+    local meatFault = nil
+    if r.meatAnchor ~= nil then
+        meatFault = RLValueData.meatFault(r)
+    end
+
+    -- No herd curve is a gap only beside an authored herd anchor (a horse or an alpaca has neither).
+    if r.herdCurve == nil and r.herdAnchorSource ~= "authored" then
+        Log:trace("ValueData.reportableFaults: no herd curve and no authored herd anchor, herd side not checked")
+        return meatFault, nil
+    end
+    if female and r.herdAnchor == nil then
+        Log:trace("ValueData.reportableFaults: missing herd anchor already reported, herd side not checked")
+        return meatFault, nil
+    end
+    local herdFault = RLValueData.herdFault(r, female)
+    if herdFault == NO_MEAT_ANCHOR then
+        Log:trace("ValueData.reportableFaults: herd side lacks only the meat anchor already reported")
+        herdFault = nil
+    end
+    return meatFault, herdFault
+end
+
+
+--- Resolve one subtype (type data overlaid by subtype data); warns once per side when the merged data has a gap.
 ---@param subType table the subtype
 ---@param animalType table|nil its animal type
 ---@return table|nil resolved the resolved table, or nil when the type has no value data
@@ -420,6 +555,14 @@ function RLValueData.resolve(subType, animalType)
             Log:warning("ValueData: '%s' has no herd anchor (meat anchor %s, premium %s)", tostring(subType.name),
                 tostring(r.meatAnchor), tostring(r.herdPremium))
         end
+    end
+
+    local meatFault, herdFault = RLValueData.reportableFaults(r, not isMale)
+    if meatFault ~= nil then
+        Log:warning("ValueData: '%s' has incomplete meat data (%s)", tostring(subType.name), meatFault)
+    end
+    if herdFault ~= nil then
+        Log:warning("ValueData: '%s' has incomplete herd data (%s)", tostring(subType.name), herdFault)
     end
 
     Log:trace("ValueData.resolve: '%s' family=%s finish=%s m / %s kg, class %s, herd curve %s, "

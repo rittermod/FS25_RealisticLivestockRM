@@ -1,5 +1,5 @@
 -- RLHerdsmanHusbandryPickerDialog.lua
--- Multi-select modal that picks the husbandry targets for a herdsman rule (F6).
+-- Multi-select modal that picks the husbandry targets for a herdsman rule.
 -- The Herdsman frame computes the animalType-gated, name-sorted candidate descriptors and
 -- the rule's current targets, then passes both in; this dialog is presentation-only - it
 -- renders the checkbox list, tracks selection keyed by the descriptor's stable target key, and
@@ -7,7 +7,7 @@
 -- string - a placeable uniqueId on server/host, its net-object-id on a pure client (see
 -- RLHusbandryTargetKey) - which this dialog never interprets, so the same code serves both.
 --
--- ADAPTS (does not verbatim-mirror) RLFilterValueSetDialog: the checkbox cell binding,
+-- Shares its approach with RLFilterValueSetDialog: the checkbox cell binding,
 -- select-all, the RL_SELECT/MENU_ACTIVATE action events + onClose cleanup, the
 -- RmSafeUtils.safeCall on OK, the domain-order commit, and the empty-reject-via-hintText.
 -- Its OWN show signature carries a DYNAMIC uniqueId domain (live husbandries) with

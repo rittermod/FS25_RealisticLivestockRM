@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!--
     rlHerdsmanHusbandryPickerDialog.xml
- Multi-select husbandry picker for a herdsman rule (F6). The frame supplies
+    Multi-select husbandry picker for a herdsman rule. The frame supplies
     the already animalType-gated + sorted candidate descriptors; this dialog renders the
     checkbox list, tracks per-uniqueId selection, and returns the chosen uniqueId array.
 
-    ADAPTS rlFilterValueSetDialog.xml (the checkbox SmoothList template + the Select /
+    Shares its layout with rlFilterValueSetDialog.xml (the checkbox SmoothList template + the Select /
     Select all / OK / Back action bar + the empty-set reject hintText) and the
     rlHerdsmanFilterPickerDialog empty-state text (shown when the rule has no targetable
     husbandry). Profile-bound input actions: rlButtonSelect -> RL_SELECT (KEY_a),
     rlButtonMenuActivate -> MENU_ACTIVATE (Space), buttonOK -> MENU_ACCEPT (Enter),
     buttonBack -> MENU_CANCEL (Esc). The two empty surfaces are DISTINCT: emptyListText =
     no candidate husbandry (OK disabled); hintText = a candidate list exists but nothing is
-    checked on OK (reject, dialog stays open). Geometry cloned from the value-set dialog;
-    final sizes confirmed by the dialog's onOpen measurement log, not eyeballed.
+    checked on OK (reject, dialog stays open). Same geometry as the value-set dialog.
 -->
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
     <GuiElement profile="newLayer"/>
@@ -67,7 +66,7 @@
 
             <!-- Empty-selection reject hint. Hidden by default; populated via
                  RLHerdsmanHusbandryPickerDialog:showHint(l10nKey). Sits between the list
-                 bottom and the action bar (value-set tuning). -->
+                 bottom and the action bar (same spacing as the value-set dialog). -->
             <Text profile="fs25_dialogText" id="hintText"
                   position="0px -436px"
                   visible="false"

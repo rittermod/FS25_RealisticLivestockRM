@@ -2,7 +2,7 @@
     RLHerdsmanRuleDeleteEvent.lua
     Network event for deleting a Herdsman rule record by id.
 
-    Pattern A: the caller (RLHerdsmanRuleService:delete) MUST mutate local state BEFORE
+    The caller (RLHerdsmanRuleService:delete) MUST mutate local state BEFORE
     calling sendEvent; run() removes the rule on every receiver that is not the original
     sender, and the server rebroadcasts with ignoreConnection=sender.
 
