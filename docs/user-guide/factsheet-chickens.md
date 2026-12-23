@@ -10,11 +10,11 @@ Chickens are the cheapest and shortest-lived animals in Realistic Livestock RM. 
 
 | Stat | Hen | Rooster |
 |------|-----|---------|
-| **Target Weight** | 3.25 kg | 4.25 kg |
+| **Target Weight** | 2.4 kg | 2.9 kg |
 | **Egg Range (peak)** | **1 - 9 eggs/month** | - |
-| **Sell Price (adult)** | $1 - $45 | $1 - $45 |
+| **Sell Price (18 months, average)** | $34 | $14 |
 
-*Roosters are heavier but eat noticeably less food than hens at adult age. Sell prices vary with genetics and health but chickens are always low-value - their worth is in egg production.*
+*Roosters are heavier but eat noticeably less food than hens at adult age. A hen's price is mostly the value of her eggs, so from about a year she is worth more than a rooster.*
 
 *Food, straw and production figures are per in-game month, whatever your month length. The animal's info box shows them per day, so with 3 days per month it shows a third of these figures.*
 
@@ -51,28 +51,30 @@ xychart-beta
 
 ## Sell & Buy Prices
 
-Chicken prices are low and identical for hens and roosters:
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane.
 
-| Age | Sell Price |
-|-----|------------|
-| Newborn | $2 |
-| Adult (6+ mo) | $25 |
+| Age | Hen (open) | Rooster (intact) |
+|-----|------------|------------------|
+| Newborn | $11 | $1 |
+| 6-9 mo | $35 | $35 |
+| 18 mo | $34 | $14 |
+| 36 mo | $34 | $7 |
+| 60 mo | $11 | $2 |
 
-*Actual sell prices vary - well-bred healthy chickens sell for more, and a sick bird cannot be sold at the dealer until it recovers. Even at peak value chickens are worth very little. Their value is in egg production.*
+*Actual sell prices vary - well-bred healthy chickens sell for more, and a sick bird cannot be sold at the dealer until it recovers. A rooster is worth the most as a young breeding bird. A hen holds her price until about 3 years and then loses it as her eggs run out. Even at peak value chickens are worth very little. Their value is in egg production.*
 
 ### What Affects Sell Price
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher price |
-| Weight | Well-fed birds near target weight are worth more |
-| Health | Healthy birds sell for more |
-| Pregnant | Moderate price bonus |
+| Productivity genetics | Better egg production -> much higher price for a hen. By far the biggest factor |
+| Quality genetics and weight | They move only the meat value, which is so small that few chickens sell for it |
+| Health | Healthy birds sell for significantly more |
 | Avian Flu (LPAI or HPAI) | A sick bird cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
 
-The dealer's price is the bird's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per bird. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. Buying into a trailer at the dealer has no transport fee.
+The dealer's price is the bird's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per bird. So it follows the same things as the sale value: age, genetics and health. Buying into a trailer at the dealer has no transport fee.
 
 ---
 
@@ -104,9 +106,12 @@ The dealer's price is the bird's own sale value plus a markup that depends on th
 
 | Stat | Hen | Rooster |
 |------|-----|---------|
-| **Birth** | about 0.5 kg | about 0.5 kg |
-| **Target** | 3.25 kg | 4.25 kg |
+| **Birth** | 0.035 kg | 0.035 kg |
+| **Target** | 2.4 kg | 2.9 kg |
 | **Maximum** | 4.5 kg | 5.5 kg |
+| **Fully grown** | 12 months | 12 months |
+
+*Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short.*
 
 ---
 
@@ -178,4 +183,4 @@ A successful hatch is typically around 5 chicks. Hatch size is mostly chance. We
 
 4. **Cheap but productive.** At a few dollars per chick and up to 9 eggs a month at peak, chickens have the best return-on-investment for small farms. The initial cost is negligible.
 
-5. **Short lifespan warning.** Chickens can start dying of old age at just 5 years - while they're still laying. Sell older hens before they die to recover whatever small value they have.
+5. **Short lifespan warning.** Chickens can start dying of old age at just 5 years - while they're still laying. Sell a hen by about 4 years, while she still has most of her price: at 5 years she is worth about a third of it.

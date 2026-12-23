@@ -105,6 +105,36 @@
         <text name="rl_ui_noMaleAnimal" text="Sin macho adecuado"/>
         <text name="rl_ui_recoveringLastBirth" text="Recuperándose del último parto"/>
         <text name="rl_ui_tooYoung" text="Demasiado joven"/>
+        <text name="rl_ui_none" text="None"/>
+        <text name="rl_ui_ready" text="Ready"/>
+        <text name="rl_ui_pane_health" text="Health"/>
+        <text name="rl_ui_pane_disease" text="Disease"/>
+        <text name="rl_ui_pane_offspring" text="Offspring"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Has given birth"/>
+        <text name="rl_ui_pane_pregnancy" text="Pregnancy"/>
+        <text name="rl_ui_pane_breeding" text="Breeding"/>
+        <text name="rl_ui_pane_due" text="due %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccine due"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
+        <text name="rl_ui_pane_meatValue" text="Meat"/>
+        <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_perDay" text="Per day"/>
+        <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
+        <text name="rl_ui_pane_productionValue" text="Production stock"/>
+        <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_salePrice" text="Sale price"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_pane_monitorHint" text="?: apply a monitor to see these values"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="No output"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Has never given birth"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Too young to produce"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="Preñada"/>
         <text name="rl_ui_lactating" text="Lactando"/>
         <text name="rl_ui_canReproduce" text="Puede reproducirse"/>
@@ -120,6 +150,7 @@
         <text name="rl_ui_male" text="Macho"/>
         <text name="rl_ui_female" text="Hembra"/>
         <text name="rl_ui_weight" text="Peso"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Peso objetivo"/>
         <text name="rl_ui_value" text="Valor"/>
         <text name="rl_ui_valuePerKilo" text="Valor por kg"/>
@@ -214,7 +245,7 @@
         <text name="rl_ui_output_pallets_goatMilk" text="Leche de cabra"/>
         <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
         <text name="rl_ui_output_pallets" text="Pallets"/>
-        <text name="rl_ui_amountPerDay" text="%sL / día" tag="format"/>
+        <text name="rl_ui_amountPerDay" text="%s / día" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s / mes" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>
 
@@ -488,7 +519,7 @@
         <text name="rl_help_monitors_title" text="Monitores"/>
         <text name="rl_help_monitors_1" text="Para ver la mayoría de las estadísticas de un animal, necesitas aplicarle una etiqueta de monitorización, lo cual se hace desde el menú de animales (donde compras y vendes animales). Las etiquetas de monitorización también se muestran visualmente en el animal, en su oreja izquierda junto al crotal identificativo."/>
         <text name="rl_help_monitors_2" text="Las etiquetas de monitorización mostrarán información importante, incluyendo salud, peso, lactancia, producción, y necesidades de paja, alimento y agua."/>
-        <text name="rl_help_monitors_3" text="Aplicar una etiqueta a un animal te costará una pequeña suscripción mensual según la especie del animal. Si decides quitar la etiqueta, se eliminará al comienzo del mes siguiente."/>
+        <text name="rl_help_monitors_3" text="Las etiquetas de seguimiento son gratuitas. Si decides quitar la etiqueta, se eliminará al comienzo del mes siguiente."/>
 
         <text name="rl_help_pregnancy_title" text="Embarazo"/>
         <text name="rl_help_pregnancy_1" text="Todas las hembras necesitan al menos 1 macho para poder quedar preñadas. Ambos animales deben tener la edad y salud adecuadas, y deben ser de la misma especie. Se permite la cría entre razas distintas (por ejemplo: vaca holstein y toro angus)."/>
@@ -700,9 +731,6 @@
         <text name="rl_menu_info_pedigree_header" text="Pedigrí"/>
         <text name="rl_menu_info_genetics_header" text="Genética"/>
         <text name="rl_menu_info_diseases_header" text="Enfermedades"/>
-        <text name="rl_menu_info_input_header" text="Entrada (monitorizado)"/>
-        <text name="rl_menu_info_output_header" text="Salida (monitorizado)"/>
-        <text name="rl_menu_info_children" text="Crías"/>
 
         <!-- Move tab -->
         <text name="rl_menu_move_title" text="Mover"/>

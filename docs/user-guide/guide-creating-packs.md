@@ -135,6 +135,12 @@ Override specific properties on existing breeds. Only the properties you specify
     <animal type="PIG">
         <subType subType="PIG_LANDRACE">
             <reproduction minAgeMonth="6" durationMonth="4" minHealthFactor="0.8"/>
+            <!-- Half the way to the target weight by 6 months, the target at 24 -->
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="6" value="0.5"/>
+                <key ageMonth="24" value="1"/>
+            </growth>
         </subType>
     </animal>
 </animals>
@@ -148,7 +154,8 @@ Override specific properties on existing breeds. Only the properties you specify
 | Breed | `subType#breed` | Breed name string (uppercase) |
 | Birth weight | `subType#minWeight` | kg (float) |
 | Target weight | `subType#targetWeight` | kg (float) |
-| Maximum weight | `subType#maxWeight` | kg (float) |
+| Growth curve | `<growth>` | Keys of age in months and the share of the way from birth weight to target weight, rising to 1 at the last key, which is the age a normally fed animal reaches its target. Every Realistic Livestock subtype ships with one; a pack's `<growth>` replaces it, and a pack row that sets only weights keeps the shipped curve's shape. A subtype with no curve anywhere grows in a straight line to the target at the `<reproduction>` `minAgeMonth` x 1.5. A curve with fewer than two keys, a first key other than age 0 value 0, ages that do not rise, a falling value or a last value other than 1 is ignored with a warning |
+| Maximum weight | `subType#maxWeight` | kg (float). Also the most a saved animal weighs when a save loads, so keep it at least 1.5x the target weight |
 | Reproduction | `<reproduction>` | `supported`, `minAgeMonth`, `durationMonth`, `minHealthFactor` |
 | Health rates | `<health>` | `increasePerHour`, `decreasePerHour` (0-100) |
 | Buy price curve | `<buyPrice>` | AnimCurve. No effect on what the dealer charges - see the note below |
@@ -163,8 +170,10 @@ Override specific properties on existing breeds. Only the properties you specify
 | Pallet output | `<output><pallets fillType="...">` | AnimCurve (with fill type) |
 | Visual stages | `<visuals><visual>` | Override or insert by `minAge` match (see [Visual Overrides](#visual-overrides)) |
 | Rideable vehicle | `<rideable filename="..."/>` | Horse rideable vehicle XML, path relative to the pack root |
+| Money anchors | `<valueAnchor meat="..." herd="..."/>` | Money per head; see [Value data](#value-data) |
+| Value data | `<valueMeat>`, `<valueClass>`, `<valueOldAge>`, `<valueHerdCurve>`, `<valueIndex>`, `<valueHerd>` | Overrides the type's value data for this breed; see [Value data](#value-data) |
 
-> **`<buyPrice>` has no effect on what the dealer charges.** The dealer's price is the animal's own sale value plus a markup that depends on the **Dealer Animal Quality** setting, plus the transport fee. To change what an animal costs at the dealer, override `<sellPrice>`, and `<transportPrice>` for the fee.
+> **`<buyPrice>` has no effect on what the dealer charges.** The dealer's price is the animal's own sale value plus a markup that depends on the **Dealer Animal Quality** setting, plus the transport fee. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. To change what an animal costs at the dealer, change its [value data](#value-data), and `<transportPrice>` for the fee. RLRM keeps the `<buyPrice>` curves in its own files because the base game and other mods may still read them.
 
 #### Overridable type-level properties
 
@@ -173,16 +182,17 @@ These are set on the `<animal type="...">` element and affect all breeds of that
 | Property | XML | Format |
 |----------|-----|--------|
 | Pregnancy | `<pregnancy average="2" max="6"/>` | Average and max offspring count |
-| Fertility curve | `<fertility>` | AnimCurve: breeding probability by age |
+| Fertility curve | `<fertility>` | AnimCurve: breeding probability by age. An element with no readable key is ignored with a warning, and the type keeps its curve |
 | Average buy age | `animal#averageBuyAge` | Months (integer) |
 | Maximum buy age | `animal#maxBuyAge` | Months (integer) |
 | Pasture space | `<pasture sqmPerAnimal="X"/>` | Square metres per animal (float) |
+| Value data | `<valueMeat>`, `<valueClass>`, `<valueOldAge>`, `<valueHerdCurve>`, `<valueIndex>`, `<valueHerd>` | See [Value data](#value-data) |
 
 #### AnimCurve format
 
 Price, production, and consumption curves use age-based keyframes. The game linearly interpolates between keyframes.
 
-Consumption curves (`<input>`: food, water, straw) accept decimal values such as `0.2`. Every other curve reads whole numbers only - a decimal there is cut down to its whole part (`2.9` becomes `2`).
+Consumption curves (`<input>`: food, water, straw), the growth curve and the type `<fertility>` curve accept decimal values such as `0.2` and decimal ages such as `1.5`. Every other curve reads whole numbers only - a decimal there is cut down to its whole part (`2.9` becomes `2`).
 
 ```xml
 <sellPrice>
@@ -190,6 +200,92 @@ Consumption curves (`<input>`: food, water, straw) accept decimal values such as
     <key ageMonth="24" value="2500"/>   <!-- At 24 months: $2500 -->
 </sellPrice>
 ```
+
+### Value data
+
+RLRM prices every animal on two values: a **meat value** and a **herd value** (what another farmer pays to keep it as a breeder or a producer, whichever is worth more). The data for both lives in the animals XML, beside the other properties, and an animal sells for the higher of the two.
+
+**Type-level elements** go inside `<animal type="...">`. Each can also go inside a `<subType>` to change it for that breed only:
+
+| Element | Attributes (unit, default) | Meaning |
+|---------|----------------------------|---------|
+| `<valueMeat>` | `finishAgeMonth` (months), `youngExponent`, `meatAnchorShare` (share of the sell price, default from the type), `family` (`beef`, `dairy`, `pig`, `wool` or `layer`) | The age an animal is finished for meat, how young stock is valued below it, the share of `<sellPrice>` a derived meat anchor takes, and the breed family |
+| `<valueClass family="...">` | `mode` (`slide` or `status`), `primeEndMonth`, `cullFromMonth` (months, `slide` only), `female`, `male`, `intactYoung` (shares), `bullFromMonth` (months, `status` only), optional `<key ageMonth value>` steps (`status` only) | When the prime price ends and the cull price starts, and the cull prices |
+| `<valueOldAge>` | `mode` (`window` or `step`); window: `startMonth`, `endMonth` (months), `floor` (share); step: `fromMonth` (months), `factor` (share) | How the value falls in old age. The floor never raises a value that is already below it |
+| `<valueHerdCurve sex="..." family="...">` | `sex` (`female` or `male`), `reference` (multiple of the scale), `<key ageMonth value>` keys (share of the herd value); a block may carry `reference` with no keys to change only the reference | The herd value by age. For a male, `reference` scales the value against the meat anchor; for a female, the herd anchor sets her value from `anchorAgeMonth` on, so `reference` only shapes her value on the way there |
+| `<valueIndex family="...">` | `health`, `fertility`, `productivity`, `metabolism`, `quality` (weights) | How much each genetic trait counts in the herd value |
+| `<valueHerd>` | `anchorAgeMonth` (months), `premium` (multiple of the meat anchor); `openFromMonth`, `openYoung`, `openCowFromMonth`, `openCow`, `openNoBidMonth` (months and shares for an open female); `youngAtFootMonths`, `youngAtFoot` (months since a birth, share); `uplift` (`ramp` or `full`) with `upliftFromMonth` (months, `ramp` only); `layingEndMonth` (months, layers); `maleHerdScale` (money, a breeding male valued like a female); `dairyMale` (share for dairy-family males); `producerShare` (share of a year's output) | The age the herd anchor describes, the multiple a derived herd anchor takes, how an open or young-at-foot female is valued, when a female reaches her full herd value, and what an animal is worth as a producer |
+
+**Defaults.** An attribute a `<subType>` leaves out takes the type's value; one the type leaves out stays unset, and a type with no `finishAgeMonth` has no value data at all. `youngExponent`, shares, weights and `premium` are plain numbers with no unit. A sex whose herd curve has no `reference` gets no herd value at all, not even as a producer, and neither does a female without a herd anchor or `anchorAgeMonth` (a horse's or alpaca's herd value comes instead from the care price it sells for). `uplift` is `ramp` unless it says `full`, and `ramp` needs `upliftFromMonth` and a meat anchor. `producerShare` defaults to 0.558 (not for alpacas, below).
+
+**Required fields.** RLRM works out a value only when every field it needs is there, from your block or from the type. When you change a `mode`, add the fields of the new mode:
+
+- `<valueClass mode="slide">` needs `primeEndMonth`, a later `cullFromMonth`, `female` and `male`.
+- `<valueClass mode="status">` needs `female`, `male` and `bullFromMonth`.
+- `<valueOldAge mode="window">` needs `startMonth`, a later `endMonth`, and `floor`.
+- `<valueOldAge mode="step">` needs `fromMonth` and `factor`.
+- The herd value of cattle, pigs, sheep, goats and chickens needs a `<valueHerdCurve>` with a `reference` for the breed's sex. A female also needs `anchorAgeMonth`, and `upliftFromMonth` unless `uplift` is `full`. `maleHerdScale` needs a curve key with a value of 1 or more.
+
+If a field is missing, the breed gets no meat value or no herd value, and the game log names the field: `ValueData: 'COW_ANGUS' has incomplete meat data (valueOldAge mode window lacks startMonth)`. A breed with no herd curve at all gets no herd value, and the log names that only for a female breed with its own `<valueAnchor herd>`. The log names one missing field at a time for each value, so check it again after a fix.
+
+A horse or alpaca pack row takes a finish age like any other type, but it needs its own `<valueAnchor meat>`: nothing is worked out from `sellPrice` for these types, so a row without one logs a warning and gets no meat value. For an alpaca, `<valueHerd producerShare>` is the share of a year's fleece its herd value counts, with no default: without it the fleece adds nothing.
+
+`family` on `<valueClass>`, `<valueHerdCurve>` and `<valueIndex>` is optional except on `<valueIndex>`: an element with a family applies to breeds of that family, one without applies to all. A breed's family is its own `<valueMeat family>`, else the type's.
+
+**Money anchors** go on a `<subType>` only:
+
+```xml
+<valueAnchor meat="2041" herd="3007"/>
+```
+
+`meat` is the money value per head at the finish age; `herd` is a female's herd value at `anchorAgeMonth`. Males carry `meat` only.
+
+**Which anchor wins.** Map bridges load before packs, and packs load alphabetically ([Load Order and Priority](#load-order-and-priority)). The last layer that touches an anchor decides it:
+
+- A block with a `<valueAnchor>` attribute sets that anchor.
+- A block that changes `<sellPrice>` marks each anchor it does not set to be worked out again from the final sell price curve, so `<sellPrice>` with only `meat` keeps that meat anchor and re-works the herd anchor.
+- A breed with no anchor after all layers gets one worked out: meat anchor = `<sellPrice>` at the finish age x `meatAnchorShare`; a female's herd anchor = that x `premium`. The game log notes each one.
+
+Every number must be above 0 (a weight, `floor`, and a curve key's age and value may be 0). A value RLRM cannot use is logged as a warning and ignored, and the rest of the block still applies.
+
+> **Note:** a block that changes `<sellPrice>` without a `<valueAnchor>` gets its anchors from your raw curve x share, which can sit far from RLRM's own value. RLRM's Hereford cow, for example, has a meat anchor of 2244, while its sell curve at 18 months reads 1702.5. If you change a breed's sell price, add a `<valueAnchor>` to keep control of its value.
+
+> **Note:** goat values are on the `GOAT` and `RAM_GOAT` subtype blocks, because goats are subtypes of the `SHEEP` type. A new goat breed under `SHEEP` takes the sheep values unless its own block carries the goat elements.
+
+### Changing Values from a Script
+
+Value data sets what a breed is worth. To change what a single animal is worth, for example by its genetics or its weight, add a Lua script to your pack (in `extraSourceFiles` in `modDesc.xml`) and override `RealisticLivestockAPI.adjustAnimalValues`. RLRM calls it every time it reads an animal's values, so sales, the dealer's asking price, cull and accident payouts, the animal details and the CSV export all show the change.
+
+```lua
+MyPackValues = {}
+
+local function adjust(animal, superFunc, values, info)
+    values = superFunc(animal, values, info)
+    -- An intact Angus bull is worth 20% more as breeding stock.
+    if info.subType == "BULL_ANGUS" and values.breeding ~= nil then
+        values.breeding = values.breeding * 1.2
+    end
+    return values
+end
+
+function MyPackValues:loadMap()
+    local api = RealisticLivestockAPI
+    if api == nil or api.API_VERSION < 2 then
+        return
+    end
+    api.adjustAnimalValues = Utils.overwrittenFunction(api.adjustAnimalValues, adjust)
+end
+
+addModEventListener(MyPackValues)
+```
+
+- `values` holds `meat`, `breeding` and `production`. Each is a money amount, or `nil` when the animal has no such value. Leave a `nil` as it is.
+- `info` describes the animal: `type`, `subType`, `gender`, `age` (months), `weight`, `targetWeight` and `normalWeight` (kg), `health`, `pregnant`, `lactating`, `castrated`, `diseased`, and `genetics` with one multiplier per trait from 0.25 to 1.75. Changing `info` does nothing.
+- Return the values before any disease discount. RLRM applies the discount afterwards, and sells the animal for the highest value.
+- Install the override in `loadMap`, on every map load and on every machine in multiplayer. Call `superFunc` first, so that several packs can work together.
+- A result that is not a number, or is negative, keeps RLRM's own value and logs a warning.
+
+> **Do not wrap `Animal:getSellPrice`.** A wrapper changes the sale and the dealer's price, but not the three values, so the animal details show a separate **Sale price** line.
 
 ### Adding New Subtypes
 
@@ -206,6 +302,17 @@ To add a new breed, define a full subtype within the appropriate animal type. Ne
         <subType subType="COW_MYBREED" fillTypeName="COW_MYBREED"
                  gender="female" breed="MYBREED"
                  minWeight="40.0" targetWeight="600.0" maxWeight="1200.0">
+            <!-- A dairy breed; leave this out for a beef breed -->
+            <valueMeat family="dairy"/>
+            <!-- Worth as meat when finished (18 months for cattle), and as breeding stock at 4 years -->
+            <valueAnchor meat="1750" herd="2500"/>
+            <!-- The share of the way to the target weight at each age -->
+            <growth>
+                <key ageMonth="0" value="0"/>
+                <key ageMonth="12" value="0.45"/>
+                <key ageMonth="24" value="0.75"/>
+                <key ageMonth="54" value="1"/>
+            </growth>
             <visuals>
                 <visual minAge="0" visualAnimalIndex="1"
                         image="images/store_myBreedBaby.dds"
@@ -220,8 +327,8 @@ To add a new breed, define a full subtype within the appropriate animal type. Ne
                     <description>$l10n_animal_descriptionMature</description>
                 </visual>
             </visuals>
-            <reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
-            <!-- No effect on the dealer's price, which follows sellPrice -->
+            <reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
+            <!-- No effect on the dealer's price, which follows the animal's sale value -->
             <buyPrice>
                 <key ageMonth="0" value="200"/>
                 <key ageMonth="24" value="2500"/>
@@ -454,7 +561,7 @@ Fill types are only needed when adding new breeds. Balance packs that only overr
 
 ## Load Order and Priority
 
-Packs are loaded in **alphabetical order by FS25 mod name**. This order is deterministic and reproducible.
+RLRM's map bridges load before every pack, so a pack can override a map breed. Packs are loaded in **alphabetical order by FS25 mod name**. This order is deterministic and reproducible.
 
 If two packs override the same property on the same subtype, the alphabetically later mod wins. You can use naming to control priority:
 

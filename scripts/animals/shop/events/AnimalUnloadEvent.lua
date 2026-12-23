@@ -1,21 +1,19 @@
 -- AnimalUnloadEvent.lua
 -- Codec-only override of the base-game AnimalUnloadEvent for the RLMenu world-trailer unload.
 --
--- RL identifies animals with a string identity key ("farmId uniqueId country"), not the Int32
--- clusterId the base-game stream signatures expect, so streamWriteInt32(<string>) faults on
--- the wire and the server receives an unresolvable id.
+-- RL identifies animals with a string identity key ("farmId uniqueId country"). Without this
+-- override the send faults and the server cannot resolve the animal.
 --
--- Serialization only: writeStream and readStream are redefined here; run, validate,
--- newServerToClient and onLoadedRideable stay the live base-game methods, so the server-side
--- spawn logic is unchanged. The override is global - every RLRM unload is string-keyed.
+-- Serialization only: writeStream and readStream are redefined here and all other behavior is
+-- unchanged. The override is global - every RLRM unload is string-keyed.
 
 local Log = RmLogging.getLogger("RLRM")
 
 assert(AnimalUnloadEvent ~= nil and AnimalUnloadEvent.run ~= nil,
     "AnimalUnloadEvent override: base-game AnimalUnloadEvent must be loaded before this file (check main.lua SECTION 13b load order)")
 
---- client -> server: trailer node-object plus the string cluster id (base game writes Int32).
---- server -> client: the reply errorCode, at the unchanged UIntN width.
+--- client -> server: trailer node-object plus the string cluster id.
+--- server -> client: the reply errorCode.
 function AnimalUnloadEvent:writeStream(streamId, connection)
     if connection:getIsServer() then
         NetworkUtil.writeNodeObject(streamId, self.trailer)

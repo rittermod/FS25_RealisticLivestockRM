@@ -1,6 +1,6 @@
 --[[
     AnimalSerialization.lua
-    Network stream serialization extracted from Animal.lua.
+    Network stream serialization for Animal.
 
     Provides writeStream, readStream, writeStreamUnborn, readStreamUnborn
     as module functions. Animal.lua retains thin delegates that route to
@@ -145,7 +145,7 @@ function AnimalSerialization.writeStream(animal, streamId, connection)
 
     streamWriteBool(streamId, animal.monitor.active)
     streamWriteBool(streamId, animal.monitor.removed)
-    streamWriteFloat32(streamId, animal.monitor.fee or 5)
+    streamWriteFloat32(streamId, animal.monitor.fee or 0)
 
     streamWriteBool(streamId, animal.isCastrated or false)
 
@@ -346,7 +346,7 @@ function AnimalSerialization.readStream(animal, streamId, connection)
     -- server's. That is what makes both peers fold the same records in the same sequence, and
     -- it is the property a rewrite loses silently - rebuild from a title-keyed map, a set,
     -- per-state buckets or a re-sorted query and the arrays still hold the same records while
-    -- the fold's last bit stops agreeing. Nothing raises and no assert reddens.
+    -- the fold's last bit stops agreeing. Nothing raises.
     for i = 1, numDiseases do
         local diseaseTitle = streamReadString(streamId)
         -- Both identifiers are read off the wire well before this block, so they name the animal

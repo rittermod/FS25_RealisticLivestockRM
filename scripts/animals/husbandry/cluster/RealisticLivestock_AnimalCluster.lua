@@ -121,8 +121,8 @@ end
 AnimalCluster.addInfos = Utils.appendedFunction(AnimalCluster.addInfos, RealisticLivestock_AnimalCluster.addInfos)
 
 function RealisticLivestock_AnimalCluster:changeAge(superFunc, delta)
-    -- Unbounded increment (base game clamps at 60 months); RL relies on
-    -- death + lifecycle handlers to retire animals rather than capping age.
+    -- Uncapped, so age keeps rising past 60 months: death and the lifecycle
+    -- handlers retire animals, not an age limit.
     self.age = self.age + delta
 end
 

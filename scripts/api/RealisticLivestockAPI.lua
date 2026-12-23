@@ -94,7 +94,7 @@ _realG.RealisticLivestockAPI = RealisticLivestockAPI
 
 
 --- The API version. See VERSIONING in the file header.
-RealisticLivestockAPI.API_VERSION = 1
+RealisticLivestockAPI.API_VERSION = 2
 
 
 --- Reason strings returned beside a failed result. New reasons may be added in later versions.
@@ -482,6 +482,7 @@ end
 ---     --     type = "COW", subType = "COW_ANGUS", gender = "female",
 ---     --     age = 24, name = "Bella",           -- months; name or nil
 ---     --     weight = 512.4, targetWeight = 702.0, health = 87,
+---     --     normalWeight = 498.7,               -- kg, the normal weight for its age (API_VERSION 2)
 ---     --     pregnant = true, lactating = false, castrated = false,
 ---     --     diseased = false,                   -- shows symptoms of a disease right now
 ---     --     genetics = { health = 1.31, fertility = 1.22, metabolism = 1.40, quality = 1.18,
@@ -515,7 +516,7 @@ function RealisticLivestockAPI.describeAnimal(animal)
     }
     if genes.productivity ~= nil then genetics.productivity = genes.productivity end
 
-    Log:debug("RealisticLivestockAPI.describeAnimal: type=%s farmId=%s uniqueId=%s", tostring(typeName),
+    Log:trace("RealisticLivestockAPI.describeAnimal: type=%s farmId=%s uniqueId=%s", tostring(typeName),
         tostring(animal.farmId), tostring(animal.uniqueId))
 
     return {
@@ -532,6 +533,7 @@ function RealisticLivestockAPI.describeAnimal(animal)
         name = animal.name,
         weight = animal.weight,
         targetWeight = animal.targetWeight,
+        normalWeight = animal:getNormalWeight(),
         health = animal.health,
         pregnant = animal.isPregnant == true,
         lactating = animal.isLactating == true,
@@ -546,9 +548,9 @@ end
 -- Value
 -- ----------------------------------------------------------------------------
 
---- What the animal is worth: the amount Realistic Livestock pays a player who sells it, with no dealer
---- markup. It reflects genetics, weight, age, health and disease. A raw amount in the game's base
---- currency, never converted. Moves no money.
+--- What the animal is worth: what a sale pays, with no dealer markup - the best of its meat value and its
+--- breeding or production value, after any adjustAnimalValues override, disease-discounted. A raw amount in
+--- the game's base currency, never converted. Moves no money.
 ---
 ---     local value = RealisticLivestockAPI.getAnimalValue(animal)  --> 2674.80
 ---
@@ -566,6 +568,31 @@ function RealisticLivestockAPI.getAnimalValue(animal)
     Log:debug("RealisticLivestockAPI.getAnimalValue: farmId=%s uniqueId=%s value=%s", tostring(animal.farmId),
         tostring(animal.uniqueId), tostring(value))
     return value
+end
+
+--- Override point for changing an animal's values (API_VERSION 2). Every value read calls it before the disease
+--- discount, so a sale, the dealer ask, payouts and displays all see one change. Override it on every machine,
+--- once per map load from your loadMap (the table is rebuilt before loadMap runs), and call superFunc first:
+---
+---     local function adjust(animal, superFunc, values, info)
+---         values = superFunc(animal, values, info)
+---         if values.breeding ~= nil and info.gender == "male" then values.breeding = values.breeding * 1.5 end
+---         return values
+---     end
+---     RealisticLivestockAPI.adjustAnimalValues =
+---         Utils.overwrittenFunction(RealisticLivestockAPI.adjustAnimalValues, adjust)
+---
+--- `values` is a fresh `{ meat, breeding, production }`, each a number or nil; `info` is describeAnimal's table.
+--- Change only what is there: a nil stays nil, and a non-number, NaN, negative or infinite result keeps the
+--- original value. The herd and best values are derived from what you return. An animal with no meat and no
+--- herd value keeps its sale formula price. A value read of the same animal inside your override (a price cap,
+--- say) gets the unadjusted values: a recursion guard stops the override calling itself.
+---@param animal table an animal handle
+---@param values table { meat, breeding, production }
+---@param info table describeAnimal(animal)
+---@return table values the values, unchanged
+function RealisticLivestockAPI.adjustAnimalValues(animal, values, info)
+    return values
 end
 
 

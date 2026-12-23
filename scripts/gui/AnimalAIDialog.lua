@@ -87,7 +87,7 @@ function AnimalAIDialog:onClickOk()
                 break
             end
 
-            -- Pattern A dialog leg: pre-mutate locally, then dispatch the live dewar node object.
+            -- Mutate locally first, then dispatch the live dewar node object.
             dewar:changeStraws(-1)
             self.animal:setInsemination(dewar.animal)
             AIAnimalInseminationEvent.sendEvent(self.object, { { animal = self.animal, dewar = dewar } })

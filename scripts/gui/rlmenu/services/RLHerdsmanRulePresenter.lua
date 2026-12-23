@@ -85,7 +85,7 @@ local CONVENTION_VALUES = { "random", "alphabetical" }
 --- Buy budget-type domain (binary: fixed | percentage).
 local BUDGET_TYPE_VALUES = { "fixed", "percentage" }
 
---- Buy budget-percentage domain: the 28-value legacy whitelist. A percentage is
+--- Buy budget-percentage domain: the allowed list. A percentage is
 --- valid ONLY as a member of this list, never as a free numeric value.
 local BUDGET_PERCENTAGE_VALUES = {
     0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 12.5, 15, 17.5, 20, 25, 30, 35,
@@ -245,8 +245,8 @@ function RLHerdsmanRulePresenter.getTooltipDescriptor(operation, field, state, v
     elseif field == "name" then
         key = "rl_menu_herdsman_name_tooltip"
     elseif field == "enabled" then
-        -- Move, cull, treat, horse care and vaccination have no carried-over string family, so they need
-        -- their own branch: falling through would build a key that exists in no locale.
+        -- Move, cull, treat, horse care and vaccination have one tooltip for both states, not one per
+        -- state, so they branch here: falling through would build a key that exists in no locale.
         if operation == "move" then
             key = "rl_menu_herdsman_enabled_move_tooltip"
         elseif operation == "cull" then
@@ -274,7 +274,7 @@ function RLHerdsmanRulePresenter.getTooltipDescriptor(operation, field, state, v
         key = string.format("rl_menu_herdsman_maxAnimals_%s_tooltip", tostring(operation))
         arg = "number"
     elseif field == "mark" then
-        -- The Mark toggle is the Action selector (decision 2b): state 1 = Perform (mark=false),
+        -- The Mark toggle is the Action selector: state 1 = Perform (mark=false),
         -- state 2 = Mark only (mark=true). Each state has its own explicit help string.
         if state == 1 then
             key = "rl_menu_herdsman_action_perform_tooltip"
@@ -304,7 +304,7 @@ function RLHerdsmanRulePresenter.getTooltipDescriptor(operation, field, state, v
         arg = "percent"
     elseif field == "semen" then
         -- Keyed on the VALUE (the "any" sentinel vs a real dewar), not a selector state. The
-        -- any-string has no placeholder; a dewar reuses the legacy "%s" string (arg=option).
+        -- any-string has no placeholder; a dewar uses the "%s" string (arg=option).
         if value == RLHerdsmanRulePresenter.SEMEN_ANY then
             key = "rl_ui_herdsmanTooltip_ai_semen_any"
         else
@@ -514,7 +514,7 @@ local PARAM_VALIDATORS = {
 
 --- Process-lifetime flag: warn exactly once if validateParams is called with an unknown
 --- operation. validateEdit calls this on every live draft validation, so a transient
---- invalid op in the editor must not spam the log (the spec's one-shot contract).
+--- invalid op in the editor must not spam the log.
 local _warnedValidateParamsUnknownOp = false
 
 --- Validate an operation's params against their domains: one boolean per USED param, each
@@ -554,7 +554,7 @@ end
 --- logs without spamming every option formatted.
 local _warnedAreaCodesMissing = false
 
---- Format ONE real dewar's AI semen option label in the legacy shape
+--- Format ONE real dewar's AI semen option label as
 --- `"<areaCode> <farmId> <uniqueId> (<straws> <strawLabel>)"`. Real dewars only - the frame
 --- prepends the "any" sentinel as its own option. Unknown country -> a "?" area-code segment.
 ---@param country any animal country index into RLConstants.AREA_CODES
@@ -592,7 +592,7 @@ end
 -- Filter-usage scoping
 -- =============================================================================
 
---- Allowed filter-usage membership map for an operation (D7). Returns a fresh copy
+--- Allowed filter-usage membership map for an operation. Returns a fresh copy
 --- (callers must not mutate the module table). Keys are RLFilterUsage constants;
 --- callers key-test with `result[usage]`. Unknown operation -> empty map + warning.
 ---@param operation any rule operation key
@@ -615,8 +615,7 @@ function RLHerdsmanRulePresenter.getAllowedFilterUsages(operation)
     return out
 end
 
---- True when `usage` is allowed for `operation` (D5: lets F4 clear a filter on
---- op-change when its usage no longer fits). Equivalent to membership in
+--- True when `usage` is allowed for `operation`. Equivalent to membership in
 --- getAllowedFilterUsages(operation). Unknown operation -> false + warning; nil
 --- usage -> false.
 ---@param operation any rule operation key
@@ -690,7 +689,7 @@ function RLHerdsmanRulePresenter.sortFiltersByName(filters)
 end
 
 -- =============================================================================
--- AnimalType compatibility + husbandry targeting (F6)
+-- AnimalType compatibility + husbandry targeting
 -- =============================================================================
 
 --- The union of every animal type NAME the declarations reference, owned by the service.
@@ -1356,7 +1355,7 @@ function RLHerdsmanRulePresenter.rowIssues(draft, resolveFilter, resolveName)
 end
 
 -- =============================================================================
--- Rule factory + name helpers (F7 lifecycle)
+-- Rule factory + name helpers
 -- =============================================================================
 
 --- A fresh "New rule" draft: disabled Sell, no filter, zero targets, default params. No id

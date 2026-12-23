@@ -30,7 +30,7 @@ function RL_BroadcastSettingsEvent:readStream(streamId, connection)
     -- Deserialize wire pairs onto self.pending but do NOT commit them here.
     -- The state commit is deferred to run() so the master-user gate
     -- can reject a non-admin event before any mutation reaches RLSettings.SETTINGS
-    -- (Pattern A: mutate-after-validate). A locally-constructed send keeps
+    -- (validate, then mutate). A locally-constructed send keeps
     -- self.pending nil - its state is already live in SETTINGS.
     self.pending = {}
 
@@ -133,7 +133,7 @@ function RL_BroadcastSettingsEvent:run(connection)
         Log:debug("RL_BroadcastSettingsEvent:run: committed %d pending pair(s)", #self.pending)
     end
 
-    -- Pattern A relay: rebroadcast the validated client change to the OTHER
+    -- Relay: rebroadcast the validated client change to the OTHER
     -- clients (ignoreConnection = sender) so their widgets update live. Server
     -- only; the relayed payload reads committed state from SETTINGS, so the
     -- commit above must precede this. Reference HusbandryMessageDeleteEvent:run.
@@ -178,8 +178,8 @@ function RL_BroadcastSettingsEvent:run(connection)
     -- Refresh the RL Tabbed Menu Settings -> General subtab if it is open.
     -- Mirrors the filter-event refresh hook pattern in RLFilter*Event:run.
     -- No-op if g_rlMenu is not constructed yet or the frame is not the active
-    -- tab. Triggers on both branches: the initial-connect/legacy full-set sync
-    -- and the single-setting per-click broadcast (the RLMenu fix).
+    -- tab. Triggers on both branches: the full-set sync on connect and the
+    -- single-setting broadcast per click.
     if g_rlMenu ~= nil and g_rlMenu.settingsFrame ~= nil
        and g_rlMenu.settingsFrame.refreshIfGeneralOpen ~= nil then
         Log:trace("RL_BroadcastSettingsEvent:run: notifying RL menu Settings/General subtab")

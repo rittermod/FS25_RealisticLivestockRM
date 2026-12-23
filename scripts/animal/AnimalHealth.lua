@@ -49,7 +49,8 @@ function AnimalHealth.updateHealth(animal, foodFactor)
 
     local factor, delta, geneticsTerm, branch
 
-    if healthThresholdFactor < healthFactor then
+    -- Food at the threshold gains by 0, and a threshold of 1 loses by 0 at full food, so no branch divides by zero.
+    if healthThresholdFactor <= healthFactor and healthThresholdFactor < 1 then
         factor = (healthFactor - healthThresholdFactor) / (1 - healthThresholdFactor)
         delta = subType.healthIncreaseHour
         geneticsTerm = healthGenetics
@@ -139,14 +140,11 @@ function AnimalHealth.getLowHealthDailyDeathChance(animal)
 end
 
 
---- Monthly old-age death chance: zero below the type's minimum age, then rising with age, times (2 - health genetics).
---- @param animal table Animal instance
---- @return number chance monthly probability in [0, 1]
-function AnimalHealth.getOldAgeMonthlyDeathChance(animal)
-
-    local animalType = animal.animalTypeIndex
-    local age = animal.age
-    local healthGenetics = animal.genetics.health
+--- A type's old-age onset and peak ages. Unlogged: a per-animal daily call whose callers log the result.
+--- @param animalType number animal type index
+--- @return number minAge onset in months (20000 for a type with no old-age data)
+--- @return number maxAge peak age in months
+function AnimalHealth.getOldAgeRange(animalType)
 
     local minAge = 20000
     local maxAge = 30000
@@ -182,6 +180,20 @@ function AnimalHealth.getOldAgeMonthlyDeathChance(animal)
         minAge = 180
         maxAge = 240
     end
+
+    return minAge, maxAge
+
+end
+
+
+--- Monthly old-age death chance: zero below the type's minimum age, then rising with age, times (2 - health genetics).
+--- @param animal table Animal instance
+--- @return number chance monthly probability in [0, 1]
+function AnimalHealth.getOldAgeMonthlyDeathChance(animal)
+
+    local age = animal.age
+    local healthGenetics = animal.genetics.health
+    local minAge, maxAge = AnimalHealth.getOldAgeRange(animal.animalTypeIndex)
 
     if age < minAge then
         Log:trace("getOldAgeMonthlyDeathChance: farmId=%s uniqueId=%s age=%s < minAge=%s, chance 0",
@@ -343,7 +355,7 @@ end
 --- @param spec table Husbandry animal spec (provides animalTypeIndex, minTemp)
 --- @param daysPerPeriod number days per month, 1..28
 --- @return number deaths 1 if animal died, 0 otherwise
---- @return number money Sale proceeds if animal was sold, 0 otherwise
+--- @return number money a third of the meat value when the carcass can be sold, 0 otherwise
 function AnimalHealth.calculateRandomMonthlyAnimalDeaths(animal, spec, daysPerPeriod)
 
     if animal.numAnimals <= 0 or animal.isDead then
@@ -369,7 +381,14 @@ function AnimalHealth.calculateRandomMonthlyAnimalDeaths(animal, spec, daysPerPe
 
     if draw < daily then
         local animalPrice = 0
-        if animalsCanBeSold then animalPrice = animal:getSellPrice() * 0.33 end
+        if animalsCanBeSold then
+            animalPrice = animal:getMeatValue() * 0.33
+            Log:trace("calculateRandom: farmId=%s uniqueId=%s accident payout %s (a third of the meat value)",
+                tostring(animal.farmId), tostring(animal.uniqueId), tostring(animalPrice))
+        else
+            Log:trace("calculateRandom: farmId=%s uniqueId=%s accident, carcass not sold, no payout",
+                tostring(animal.farmId), tostring(animal.uniqueId))
+        end
 
         animal:die("rl_death_accident")
         return 1, animalPrice
@@ -394,7 +413,7 @@ end
 --- @return number lowHealthDeath 1 if died from low health, 0 otherwise
 --- @return number oldDeath 1 if died from old age, 0 otherwise
 --- @return number randomDeath 1 if died from random accident, 0 otherwise
---- @return number randomDeathMoney Sale proceeds from random death, 0 otherwise
+--- @return number randomDeathMoney a third of the meat value from an accident death, 0 otherwise
 function AnimalHealth.evaluateDaily(animal, spec, daysPerPeriod)
 
     if not animal.deathEnabled or g_server == nil then

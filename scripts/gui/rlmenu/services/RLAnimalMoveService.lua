@@ -2,11 +2,11 @@
     RLAnimalMoveService.lua
     Stateless service for animal move operations in the RL Tabbed Menu, wrapping
     RLMoveDestinationHelper and AnimalMoveEvent dispatch. Handles pen<->pen, pen->EPP and
-    pen<->trailer through one path, and fires the SAME AnimalMoveEvent the legacy
-    controller fires - mutation parity, never a new event class.
+    pen<->trailer through one path, and always fires AnimalMoveEvent, never an event class
+    of its own.
 
-    Moves run through the legacy AnimalScreenTrailerFarm bulk filter pipeline: per-animal
-    AnimalMoveEvent.validate, the destination EPP sick and age gates, then a running-count capacity
+    Moves run through one filter pipeline: per-animal AnimalMoveEvent.validate,
+    the destination EPP sick and age gates, then a running-count capacity
     check, building a survivor list; only survivors are dispatched.
 
     Broadcast invariant: exactly one MOVED_ANIMALS_* RLMessage per move. The server
@@ -76,8 +76,7 @@ function RLAnimalMoveService.buildMoveValidationResult(animals, destination, ani
 end
 
 
---- Client-side pre-validation for a single animal move, mirroring the legacy single-move
---- call to AnimalMoveEvent.validate() before sending the event.
+--- Client-side pre-validation for a single animal move, before the event is sent.
 --- @param sourceHusbandry table The source husbandry placeable
 --- @param destination table The destination placeable (entry.placeable)
 --- @param farmId number The owning farm ID

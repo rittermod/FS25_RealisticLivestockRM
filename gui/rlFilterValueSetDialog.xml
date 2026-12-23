@@ -84,9 +84,7 @@
             Four-button action bar: Select / Select all / OK / Back. Each
             button's profile carries its inputAction so the keyboard/gamepad
             binding AND the input-help-bar prompt come from the same source
-            as the visible button. Mirrors rlFilterConditionDialog.xml:138-144
-            for OK/Back; rlButtonSelect already shipped at AnimalScreen.xml:969-971;
-            rlButtonMenuActivate declared locally below.
+            as the visible button. The rlButton* profiles are declared below.
         -->
         <BoxLayout profile="fs25_dialogButtonBox" id="buttonsPC">
             <Button profile="rlButtonSelect" text="$l10n_button_select"
@@ -141,18 +139,16 @@
         </Profile>
 
         <!--
-            MENU_ACTIVATE-bound wide button. Sibling pattern to rlButtonSelect
-            (AnimalScreen.xml:969-971); declared locally because GUI profile
-            scopes are per-XML and we want the dialog self-contained.
+            MENU_ACTIVATE-bound wide button. Declared here because GUI profile
+            scopes are per-XML.
         -->
         <Profile name="rlButtonMenuActivate" extends="fs25_wideButton" with="touchButton">
             <inputAction value="MENU_ACTIVATE"/>
         </Profile>
 
         <!--
-            RL_SELECT-bound wide button. Re-declared locally for self-contained
-            profile scope (mirrors AnimalScreen.xml:969-971; same trait + same
-            inputAction).
+            RL_SELECT-bound wide button. Declared here because GUI profile
+            scopes are per-XML.
         -->
         <Profile name="rlButtonSelect" extends="fs25_wideButton" with="touchButton">
             <inputAction value="RL_SELECT"/>

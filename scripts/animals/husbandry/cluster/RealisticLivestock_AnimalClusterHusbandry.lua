@@ -46,21 +46,31 @@ AnimalClusterHusbandry.create = Utils.overwrittenFunction(AnimalClusterHusbandry
 
 
 
+--- Delete the pen's engine husbandries and their animals, and clear each animal's visual slot.
+--- @param superFunc function the overwritten base method, never called
 function RealisticLivestock_AnimalClusterHusbandry:deleteHusbandry(superFunc)
     if self.husbandryIds ~= nil then
 
         if self.animalIdToCluster == nil then self.animalIdToCluster = {} end
 
+        local cleared = 0
         for husbandryId, animalIds in pairs(self.animalIdToCluster) do
 
             for animalId, animal in pairs(animalIds) do
 
                 removeHusbandryAnimal(self.husbandryIds[husbandryId], animalId)
                 animal:deleteVisual()
+                -- The handles die below; a slot left set reads as a live visual on a rebuilt husbandry
+                animal.id = nil
+                animal.idFull = nil
+                animal.visualAnimalIndex = nil
+                cleared = cleared + 1
 
             end
 
         end
+        Log:debug("AnimalClusterHusbandry:deleteHusbandry: husbandryId=%s cleared %d visual slot(s)",
+            tostring(self.husbandryId), cleared)
 
         g_soundManager:removeIndoorStateChangedListener(self)
 
@@ -72,6 +82,8 @@ function RealisticLivestock_AnimalClusterHusbandry:deleteHusbandry(superFunc)
         self.husbandryId = nil
         self.husbandryIdsToVisualAnimalCount = nil
         self.animalIdToCluster = nil
+    else
+        Log:trace("AnimalClusterHusbandry:deleteHusbandry: no husbandries, nothing to delete")
     end
 end
 

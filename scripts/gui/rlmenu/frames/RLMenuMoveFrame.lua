@@ -155,8 +155,8 @@ function RLMenuMoveFrame:onFrameOpen()
         if shared.animalIdentity ~= nil then
             self.selectedIdentity = shared.animalIdentity
         end
-        -- Saved-filter sharing across Info/Move/Sell (tab-switch
-        -- preservation fix). BuyFrame is isolated and never touches this.
+        -- Saved-filter sharing across Info/Move/Sell, so a tab switch
+        -- keeps it. BuyFrame is isolated and never touches this.
         if shared.activeFilterId ~= nil then
             self.activeFilterId = shared.activeFilterId
             self.activeFilter = g_rlFilterService ~= nil
@@ -706,8 +706,7 @@ function RLMenuMoveFrame:onClickFilter()
 end
 
 
---- AnimalFilterDialog callback. Stores filters, clears selections (matching
---- legacy onApplyFilters flow), and re-queries.
+--- AnimalFilterDialog callback. Stores filters, clears selections, and re-queries.
 --- @param filters table
 --- @param _items table unused
 function RLMenuMoveFrame:onFilterApplied(filters, _items)
@@ -830,7 +829,6 @@ function RLMenuMoveFrame:populateCellForItemInSection(list, section, index, cell
         RLAnimalQuery.resolveStatusIcons(row))
 
     -- Checkbox: show check mark + wire onClick callback for direct clicking.
-    -- Mirrors the legacy onClickCallback pattern.
     local checkbox = cell:getAttribute("checkbox")
     local check = cell:getAttribute("check")
     if checkbox ~= nil then
@@ -907,13 +905,12 @@ end
 
 
 --- Shared move flow for single + bulk. Gets destinations, opens dialog.
---- Bulk uses first animal's subTypeIndex for destination filtering (legacy parity).
+--- Bulk uses first animal's subTypeIndex for destination filtering.
 --- @param animals table Array of cluster objects to move
 function RLMenuMoveFrame:startMoveFlow(animals)
     if self.selectedHusbandry == nil or #animals == 0 then return end
 
-    -- Single-move pre-validation (legacy parity: applyMoveTarget)
-    -- Bulk skips client-side pre-validation (legacy: applyMoveTargetBulk)
+    -- The first animal's subtype picks the destinations, for single and bulk alike.
     local firstAnimal = animals[1]
     local subTypeIndex = firstAnimal.subTypeIndex
     if subTypeIndex == nil then
@@ -1054,7 +1051,7 @@ function RLMenuMoveFrame:onMoveConfirmed(clickYes)
     Log:debug("RLMenuMoveFrame:onMoveConfirmed: moving %d animals to '%s'",
         #animals, tostring(destination.getName and destination:getName()))
 
-    -- Single-move pre-validation (legacy parity)
+    -- Single-move pre-validation; RLAnimalMoveService filters a bulk move per animal.
     if #animals == 1 then
         local farmId = self.selectedHusbandry:getOwnerFarmId()
         local errorCode = RLAnimalMoveService.preValidateSingleMove(
@@ -1114,8 +1111,8 @@ function RLMenuMoveFrame:onMoveComplete(errorCode)
     self.movePending = false
 
     -- Stale-frame guard: skip the refresh if the menu closed (tab-switch / menu-close
-    -- mid-flight) OR the husbandry context was cleared. isFrameOpen was previously missing;
-    -- without it a delayed callback could repaint a closed frame.
+    -- mid-flight) OR the husbandry context was cleared. Without the isFrameOpen check a
+    -- delayed callback could repaint a closed frame.
     if not self.isFrameOpen or self.selectedHusbandry == nil then
         Log:trace("RLMenuMoveFrame:onMoveComplete: stale frame (isFrameOpen=%s husbandry=%s), ignoring",
             tostring(self.isFrameOpen), tostring(self.selectedHusbandry ~= nil))
@@ -1129,7 +1126,7 @@ function RLMenuMoveFrame:onMoveComplete(errorCode)
         Log:info("RLMenuMoveFrame:onMoveComplete: move succeeded")
     end
 
-    -- Refresh list + pen column + animal column (post-move parity)
+    -- Refresh list + pen column + animal column
     self:reloadAnimalList()
     RLDetailPaneHelper.updatePenDisplay(self, self.selectedHusbandry, self.farmId)
 end

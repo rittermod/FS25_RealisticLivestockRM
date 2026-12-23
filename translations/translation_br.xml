@@ -99,6 +99,36 @@
         <text name="rl_ui_noMaleAnimal" text="Nenhum animal macho adequado"/>
         <text name="rl_ui_recoveringLastBirth" text="Recuperando-se do último parto"/>
         <text name="rl_ui_tooYoung" text="Muito jovem"/>
+        <text name="rl_ui_none" text="None"/>
+        <text name="rl_ui_ready" text="Ready"/>
+        <text name="rl_ui_pane_health" text="Health"/>
+        <text name="rl_ui_pane_disease" text="Disease"/>
+        <text name="rl_ui_pane_offspring" text="Offspring"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Has given birth"/>
+        <text name="rl_ui_pane_pregnancy" text="Pregnancy"/>
+        <text name="rl_ui_pane_breeding" text="Breeding"/>
+        <text name="rl_ui_pane_due" text="due %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccine due"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
+        <text name="rl_ui_pane_meatValue" text="Meat"/>
+        <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_perDay" text="Per day"/>
+        <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
+        <text name="rl_ui_pane_productionValue" text="Production stock"/>
+        <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_salePrice" text="Sale price"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_pane_monitorHint" text="?: apply a monitor to see these values"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="No output"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Has never given birth"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Too young to produce"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="Grávida"/>
         <text name="rl_ui_lactating" text="Lactando"/>
         <text name="rl_ui_canReproduce" text="Pode reproduzir"/>
@@ -114,6 +144,7 @@
         <text name="rl_ui_male" text="Macho"/>
         <text name="rl_ui_female" text="Fêmea"/>
         <text name="rl_ui_weight" text="Peso"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Peso alvo"/>
         <text name="rl_ui_value" text="Valor"/>
         <text name="rl_ui_valuePerKilo" text="Valor por kg"/>
@@ -203,7 +234,7 @@
         <text name="rl_ui_output_pallets_goatMilk" text="Goat milk"/>
         <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
         <text name="rl_ui_output_pallets" text="Pallets"/>
-        <text name="rl_ui_amountPerDay" text="%sL / day" tag="format"/>
+        <text name="rl_ui_amountPerDay" text="%s / day" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s / month" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dose" tag="format"/>
 
@@ -471,7 +502,7 @@
         <text name="rl_help_monitors_title" text="Monitors"/>
         <text name="rl_help_monitors_1" text="In order to see the majority of an animal's statistics, you need to apply a monitoring tag to it, which can be done through the animal menu (where you buy and sell animals). Monitoring tags are also visually shown on the animal, on their left ear next to their ID tag."/>
         <text name="rl_help_monitors_2" text="Monitoring tags will result in important information being shown to you, including health, weight, lactation, production, and straw, food and water requirements."/>
-        <text name="rl_help_monitors_3" text="Applying a tag to an animal will cost you a small monthly subscription based on the animal's species. If you choose to remove the tag, the tag will be removed at the start of the next month."/>
+        <text name="rl_help_monitors_3" text="Monitoring tags are free. If you choose to remove the tag, the tag will be removed at the start of the next month."/>
 
         <text name="rl_help_pregnancy_title" text="Pregnancy"/>
         <text name="rl_help_pregnancy_1" text="Female animals all require at least 1 male animal in order to potentially become pregnant. Both animals must be of the correct age and health, and must be from the same species. Breeding between different breeds (eg: holstein cow and angus bull) is allowed."/>
@@ -693,14 +724,11 @@
         <text name="rl_bridge_version_unknown" text="Realistic Livestock: %s version %s has not been tested with version %s of Realistic Livestock. Using config '%s'. If you experience issues with exotic animals, please report them at %s."/>
         <text name="rl_bridge_configoverride_conflict_header" text="Realistic Livestock: Conflict detected. Two or more bridges/packs replaced configuration for the same animal type. Last-loaded mod wins. If you continue you will have visual glitches and ghost animals."/>
         <text name="rl_bridge_configoverride_conflict_line" text="%s: applied by %s"/>
-        <text name="rl_menu_info_children" text="Children"/>
         <text name="rl_menu_info_diseases_header" text="Diseases"/>
         <text name="rl_menu_info_empty_no_animals" text="No animals in this husbandry"/>
         <text name="rl_menu_info_empty_no_husbandries" text="You need at least one husbandry to view animals"/>
         <text name="rl_menu_info_filter_button" text="Filter"/>
         <text name="rl_menu_info_genetics_header" text="Genetics"/>
-        <text name="rl_menu_info_input_header" text="Input (monitored)"/>
-        <text name="rl_menu_info_output_header" text="Output (monitored)"/>
         <text name="rl_menu_info_pedigree_header" text="Pedigree"/>
         <text name="rl_menu_info_pen_information" text="Pen Information"/>
         <text name="rl_menu_info_title" text="Manage"/>

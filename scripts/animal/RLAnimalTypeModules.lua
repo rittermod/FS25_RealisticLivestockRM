@@ -4,7 +4,7 @@
     A type with no entry, or an entry without a hook, keeps base behaviour, and a worker method answers false.
     Entries are built on the first lookup, never at file scope, and capture the module functions they name.
     Load, stream and clone are not hooks: the horse and alpaca fields load, stream and clone for every type.
-    A getSellPrice or getHealthFoodFactor hook returning nil keeps the base value, as getVisual does.
+    A getHealthFoodFactor or getVisual hook returning nil keeps the base value.
 ]]
 
 RLAnimalTypeModules = {}
@@ -15,9 +15,10 @@ local Log = RmLogging.getLogger("RLRM")
 RLAnimalTypeModules.HOOKS = {
     "getDefaultName",      -- () -> string|nil, mid-constructor: no birthday yet
     "addInfos",            -- (infos)
+    "addPaneRows",         -- (condition, production), appends the details pane row descriptors
     "showHudInfo",         -- (box)
     "onDayChanged",        -- ()
-    "getSellPrice",        -- (sellPrice, meatFactor, weightFactor) -> number|nil, nil keeps the base formula
+    "addValueInputs",      -- (inputs, env), adds the type's care values to the value inputs
     "getHealthFoodFactor", -- (foodFactor) -> number|nil, nil keeps the raw food factor
     "saveFields",          -- (xmlFile, key)
     "addDealerInfos",      -- (infos)
@@ -43,9 +44,10 @@ local function buildEntries()
         HORSE = {
             getDefaultName = AnimalHorse.getDefaultName,
             addInfos = AnimalHorse.addHorseInfos,
+            addPaneRows = AnimalHorse.addPaneRows,
             showHudInfo = AnimalHorse.showHorseHudInfo,
             onDayChanged = AnimalHorse.processRidingUpdate,
-            getSellPrice = AnimalHorse.getHorseSellPrice,
+            addValueInputs = AnimalHorse.addValueInputs,
             saveFields = AnimalHorse.saveHorseFields,
             addDealerInfos = AnimalHorse.addDealerInfos,
             getSupportsExercise = AnimalHorse.getSupportsExercise,
@@ -58,9 +60,10 @@ local function buildEntries()
         ALPACA = {
             getDefaultName = AnimalAlpaca.getDefaultName,
             addInfos = AnimalAlpaca.addInfos,
+            addPaneRows = AnimalAlpaca.addPaneRows,
             showHudInfo = AnimalAlpaca.showHudInfo,
             onDayChanged = AnimalAlpaca.onDayChanged,
-            getSellPrice = AnimalAlpaca.getSellPrice,
+            addValueInputs = AnimalAlpaca.addValueInputs,
             getHealthFoodFactor = AnimalAlpaca.getHealthFoodFactor,
             saveFields = AnimalAlpaca.saveFields,
             addDealerInfos = AnimalAlpaca.addDealerInfos,

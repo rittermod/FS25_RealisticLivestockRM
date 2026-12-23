@@ -18,6 +18,20 @@ For reproduction to occur, ALL of the following must be true:
 6. Female is not the **daughter of that specific male** (inbreeding prevention)
 7. Mother has **recovered from her last birth**: a mother cannot conceive again for 3 months after giving birth. Lactation does not block conception.
 
+### Why an Animal Cannot Breed
+
+The **Breeding** row in the animal details says what stands in the way. **Ready** means that nothing does.
+
+| The Row Says | What It Means |
+|--------------|---------------|
+| **Too young** | It has not reached its minimum breeding age, shown beside the text |
+| **Recovering from last birth** | She gave birth less than 3 months ago. The time left is shown beside the text |
+| **No suitable male animal** | The pen has no male who can father her young: none of a breed that can mate with her, none in the breeding age, or only her own father |
+| **Too unhealthy** | Her health is below the minimum shown, 75% for most animals |
+| **Past breeding age** | It is too old to breed |
+| **Infertile** | It can never breed |
+| **Castrated** | He can never breed |
+
 ---
 
 ## Breeding Ages & Gestation
@@ -103,7 +117,7 @@ A Holstein calf from an Angus bull × Holstein cow cross inherits its Holstein a
 
 1. **Want breed-pure offspring?** Use same-breed parents, or use artificial insemination.
 2. **Cross-breeding for genetics?** If the best bull in your pen is a different breed, the offspring will still inherit his genetic traits -- they'll just look like one breed or the other.
-3. **Selling cross-bred litters?** Breed affects sell price (e.g., Berkshire pigs sell for more than Black Pied). In a mixed litter, each piglet's value depends on which breed it inherited.
+3. **Selling cross-bred litters?** Breed affects sell price as the pigs grow (for example, a grown Landrace boar sells for more than a grown Black Pied boar). In a mixed litter, each piglet's value depends on which breed it inherited.
 
 ---
 
@@ -200,7 +214,6 @@ Cows and goats enter a lactation period after giving birth. This has major effec
 | Milk production | Only during lactation (zero otherwise) |
 | Food consumption | Noticeably higher during lactation |
 | Water consumption | Considerably higher during lactation |
-| Sell price | Small bonus while lactating |
 
 ### Lactation Phase Curve
 
@@ -261,7 +274,7 @@ When a cow gives birth to a litter with both male and female calves, each female
 
 ## Pen Capacity
 
-If a pen is at maximum capacity when offspring are born, **excess newborns are automatically sold**. Make sure your pens have room for new arrivals, especially:
+If a pen is at maximum capacity when offspring are born, **excess newborns are automatically sold**, the cheapest first, so you keep the most valuable ones. Make sure your pens have room for new arrivals, especially:
 
 - Pig pens (litters of around 12)
 - Sheep pens (frequent twins)

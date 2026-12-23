@@ -10,7 +10,7 @@ The alpacas on this page need the **Beans & Alpacas Expansion**. They produce fl
 
 | Coat Colour | Target Weight (female / male) | Fleece Range (full coat) | Typical Sell Price (peak) |
 |-------------|-------------------------------|--------------------------|---------------------------|
-| **White, Brown, Grey, Fawn** | 60 / 65 kg | 125 - 875 L | 5,350 - 6,700 |
+| **White, Brown, Grey, Fawn** | 62 / 67 kg | 125 - 875 L | 2,800 - 3,500 (female), 1,500 - 1,880 (male) |
 
 *Fleece range shows the full span from poor to excellent genetics.*
 
@@ -58,18 +58,21 @@ A message the day before shearing reminds you to have your alpacas inside the sh
 
 ## Sell Prices
 
-Alpaca prices climb steadily up to 36 months and stay at that level for older animals. All four colours sell for the same.
+Alpaca prices climb to about 3 years for females and 4 years for males, hold until about 8 years and then fall as the alpaca ages. Females are worth more than males until about 15 years; all four colours sell for the same. An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A newborn, a young male and a 15-year-old alpaca are worth their fleece.
 
 ### Typical Sell Prices ($)
 
 | Age | Female | Male |
 |-----|--------|------|
-| Newborn | 280 | 470 |
-| 12 mo | 1,440 | 2,700 |
-| 24 mo | 2,900 - 3,650 | 4,600 - 5,750 |
-| 36+ mo (peak) | **5,350 - 6,700** | **5,350 - 6,700** |
+| Newborn | 350 | 350 |
+| 12 mo | 1,570 | 700 |
+| 24 mo | 2,300 - 2,880 | 900 - 1,130 |
+| 36 mo | 2,800 - 3,500 | 1,300 - 1,630 |
+| 4-8 yr | 2,800 - 3,500 | 1,500 - 1,880 |
+| 10 yr | 2,000 - 2,500 | 1,100 - 1,380 |
+| 15 yr | 700 | 700 |
 
-*These are typical prices for a healthy alpaca with average genetics, raised on hay. From 24 months the two figures run from no happiness to full happiness; the younger prices are for no happiness. Actual prices vary widely: at 36+ months a healthy, fully happy alpaca sells for under $1,000 with the poorest quality genetics and about $20,000 with the best, and a sick animal cannot be sold at the dealer until it recovers.*
+*These are typical prices for a healthy alpaca with average genetics, raised on hay, at the normal weight for its age. From 24 months to 10 years the two figures run from no happiness to full happiness; the newborn, 12-month and 15-year prices are for no happiness. Actual prices vary widely with genetics: at 3 to 8 years a healthy, fully happy female with the best quality genetics sells for about $10,600 (a male from 4 to 8 years: about $5,700), and a sick animal cannot be sold at the dealer until it recovers.*
 
 ### What Affects Sell Price
 
@@ -77,12 +80,10 @@ Alpaca prices climb steadily up to 36 months and stay at that level for older an
 |--------|------------|---------------|
 | **Quality genetics** | Most important | Better genetics -> much higher value - this is the biggest factor |
 | **Health** | Very important | Healthy alpacas sell for significantly more |
-| **Weight** | Important | The price moves in step with weight for age, so a well-fed alpaca is worth considerably more than a thin one |
+| **Weight** | Important | The whole price follows weight against the normal weight for the alpaca's age, so a well-fed alpaca is worth considerably more than a thin one, and a young one is not worth extra just for being young |
 | **Happiness** | Important | A fully happy alpaca sells for noticeably more than one with no happiness |
-| Castrated | Small | Small price bonus |
+| **Breeding and fleece** | Important | An alpaca sells for the higher of its breeding value and its fleece value; a castrated alpaca has no breeding value |
 | Diseases | Blocks sale | A sick alpaca cannot be sold at the dealer until it recovers |
-
-*Unlike most animals, a pregnant alpaca earns no price bonus.*
 
 ### Buy Prices
 
@@ -116,12 +117,12 @@ Alpacas eat hay or grass, and hay feeds them better. They need no straw. Genetic
 
 ## Weights
 
-| | Birth | Target | Maximum |
-|---|-------|--------|---------|
-| **Female** | about 7.5 kg | 60 kg | 100 kg |
-| **Male** | about 8 kg | 65 kg | 110 kg |
+| | Birth | Target | Maximum | Fully grown |
+|---|-------|--------|---------|-------------|
+| **Female** | 7 kg | 62 kg | 100 kg | 36 months |
+| **Male** | 7.2 kg | 67 kg | 110 kg | 54 months |
 
-*Raised on hay, an alpaca reaches its target weight at about 30 months. Higher metabolism animals reach target weight faster but eat more. Metabolism also shifts each animal's own target weight: a high metabolism animal ends up noticeably above the target shown, a low metabolism animal noticeably below it.*
+*On a full diet a female reaches her target weight at about 36 months and a male at about 54. Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short. Higher metabolism animals reach target weight faster but eat more. Metabolism also shifts each animal's own target weight: a high metabolism animal ends up noticeably above the target shown, a low metabolism animal noticeably below it.*
 
 ---
 

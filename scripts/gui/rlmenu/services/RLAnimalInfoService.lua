@@ -5,7 +5,8 @@
     Read-only:
       * getHusbandryDisplay(husbandry, farmId) -> pen column payload
       * sumFoodTotals(foodInfos, meadowInfo)   -> store, meadow and total food litres
-      * getAnimalDisplay(animal, husbandry)    -> animal column payload
+      * getPaneFacts(animal, husbandry, opts) -> the details pane facts RLAnimalPaneRows.build reads
+      * getAnimalDisplay(animal, husbandry, opts) -> animal column payload
       * getFarmBalance(farmId)                 -> integer money or nil
 
     Mutations:
@@ -54,70 +55,26 @@ local function buildParentRow(labelKey, id)
     return row
 end
 
---- Build the children pedigree row. Counts entries in animal.children.
---- @param animal table
---- @return table row
-local function buildChildrenRow(animal)
-    local count = 0
-    if type(animal.children) == "table" then count = #animal.children end
-    return {
-        labelKey = "rl_menu_info_children",
-        count    = count,
-    }
-end
 
--- Gated on `diseasesEnabled` like the card icons and the HUD box: with diseases off, a frozen
--- record here would claim an animal is sick while every other surface disagrees. The nil-manager
--- arm is cheap symmetry, not a claim the tree is nil-safe.
---- Disease rows for read-only display, one per record a player may see, named from its model entry.
+--- The Per day rows: each RLAnimalPaneRows.PER_DAY_LINES entry the animal has, in that order, per real day in litres.
 --- @param animal table
---- @return table rows
-local function buildDiseaseRows(animal)
+--- @param daysPerPeriod number the period length the hourly amounts are spread over
+--- @return table rows { labelKey, valueText } per line
+local function buildPerDayRows(animal, daysPerPeriod)
     local rows = {}
-    if g_diseaseManager == nil or not g_diseaseManager.diseasesEnabled then
-        Log:trace("RLAnimalInfoService.buildDiseaseRows: no rows, reason=diseases disabled")
-        return rows
-    end
-    if animal == nil or type(animal.diseases) ~= "table" then return rows end
-    -- Only what `Disease.isVisibleToPlayer` admits, the rule the HUD and the dialog share. The
-    -- model and getStatus guards only ever cover a hand-built fixture, so an assert against their
-    -- fallback measures the fallback rather than the row.
-    local hidden = 0
-    for _, disease in ipairs(animal.diseases) do
-        if disease ~= nil and disease.model ~= nil then
-            if not Disease.isVisibleToPlayer(disease) then
-                hidden = hidden + 1
-            else
-                local status = ""
-                if disease.getStatus ~= nil then
-                    local ok, statusText = pcall(function() return disease:getStatus() end)
-                    if ok and statusText ~= nil then status = statusText end
-                end
-                table.insert(rows, {
-                    name   = disease.model.name or "",
-                    status = status,
-                })
-            end
+    local litreUnit = g_i18n:getVolumeUnit()
+    for _, line in ipairs(RLAnimalPaneRows.PER_DAY_LINES) do
+        local amounts = animal[line.source]
+        local amount = type(amounts) == "table" and amounts[line.fillType] or nil
+        if amount ~= nil then
+            rows[#rows + 1] = { labelKey = line.labelKey,
+                valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerPeriod, litreUnit) }
+            Log:trace("RLAnimalInfoService.buildPerDayRows: uniqueId=%s %s.%s=%s -> %s", tostring(animal.uniqueId),
+                line.source, line.fillType, tostring(amount), rows[#rows].valueText)
+        else
+            Log:trace("RLAnimalInfoService.buildPerDayRows: uniqueId=%s no %s.%s, no row", tostring(animal.uniqueId),
+                line.source, line.fillType)
         end
-    end
-    if hidden > 0 then
-        Log:trace("RLAnimalInfoService.buildDiseaseRows: hid %d incubating record(s) (farmId=%s uniqueId=%s)",
-            hidden, tostring(animal.farmId), tostring(animal.uniqueId))
-    end
-    return rows
-end
-
---- Build input rows for monitored animals.
---- @param animal table
---- @return table rows
-local function buildInputRows(animal)
-    local rows = {}
-    if animal == nil or type(animal.input) ~= "table" then return rows end
-    local daysPerMonth = g_currentMission.environment.daysPerPeriod
-    for fillType, amount in pairs(animal.input) do
-        local title = g_i18n:getText("rl_ui_input_" .. fillType)
-        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth)
-        table.insert(rows, { title = title, valueText = valueText })
     end
     return rows
 end
@@ -140,27 +97,68 @@ local function getPalletsTitle(animal)
     return isKey and g_i18n:getText(text) or text
 end
 
---- Build output rows for monitored animals; a pallets output takes getPalletsTitle's label.
---- @param animal table
---- @return table rows
-local function buildOutputRows(animal)
-    local rows = {}
-    if animal == nil or type(animal.output) ~= "table" then return rows end
-    local daysPerMonth = g_currentMission.environment.daysPerPeriod
-    for fillType, amount in pairs(animal.output) do
-        local title
-        if fillType == "pallets" then
-            title = getPalletsTitle(animal)
-        else
-            title = g_i18n:getText("rl_ui_output_" .. fillType)
-        end
-        local valueText = RLAnimalDisplayHelper.formatAmountPerDay((amount * 24) / daysPerMonth)
-        table.insert(rows, { title = title, valueText = valueText })
+--- The milk fill types a pallets output carries for an animal that lactates (Hof Bergmann cows milk as pallets).
+local MILK_PALLET_FILL_TYPES = { "MILK", "BUFFALOMILK", "GOATMILK" }
+
+--- Whether a pallets fill type index is one of the milk fill types.
+--- @param fillTypeIndex number|nil
+--- @return boolean isMilk
+local function isMilkPallets(fillTypeIndex)
+    if fillTypeIndex == nil then return false end
+    for _, name in ipairs(MILK_PALLET_FILL_TYPES) do
+        if g_fillTypeManager:getFillTypeIndexByName(name) == fillTypeIndex then return true end
     end
-    return rows
+    return false
 end
 
--- Reproduce eligibility comes from statRows via getAnimalInfos; not duplicated here.
+--- Whether a type has a female subtype that reproduces, so its intact males get a Breeding row.
+--- @param animalSystem table
+--- @param animalType table|nil
+--- @return boolean hasBreedingFemales
+local function hasBreedingFemales(animalSystem, animalType)
+    if animalType == nil or animalType.subTypes == nil then return false end
+    for _, subTypeIndex in ipairs(animalType.subTypes) do
+        local subType = animalSystem:getSubTypeByIndex(subTypeIndex)
+        if subType ~= nil and subType.gender ~= "male" and subType.supportsReproduction then return true end
+    end
+    return false
+end
+
+--- The pane's disease entries: visible records plus due vaccines, sorted as the Diseases dialog sorts them.
+--- @param animal table
+--- @return table entries { name, statusKey, statusText|nil }
+local function buildPaneDiseaseEntries(animal)
+    local entries = {}
+    local rows = {}
+    local visibleTitles = {}
+    for _, record in ipairs(animal.diseases or {}) do
+        if record ~= nil and record.model ~= nil and Disease.isVisibleToPlayer(record) then
+            rows[#rows + 1] = { record = record, model = record.model }
+            visibleTitles[record.model.title] = true
+        end
+    end
+    for _, title in ipairs(g_diseaseManager:getDueVaccineTitles(animal)) do
+        local model = g_diseaseManager:getDiseaseByTitle(title)
+        if model ~= nil and not visibleTitles[title] then
+            rows[#rows + 1] = { record = nil, model = model }
+        end
+    end
+
+    for _, row in ipairs(RLDiseaseStatus.sortRows(rows)) do
+        local entry = { name = row.model.name or "" }
+        if row.record ~= nil then
+            entry.statusKey = RLDiseaseStatus.resolve(row.record).statusKey
+            local ok, statusText = pcall(function() return row.record:getStatus() end)
+            if ok then entry.statusText = statusText end
+        else
+            entry.statusKey = "rl_ui_pane_vaccineDue"
+        end
+        entries[#entries + 1] = entry
+    end
+    Log:trace("RLAnimalInfoService.buildPaneDiseaseEntries: %d record row(s), %d entr(ies) (uniqueId=%s)",
+        #rows, #entries, tostring(animal.uniqueId))
+    return entries
+end
 
 -- =============================================================================
 -- Husbandry display
@@ -306,33 +304,204 @@ end
 -- Animal display
 -- =============================================================================
 
+--- Whether the animal's pen or trailer belongs to the viewing farm; a detached, dealer or AI animal never does.
+--- @param animal table the animal
+--- @return boolean owned
+local function isOwnedByViewingFarm(animal)
+    local clusterSystem = animal.clusterSystem
+    if clusterSystem == nil or clusterSystem.owner == nil then
+        Log:trace("RLAnimalInfoService.isOwnedByViewingFarm: uniqueId=%s no cluster system owner",
+            tostring(animal.uniqueId))
+        return false
+    end
+    local viewing = RLAnimalInfoService.getCurrentFarmId()
+    if not RLPermissionHelper.isRealFarmId(viewing) then
+        Log:trace("RLAnimalInfoService.isOwnedByViewingFarm: uniqueId=%s viewing farm %s not a real farm",
+            tostring(animal.uniqueId), tostring(viewing))
+        return false
+    end
+    local ownerFarm = clusterSystem.owner:getOwnerFarmId()
+    Log:trace("RLAnimalInfoService.isOwnedByViewingFarm: uniqueId=%s owner farm %s viewing farm %s -> %s",
+        tostring(animal.uniqueId), tostring(ownerFarm), tostring(viewing), tostring(ownerFarm == viewing))
+    return ownerFarm == viewing
+end
+
+--- Every fact the details pane's row builder reads, gathered from the animal; display text arrives translated.
+--- `forceShowAll` is `husbandry == nil` (the Buy and AI tabs, the trailer-dealer Sell and the Transfer frame's
+--- own side): there the monitor-gated rows show their values.
+--- `sickCannotBeSold`: the viewing farm is a real farm that owns the pen or trailer, and the sale gate refuses
+--- the animal.
+--- @param animal table the animal
+--- @param husbandry table|nil the selected pen; nil shows every monitor-gated row
+--- @param opts table|nil { isDealer = true } on the Buy tab, which adds the asking price; elsewhere a sale price
+---   another mod moved off the best value adds salePrice
+--- @return table facts the input of RLAnimalPaneRows.build
+function RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
+    local animalSystem = g_currentMission.animalSystem
+    local subType = animal:getSubType()
+    local animalType = animalSystem.types[animal.animalTypeIndex]
+    local typeName = animalSystem.typeIndexToName[animal.animalTypeIndex]
+    local age = animal.age or 0
+    local isDealer = opts ~= nil and opts.isDealer == true
+
+    local name = g_fillTypeManager:getFillTypeTitleByIndex(subType.fillTypeIndex) or ""
+    if animal.name ~= nil and animal.name ~= "" then name = animal.name end
+
+    local hasMonitor = animal.monitor ~= nil and (animal.monitor.active or animal.monitor.removed)
+    local healthFactor = animal:getHealthFactor()
+    local isFemale = animal.gender == "female"
+    local clusterSystem = animal.clusterSystem
+    local inPen = clusterSystem ~= nil and clusterSystem.owner ~= nil and clusterSystem.owner.spec_husbandryAnimals ~= nil
+    local daysPerPeriod = g_currentMission.environment.daysPerPeriod
+    -- The row shows this whole percent, and its colour compares the same number.
+    local healthPercent = math.floor(healthFactor * 100)
+    local oldAgeOnset = AnimalHealth.getOldAgeRange(animal.animalTypeIndex)
+    local geneticsRows = RLGeneticsFormatter.format(animal.genetics, animal.animalTypeIndex, animal.subType,
+        animal.isCastrated)
+
+    -- Weight is judged against the normal weight for the live (fractional) age, the curve the price reads.
+    local weightShare = nil
+    local normalWeight = animal:getNormalWeight()
+    if normalWeight > 0 then
+        weightShare = (animal.weight or 0) / normalWeight
+        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s normal weight %s, share %s",
+            tostring(animal.uniqueId), tostring(normalWeight), tostring(weightShare))
+    else
+        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s normal weight %s not above 0, no weight level",
+            tostring(animal.uniqueId), tostring(normalWeight))
+    end
+
+    local facts = {
+        name = name,
+        gender = animal.gender,
+        isCastrated = animal.isCastrated == true,
+        ageText = g_i18n:formatNumMonth(age),
+        ageMonths = age,
+        oldAgeOnsetMonths = oldAgeOnset,
+        geneticsRows = geneticsRows,
+        geneticsOverall = geneticsRows[1],
+        pedigreeMother = buildParentRow("rl_ui_mother", animal.motherId),
+        pedigreeFather = buildParentRow("rl_ui_father", animal.fatherId),
+        perDayRows = buildPerDayRows(animal, daysPerPeriod),
+        monitored = hasMonitor or husbandry == nil,
+        healthPercent = healthPercent,
+        healthText = string.format("%d %%", healthPercent),
+        weightShare = weightShare,
+        weightText = RLAnimalDisplayHelper.formatWeightWithNormal(animal.weight or 0, normalWeight),
+        childrenCount = type(animal.children) == "table" and #animal.children or 0,
+        isParent = animal.isParent == true,
+        isFemaleBreeder = isFemale and subType.supportsReproduction == true,
+        isIntactMaleBreeder = not isFemale and animal.isCastrated ~= true and hasBreedingFemales(animalSystem, animalType),
+        isPregnant = animal.isPregnant == true,
+        reproductionPercent = math.floor(animal.reproduction or 0),
+        diseasesEnabled = g_diseaseManager ~= nil and g_diseaseManager.diseasesEnabled == true,
+        diseaseRows = {},
+        values = animal:getValues(),
+        typeCondition = {},
+        typeProduction = {},
+    }
+
+    local pregnancy = animal.pregnancy
+    if pregnancy ~= nil and pregnancy.pregnancies ~= nil and #pregnancy.pregnancies > 0 then
+        facts.pregnancyCount = #pregnancy.pregnancies
+        local babyKey = facts.pregnancyCount == 1 and "rl_ui_pregnancyBaby" or "rl_ui_pregnancyBabies"
+        facts.litterText = string.format("%d %s", facts.pregnancyCount, g_i18n:getText(babyKey))
+        facts.dueText = string.format("%s/%s/%s", pregnancy.expected.day, pregnancy.expected.month,
+            pregnancy.expected.year + RLConstants.START_YEAR.FULL)
+        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s %d in litter (%s), due %s",
+            tostring(animal.uniqueId), facts.pregnancyCount, babyKey, facts.dueText)
+    end
+
+    if facts.isFemaleBreeder and not facts.isPregnant then
+        facts.breedingReasonKey, facts.breedingThresholdText = AnimalReproduction.getBreedingBlockReason(animal, inPen)
+        if facts.breedingReasonKey == nil and inPen and not animal:getCanReproduce() then
+            Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s no arm fired but cannot reproduce in pen",
+                tostring(animal.uniqueId))
+            facts.breedingReasonKey = "rl_ui_noMaleAnimal"
+        end
+    elseif facts.isIntactMaleBreeder then
+        facts.breedingReasonKey, facts.breedingThresholdText = AnimalReproduction.getSiringBlockReason(animal)
+    end
+
+    -- Milk is output.milk, else a milk pallets output on an animal that lactates; never both summed.
+    local output = type(animal.output) == "table" and animal.output or {}
+    local pallets = subType.output ~= nil and subType.output.pallets or nil
+    local canLactate = RLAnimalTypeSupport.canLactate(typeName, subType.name, animal.gender)
+    local palletsAreMilk = canLactate and pallets ~= nil and isMilkPallets(pallets.fillType)
+    facts.showsLactation = canLactate and age > 12
+    facts.isLactating = animal.isLactating == true
+    local milk = output.milk
+    local milkKey = "milk"
+    if milk == nil and palletsAreMilk then
+        Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s milk from the pallets output",
+            tostring(animal.uniqueId))
+        milk = output.pallets
+        milkKey = "pallets"
+    end
+    if milk ~= nil then
+        local milkUnit = RLAnimalDisplayHelper.getOutputUnit(subType, milkKey)
+        facts.milkPerDayText = RLAnimalDisplayHelper.formatAmountPerDay((milk * 24) / daysPerPeriod, milkUnit)
+    end
+    if output.pallets ~= nil and not palletsAreMilk then
+        local palletsUnit = RLAnimalDisplayHelper.getOutputUnit(subType, "pallets")
+        facts.outputLabel = getPalletsTitle(animal)
+        facts.outputPerDayText = RLAnimalDisplayHelper.formatAmountPerDay((output.pallets * 24) / daysPerPeriod,
+            palletsUnit)
+    end
+
+    if facts.diseasesEnabled then
+        facts.diseaseRows = buildPaneDiseaseEntries(animal)
+    end
+
+    if isDealer then
+        facts.askingPrice = RLAnimalBuyService.computeBuyPrice(animal)
+    else
+        -- Another mod's getSellPrice wrap is the only way the two differ; compared in whole units, as the pane shows.
+        local sale = animal:getSellPrice()
+        local best = facts.values.best.value
+        if math.floor(sale) ~= math.floor(best) then
+            facts.salePrice = sale
+            Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s sale price %s differs from best value %s",
+                tostring(animal.uniqueId), tostring(sale), tostring(best))
+        else
+            Log:trace("RLAnimalInfoService.getPaneFacts: uniqueId=%s sale price %s shows as best value %s, no line",
+                tostring(animal.uniqueId), tostring(sale), tostring(best))
+        end
+    end
+
+    facts.sickCannotBeSold = isOwnedByViewingFarm(animal) and not RLDiseaseSaleGate.check(animal)
+
+    local typeModule = animal:getTypeModule()
+    if typeModule ~= nil and typeModule.addPaneRows ~= nil then
+        typeModule.addPaneRows(animal, facts.typeCondition, facts.typeProduction)
+    end
+
+    Log:debug("RLAnimalInfoService.getPaneFacts: farmId=%s uniqueId=%s type=%s monitored=%s inPen=%s dealer=%s"
+        .. " breeding=%s lactating=%s output=%s diseases=%d sickCannotBeSold=%s health=%s age=%s onset=%s"
+        .. " weightShare=%s genetics=%d monitor=%s perDay=%d salePrice=%s", tostring(animal.farmId),
+        tostring(animal.uniqueId), tostring(typeName), tostring(facts.monitored), tostring(inPen), tostring(isDealer),
+        tostring(facts.breedingReasonKey), tostring(facts.isLactating), tostring(facts.outputLabel),
+        #facts.diseaseRows, tostring(facts.sickCannotBeSold), tostring(healthPercent), tostring(age),
+        tostring(oldAgeOnset), tostring(weightShare), #facts.geneticsRows, tostring(hasMonitor == true),
+        #facts.perDayRows, tostring(facts.salePrice))
+    return facts
+end
+
 --- Build the animal-column payload for a cluster/animal.
 ---
 --- Returns:
 ---   {
----     typeName             = string,
----     animalImageFilename  = string|nil, -- nil -> frame hides image
----     ageText              = string,
----     canReproduceKey      = string|nil, -- nil -> hide row
----     description          = string,
----     diseaseRows          = table,
----     pedigreeMother       = table,      -- { labelKey, idText|nil, unknownKey|nil }
----     pedigreeFather       = table,
----     pedigreeChildren     = table,      -- { labelKey, count }
----     geneticsRows         = table,      -- from RLGeneticsFormatter.format
----     hasMonitor           = boolean,
----     inputRows            = table,      -- { {title, valueText}, ... }
----     outputRows           = table,      -- { {title, valueText}, ... }
+---     typeName             = string,      -- the name, else the breed
+---     animalImageFilename  = string|nil,  -- nil -> frame hides image
+---     pane                 = table,       -- RLAnimalPaneRows.build over getPaneFacts
+---     diseaseRows          = table,       -- { {name, status}, ... } in the pane's sorted order
 ---   }
----
---- Calls g_currentMission.animalSystem for visual + subType lookup. Returns
---- nil animalImageFilename when the visual lookup is nil (frame hides the
---- image); other fields still render.
 ---
 --- @param animal table|nil
 --- @param husbandry table|nil
+--- @param opts table|nil passed to getPaneFacts ({ isDealer = true } on the Buy tab)
 --- @return table|nil display, nil if animal is nil
-function RLAnimalInfoService.getAnimalDisplay(animal, husbandry)
+function RLAnimalInfoService.getAnimalDisplay(animal, husbandry, opts)
     if animal == nil then
         Log:trace("RLAnimalInfoService.getAnimalDisplay: nil animal")
         return nil
@@ -386,67 +555,17 @@ function RLAnimalInfoService.getAnimalDisplay(animal, husbandry)
         if ok and customName ~= nil and customName ~= "" then typeName = customName end
     end
 
-    -- Per-animal stat rows, shaped { title, valueText, ratio, invertedBar, disabled }.
-    -- Variable length: it depends on monitor state, gender and husbandry capability.
-    local statRows = {}
-    if husbandry ~= nil and husbandry.getAnimalInfos ~= nil then
-        local ok, result = pcall(function() return husbandry:getAnimalInfos(animal) end)
-        if ok and type(result) == "table" then statRows = result end
-    elseif animal.addInfos ~= nil then
-        -- Nil-husbandry fallback for the Buy tab, where dealer animals have no source pen.
-        -- forceShowAll includes the monitor-gated rows: a dealer animal carries no monitor,
-        -- but the player needs full visibility at purchase time. pcall-guarded, because
-        -- some branches reach a cluster system a fresh sale animal has not got.
-        local ok, err = pcall(function() animal:addInfos(statRows, true) end)
-        if not ok then
-            Log:trace("RLAnimalInfoService.getAnimalDisplay: animal:addInfos failed for dealer animal, age-only fallback: %s", tostring(err))
-            statRows = {}
-        end
+    local facts = RLAnimalInfoService.getPaneFacts(animal, husbandry, opts)
+    local diseaseRows = {}
+    for _, entry in ipairs(facts.diseaseRows) do
+        diseaseRows[#diseaseRows + 1] = { name = entry.name, status = entry.statusText or g_i18n:getText(entry.statusKey) }
     end
-
-    -- Age is always first, ungated. Animal:addInfos does not emit an age row,
-    -- so inject it explicitly here for the new menu (which renders the whole
-    -- list uniformly from statRows rather than a dedicated age widget).
-    table.insert(statRows, 1, {
-        title     = g_i18n:getText("ui_age"),
-        valueText = g_i18n:formatNumMonth(age),
-        value     = 1,
-        ratio     = 1,
-    })
-    Log:trace("RLAnimalInfoService.getAnimalDisplay: injected age row, age=%d", age)
-
-    local description = ""
-    if husbandry ~= nil and husbandry.getAnimalDescription ~= nil then
-        local ok, result = pcall(function() return husbandry:getAnimalDescription(animal) end)
-        if ok and result ~= nil then description = result end
-    elseif visual ~= nil and visual.store ~= nil and visual.store.description ~= nil then
-        -- Nil-husbandry fallback for the Buy tab: use the breed lore text
-        -- from the visual config (visual.store.description).
-        description = visual.store.description
-    end
-
-    local geneticsRows = {}
-    if RLGeneticsFormatter ~= nil and RLGeneticsFormatter.format ~= nil then
-        geneticsRows = RLGeneticsFormatter.format(animal.genetics, animal.animalTypeIndex, animal.subType,
-            animal.isCastrated)
-    end
-
-    local hasMonitor = animal.monitor ~= nil
-        and (animal.monitor.active or animal.monitor.removed)
 
     return {
         typeName             = typeName,
         animalImageFilename  = animalImageFilename,
-        statRows             = statRows,
-        description          = description,
-        diseaseRows          = buildDiseaseRows(animal),
-        pedigreeMother       = buildParentRow("rl_ui_mother", animal.motherId),
-        pedigreeFather       = buildParentRow("rl_ui_father", animal.fatherId),
-        pedigreeChildren     = buildChildrenRow(animal),
-        geneticsRows         = geneticsRows,
-        hasMonitor           = hasMonitor,
-        inputRows            = hasMonitor and buildInputRows(animal) or {},
-        outputRows           = hasMonitor and buildOutputRows(animal) or {},
+        pane                 = RLAnimalPaneRows.build(facts),
+        diseaseRows          = diseaseRows,
     }
 end
 
@@ -486,7 +605,7 @@ end
 -- Mutations
 -- =============================================================================
 
---- Toggle monitor state. Same code path as AnimalScreen:onClickMonitor.
+--- Toggle monitor state, as the Info tab's Monitor button does.
 --- @param animal table
 --- @return boolean|nil active  New monitor.active, or nil if animal was nil
 --- @return boolean|nil removed New monitor.removed
@@ -522,7 +641,7 @@ function RLAnimalInfoService.toggleMonitor(animal)
     return monitor.active, monitor.removed
 end
 
---- Rename an animal (or clear its name). Same code path as AnimalScreen:changeName.
+--- Rename an animal (or clear its name).
 --- Empty string is treated as nil (deletes the name).
 --- @param animal table
 --- @param newName string|nil
@@ -561,7 +680,7 @@ function RLAnimalInfoService.renameAnimal(animal, newName)
         tostring(animal.farmId), tostring(animal.uniqueId), tostring(text))
 end
 
---- Mark or unmark an animal. Same code path as AnimalScreen:onClickMark.
+--- Mark or unmark an animal, as the Info tab's Mark button does.
 --- Pass key=nil, active=false to clear all marks (including Herdsman) -- by design.
 --- @param animal table
 --- @param key string|nil  Mark key ("PLAYER") or nil for clear-all

@@ -1,6 +1,6 @@
 # Pigs Factsheet
 
-Pigs are the most prolific breeders in Realistic Livestock RM, with litters of up to 16 piglets. They produce no special outputs (just manure), so their value comes entirely from selling offspring. The three breeds differ significantly in price - Berkshire commands a premium while Black Pied is the budget option.
+Pigs are the most prolific breeders in Realistic Livestock RM, with litters of up to 16 piglets. They produce no special outputs (just manure), so their value comes entirely from selling offspring. Landrace sells highest and Black Pied boars lowest, but until 3 years the sows of all three breeds sell for much the same.
 
 > **Note:** This documentation was generated with AI assistance and may contain inaccuracies. If you spot an error, please [open an issue](https://github.com/rittermod/FS25_RealisticLivestockRM/issues).
 
@@ -8,13 +8,13 @@ Pigs are the most prolific breeders in Realistic Livestock RM, with litters of u
 
 ## Breeds at a Glance
 
-| Breed | Type | Target Weight (sow / boar) | Sell Value | Character |
-|-------|------|---------------------------|------------|-----------|
-| **Berkshire** | Premium | 140 / 180 kg | Highest | Most valuable per head |
-| **Landrace** (German Landrace in game) | Standard | 165 / 205 kg | Moderate | Balanced mid-range |
-| **Black Pied** (Bentheim Black Pied in game) | Economy | 180 / 250 kg | Lowest | Cheapest, heaviest boars |
+| Breed | Target Weight (sow / boar) | Sell Value | Character |
+|-------|---------------------------|------------|-----------|
+| **Berkshire** | 210 / 265 kg | Medium | Eats the most and makes the most manure |
+| **Landrace** (German Landrace in game) | 272.5 / 321 kg | Highest | The heaviest breed |
+| **Black Pied** (Bentheim Black Pied in game) | 180 / 250 kg | Lowest for boars and older sows | The lightest breed, and the cheapest to feed |
 
-*Boars are heavier than sows and sell for more. Berkshire pigs eat the most but command the highest prices.*
+*Boars are heavier than sows, but until about 3 years a sow's breeding value puts her above a boar of average genetics.*
 
 ---
 
@@ -36,37 +36,39 @@ Pigs produce only manure and liquid manure - no milk, wool, or eggs. Their value
 
 ## Sell Prices by Breed
 
-Pig prices peak at 24 months and stay at that level for older animals (unlike cattle which decline).
+An animal sells for the higher of its meat value and its breeding or production value. A breeding value is what the animal is worth as breeding stock; a production value is what its milk, wool, eggs or fleece are worth. Both show in the animal's details pane. A sow sells for her breeding value until 3 years. After that an open sow sells for her meat value, while a pregnant one still sells for her breeding value. A boar of average genetics sells for his meat value.
 
 ### Typical Sell Prices ($)
 
-| Breed | | Newborn | 6 mo | 24 mo (peak) |
-|-------|---|---------|------|--------------|
-| **Berkshire** | Sow | 28 | 356 | 1,600 |
-| | Boar | 38 | 525 | 1,850 |
-| **Landrace** | Sow | 25 | 316 | 1,400 |
-| | Boar | 31 | 475 | 1,650 |
-| **Black Pied** | Sow | 22 | 296 | 1,200 |
-| | Boar | 28 | 450 | 1,500 |
+| Breed | | Newborn | 6 mo | 24 mo | 36 mo |
+|-------|---|---------|------|-------|-------|
+| **Berkshire** | Sow (open) | 85 | 550 | 920 | 635 |
+| | Boar (intact) | 60 | 485 | 595 | 660 |
+| **Landrace** | Sow (open) | 85 | 585 | 975 | 730 |
+| | Boar (intact) | 55 | 530 | 665 | 710 |
+| **Black Pied** | Sow (open) | 85 | 570 | 950 | 515 |
+| | Boar (intact) | 60 | 460 | 505 | 560 |
 
-*These are typical prices for an average, healthy animal. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
+*Each price is for an average animal: every gene average, full health, the normal weight for its age, no disease. A female is open (not pregnant, not in milk, never given birth) and a male is intact. Actual prices vary widely - well-bred healthy animals sell for significantly more, poor-quality animals can sell for far less, and a sick animal cannot be sold at the dealer until it recovers.*
 
 ### What Affects Sell Price
 
 | Factor | Effect |
 |--------|--------|
-| Quality genetics | Better genetics -> considerably higher price |
-| Weight | Well-fed animals near target weight are worth more |
+| Weight | The meat value follows weight, so a heavier pig sells for more. Weight does not change a sow's breeding value |
+| Quality genetics | Better genetics -> noticeably higher meat value, and a higher breeding value |
+| Fertility genetics | Better genetics raise a sow's breeding value about as much as quality does |
 | Health | Healthy animals sell for significantly more |
-| Pregnant | Moderate price bonus |
-| Castrated | Small price bonus |
+| Pregnancy | A pregnant sow of 18 months to 3 years sells for about twice as much as an open one |
+| Males | An intact male with better than average genetics has a breeding value; any other male sells on his meat value |
+| Castration | A castrated male has no breeding value, but a pig castrated young keeps a better price per kg than a boar |
 | Diseases | A sick animal cannot be sold at the dealer until it recovers |
 
 ### Buy Prices
 
-The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. Buying into a trailer at the dealer has no transport fee.
+The dealer's price is the animal's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per animal. So it follows the same things as the sale value: age, genetics, health, weight and pregnancy. For a male that is not castrated, the dealer charges for what he would sell for castrated, if that is more. Buying into a trailer at the dealer has no transport fee.
 
-The transport fee grows with age, from $40 for a newborn to $150 for a sow or $250 for a boar at 12 months and older. It also comes off the price when you sell.
+The transport fee follows the breed's usual value at each age. You pay it when you sell too, unless you bring the animals to the dealer in a trailer.
 
 ---
 
@@ -111,16 +113,16 @@ Genetics significantly affect how much each animal eats - some are naturally muc
 
 ## Weights by Breed
 
-| Breed | | Birth | Target | Maximum |
-|-------|---|-------|--------|---------|
-| **Berkshire** | Sow | 1.6 kg | 140 kg | 1,050 kg |
-| | Boar | 1.7 kg | 180 kg | 1,200 kg |
-| **Landrace** | Sow | 1.36 kg | 165 kg | 1,050 kg |
-| | Boar | 1.4 kg | 205 kg | 1,200 kg |
-| **Black Pied** | Sow | 1.65 kg | 180 kg | 1,050 kg |
-| | Boar | 1.75 kg | 250 kg | 1,200 kg |
+| Breed | | Birth | Target | Maximum | Fully grown |
+|-------|---|-------|--------|---------|-------------|
+| **Berkshire** | Sow | 1.6 kg | 210 kg | 315 kg | 33 months |
+| | Boar | 1.6 kg | 265 kg | 400 kg | 30 months |
+| **Landrace** | Sow | 1.45 kg | 272.5 kg | 410 kg | 39 months |
+| | Boar | 1.45 kg | 321 kg | 485 kg | 32 months |
+| **Black Pied** | Sow | 1.35 kg | 180 kg | 270 kg | 33 months |
+| | Boar | 1.35 kg | 250 kg | 375 kg | 30 months |
 
-*Black Pied boars have the highest target weight at 250 kg. Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it. Castrated pigs gain weight faster than intact males.*
+*Landrace boars have the highest target weight at 321 kg. Higher metabolism animals reach target weight faster but eat more. Metabolism also moves each animal's own target weight: high-metabolism animals settle noticeably above the figure shown, low-metabolism animals noticeably below it. Castrated pigs gain weight faster than intact males. Too little or too poor a feed slows growth, and an animal stops growing while its food is at or below the level where its health starts to fall. Below that level it also loses weight, more the further its food falls short.*
 
 ---
 
@@ -174,7 +176,7 @@ Pig litters are the largest of any animal - typically around 12 piglets, and ver
 | **Foot and Mouth** | Rapidly | Low to moderate | 1 month, $250 | Major price loss, slower growth |
 | **PED** | Moderately | Moderate - worst in young piglets | 1 month, $150 | Severe diarrhoea (liquid manure drastically increased, solid manure severely reduced) |
 
-*The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick, which sets what culling pays.*
+*The Fatal column holds while **Animal Death** is on. A sick animal cannot be sold at the dealer; the price loss shown is its value while sick. Culling pays a third of the animal's meat value, which the disease also lowers.*
 
 > **PED warning:** Porcine Epidemic Diarrhoea hits young piglets hardest - newborn piglets in their first month catch it most often, and young piglets are the most at risk from it. Older pigs rarely catch it on their own, but any pig can catch it from a sick pen mate - treat quickly. See the [Disease Guide](guide-diseases.md).
 
@@ -188,8 +190,8 @@ Pigs can be vaccinated against PED, and the piglets of a protected sow are born 
 
 2. **Replace boars early.** Boars stop breeding at just 4 years - half the sow's fertile period. Buy young boars regularly or use artificial insemination.
 
-3. **Berkshire for profit, Black Pied for volume.** Berkshire piglets sell for noticeably more but eat more. Black Pied are cheaper to maintain for large-scale operations.
+3. **Landrace for price, Black Pied for cheap feeding.** Newborn piglets of all three breeds sell for about the same, but grown Landrace sell for the most. Berkshire eat the most, and Black Pied are the cheapest to feed.
 
 4. **Watch for PED.** Newborn piglets catch it most often and young piglets are the most at risk, so treat every case at once ($150). Vaccinate your sows ($15) so the protection still runs when they farrow: their piglets are then born protected for that first month. If it keeps recurring, a lower **Diseases** setting can protect your investment.
 
-5. **Pen capacity matters.** If a pen is full when piglets are born, the excess are automatically sold. Make sure you have room for a full litter of around 12 piglets.
+5. **Pen capacity matters.** If a pen is full when piglets are born, the excess are automatically sold, the cheapest first. Make sure you have room for a full litter of around 12 piglets.

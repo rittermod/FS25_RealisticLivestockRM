@@ -3,7 +3,7 @@
     Horse riding, fitness, dirt, sell price, info display, HUD display and XML
     save. The field accessors are reached through one-liner delegates in
     Animal.lua; the per-type behaviour (name, info rows, HUD, daily update,
-    sell price, save, dealer rows, worker tasks) through the HORSE entry of
+    value inputs, save, dealer rows, worker tasks) through the HORSE entry of
     RLAnimalTypeModules. Animal.lua must be sourced AFTER this module.
 
     Serialization and XML load stay in Animal.lua: dirt/fitness/riding are
@@ -230,25 +230,69 @@ end
 --- Horses use a combined factor of health, riding, fitness, and dirt instead
 --- of the standard livestock formula.
 --- @param animal table Animal instance (HORSE type)
---- @param sellPrice number Base sell price after genetics/disease adjustments
+--- @param sellPrice number Base sell price after genetics adjustments, before castration and disease
 --- @param meatFactor number Meat quality genetics factor
 --- @param weightFactor number Weight deviation factor
 --- @return number finalPrice Horse sell price (minimum 5% of base)
 function AnimalHorse.getHorseSellPrice(animal, sellPrice, meatFactor, weightFactor)
-    local price = math.max(
-        sellPrice * meatFactor * weightFactor * (
-            0.3
-            + 0.5 * animal:getHealthFactor()
-            + 0.3 * AnimalHorse.getRidingFactor(animal)
-            + 0.2 * AnimalHorse.getFitnessFactor(animal)
-            - 0.2 * AnimalHorse.getDirtFactor(animal)
-        ),
-        sellPrice * 0.05
-    )
+    -- The term order is the price's evaluation order: a reorder can move a price by an ulp.
+    local price = RLAnimalValue.getCareValue(sellPrice, meatFactor, weightFactor, animal:getHealthFactor(), {
+        { 0.3, AnimalHorse.getRidingFactor(animal) },
+        { 0.2, AnimalHorse.getFitnessFactor(animal) },
+        { -0.2, AnimalHorse.getDirtFactor(animal) }
+    })
     Log:trace("AnimalHorse.getHorseSellPrice: base=%.1f meat=%.2f weight=%.2f -> %.1f",
         sellPrice, meatFactor, weightFactor, price)
     return price
 end
+
+--- The HORSE addValueInputs hook: the care (use) value on the price base before any castration term.
+--- @param animal table Animal instance (HORSE type)
+--- @param inputs table the value inputs RLAnimalValueInputs.build made
+--- @param env table the builder's env (subType)
+function AnimalHorse.addValueInputs(animal, inputs, env)
+    local quality = inputs.genetics.quality
+    -- Both returns are captured first: a call in a non-final argument keeps only its first return.
+    local base, weightFactor = RLSellPrice.basePriceBeforeCastration(env.subType, inputs.age, inputs.weight,
+        inputs.targetWeight, quality, inputs.isCastrated, inputs.genetics.metabolism, inputs.curveAge)
+    inputs.careRole = RLAnimalValue.CARE_ROLE.HORSE
+    inputs.care = AnimalHorse.getHorseSellPrice(animal, base, quality, weightFactor)
+    Log:trace("AnimalHorse.addValueInputs: farmId=%s uniqueId=%s base=%s weightFactor=%s care=%s",
+        tostring(animal.farmId), tostring(animal.uniqueId), tostring(base), tostring(weightFactor),
+        tostring(inputs.care))
+end
+
+--- Append the horse's details pane rows: Cleanliness to Condition, Daily riding and Fitness to Production.
+--- @param animal table Animal instance (HORSE type)
+--- @param condition table Condition column row descriptors, appended { label, valueText, levelRule, levelValue }
+--- @param production table Production column row descriptors, appended { label, valueText, levelRule, levelValue }
+function AnimalHorse.addPaneRows(animal, condition, production)
+    -- One whole percent per row feeds both the text and the level, so the colour matches the number shown.
+    --- A percent row from a 0..1 factor.
+    --- @param label string the row's label text
+    --- @param factor number the 0..1 factor the row shows as a whole percent
+    --- @param levelRule string|nil the RLConstants.PANE_LEVEL_THRESHOLDS rule; nil leaves the row uncoloured
+    --- @return table row { label, valueText, levelRule, levelValue }
+    local function percentRow(label, factor, levelRule)
+        local whole = math.floor(factor * 100)
+        return { label = label, valueText = string.format("%d %%", whole), levelRule = levelRule, levelValue = whole }
+    end
+
+    local cleanliness = nil
+    if Platform.gameplay.needHorseCleaning then
+        cleanliness = percentRow(g_i18n:getText("statistic_cleanliness"), 1 - AnimalHorse.getDirtFactor(animal),
+            "cleanliness")
+        table.insert(condition, cleanliness)
+    end
+    table.insert(production, percentRow(g_i18n:getText("ui_horseDailyRiding"), AnimalHorse.getRidingFactor(animal)))
+    local fitness = percentRow(g_i18n:getText("ui_horseFitness"), AnimalHorse.getFitnessFactor(animal), "fitness")
+    table.insert(production, fitness)
+
+    Log:trace("AnimalHorse.addPaneRows: farmId=%s uniqueId=%s cleanliness=%s fitness=%s condition=%d production=%d",
+        tostring(animal.farmId), tostring(animal.uniqueId), tostring(cleanliness and cleanliness.levelValue),
+        tostring(fitness.levelValue), #condition, #production)
+end
+
 
 --- Add horse-specific info rows (fitness, riding, cleanliness) to the info panel.
 --- The HORSE entry's addInfos hook, reached from Animal:addInfos.
