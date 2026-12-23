@@ -329,6 +329,7 @@ function RLHerdsmanExecutor._executeOne(action, ctx, summary, wageFarmOrder)
         amountSpent  = action.amountSpent,
         dispatched   = false,
         skipReason   = nil,
+        wage         = 0,    -- the wage THIS row added to its farm's deduction (0 when none); read by RLHerdsmanMessages
     }
 
     -- The records carry only husbandryId, never farmId.
@@ -437,6 +438,7 @@ function RLHerdsmanExecutor._executeOne(action, ctx, summary, wageFarmOrder)
             wageFarmOrder[#wageFarmOrder + 1] = farmId
         end
         summary.wageByFarm[farmId] = summary.wageByFarm[farmId] + wage
+        result.wage = wage
     end
 
     logActionRow(result)

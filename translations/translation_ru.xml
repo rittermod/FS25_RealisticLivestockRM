@@ -634,6 +634,11 @@
         <text name="rl_message_aiManager_culled_multiple" text="Пастух выбраковал %s животных за %s"/>
         <text name="rl_message_aiManager_treated_single" text="Пастух начал лечение 1 животного"/>
         <text name="rl_message_aiManager_treated_multiple" text="Пастух начал лечение %s животных"/>
+        <text name="rl_message_aiManager_buyRefusedMoney" text="Herdsman could not buy: not enough money"/>
+        <text name="rl_message_aiManager_buyRefusedSpace" text="Herdsman could not buy: no room in the pen"/>
+        <text name="rl_message_aiManager_moveRefusedSpace" text="Herdsman could not move: destination has no room"/>
+        <text name="rl_message_aiManager_suffixTask" text="task %s"/>
+        <text name="rl_message_aiManager_suffixWage" text="wage %s"/>
 
 
 

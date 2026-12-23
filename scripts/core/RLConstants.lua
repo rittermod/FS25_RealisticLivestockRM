@@ -257,6 +257,16 @@ RLConstants.SEVERITY = {
 }
 
 
+-- Prefixes of the trailing args the herdsman puts on its messages (the task's name, the wage it cost).
+-- They ride as ordinary string args after the positional ones, so they are saved and streamed as
+-- before; RLMessageService.formatMessage finds them by prefix, so a translation with a different
+-- number of %s tokens cannot misplace them, and an older message without them renders unchanged.
+RLConstants.MESSAGE_EXTRA = {
+    TASK = "@task=",
+    WAGE = "@wage="
+}
+
+
 -- Icon style per severity VALUE. Info has no entry, so its icon stays hidden. Colours are
 -- keyed by the game's colour-blind setting ([false] normal, [true] colour-blind). `shape` names
 -- the glyph, so a surface with its own row height can map it to a profile of its own size.

@@ -280,6 +280,25 @@ RLMessage = {
 		["title"] = "aiManager",
 		["severity"] = RLConstants.SEVERITY.INFO
 	},
+	-- Executor refusals (the herdsman planned a buy or move but the game refused it). Deliberately not
+	-- aggregatable, like the skipped ids below: exceptional and actionable.
+	["AI_MANAGER_BUY_REFUSED_MONEY"] = {
+		["text"] = "aiManager_buyRefusedMoney",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.WARNING
+	},
+	["AI_MANAGER_BUY_REFUSED_SPACE"] = {
+		["text"] = "aiManager_buyRefusedSpace",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.WARNING
+	},
+	-- The move refusal is NOTICE, not WARNING: the planner never checks the destination's free space, so a
+	-- full destination is an ordinary daily outcome, not a serious one.
+	["AI_MANAGER_MOVE_REFUSED_SPACE"] = {
+		["text"] = "aiManager_moveRefusedSpace",
+		["title"] = "aiManager",
+		["severity"] = RLConstants.SEVERITY.NOTICE
+	},
 	-- Herdsman move age-skip (EPP butcher destinations): animals outside the butcher's
 	-- accepted age window are skipped at delivery. Count-only, INDIVIDUAL (not in
 	-- RLMessageAggregator.AGGREGATABLE) - exceptional + actionable, so it stays out of the daily
