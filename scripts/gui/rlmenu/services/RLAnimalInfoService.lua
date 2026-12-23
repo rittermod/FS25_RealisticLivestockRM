@@ -245,6 +245,24 @@ function RLAnimalInfoService.getHusbandryDisplay(husbandry, farmId)
     end
     local countText = (max ~= nil) and string.format("%d/%d", current, max) or string.format("%d", current)
 
+    -- Young due this month and next against the places still free. The capacity is the getter's answer read
+    -- above (a capacity mod may override only the getter); with no capacity there is nothing to compare, so
+    -- both stay nil and the count line shows no due text.
+    local dueYoung, freePlaces
+    if max ~= nil and husbandry.spec_husbandryAnimals ~= nil and g_currentMission ~= nil
+        and g_currentMission.environment ~= nil then
+        local ok, young = pcall(function()
+            local month, year = RLCalendar.getMonthAndYear(g_currentMission.environment)
+            return RLGestation.countDueYoung(husbandry.spec_husbandryAnimals:getClusters(), month, year)
+        end)
+        if ok and type(young) == "number" then
+            dueYoung = young
+            freePlaces = math.max(0, max - current)
+        else
+            Log:debug("RLAnimalInfoService.getHusbandryDisplay: due young not counted: %s", tostring(young))
+        end
+    end
+
     local penImageFilename
     if husbandry.storeItem ~= nil then
         penImageFilename = husbandry.storeItem.imageFilename
@@ -289,6 +307,8 @@ function RLAnimalInfoService.getHusbandryDisplay(husbandry, farmId)
     return {
         name                = name,
         countText           = countText,
+        dueYoung            = dueYoung,
+        freePlaces          = freePlaces,
         penImageFilename    = penImageFilename,
         conditionInfos      = conditionInfos,
         foodInfos           = foodInfos,

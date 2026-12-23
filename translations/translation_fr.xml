@@ -765,6 +765,7 @@
 
         <!-- Panneau de détails -->
         <text name="rl_menu_info_pen_information" text="Informations de l’enclos"/>
+        <text name="rl_menu_pen_due" text="Due: up to %d young, %d free"/>
         <text name="rl_menu_info_pedigree_header" text="Généalogie"/>
         <text name="rl_menu_info_genetics_header" text="Génétique"/>
         <text name="rl_menu_info_diseases_header" text="Maladies"/>

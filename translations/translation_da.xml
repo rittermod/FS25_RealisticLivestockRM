@@ -726,6 +726,7 @@
         <text name="rl_menu_info_genetics_header" text="Genetics"/>
         <text name="rl_menu_info_pedigree_header" text="Pedigree"/>
         <text name="rl_menu_info_pen_information" text="Pen Information"/>
+        <text name="rl_menu_pen_due" text="Due: up to %d young, %d free"/>
         <text name="rl_menu_info_title" text="Manage"/>
         <text name="rl_menu_messages_col_animal" text="Animal"/>
         <text name="rl_menu_messages_col_date" text="Date"/>
