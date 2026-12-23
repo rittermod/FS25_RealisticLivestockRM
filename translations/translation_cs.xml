@@ -130,6 +130,7 @@
         <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
         <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="怀孕"/>
+        <text name="rl_ui_inseminated" text="Inseminated"/>
         <text name="rl_ui_lactating" text="哺乳期"/>
         <text name="rl_ui_canReproduce" text="可繁殖"/>
         <text name="rl_ui_impregnatedBy" text="受精于"/>
