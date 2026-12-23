@@ -247,8 +247,9 @@ function AnimalPersistence.loadFromXMLFile(xmlFile, key, clusterSystem, isLegacy
     -- inheriting the default would type an unlabelled animal COW and drop a sheep's or a
     -- pig's records under a rule that is meant to skip when it cannot tell.
     local animalTypeName
+    local typedName = not isLegacy and xmlFile:getString(key .. "#subType") or nil
     local typedSubType = isLegacy and subTypeIndex
-        or g_currentMission.animalSystem:getSubTypeIndexByName(xmlFile:getString(key .. "#subType"))
+        or (typedName ~= nil and g_currentMission.animalSystem:getSubTypeIndexByName(typedName) or nil)
     local animalSubType = typedSubType ~= nil
         and g_currentMission.animalSystem:getSubTypeByIndex(typedSubType) or nil
     local typeIndexToName = g_currentMission.animalSystem.typeIndexToName
