@@ -271,51 +271,67 @@ function AnimalMoveEvent:run(connection)
 		local clusterSystemSource = self.sourceObject:getClusterSystem()
 		Log:trace("AnimalMoveEvent:run: got source cluster system: %s", tostring(clusterSystemSource))
 
-		-- Check for EPP age constraints on target
-		local eppTypeData = nil
-		if self.targetObject.animalsTypeData ~= nil and #self.animals > 0 then
-			local subType = g_currentMission.animalSystem:getSubTypeByIndex(self.animals[1].subTypeIndex)
-			if subType ~= nil then
-				eppTypeData = self.targetObject.animalsTypeData[subType.typeIndex]
-			end
-			Log:trace("AnimalMoveEvent:run: EPP typeData=%s", tostring(eppTypeData))
-		end
-
-		-- Pass 1: EPP filter + source-cluster lookup. Pre-resolving source references here
+		-- Pass 1: source-cluster lookup + EPP filter. Pre-resolving source references here
 		-- avoids a second linear scan inside addPendingRemoveCluster, and skipping EPP-failed
-		-- animals at this stage keeps them out of both pending queues entirely.
+		-- animals at this stage keeps them out of both pending queues entirely. From the lookup
+		-- on, every check and the delivery read the server's own animal, as
+		-- RLAnimalPlacement.checkMove does: the payload is the sender's copy rebuilt from the
+		-- stream, which can be stale or edited and does not carry every field.
 		local transferList = {}
+		local placed = {}
 		local skippedSick = 0
 		for i, animal in pairs(self.animals) do
 			Log:trace("AnimalMoveEvent:run: processing animal %d id='%s' age=%s",
 				i, tostring(animal.uniqueId), tostring(animal.age))
 
-			local skip = false
-			if eppTypeData ~= nil then
-				local age = animal.age or 0
-				local minAge = eppTypeData.minimumAge or 0
-				local maxAge = eppTypeData.maximumAge or 999
-				if age < minAge or age > maxAge then
-					Log:trace("AnimalMoveEvent:run: skipping animal '%s' age=%d (EPP range %d-%d)",
-						animal.uniqueId or "?", age, minAge, maxAge)
-					skip = true
-				end
-			end
+			local clusterId = RLAnimalUtil.toKey(animal.farmId, animal.uniqueId, animal.birthday.country)
+			local sourceCluster = clusterSystemSource:getClusterById(clusterId)
+			if sourceCluster == nil then
+				Log:warning("AnimalMoveEvent:run: source cluster not found for clusterId='%s' (skipping)",
+					tostring(clusterId))
+			elseif placed[sourceCluster] then
+				Log:warning("AnimalMoveEvent:run: clusterId='%s' listed twice (skipping)", tostring(clusterId))
+			elseif sourceCluster.subTypeIndex ~= animal.subTypeIndex then
+				-- validate and the room check above read the payload's subtype; a live animal
+				-- never changes subtype, so a mismatch is a malformed payload. Nothing is queued yet.
+				Log:warning("AnimalMoveEvent:run: clusterId='%s' payload subTypeIndex=%s but server has %s, refusing",
+					tostring(clusterId), tostring(animal.subTypeIndex), tostring(sourceCluster.subTypeIndex))
+				connection:sendEvent(AnimalMoveEvent.newServerToClient(AnimalMoveEvent.MOVE_ERROR_INVALID_CLUSTER))
+				return
+			else
+				placed[sourceCluster] = true
 
-			if not skip then
-				local clusterId = RLAnimalUtil.toKey(animal.farmId, animal.uniqueId, animal.birthday.country)
-				local sourceCluster = clusterSystemSource:getClusterById(clusterId)
-				if sourceCluster == nil then
-					Log:warning("AnimalMoveEvent:run: source cluster not found for clusterId='%s' (skipping)",
-						tostring(clusterId))
-				elseif eppTypeData ~= nil and not RLDiseaseSaleGate.check(sourceCluster) then
-					-- Read the live server animal, never the payload copy: the client's view can be stale.
-					skippedSick = skippedSick + 1
-					Log:debug("AnimalMoveEvent:run: skipping sick animal uniqueId=%s farmId=%s (butcher target=%s)",
-						tostring(sourceCluster.uniqueId), tostring(sourceCluster.farmId),
-						tostring(self.targetObject.getName and self.targetObject:getName()))
-				else
-					table.insert(transferList, { animal = animal, sourceCluster = sourceCluster })
+				-- EPP age constraints for this animal's type on the target
+				local eppTypeData = nil
+				if self.targetObject.animalsTypeData ~= nil then
+					local subType = g_currentMission.animalSystem:getSubTypeByIndex(sourceCluster.subTypeIndex)
+					if subType ~= nil then
+						eppTypeData = self.targetObject.animalsTypeData[subType.typeIndex]
+					end
+					Log:trace("AnimalMoveEvent:run: EPP typeData=%s", tostring(eppTypeData))
+				end
+
+				local skip = false
+				if eppTypeData ~= nil then
+					local age = sourceCluster.age or 0
+					local minAge = eppTypeData.minimumAge or 0
+					local maxAge = eppTypeData.maximumAge or 999
+					if age < minAge or age > maxAge then
+						Log:trace("AnimalMoveEvent:run: skipping animal '%s' age=%d (EPP range %d-%d)",
+							sourceCluster.uniqueId or "?", age, minAge, maxAge)
+						skip = true
+					end
+				end
+
+				if not skip then
+					if eppTypeData ~= nil and not RLDiseaseSaleGate.check(sourceCluster) then
+						skippedSick = skippedSick + 1
+						Log:debug("AnimalMoveEvent:run: skipping sick animal uniqueId=%s farmId=%s (butcher target=%s)",
+							tostring(sourceCluster.uniqueId), tostring(sourceCluster.farmId),
+							tostring(self.targetObject.getName and self.targetObject:getName()))
+					else
+						table.insert(transferList, { animal = sourceCluster, sourceCluster = sourceCluster })
+					end
 				end
 			end
 		end
@@ -323,7 +339,7 @@ function AnimalMoveEvent:run(connection)
 			Log:debug("AnimalMoveEvent:run: %d sick animal(s) left in source, %d to deliver", skippedSick, #transferList)
 		end
 
-		-- Pass 2: the shared apply delivers the payload copies and flushes both sides.
+		-- Pass 2: the shared apply delivers the source's animals and flushes both sides.
 		local okAll, deliveredList, err1, err2, errTarget, isEPPTarget = RLAnimalPlacement.applyMove(
 			self.sourceObject, self.targetObject, transferList)
 
