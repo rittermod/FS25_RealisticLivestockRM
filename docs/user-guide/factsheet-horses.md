@@ -17,10 +17,9 @@ All horse breeds share identical stats. The only difference is appearance:
 | Stat | Mare | Stallion |
 |------|------|----------|
 | **Target Weight** | 500 kg | 530 kg |
-| **Sell Price (peak, average genetics)** | $2,000 - $10,000+ | $2,500 - $12,000+ |
-| **Sell Price (peak, any genetics)** | A few hundred to $25,000+ | A few hundred to $25,000+ |
+| **Typical Sell Price (peak)** | $6,500 | $7,500 |
 
-*Stallions are heavier and sell for more than mares. Sell price varies enormously based on genetics, health, riding, fitness, and cleanliness - a well-maintained horse is worth several times more than a neglected one.*
+*Stallions are heavier and sell for more than mares. Sell price varies enormously based on genetics, health, riding, fitness, and cleanliness - a well-maintained horse in its prime is worth about twice as much as a neglected one.*
 
 ---
 
@@ -39,15 +38,20 @@ Horses produce **manure only** - no milk, wool, or eggs.
 
 ## Sell Prices
 
-Unlike other animals, horse prices **increase with age** and peak at 60+ months (not 36 months like cattle).
+Horse prices rise until 5 years, hold until 10 years and then fall as the horse ages. An old horse of average quality sells for its meat value, while a well-bred one can still sell for more.
 
 ### Typical Sell Prices ($)
 
 | Age | Mare | Stallion |
 |-----|------|----------|
-| Newborn | 400 | 500 |
-| 36 mo | 5,000 | 5,400 |
-| 60 mo | **5,500** | **6,000** |
+| Newborn | 400 | 450 |
+| 24 mo | 3,800 | 4,400 |
+| 36 mo | 4,800 | 5,500 |
+| 5-10 yr | **6,500** | **7,500** |
+| 15 yr | 3,800 | 4,400 |
+| 20+ yr | 1,750 | 1,850 |
+
+*Each price is for an average horse: every gene average, full health, the normal weight for its age, clean, ridden that day and fully fit. The newborn price is for a foal that has not been ridden. A horse that is not ridden sells for considerably less until old age. Actual prices vary widely - well-bred healthy horses sell for significantly more, poor-quality horses can sell for far less, and a sick horse cannot be sold at the dealer until it recovers.*
 
 ### What Makes Horse Prices Special
 
@@ -63,13 +67,13 @@ Horse sell prices use a unique system heavily influenced by genetics and the ani
 | Weight | Multiplier | The whole price follows weight against the normal weight for the horse's age, so a young horse is not worth extra just for being young |
 | Diseases | Blocks sale | A sick horse cannot be sold at the dealer until it recovers |
 
-A well-maintained horse (healthy, ridden, fit, clean) with good genetics can sell for significantly more than typical price. A neglected horse can be worth very little.
+A well-maintained horse (healthy, ridden, fit, clean) with good genetics can sell for significantly more than typical price. A neglected horse can sell for little more than its meat value.
 
-A horse sells for the value these factors set, which its details pane shows as its production value. A horse that dies in an accident pays only a third of its meat value, which is far below what it sells for.
+A horse sells for the higher of its production value, which these factors set, and its meat value. Both show in its details pane. A horse that dies in an accident pays only a third of its meat value.
 
 ### Buy Prices
 
-The dealer's price is the horse's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per horse. So it follows the same things as the sale value: age, genetics, health, weight, riding, fitness and cleanliness. Buying into a trailer at the dealer has no transport fee.
+The dealer's price is the horse's own sale value plus a markup that depends on the [**Dealer Animal Quality**](reference-settings.md#dealer-ai) setting, plus a transport fee per horse. So it follows the same things as the sale value: age, genetics, health, weight, riding, fitness and cleanliness. Buying into a trailer at the dealer has no transport fee. You pay the transport fee when you sell too, unless you bring the horse to the dealer in a trailer.
 
 ---
 
@@ -172,8 +176,8 @@ A mare stays fertile across her whole breeding life. Age does not change her cha
 
 2. **Keep them clean.** Dirty horses lose noticeable value. Clean horses regularly.
 
-3. **Long-term investment.** With 11-month gestation and single foals, horse breeding is slow but foals are very valuable. One healthy, well-ridden horse at 60 months can sell for well above $5,000.
+3. **Long-term investment.** With 11-month gestation and single foals, horse breeding is slow. A horse is worth the most from 5 to 10 years, so sell before it grows old.
 
 4. **Colour is cosmetic.** Don't pay extra for a specific colour - all 8 variants have identical stats. Pick whichever you like.
 
-5. **Stallions hold value longer.** Stallions can breed until 25 years (mares stop at 22) and sell for more than mares at every age. They're worth keeping longer.
+5. **Stallions sell for more.** Stallions sell for more than mares at every age and can breed until 25 years, while mares stop at 22. Geldings sell for the same as stallions once fully grown, which an average horse is at 66 months.
