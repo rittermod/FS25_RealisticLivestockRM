@@ -110,6 +110,12 @@ end
 
 function AnimalPregnancyEvent:run(connection)
 
+    -- The server sends this event to clients only. A copy that does not come from the server is dropped.
+    if connection == nil or not connection:getIsServer() then
+        Log:warning("AnimalPregnancyEvent:run: not received from the server, and only the server sends this event; dropping")
+        return
+    end
+
     local identifiers = self.animal
     local animals
 

@@ -51,6 +51,12 @@ end
 --- and crashes clients on every animal death.
 function AnimalDeathEvent:run(connection)
 
+    -- The server sends this event to clients only. A copy that does not come from the server is dropped.
+    if connection == nil or not connection:getIsServer() then
+        Log:warning("AnimalDeathEvent:run: not received from the server, and only the server sends this event; dropping")
+        return
+    end
+
     local identifiers = self.animal
 
     if self.object == nil then

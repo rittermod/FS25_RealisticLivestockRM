@@ -27,6 +27,10 @@ end
 
 function HusbandryMessageStateEvent:readStream(streamId, connection)
 
+	-- The server sends this event to clients only. A copy that does not come from the server is
+	-- read to the end of the stream but not applied.
+	local isFromClient = connection == nil or not connection:getIsServer()
+
 	local numHusbandries = streamReadUInt8(streamId)
 
 	for i = 1, numHusbandries do
@@ -35,8 +39,11 @@ function HusbandryMessageStateEvent:readStream(streamId, connection)
 
 		local hasUnreadMessages = streamReadBool(streamId)
 		local nextUniqueId = streamReadUInt16(streamId)
-		husbandry:setHasUnreadRLMessages(hasUnreadMessages)
-		husbandry:setNextRLMessageUniqueId(nextUniqueId)
+
+		if not isFromClient then
+			husbandry:setHasUnreadRLMessages(hasUnreadMessages)
+			husbandry:setNextRLMessageUniqueId(nextUniqueId)
+		end
 
 		local numMessages = streamReadUInt16(streamId)
 		local messages = {}
@@ -65,8 +72,12 @@ function HusbandryMessageStateEvent:readStream(streamId, connection)
 
 		end
 
-		husbandry.spec_husbandryAnimals.messages = messages
+		if not isFromClient then husbandry.spec_husbandryAnimals.messages = messages end
 
+	end
+
+	if isFromClient then
+		Log:warning("HusbandryMessageStateEvent:readStream: not received from the server, and only the server sends this event; dropping")
 	end
 
 end
