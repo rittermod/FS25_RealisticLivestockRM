@@ -11,7 +11,8 @@ Every animal has its own identity, inherited genetics, health, weight, and produ
 
 - Individual animals with names, ear tags, and genetics that drive health, fertility, production, and value
 - Breeding with pregnancy, inherited traits, and artificial insemination from semen dewars
-- Weight that follows feeding and genetics, and raises an animal's value
+- Real breed weights, shaped by feeding and genetics
+- Prices by meat, breeding, or production value
 - Deaths from age, poor health, disease, accidents, and bad births, which a setting turns off
 - Diseases that spread within a pen, with vaccination, treatment, culling, and difficulty settings
 - Animal monitors, marking, and castration
@@ -27,7 +28,7 @@ Every animal has its own identity, inherited genetics, health, weight, and produ
 
 ## Supported maps and packs
 
-RLRM works on almost any map. The maps below add their own animals or breeds, and built-in support gives those animals genetics and breeding too.
+RLRM works on almost any map. The maps below add their own animals, and built-in support gives them genetics and breeding.
 
 **Maps:**
 - [Witcombe](https://oxygendavid.itch.io/witcombe-park-farm) - UK breeds (Jersey, Gloucestershire Old Spot, Texel, Suffolk, Blue Faced Leicester, Hereford)
@@ -39,8 +40,8 @@ RLRM works on almost any map. The maps below add their own animals or breeds, an
 - [Cow Breeds](https://github.com/ConGan98/FS25_CowBreedsRLRM) - more cattle breeds; not with Le Mechet
 - [Sheep Breeds](https://github.com/ConGan98/FS25_SheepBreedsRLRM) - more sheep and goat breeds
 - [Pig Breeds](https://github.com/ConGan98/FS25_PigBreedsRLRM) - more pig breeds
-- [Horse Breeds](https://github.com/ConGan98/FS25_HorseBreedsRLRM) - more horse breeds
-- [Chicken Breeds](https://github.com/ConGan98/FS25_ChickenBreedsRLRM) - more chicken breeds, plus ducks, geese, and turkeys
+- [Horse Breeds](https://github.com/ConGan98/FS25_HorseBreedsRLRM) - more horse breeds; not with Hof Bergmann
+- [Chicken Breeds](https://github.com/ConGan98/FS25_ChickenBreedsRLRM) - more chicken breeds, plus ducks, geese, and turkeys; not with Geistal or Hof Bergmann
 
 ## Credits
 
