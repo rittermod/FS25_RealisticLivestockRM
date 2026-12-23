@@ -325,6 +325,7 @@ source(modDirectory .. "scripts/events/AnimalMonitorEvent.lua")
 source(modDirectory .. "scripts/events/AnimalNameChangeEvent.lua")
 source(modDirectory .. "scripts/events/AnimalPregnancyEvent.lua")
 source(modDirectory .. "scripts/events/AnimalUpdateEvent.lua")
+source(modDirectory .. "scripts/events/AnimalConditionEvent.lua")
 source(modDirectory .. "scripts/events/RL_BroadcastSettingsEvent.lua")
 source(modDirectory .. "scripts/events/RL_ResetDealerEvent.lua")
 

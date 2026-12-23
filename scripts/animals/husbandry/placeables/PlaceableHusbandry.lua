@@ -21,7 +21,10 @@ function RL_PlaceableHusbandry:onHourChanged()
 			end)
 		end
 
-		if self.isServer then self:updateInputAndOutput(animals) end
+		if self.isServer then
+			self:updateInputAndOutput(animals)
+			AnimalConditionEvent.broadcastChanged(self, animals)
+		end
 
 	end)
 end
