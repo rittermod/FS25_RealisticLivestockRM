@@ -798,6 +798,7 @@
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Значення має бути цілим числом від %d до %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Значення має бути цілим числом не менше %d"/>
         <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
+        <text name="rl_menu_herdsman_detail_filterEmpty" text="This filter has no conditions, so it matches every animal."/>
         <text name="rl_menu_herdsman_filter_select" text="Обрати фільтр"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Обрати фільтр"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Немає доступних фільтрів для цього завдання."/>

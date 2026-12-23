@@ -237,6 +237,38 @@ function RLFilterEvaluator.hasUnreadable(filterOrNode)
     return nodeHasUnreadable(filterOrNode.expression or filterOrNode)
 end
 
+--- True when the filter's tree contains nothing that could say no, mirroring evalNode: an empty AND
+--- is true, an empty OR is false, an AND is true when every child is, an OR when any child is, and a
+--- condition (or a record with no expression, which evalNode reads as a condition) never is. So `AND{}`
+--- and `AND{AND{}}` are true; `OR{}`, `AND{OR{}}` and any filter with a real condition are not. An
+--- unreadable filter is not match-all (evaluate returns false for it). Pure: reads no animal, logs nothing.
+---@param filterOrNode table|nil filter (with .expression) or node
+---@return boolean
+function RLFilterEvaluator.matchesEverythingByConstruction(filterOrNode)
+    if type(filterOrNode) ~= "table" then return false end
+    if RLFilterEvaluator.hasUnreadable(filterOrNode) then return false end
+
+    local function all(node)
+        if type(node) ~= "table" then return false end
+        if node.op == nil or type(node.children) ~= "table" then return false end
+        local children = node.children
+        if node.op == "AND" then
+            for _, child in ipairs(children) do
+                if not all(child) then return false end
+            end
+            return true
+        elseif node.op == "OR" then
+            for _, child in ipairs(children) do
+                if all(child) then return true end
+            end
+            return false
+        end
+        return false
+    end
+
+    return all(filterOrNode.expression or filterOrNode)
+end
+
 --- Evaluate a filter record (carrying `.expression`) or a bare node against an animal. A fresh
 --- `ctx` is allocated per outer call when none is supplied, giving per-call warning dedup.
 ---@param filterOrNode table filter (with .expression) or node (group|condition)

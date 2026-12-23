@@ -818,6 +818,7 @@
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Waarde moet een heel getal zijn tussen %d en %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Waarde moet een heel getal zijn, %d of hoger"/>
         <text name="rl_menu_herdsman_detail_filterInvalid" text="This filter is invalid and cannot be used. The task will not run."/>
+        <text name="rl_menu_herdsman_detail_filterEmpty" text="This filter has no conditions, so it matches every animal."/>
         <text name="rl_menu_herdsman_filter_select" text="Filter selecteren"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Filter selecteren"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="No filters available for this task."/>

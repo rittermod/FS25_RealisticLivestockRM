@@ -52,6 +52,17 @@ local PARAM_VISIBILITY = {
     treat     = { filter = true },
 }
 
+--- Operations whose filter row warns when the filter has no conditions (it then matches every
+--- animal). These are the operations with no built-in check of which animals need them. Cull is
+--- NOT here: it only ever takes animals that show symptoms (RLDiseaseCull.check), and treat,
+--- vaccinate and horseCare are meant to run on everything (the guide's starting-point filter).
+--- A Mark only sell, move, castrate or ai task does not warn either: it performs nothing.
+RLHerdsmanRulePresenter.EMPTY_FILTER_WARN_OPS = { sell = true, move = true, buy = true, castrate = true, ai = true }
+
+--- Operations with a filter row that deliberately do NOT warn. Every operation whose PARAM_VISIBILITY
+--- has `filter` must be in exactly one of these two tables, so a new operation has to decide.
+RLHerdsmanRulePresenter.EMPTY_FILTER_NO_WARN_OPS = { cull = true, treat = true, vaccinate = true, horseCare = true }
+
 --- operation -> allowed filter-usage set. Buy draws from the dealer pool, every
 --- owned-herd operation from owned. Naming's entry is inert - its filter row is hidden
 --- and validation requires a nil filterId - but is kept for completeness.
@@ -1239,7 +1250,7 @@ end
 --- spam the log (same one-shot contract as validateParams).
 local _warnedRowIssuesUnknownOp = false
 
---- Which rows are required-but-empty or unusable, as field -> "required" | "invalid" | nil.
+--- Which rows are required-but-empty, unusable or worth a warning, as field -> "required" | "invalid" | "empty" | nil.
 ---
 --- Unusable is out of domain or an invalid filter. Driven by REQUIREMENT, never the enable-gated flush breakdown,
 --- which reports clean on the post-demote draft a player sees. An unresolvable reference counts as absent;
@@ -1309,6 +1320,13 @@ function RLHerdsmanRulePresenter.rowIssues(draft, resolveFilter, resolveName)
                 -- A marker only: validateFlush and the demote axes never see it, so the rule stays as stored.
                 out.filter = "invalid"
                 Log:trace("RLHerdsmanRulePresenter.rowIssues: filter=%s is invalid", tostring(draft.filterId))
+            elseif RLHerdsmanRulePresenter.EMPTY_FILTER_WARN_OPS[operation] == true
+                and params.mark ~= true
+                and RLFilterEvaluator.matchesEverythingByConstruction(filter) then
+                -- Also a marker only, same as "invalid": the rule is stored as is and a filter that matches
+                -- every animal stays legal (the guide documents it). Mark only performs nothing, so it is quiet.
+                out.filter = "empty"
+                Log:trace("RLHerdsmanRulePresenter.rowIssues: filter=%s has no conditions", tostring(draft.filterId))
             end
         end
     end

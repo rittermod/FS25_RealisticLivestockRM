@@ -818,6 +818,7 @@
         <text name="rl_menu_herdsman_detail_wholeNumberRange" text="Значение должно быть целым числом от %d до %d"/>
         <text name="rl_menu_herdsman_detail_wholeNumberMin" text="Значение должно быть целым числом не менее %d"/>
         <text name="rl_menu_herdsman_detail_filterInvalid" text="Этот фильтр недействителен и не может быть использован. Задача не будет выполнена."/>
+        <text name="rl_menu_herdsman_detail_filterEmpty" text="У этого фильтра нет условий, поэтому он подходит для каждого животного."/>
         <text name="rl_menu_herdsman_filter_select" text="Выбрать фильтр"/>
         <text name="rl_menu_herdsman_filter_picker_title" text="Выбор фильтра"/>
         <text name="rl_menu_herdsman_filter_picker_empty" text="Нет доступных фильтров для этой задачи."/>
