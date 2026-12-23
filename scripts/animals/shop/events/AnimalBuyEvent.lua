@@ -33,8 +33,10 @@ function AnimalBuyEvent:readStream(streamId, connection)
 
 		end
 
-		self.buyPrice = streamReadFloat32(streamId)
-		self.transportPrice = streamReadFloat32(streamId)
+		-- Both amounts are only ever charged, whatever sign the client wrote (run recomputes
+		-- the price, not the fee).
+		self.buyPrice = -math.abs(streamReadFloat32(streamId))
+		self.transportPrice = -math.abs(streamReadFloat32(streamId))
 
 	end
 
@@ -153,6 +155,15 @@ function AnimalBuyEvent:run(connection)
 			end
 
 			self.buyPrice = serverBuyPrice
+		end
+
+		-- A NaN amount passes the money check below and would break the farm balance.
+		local total = self.buyPrice + self.transportPrice
+		if total ~= total or math.abs(total) == math.huge then
+			Log:warning("AnimalBuyEvent:run refused, amount not finite (price=%s fee=%s userId=%s)",
+				tostring(self.buyPrice), tostring(self.transportPrice), tostring(userId))
+			connection:sendEvent(AnimalBuyEvent.newServerToClient(AnimalBuyEvent.BUY_ERROR_NOT_ENOUGH_MONEY))
+			return
 		end
 
 		phaseReset()

@@ -33,7 +33,8 @@ function AnimalSellEvent:readStream(streamId, connection)
 		end
 
 		self.price = streamReadFloat32(streamId)
-		self.transportPrice = streamReadFloat32(streamId)
+		-- The fee is only ever taken off, whatever sign the client wrote.
+		self.transportPrice = -math.abs(streamReadFloat32(streamId))
 
 	end
 
@@ -94,7 +95,7 @@ function AnimalSellEvent:run(connection)
 		-- Pass 1: pre-validate all animals before removing any (prevents partial removal on
 		-- blocked batch). Collect cluster references here so pass 2 doesn't repeat the
 		-- getClusterById linear scan.
-		local validatedClusters = {}
+		local validatedClusters, listed = {}, {}
 		local serverPrice = 0
 		for i, identifier in pairs(self.animals) do
 			local key = RLAnimalUtil.toKeyFromIdentifiers(identifier)
@@ -108,6 +109,14 @@ function AnimalSellEvent:run(connection)
 				connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_INVALID_CLUSTER))
 				return
 			end
+			if listed[animal] then
+				-- It would be paid for each time it is listed and removed once.
+				Log:warning("SellEvent:run refused, animal listed twice (uniqueId=%s farmId=%s userId=%s)",
+					tostring(animal.uniqueId), tostring(animal.farmId), tostring(userId))
+				connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_INVALID_CLUSTER))
+				return
+			end
+			listed[animal] = true
 			if not animal:getCanBeSold() then
 				Log:warning("SellEvent:run blocked sell of non-sellable animal (name=%s, uniqueId=%s, farmId=%s)",
 					animal.name or "?", animal.uniqueId or "?", animal.farmId or "?")
@@ -137,6 +146,14 @@ function AnimalSellEvent:run(connection)
 			Log:trace("SellEvent:run: client price agrees with the server's (%.2f)", serverPrice)
 		end
 		local total = serverPrice + self.transportPrice
+
+		-- A NaN or infinite amount would reach addMoney and break the farm balance.
+		if total ~= total or math.abs(total) == math.huge then
+			Log:warning("SellEvent:run refused, amount not finite (price=%s fee=%s userId=%s)",
+				tostring(serverPrice), tostring(self.transportPrice), tostring(userId))
+			connection:sendEvent(AnimalSellEvent.newServerToClient(AnimalSellEvent.SELL_ERROR_INVALID_CLUSTER))
+			return
+		end
 
 		-- Pass 2: queue all validated animals for removal, single flush.
 		local ok, err = pcall(function()
