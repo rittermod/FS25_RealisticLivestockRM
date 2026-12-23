@@ -91,6 +91,36 @@
         <text name="rl_ui_noMaleAnimal" text="Inget lämpligt handjur"/>
         <text name="rl_ui_recoveringLastBirth" text="Återhämtar sig från senaste födseln"/>
         <text name="rl_ui_tooYoung" text="För ungt"/>
+        <text name="rl_ui_none" text="None"/>
+        <text name="rl_ui_ready" text="Ready"/>
+        <text name="rl_ui_pane_health" text="Health"/>
+        <text name="rl_ui_pane_disease" text="Disease"/>
+        <text name="rl_ui_pane_offspring" text="Offspring"/>
+        <text name="rl_ui_pane_hasGivenBirth" text="Has given birth"/>
+        <text name="rl_ui_pane_pregnancy" text="Pregnancy"/>
+        <text name="rl_ui_pane_breeding" text="Breeding"/>
+        <text name="rl_ui_pane_due" text="due %s"/>
+        <text name="rl_ui_pane_vaccineDue" text="Vaccine due"/>
+        <text name="rl_ui_pane_diseaseOk" text="OK"/>
+        <text name="rl_ui_pane_moreRows" text="%s (+%d)"/>
+        <text name="rl_ui_pane_noProduction" text="No breeding or output"/>
+        <text name="rl_ui_pane_meatValue" text="Meat"/>
+        <text name="rl_ui_pane_valueAs" text="Value as"/>
+        <text name="rl_ui_pane_perDay" text="Per day"/>
+        <text name="rl_ui_pane_breedingValue" text="Breeding stock"/>
+        <text name="rl_ui_pane_productionValue" text="Production stock"/>
+        <text name="rl_ui_pane_askingPrice" text="Asking price"/>
+        <text name="rl_ui_pane_salePrice" text="Sale price"/>
+        <text name="rl_ui_pane_sickCannotBeSold" text="Sick - cannot be sold"/>
+        <text name="rl_ui_pane_monitorHint" text="?: apply a monitor to see these values"/>
+        <text name="rl_ui_valueReason_CASTRATED" text="Castrated"/>
+        <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
+        <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Past breeding age"/>
+        <text name="rl_ui_valueReason_NO_OUTPUT" text="No output"/>
+        <text name="rl_ui_valueReason_NEVER_CALVED" text="Has never given birth"/>
+        <text name="rl_ui_valueReason_TOO_YOUNG" text="Too young to produce"/>
+        <text name="rl_ui_valueReason_NOT_LACTATING" text="Not lactating"/>
+        <text name="rl_ui_valueReason_PAST_OUTPUT_END" text="Past producing age"/>
         <text name="rl_ui_pregnant" text="Dräktig"/>
         <text name="rl_ui_lactating" text="Lakterar"/>
         <text name="rl_ui_canReproduce" text="Kan fortplanta sig"/>
@@ -106,6 +136,7 @@
         <text name="rl_ui_male" text="Hane"/>
         <text name="rl_ui_female" text="Hona"/>
         <text name="rl_ui_weight" text="Vikt"/>
+        <text name="rl_ui_weightWithNormal" text="%s (normal %s)"/>
         <text name="rl_ui_targetWeight" text="Målvikt"/>
         <text name="rl_ui_value" text="Värde"/>
         <text name="rl_ui_valuePerKilo" text="Värde per kg"/>
@@ -201,7 +232,7 @@
         <text name="rl_ui_output_pallets_goatMilk" text="Getmjölk"/>
         <text name="rl_ui_output_pallets_milk" text="Milk pallets"/>
         <text name="rl_ui_output_pallets" text="Pallets"/>
-        <text name="rl_ui_amountPerDay" text="%s l / dag" tag="format"/>
+        <text name="rl_ui_amountPerDay" text="%s / dag" tag="format"/>
         <text name="rl_ui_feePerMonth" text="%s / månad" tag="format"/>
         <text name="rl_ui_feePerDose" text="%s / dos" tag="format"/>
 
@@ -497,7 +528,7 @@
         <text name="rl_help_monitors_title" text="Övervakning"/>
         <text name="rl_help_monitors_1" text="För att se merparten av ett djurs statistik måste du sätta på det en övervakningsbricka, vilket kan göras via djurmenyn (där du köper och säljer djur). Övervakningsbrickor syns också visuellt på djuret, på dess vänstra öra bredvid ID-brickan."/>
         <text name="rl_help_monitors_2" text="Övervakningsbrickor gör att viktig information visas för dig, inklusive hälsa, vikt, laktation, produktion samt krav på halm, foder och vatten."/>
-        <text name="rl_help_monitors_3" text="Att fästa en bricka på ett djur kostar dig ett litet månatligt abonnemang baserat på djurets art. Om du väljer att ta bort brickan tas den bort i början av nästa månad."/>
+        <text name="rl_help_monitors_3" text="Övervakningsbrickor är gratis. Om du väljer att ta bort brickan tas den bort i början av nästa månad."/>
 
         <text name="rl_help_pregnancy_title" text="Dräktighet"/>
         <text name="rl_help_pregnancy_1" text="Hondjur kräver alla minst 1 handjur för att potentiellt kunna bli dräktiga. Båda djuren måste ha rätt ålder och hälsa och tillhöra samma art. Avel mellan olika rasvarianter (t.ex. holsteinko och angustjur) är tillåten."/>
@@ -726,9 +757,6 @@
         <text name="rl_menu_info_pedigree_header" text="Stamtavla"/>
         <text name="rl_menu_info_genetics_header" text="Genetik"/>
         <text name="rl_menu_info_diseases_header" text="Sjukdomar"/>
-        <text name="rl_menu_info_input_header" text="Tillförsel (övervakad)"/>
-        <text name="rl_menu_info_output_header" text="Produktion (övervakad)"/>
-        <text name="rl_menu_info_children" text="Avkommor"/>
 
         <!-- Move tab -->
         <text name="rl_menu_move_title" text="Flytta"/>

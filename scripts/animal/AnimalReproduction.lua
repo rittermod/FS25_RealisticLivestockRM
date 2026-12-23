@@ -1,6 +1,6 @@
 --[[
     AnimalReproduction.lua
-    Reproduction, fertility, and insemination logic extracted from Animal.lua.
+    Reproduction, fertility, and insemination logic for Animal.
 
     Provides helper functions for pregnancy creation, birth processing,
     fertility management, and insemination. Animal.lua retains one-liner
@@ -22,8 +22,12 @@ local Log = RmLogging.getLogger("RLRM")
 -- LOCAL HELPERS (not exposed on module table)
 -- =============================================================================
 
-local function sortChildSellPrices(a, b)
-    return a.sellPrice > b.sellPrice
+--- Overflow sale order: lowest sale price first, so a full pen keeps its most valuable newborns.
+--- @param a table Entry { index, sellPrice }
+--- @param b table Entry { index, sellPrice }
+--- @return boolean aFirst Whether a sorts before b
+local function sortCheapestFirst(a, b)
+    return a.sellPrice < b.sellPrice
 end
 
 
@@ -208,13 +212,13 @@ end
 --- Restoring the invariant `isPregnant <=> pregnancy ~= nil` at the source
 --- prevents the MP wire-side compound-bool guard
 --- (streamWriteBool(streamId, animal.isPregnant and animal.pregnancy ~= nil))
---- from ever needing to defend against the orphaned state. Receiver and sender
---- agree on isPregnant because the orphaned window no longer exists.
+--- from ever needing to defend against the orphaned state, so receiver and
+--- sender always agree on isPregnant.
 ---
 --- Module-level on purpose: called from this file's local advancePregnancy
 --- (one consumer in-file) AND from RLAnimalFactory.build (the
---- second consumer in another file). Both call sites delegate; no inline
---- four-field assignment remains anywhere in the codebase.
+--- second consumer in another file). An orphan repair clears the four fields
+--- only through this function, so the two cannot drift apart.
 ---
 --- The orphanReason parameter is forwarded to the debug log untouched (the
 --- helper does not re-evaluate which subcondition fired); callers compute it
@@ -243,7 +247,7 @@ end
 
 
 -- =============================================================================
--- FERTILITY GETTERS/SETTERS (from Animal.lua)
+-- FERTILITY GETTERS/SETTERS
 -- =============================================================================
 
 --- Get reproduction progress as a 0-1 factor.
@@ -310,8 +314,102 @@ function AnimalReproduction.getCanReproduce(animal)
 end
 
 
+--- Whether the animal is past breeding age: a hen past her laying end, else her type's fertility curve at 0.
+--- @param animal table Animal instance
+--- @param subType table the animal's subtype
+--- @return boolean isPast false when the type has no fertility curve
+local function isAnimalPastBreedingAge(animal, subType)
+    local animalSystem = g_currentMission.animalSystem
+    local animalType = animalSystem.types[animal.animalTypeIndex]
+    if animalType == nil or animalType.fertility == nil then
+        Log:trace("AnimalReproduction: no fertility curve for type %s, not past breeding age",
+            tostring(animal.animalTypeIndex))
+        return false
+    end
+    local valueData = RLValueData.get(subType, animalSystem)
+    local layingEndMonth = valueData ~= nil and valueData.herd ~= nil and valueData.herd.layingEndMonth or nil
+    return RLAnimalValue.isPastBreedingAge(animalType.fertility, animal.age, animal.gender ~= "male",
+        subType.reproductionMinAgeMonth, layingEndMonth)
+end
+
+
+--- Why a female cannot breed now, or nil when nothing blocks her; the pane and the Animals page info rows share it.
+--- @param animal table Animal instance (a female of a reproducing subtype)
+--- @param inPen boolean true in a pen, where the no-male arm is evaluated
+--- @return string|nil reasonKey an l10n key, nil when nothing blocks her
+--- @return string|nil thresholdText the limit the reason names, nil when it names none
+function AnimalReproduction.getBreedingBlockReason(animal, inPen)
+    local subType = animal:getSubType()
+    local reasonKey, thresholdText = nil, nil
+
+    if animal:getIsInfertile() then
+        reasonKey = "rl_ui_valueReason_INFERTILE"
+    elseif isAnimalPastBreedingAge(animal, subType) then
+        reasonKey = "rl_ui_valueReason_PAST_BREEDING_AGE"
+    elseif animal.age < subType.reproductionMinAgeMonth then
+        reasonKey = "rl_ui_tooYoung"
+        thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth)
+    elseif animal.isParent and animal.monthsSinceLastBirth <= 2 then
+        reasonKey = "rl_ui_recoveringLastBirth"
+        thresholdText = g_i18n:formatNumMonth(3 - animal.monthsSinceLastBirth)
+    elseif inPen and not RealisticLivestock.hasMaleAnimalInPen(animal.clusterSystem, subType.name, animal)
+        and animal.reproduction == 0 and not animal.isPregnant then
+        reasonKey = "rl_ui_noMaleAnimal"
+    elseif animal:getHealthFactor() < subType.reproductionMinHealth then
+        reasonKey = "rl_ui_unhealthy"
+        thresholdText = string.format("%d %%", math.floor(subType.reproductionMinHealth * 100 + 0.5))
+    end
+
+    Log:trace("AnimalReproduction.getBreedingBlockReason: farmId=%s uniqueId=%s inPen=%s -> %s (%s)",
+        tostring(animal.farmId), tostring(animal.uniqueId), tostring(inPen), tostring(reasonKey),
+        tostring(thresholdText))
+    return reasonKey, thresholdText
+end
+
+
+--- The oldest age at which an intact male still sires: the bridge's value for his subtype, else his type's limit.
+--- @param animal table Animal instance (a male)
+--- @param subType table the animal's subtype
+--- @return number maxAge age in months
+local function getSireMaxAge(animal, subType)
+    local typeIndex = animal.animalTypeIndex
+    local maxAge = RLMapBridge.getMaxFertilityAge(subType.name)
+        or (typeIndex == AnimalType.COW and 132)
+        or (typeIndex == AnimalType.SHEEP and 72)
+        or (typeIndex == AnimalType.HORSE and 300)
+        or (typeIndex == AnimalType.CHICKEN and 72)
+        or (typeIndex == AnimalType.PIG and 48)
+        or 120
+    Log:trace("AnimalReproduction: sire max age %s for %s", tostring(maxAge), tostring(subType.name))
+    return maxAge
+end
+
+
+--- Why an intact male cannot sire now, or nil when he is ready; animal-local, so no pen or female is read.
+--- @param animal table Animal instance (an intact male)
+--- @return string|nil reasonKey an l10n key, nil when he is ready
+--- @return string|nil thresholdText the limit the reason names, nil when it names none
+function AnimalReproduction.getSiringBlockReason(animal)
+    local subType = animal:getSubType()
+    local reasonKey, thresholdText = nil, nil
+
+    if animal:getIsInfertile() then
+        reasonKey = "rl_ui_valueReason_INFERTILE"
+    elseif animal.age < subType.reproductionMinAgeMonth then
+        reasonKey = "rl_ui_tooYoung"
+        thresholdText = g_i18n:formatNumMonth(subType.reproductionMinAgeMonth)
+    elseif animal.age >= getSireMaxAge(animal, subType) then
+        reasonKey = "rl_ui_valueReason_PAST_BREEDING_AGE"
+    end
+
+    Log:trace("AnimalReproduction.getSiringBlockReason: farmId=%s uniqueId=%s -> %s (%s)", tostring(animal.farmId),
+        tostring(animal.uniqueId), tostring(reasonKey), tostring(thresholdText))
+    return reasonKey, thresholdText
+end
+
+
 -- =============================================================================
--- CORE REPRODUCTION METHODS (from Animal.lua)
+-- CORE REPRODUCTION METHODS
 -- =============================================================================
 
 --- Create a pregnancy for an animal with the given number of offspring.
@@ -728,8 +826,7 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
     end
 
     -- Clamp animalsToSell to [0, litterSize] so a negative freeSlots from a
-    -- legacy-overshoot save cannot drive childNum negative (root cause for
-    -- the negative accumulator symptom).
+    -- legacy-overshoot save cannot drive childNum negative.
     local clampedSell = math.max(0, math.min(animalsToSell, #pregnancies))
     if clampedSell ~= animalsToSell then
         Log:debug("reproduce: animalsToSell clamped from %d to %d (litterSize=%d)",
@@ -816,8 +913,10 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
 
         local genetics = child.genetics
         local weightChance = math.random() * genetics.metabolism
-        local minWeight = child:getSubType().minWeight
-        local weight = minWeight + 0.5
+        local childSubType = child:getSubType()
+        local minWeight = childSubType.minWeight
+        local weight = RLWeightCurve.weightAt(childSubType, child.targetWeight, 0, genetics.metabolism,
+            child.isCastrated)
 
         if weightChance < 0.05 then
             weight = weight * (math.random(70, 90) / 100)
@@ -826,6 +925,9 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
         else
             weight = weight * (math.random(110, 130) / 100)
         end
+
+        Log:trace("  child %d birth weight %s (birth weight %s, chance %s)", i, tostring(weight), tostring(minWeight),
+            tostring(weightChance))
 
         if animal.deathEnabled and math.random() >= genetics.health * (weight / minWeight) * 1.15 then
 
@@ -880,7 +982,7 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
     if deadChildrenCount > 0 and math.random() >= 0.35 + animal.genetics.health * 1.25 then parentDied = true end
 
 
-    table.sort(sellPrices, sortChildSellPrices)
+    table.sort(sellPrices, sortCheapestFirst)
 
     local totalAnimalPrice = 0
 
@@ -893,6 +995,13 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
 
         table.insert(childrenToRemove, childToSell.index)
         totalAnimalPrice = totalAnimalPrice + childToSell.sellPrice
+
+        local soldChild = pregnancies[childToSell.index]
+        Log:debug("reproduce: overflow sold newborn mother=%s/%s/%s child=%s/%s/%s price=%s (%d of %d)",
+            tostring(animal.farmId), tostring(animal.uniqueId),
+            tostring(animal.birthday and animal.birthday.country), tostring(soldChild.farmId),
+            tostring(soldChild.uniqueId), tostring(soldChild.birthday and soldChild.birthday.country),
+            tostring(childToSell.sellPrice), i, animalsToSell)
 
     end
 
@@ -937,9 +1046,7 @@ function AnimalReproduction.reproduce(animal, spec, day, month, year, isSaleAnim
     -- Birth queueing is unconditional. The per-pen tail flush in
     -- PlaceableHusbandryAnimals:onDayChanged commits the queue once per
     -- day-change, so HUSBANDRY_ANIMALS_CHANGED listeners see one batched
-    -- update per pen instead of one per pregnant mother. addPendingAddCluster
-    -- already set needsUpdate; the engine's update(dt) is the safety net if
-    -- the day-change tail flush is somehow missed.
+    -- update per pen instead of one per pregnant mother.
     if not ok then
         Log:error("AnimalReproduction: birth queue failed mother=%s farmId=%s queue=%s",
             tostring(animal.uniqueId), tostring(animal.farmId), tostring(err))
@@ -1024,7 +1131,7 @@ end
 
 
 -- =============================================================================
--- INSEMINATION METHODS (from Animal.lua)
+-- INSEMINATION METHODS
 -- =============================================================================
 
 --- Check if this animal can be inseminated by the given straw/semen record.
@@ -1074,7 +1181,7 @@ end
 
 
 -- =============================================================================
--- DAILY PROCESSING (consolidated from Animal:onDayChanged)
+-- DAILY PROCESSING
 -- =============================================================================
 
 --- Process daily reproduction logic: insemination resolution, pregnancy

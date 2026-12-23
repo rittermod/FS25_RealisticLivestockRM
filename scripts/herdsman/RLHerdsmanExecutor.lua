@@ -237,7 +237,7 @@ function RLHerdsmanExecutor.executeActions(plan, ctx)
         -- One convention for all six: present-and-usable as a boolean, so the reader does not have
         -- to work out which field uses which format.
         error(string.format(
-            "%s missing structural ctx dep (T4 wiring bug): mission=%s ruleService=%s animalNameSystem=%s husbandryPlaceablesById=%s defer=%s diseaseManager=%s",
+            "%s missing structural ctx dep (day-tick wiring bug): mission=%s ruleService=%s animalNameSystem=%s husbandryPlaceablesById=%s defer=%s diseaseManager=%s",
             LOG_PREFIX, tostring(ctx.mission ~= nil), tostring(ctx.ruleService ~= nil),
             tostring(ctx.animalNameSystem ~= nil), tostring(ctx.husbandryPlaceablesById ~= nil),
             tostring(type(ctx.defer) == "function"), tostring(ctx.diseaseManager ~= nil)))
@@ -650,7 +650,7 @@ function RLHerdsmanExecutor._writeHorseCare(action, placeable, planned, farmId)
 end
 
 --- Horse care: write riding = 100 and clear dirt on every planned HORSE, DEFERRED to after the
---- animal day tick - see the file header for why the ordering is the substance.
+--- animal day tick, which would otherwise zero the riding value.
 ---
 --- Membership resolves INLINE, before arming, so this returns the guarded-leg tuple in the same SHAPE
 --- as _doCastrate's. The SEMANTICS differ and a consumer must not confuse them: _doCastrate's `count`
@@ -1066,8 +1066,7 @@ function RLHerdsmanExecutor._doAi(action, ctx, placeable, farmId, count)
             return false, false, "bad-data"
         end
 
-        -- Resolve in the target animal's type bucket - the same match the event's own server loop
-        -- performed.
+        -- Resolve in the target animal's type bucket.
         local animal = action.animals[i]
         local bucket = farmDewars and animal and farmDewars[animal.animalTypeIndex]
         local dewar
@@ -1171,7 +1170,7 @@ function RLHerdsmanExecutor._doMove(action, ctx, placeable, farmId, count)
 end
 
 --- Move to an EPP (butcher) destination: the player path's age filter, sick filter and part-fill to
---- free slots, over the shipped delivery primitive, keyed by the EPP PLACEABLE. The order is PINNED:
+--- free slots, over the shared delivery primitive, keyed by the EPP PLACEABLE. The order is PINNED:
 ---   1. typeData PRESENCE on the SOURCE pen's type index, before any age read; nil -> "bad-data".
 ---   2. age filter (RLButcherAcceptance.isInAgeWindow); out-of-window animals are skipped-for-age.
 ---   2b. RLButcherAcceptance.check over the age-eligible; a refused (sick) animal is skipped-for-sickness.
@@ -1298,7 +1297,7 @@ function RLHerdsmanExecutor._doMoveToEPP(action, ctx, placeable, dest, pp, farmI
     end
 
     -- 5. Dispatch the kept animals only. targetObject is the EPP PLACEABLE, an MP-stable node object;
-    -- the event unwraps the production point and delivers via the shipped player-path primitive.
+    -- the event unwraps the production point and delivers via the same primitive as the player path.
     ctx.server:broadcastEvent(AIAnimalMoveEvent.new(placeable, dest, eligible), true)
     Log:debug("%s rule=%s op=move husbandry=%s farm=%s: broadcast AIAnimalMoveEvent to butcher dest=%s sent=%d skippedAge=%d skippedSick=%d skippedSpace=%d",
         LOG_PREFIX, tostring(action.ruleId), tostring(action.husbandryId), tostring(farmId), tostring(action.destinationHusbandry),

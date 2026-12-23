@@ -359,10 +359,9 @@ RLSettings.SETTINGS = {
 	-- Admin-gated because the dealer pool is shared world state, not a per-player
 	-- display preference. Changing it REPOPULATES the dealer (genetics are baked
 	-- into each animal at generation, so the existing stock cannot be re-banded);
-	-- the AI insemination pool is deliberately left untouched (decided by Ritter
-	-- 2026-07-28). State index IS the preset index - the callback
-	-- and every reader depend on values[i] == i, which RLSettingsTests pins
-	-- against RLDealerQualityModel.DEFAULT_INDEX / PRESET_COUNT.
+	-- the AI insemination pool is deliberately left untouched. State index IS the preset index - the callback
+	-- and every reader depend on values[i] == i, matching
+	-- RLDealerQualityModel.DEFAULT_INDEX / PRESET_COUNT.
 	["dealerQuality"] = {
 		["index"] = 7,
 		["adminOnly"] = true,
@@ -421,7 +420,7 @@ RLSettings.SETTINGS = {
 		["adminOnly"] = true,
 		["type"] = "BinaryOption",
 		["dynamicTooltip"] = true,
-		["default"] = 1,  -- Individual (current behavior) as default
+		["default"] = 1,  -- Individual
 		["binaryType"] = "offOn",
 		["values"] = { false, true },
 		["callback"] = RLMessageAggregator.onSettingChanged
@@ -711,8 +710,8 @@ end
 
 
 --- loadDealerSaleFromXMLFile: server-only, GUI-free sibling of
---- loadRulesFromXMLFile. Reconstructs the g_rlDealerSaleRegistry singleton (A1's
---- documented per-savegame reset - the pure registry owns no clear-all), then
+--- loadRulesFromXMLFile. Reconstructs the g_rlDealerSaleRegistry singleton (the
+--- per-savegame reset - the pure registry owns no clear-all), then
 --- repopulates it from rm_RlSettings.xml via the additive codec load seam. Rides
 --- AnimalSystem:loadFromXMLFile alongside the filter/rule loaders - RLRM's
 --- GUI-free, server-side, once-per-load savegame hook - NOT the GUI-coupled
@@ -720,7 +719,7 @@ end
 --- so a corrupt dealer subtree cannot abort filter or rule load, or vice versa.
 --- The codec stores subtype names verbatim and resolves no index, so unlike the
 --- filter load this hook carries no AnimalType-registry timing dependency; the
---- position is chosen for consistency and to co-locate with A3's apply.
+--- position is chosen for consistency and to co-locate with RLDealerSaleApply's apply.
 function RLSettings.loadDealerSaleFromXMLFile()
 
 	if g_currentMission.missionInfo == nil or g_currentMission.missionInfo.savegameDirectory == nil then return end
@@ -1016,7 +1015,7 @@ end
 ---   (4) refresh the element's dynamic tooltip if applicable
 ---
 --- Steps (3)-(4) and the trailing widget push operate on setting.element,
---- which stays nil now that the pause menu builds no setting rows; every
+--- which stays nil because the pause menu builds no setting rows; every
 --- consumer nil-guards, so they are dormant no-ops. The RL menu page
 --- maintains its OWN element registry and runs ITS OWN cascade after this
 --- call returns; this function does not know about the frame's elements.
@@ -1060,7 +1059,7 @@ function RLSettings.applyChange(name, newState)
 	end
 
 	-- Cascade to children whose dependancy parent is this setting.
-	-- Operates on setting.element refs (nil for every setting now that the
+	-- Operates on setting.element refs (nil for every setting because the
 	-- pause menu builds no rows - dormant no-op); the RL menu page runs an
 	-- equivalent cascade on its own controls registry.
 	for childName, s in pairs(RLSettings.SETTINGS) do
@@ -1078,7 +1077,7 @@ function RLSettings.applyChange(name, newState)
 	end
 
 	-- Push new state to a bound widget ref if one exists. setting.element
-	-- stays nil now that the pause menu builds no setting rows, so this is
+	-- stays nil because the pause menu builds no setting rows, so this is
 	-- a dormant no-op; forceEvent=false keeps a re-bound widget from
 	-- re-raising its click callback.
 	if setting.element ~= nil then

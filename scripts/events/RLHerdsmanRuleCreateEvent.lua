@@ -2,7 +2,7 @@
     RLHerdsmanRuleCreateEvent.lua
     Network event for creating a Herdsman rule record.
 
-    Pattern A: the caller (RLHerdsmanRuleService:create) MUST mutate local state BEFORE
+    The caller (RLHerdsmanRuleService:create) MUST mutate local state BEFORE
     calling sendEvent; run() applies the mutation on every receiver that is not the
     original sender, and the server rebroadcasts with ignoreConnection=sender.
 

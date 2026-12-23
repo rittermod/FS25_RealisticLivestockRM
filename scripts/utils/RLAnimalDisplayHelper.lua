@@ -1,5 +1,5 @@
 -- RLAnimalDisplayHelper.lua
--- Display helpers for the animal list surfaces: the genetics name tag and the sort order.
+-- Display helpers for the animal surfaces: the genetics name tag, the sort order, and the per-day and weight texts.
 
 local Log = RmLogging.getLogger("RLRM")
 
@@ -104,25 +104,112 @@ function RLAnimalDisplayHelper.sortAnimals(a, b)
 
 end
 
---- Decimals for a per-day amount: one below 1 L/day so small rates do not read as 0, else none.
----@param litresPerDay number per-day amount
+--- Decimals for a per-day amount: one below 1 a day so small rates do not read as 0, else none.
+---@param amountPerDay number per-day amount
 ---@return number precision 1 or 0
-function RLAnimalDisplayHelper.amountPerDayPrecision(litresPerDay)
-    if litresPerDay > 0 and litresPerDay < 1 then return 1 end
+function RLAnimalDisplayHelper.amountPerDayPrecision(amountPerDay)
+    if amountPerDay > 0 and amountPerDay < 1 then return 1 end
     return 0
 end
 
---- A per-day amount rendered with the translated `rl_ui_amountPerDay` label, such as "0.2L / day".
----@param litresPerDay number per-day amount
+--- A per-day amount in the translated `rl_ui_amountPerDay` label, such as "0.2 l / day", or "12 / day" with no unit.
+---@param amountPerDay number per-day amount
+---@param unitText string|nil short unit shown after the number; nil or "" shows the number alone
 ---@return string text localised amount
-function RLAnimalDisplayHelper.formatAmountPerDay(litresPerDay)
-    local precision = RLAnimalDisplayHelper.amountPerDayPrecision(litresPerDay)
+function RLAnimalDisplayHelper.formatAmountPerDay(amountPerDay, unitText)
+    local precision = RLAnimalDisplayHelper.amountPerDayPrecision(amountPerDay)
     -- formatNumber truncates at precision 0, so round first to keep 12.6 reading as 13.
-    local rounded = MathUtil.round(litresPerDay, precision)
-    local text = string.format(g_i18n:getText("rl_ui_amountPerDay"), g_i18n:formatNumber(rounded, precision))
-    Log:trace("RLAnimalDisplayHelper.formatAmountPerDay: %s -> '%s' (precision %d)",
-        tostring(litresPerDay), text, precision)
+    local rounded = MathUtil.round(amountPerDay, precision)
+    local amountText = g_i18n:formatNumber(rounded, precision)
+    if unitText ~= nil and unitText ~= "" then
+        amountText = amountText .. " " .. unitText
+    end
+    local text = string.format(g_i18n:getText("rl_ui_amountPerDay"), amountText)
+    Log:trace("RLAnimalDisplayHelper.formatAmountPerDay: %s unit '%s' -> '%s' (precision %d)",
+        tostring(amountPerDay), tostring(unitText), text, precision)
     return text
+end
+
+--- Decimals for a weight in kg: two below 1 kg, one below 10 kg, else none, so chicks never read as 0 kg.
+---@param kg number weight in kg
+---@return number precision 2, 1 or 0
+function RLAnimalDisplayHelper.weightPrecision(kg)
+    local precision = 0
+    if kg < 1 then
+        precision = 2
+    elseif kg < 10 then
+        precision = 1
+    end
+    Log:trace("RLAnimalDisplayHelper.weightPrecision: %s kg -> %d decimals", tostring(kg), precision)
+    return precision
+end
+
+--- A weight as localised text, such as "810 kg" or "2.4 kg".
+---@param kg number weight in kg
+---@return string text the rounded weight and " kg"
+function RLAnimalDisplayHelper.formatWeight(kg)
+    local precision = RLAnimalDisplayHelper.weightPrecision(kg)
+    -- formatNumber truncates, so round first to keep 404.7 kg reading as 405.
+    local text = g_i18n:formatNumber(MathUtil.round(kg, precision), precision) .. " kg"
+    Log:trace("RLAnimalDisplayHelper.formatWeight: %s -> '%s' (precision %d)", tostring(kg), text, precision)
+    return text
+end
+
+--- A weight against the normal weight for the animal's age, such as "810 kg (normal 404 kg)".
+---@param weight number the animal's weight in kg
+---@param normalWeight number|nil the normal weight for its live age in kg
+---@return string text the translated pair, or the weight alone when the normal weight is not above 0
+function RLAnimalDisplayHelper.formatWeightWithNormal(weight, normalWeight)
+    local weightText = RLAnimalDisplayHelper.formatWeight(weight)
+    if not (type(normalWeight) == "number" and normalWeight > 0) then
+        Log:trace("RLAnimalDisplayHelper.formatWeightWithNormal: normal weight %s not above 0, weight alone",
+            tostring(normalWeight))
+        return weightText
+    end
+    local text = string.format(g_i18n:getText("rl_ui_weightWithNormal"), weightText,
+        RLAnimalDisplayHelper.formatWeight(normalWeight))
+    Log:trace("RLAnimalDisplayHelper.formatWeightWithNormal: %s / %s -> '%s'", tostring(weight),
+        tostring(normalWeight), text)
+    return text
+end
+
+--- The short unit an animal output is shown in: milk and pallets take their fill type's, manure the game's litre unit.
+---@param subType table|nil the animal's subtype, whose `output` holds the milk and pallets fill types
+---@param outputKey string the output's key in `animal.output` ("milk", "pallets", "manure", "liquidManure")
+---@return string|nil unitText the unit, "" when the output declares none or its fill type is unknown
+function RLAnimalDisplayHelper.getOutputUnit(subType, outputKey)
+    local subTypeName = subType ~= nil and subType.name or nil
+
+    if outputKey == "manure" or outputKey == "liquidManure" then
+        local unit = g_i18n:getVolumeUnit()
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s -> litre unit '%s'",
+            tostring(subTypeName), outputKey, tostring(unit))
+        return unit
+    end
+
+    if outputKey ~= "milk" and outputKey ~= "pallets" then
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s -> no unit (unknown output)",
+            tostring(subTypeName), tostring(outputKey))
+        return ""
+    end
+
+    local entry = subType ~= nil and subType.output ~= nil and subType.output[outputKey] or nil
+    if entry == nil or entry.fillType == nil then
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s -> no unit (no output fill type)",
+            tostring(subTypeName), outputKey)
+        return ""
+    end
+
+    local fillType = g_fillTypeManager:getFillTypeByIndex(entry.fillType)
+    if fillType == nil or fillType.unitShort == nil then
+        Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s fillType=%s -> no unit (unknown type)",
+            tostring(subTypeName), outputKey, tostring(entry.fillType))
+        return ""
+    end
+
+    Log:trace("RLAnimalDisplayHelper.getOutputUnit: subType=%s output=%s fillType=%s -> '%s'",
+        tostring(subTypeName), outputKey, tostring(fillType.name), fillType.unitShort)
+    return fillType.unitShort
 end
 
 Log:trace("RLAnimalDisplayHelper: loaded")

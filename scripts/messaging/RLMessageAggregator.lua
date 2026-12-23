@@ -25,7 +25,7 @@ RLMessageAggregator.AGGREGATABLE = {
     AI_MANAGER_SOLD_MULTIPLE = "sales",
     AI_MANAGER_BOUGHT_SINGLE = "purchases",
     AI_MANAGER_BOUGHT_MULTIPLE = "purchases",
-    -- Herdsman count-only categories (M-Tick T5, decision 1b): castrate / named / inseminated /
+    -- Herdsman count-only categories: castrate / named / inseminated /
     -- mark each fold into their own daily summary on the host (sold/bought already do via
     -- sales/purchases above). No money - the buckets carry a count only.
     AI_MANAGER_CASTRATED_SINGLE = "castrations",
@@ -40,12 +40,12 @@ RLMessageAggregator.AGGREGATABLE = {
     AI_MANAGER_MARK_CASTRATE_MULTIPLE = "markCastrations",
     AI_MANAGER_MARK_INSEMINATED_SINGLE = "markInseminations",
     AI_MANAGER_MARK_INSEMINATED_MULTIPLE = "markInseminations",
-    -- Move op (count-only, net-new herdsman family - no legacy analog): same fold pattern, no money.
+    -- Move op (count-only): same fold pattern, no money.
     AI_MANAGER_MOVED_SINGLE = "moves",
     AI_MANAGER_MOVED_MULTIPLE = "moves",
     AI_MANAGER_MARK_MOVE_SINGLE = "markMoves",
     AI_MANAGER_MARK_MOVE_MULTIPLE = "markMoves",
-    -- Horse care (count-only, net-new, perform-only - no mark family exists for it).
+    -- Horse care (count-only, perform-only - no mark family exists for it).
     AI_MANAGER_HORSE_CARE_SINGLE = "horseCares",
     AI_MANAGER_HORSE_CARE_MULTIPLE = "horseCares",
     -- Vaccination (money, like purchases: the dose total; perform-only - no mark family).
@@ -59,7 +59,7 @@ RLMessageAggregator.AGGREGATABLE = {
     AI_MANAGER_TREATED_MULTIPLE = "treatments"
 }
 
--- The count-only herdsman summary categories in their FIXED emission order (decision 1b):
+-- The count-only herdsman summary categories in their FIXED emission order:
 -- consolidateDay emits each non-empty bucket as one DAILY_*_SUMMARY with { count, husbandryName },
 -- mirroring DAILY_BIRTHS_SUMMARY. Ordered (not pairs) so the daily messages append deterministically.
 --

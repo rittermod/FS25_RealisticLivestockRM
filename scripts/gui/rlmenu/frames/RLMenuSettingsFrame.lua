@@ -1,7 +1,7 @@
 --[[
     RLMenuSettingsFrame.lua
     RL Tabbed Menu Settings tab: a horizontal subcategory tab bar with two content panes.
-      [General] - placeholder for future non-filter settings.
+      [General] - the mod's own settings.
       [Filters] - single-section SmoothList of saved filters backed by
                   g_rlFilterService:listAvailable, a footer New filter button, and a
                   branched empty-state.
@@ -839,13 +839,10 @@ function RLMenuSettingsFrame:updateButtonVisibility()
         if hasSelection then
             table.insert(self.menuButtonInfo, self.editConditionButtonInfo)
             table.insert(self.menuButtonInfo, self.addConditionButtonInfo)
-            -- "Add group" is hidden until group editing exists; restoring these
-            -- two inserts re-enables it.
-            -- table.insert(self.menuButtonInfo, self.addGroupButtonInfo)
+            -- "Add group" (addGroupButtonInfo) is hidden until group editing exists.
             table.insert(self.menuButtonInfo, self.deleteConditionButtonInfo)
             table.insert(appended, "Edit")
             table.insert(appended, "AddCondition")
-            -- table.insert(appended, "AddGroup")
             table.insert(appended, "DeleteCondition")
         end
     end
@@ -2793,7 +2790,7 @@ function RLMenuSettingsFrame:refreshGeneralSubtab()
     self:updateReadonlyState()
 end
 
---- Admin gate, then dependancy cascade: adminOnly disables a row for a non-admin, else a child follows its parent.
+--- Admin gate, then dependency cascade: adminOnly disables a row for a non-admin, else a child follows its parent.
 function RLMenuSettingsFrame:updateReadonlyState()
     local isAdmin = (g_server ~= nil) or (g_currentMission ~= nil and g_currentMission.isMasterUser == true)
     Log:trace("RLMenuSettingsFrame:updateReadonlyState: isAdmin=%s", tostring(isAdmin))

@@ -634,8 +634,8 @@ function DiseaseManager:onDayChanged(animal, ctx)
 
         local model = self.diseases[title]
 
-        -- Every archetype is admitted except `genetic`, whose records belong to the genetics
-        -- slice. An unrecognised one rides along: the parser owns that vocabulary's warning.
+        -- Every archetype is admitted except `genetic`, whose records do not progress
+        -- here. An unrecognised one rides along: the parser owns that vocabulary's warning.
         if model.archetype == "genetic" then
 
             Log:trace("DiseaseManager:onDayChanged: skipped title=%s, reason=genetic archetype (uniqueId=%s)",

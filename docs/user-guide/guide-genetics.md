@@ -12,8 +12,8 @@ Every animal in Realistic Livestock RM is born with a unique set of genetic trai
 |-------|---------------|---------|------------|
 | **Health** | Health | Surviving a disease, longevity | All animals |
 | **Fertility** | Fertility | Breeding success rate | All animals |
-| **Productivity** | Milk production / Wool production / Egg production / Fleece production | Production output amount | Cows, Sheep, Goats, Chickens, Alpacas |
-| **Quality** | Quality or Meat Quality | Sell price and meat value | All animals |
+| **Productivity** | Milk production / Wool production / Egg production / Fleece production | Production output amount, and the price of an animal sold for breeding or for its output | Cows, Sheep, Goats, Chickens, Alpacas |
+| **Quality** | Quality or Meat quality | Sell price and meat value | All animals |
 | **Metabolism** | Metabolism | Food consumption and weight gain | All animals |
 
 > **Productivity** is species-specific: it shows as "Milk production" for cows and goats, "Wool production" for sheep, "Egg production" for chickens, and "Fleece production" for [alpacas](factsheet-alpacas.md). Pigs and horses don't have this trait - they have no special production output.
@@ -24,17 +24,17 @@ Every animal in Realistic Livestock RM is born with a unique set of genetic trai
 
 ## Rating Scale
 
-Each trait is displayed in-game with a rating and colour:
+The animal details show each trait with a rating and colour:
 
-| Rating | Colour |
-|--------|--------|
-| **Extremely High** | Green |
-| **Very High** | Light Green |
-| **High** | Yellow-Green |
-| **Average** | Yellow |
-| **Low** | Orange |
-| **Very Low** | Dark Orange |
-| **Extremely Low** | Red |
+| Rating | Colour | Colour-blind mode |
+|--------|--------|--------|
+| **Extremely high** | Blue | Blue |
+| **Very high** | Teal | Teal |
+| **High** | Green | Green |
+| **Average** | White | White |
+| **Low** | Orange | Dark orange |
+| **Very low** | Red | Yellow |
+| **Extremely low** | Red | Yellow |
 
 *How common each rating is depends on where the animal came from - see [Distribution](#distribution). The overall genetics rating uses Good/Bad labels instead of High/Low, calculated from the average of all traits.*
 
@@ -69,24 +69,26 @@ Fertility has one additional rating:
 ### Productivity - Cows, Sheep, Goats, Chickens, Alpacas
 
 - Directly scales production output (milk, wool, eggs, goat milk, fleece)
-- An animal with Extremely High productivity produces many times more than one with Extremely Low
+- An animal with Extremely high productivity produces many times more than one with Extremely low
 - The large production ranges shown in each factsheet are primarily driven by this trait
+- Raises the breeding value of cows, ewes, goats and hens more than any other trait, and the value of wool, eggs and fleece
 - **Impact:** The single biggest factor in milk, wool, fleece and egg output
 
 *Pigs and horses don't have productivity - they have no special production output.*
 
 ### Quality
 
-- Directly affects sell price
-- Higher quality = better meat value = higher sell price
-- **Impact:** All animals sell for more or less based on this trait
+- Raises the meat value noticeably, so it moves the sell price of every animal that sells for its meat value
+- Also raises the breeding value, except for chickens. For cows, ewes and goats, productivity counts for more
+- The biggest factor in the price of [horses](factsheet-horses.md) and [alpacas](factsheet-alpacas.md)
+- **Impact:** An animal that sells for its production value instead, such as a hen or a ram worth his wool, feels it little
 
 ### Metabolism
 
 - Affects both food consumption and weight gain
 - **Double-edged trait:**
-  - High metabolism: Eats significantly more, grows faster, reaches target weight sooner
-  - Low metabolism: Eats much less, grows slower, cheaper to maintain long-term
+  - High metabolism: Eats significantly more, grows faster, reaches target weight sooner, and loses weight faster on too little or too poor a feed
+  - Low metabolism: Eats much less, grows slower, loses weight more slowly on too little or too poor a feed, cheaper to maintain long-term
 - It also moves each animal's own target weight: noticeably higher with high metabolism, noticeably lower with low metabolism
 - The large food consumption ranges shown in each factsheet are primarily driven by this trait
 - **Impact:** Determines how expensive an animal is to feed
@@ -99,17 +101,17 @@ How likely each rating is depends on where the animal came from. Dealer stock is
 
 | Category | Dealer stock (Standard quality) | Animals the mod rolls itself |
 |----------|---------------------------------|------------------------------|
-| Bottom tier (Extremely Low) | About 1 in 50 | About 1 in 20 |
-| Below average (Low to Very Low) | About 2 in 5 | About 1 in 5 |
+| Bottom tier (Extremely low) | About 1 in 50 | About 1 in 20 |
+| Below average (Low to Very low) | About 2 in 5 | About 1 in 5 |
 | **Average** | **About 1 in 5** | **About 1 in 2** |
-| Above average (High to Very High) | About 2 in 5 | About 1 in 5 |
-| Top tier (Extremely High) | About 1 in 50 | About 1 in 20 |
+| Above average (High to Very high) | About 2 in 5 | About 1 in 5 |
+| Top tier (Extremely high) | About 1 in 50 | About 1 in 20 |
 
 *Animals the mod rolls itself get a separate roll for each trait, and bred animals inherit each trait separately, so both can have excellent health but terrible productivity.*
 
 ### Dealer Animals
 
-Each animal the dealer offers gets one overall quality roll, and all its traits sit close to that. So a dealer animal tends to be good all round or poor all round, not strong in one trait and weak in another. At the default **Standard** setting of [Dealer Animal Quality](reference-settings.md#dealer-ai) this gives a wide spread, with Average about 1 in 5 and the extreme ratings about 1 in 50. **Budget** stock is mostly Low and Very Low, **Premium** stock is mostly High and Very High, and a few animals in each fall outside that band. Check genetics before buying when possible.
+Each animal the dealer offers gets one overall quality roll, and all its traits sit close to that. So a dealer animal tends to be good all round or poor all round, not strong in one trait and weak in another. At the default **Standard** setting of [Dealer Animal Quality](reference-settings.md#dealer-ai) this gives a wide spread, with Average about 1 in 5 and the extreme ratings about 1 in 50. **Budget** stock is mostly Low and Very low, **Premium** stock is mostly High and Very high, and a few animals in each fall outside that band. Check genetics before buying when possible.
 
 ---
 
@@ -128,7 +130,7 @@ Offspring inherit traits from both parents. The mod calculates the average of bo
 
 1. **Identify your goals:** Milk production? Sell value? Low feed cost?
 2. **Check genetics** on all animals before breeding
-3. **Keep the best:** Animals with High or Very High in your target trait
+3. **Keep the best:** Animals with High or Very high in your target trait
 4. **Sell or castrate the rest:** Remove animals with Low or worse genetics from your breeding stock - don't let them reproduce
 5. **Be patient:** Genetic improvement takes multiple generations and active culling each generation
 
@@ -173,11 +175,11 @@ The game displays an "Overall" genetics rating that combines all traits:
 
 | Overall Rating | Meaning |
 |---------------|---------|
-| Extremely Good | Top-tier animal across all traits |
-| Very Good | Above average in most traits |
+| Extremely good | Top-tier animal across all traits |
+| Very good | Above average in most traits |
 | Good | Slightly above average overall |
 | Average | Normal animal |
 | Bad | Below average in several traits |
-| Very Bad | Poor in most traits |
+| Very bad | Poor in most traits |
 
 *The overall rating is calculated from the average of all applicable traits. Use it as a quick quality indicator, but check individual traits for specific breeding decisions.*

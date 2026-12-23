@@ -35,6 +35,10 @@ source(modDirectory .. "scripts/utils/RLAnimalTypeSupport.lua")
 source(modDirectory .. "scripts/utils/RLSavedTypeRef.lua")
 source(modDirectory .. "scripts/utils/RLDealerFarmIdCodec.lua")
 source(modDirectory .. "scripts/utils/RLButcherAcceptance.lua")
+source(modDirectory .. "scripts/utils/RLAnimCurveLoader.lua")
+source(modDirectory .. "scripts/animal/RLValueData.lua")
+source(modDirectory .. "scripts/animal/RLAnimalValue.lua")
+source(modDirectory .. "scripts/animal/RLAnimalValueInputs.lua")
 
 -- SECTION 2c: Constants
 source(modDirectory .. "scripts/core/RLConstants.lua")
@@ -124,7 +128,8 @@ source(modDirectory .. "scripts/animal/AnimalReproduction.lua")
 -- SECTION 11e: Health/Death Logic (delegate module, sourced before Animal.lua)
 source(modDirectory .. "scripts/animal/AnimalHealth.lua")
 
--- SECTION 11e2: The shared sale-price formula (pure, sourced before Animal.lua)
+-- SECTION 11e2: The shared weight-for-age curve and the sale-price formula (pure, sourced before Animal.lua)
+source(modDirectory .. "scripts/animal/RLWeightCurve.lua")
 source(modDirectory .. "scripts/animal/RLSellPrice.lua")
 
 -- SECTION 11f: Persistence & Serialization (delegate modules, sourced before Animal.lua)
@@ -183,8 +188,9 @@ source(modDirectory .. "scripts/dealer/RLDealerSaleWire.lua")
 source(modDirectory .. "scripts/events/RLDealerSaleStateEvent.lua")
 source(modDirectory .. "scripts/events/RLDealerSaleSetEvent.lua")
 
--- SECTION 11m: Dealer quality presets. Reads RLConstants at file scope for the genetics
--- domain, so it must follow SECTION 2c.
+-- SECTION 11m: The dealer asking price and the dealer quality presets.
+source(modDirectory .. "scripts/dealer/RLDealerAsk.lua")
+-- Reads RLConstants at file scope for the genetics domain, so it must follow SECTION 2c.
 source(modDirectory .. "scripts/dealer/RLDealerQualityModel.lua")
 
 -- Dereferences RLDealerQualityModel.DEFAULT_INDEX at file scope, so it must follow the model.
@@ -222,6 +228,7 @@ source(modDirectory .. "scripts/gui/RealisticLivestock_InGameMenuAnimalsFrame.lu
 source(modDirectory .. "scripts/gui/rlmenu/services/RLMessageService.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLAnimalQuery.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLGeneticsFormatter.lua")
+source(modDirectory .. "scripts/gui/rlmenu/services/RLAnimalPaneRows.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLPenFeedForecast.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLAnimalInfoService.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLDetailPaneHelper.lua")
@@ -264,7 +271,7 @@ source(modDirectory .. "scripts/gui/rlmenu/services/RLTrailerWorldService.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLTransferWorldAdapter.lua")
 source(modDirectory .. "scripts/gui/rlmenu/services/RLTransferEppAdapter.lua")
 source(modDirectory .. "scripts/gui/rlmenu/RLMenu.lua")
--- Last in 13b: the sole installer of the AnimalScreen.show and LivestockTrailerActivatable.run
+-- Last in this section: the sole installer of the AnimalScreen.show and LivestockTrailerActivatable.run
 -- overrides, and it reads RLMenu's constants at load.
 source(modDirectory .. "scripts/gui/rlmenu/RLAnimalScreenBridge.lua")
 
@@ -318,6 +325,7 @@ source(modDirectory .. "scripts/events/AnimalMonitorEvent.lua")
 source(modDirectory .. "scripts/events/AnimalNameChangeEvent.lua")
 source(modDirectory .. "scripts/events/AnimalPregnancyEvent.lua")
 source(modDirectory .. "scripts/events/AnimalUpdateEvent.lua")
+source(modDirectory .. "scripts/events/AnimalConditionEvent.lua")
 source(modDirectory .. "scripts/events/RL_BroadcastSettingsEvent.lua")
 source(modDirectory .. "scripts/events/RL_ResetDealerEvent.lua")
 

@@ -50,7 +50,7 @@ end
 --- @param callback function consumer callback fired on OK
 --- @param target table|nil callback target (called via `callback(target, filters, items)`)
 --- @param isBuyMode boolean true when opened from Buy frame; applies the active dealer-quality preset's markup to Value
---- @param allowSave boolean|nil opt-in to render the Save filter button (default false; only the five RLMenu filter frames pass true; legacy R-key AnimalScreen path keeps default false)
+--- @param allowSave boolean|nil opt-in to render the Save filter button (default false; only the five RLMenu filter frames pass true)
 --- @param sourceUsage string|nil canonical RLFilterUsage value derived from the source frame (OWNED for Info/Sell/Move/Transfer, DEALER for Buy); threaded into the saved-filter payload when the user clicks Save
 function AnimalFilterDialog.show(items, animalTypeIndex, callback, target, isBuyMode, allowSave, sourceUsage)
 
@@ -454,20 +454,16 @@ function AnimalFilterDialog:onOpen()
 
             elseif filter.isFunction then
 
-                value = animal[filter.target](animal)
-
-                -- Mirror the buy-mode markup applied in applyFilters (the
-                -- matching site is in applyFilters, keyed off the same
-                -- filter.target == "getSellPrice" test) so filter.min /
-                -- filter.max are derived in the SAME space the predicate later
-                -- compares against. Without this, top-of-range items would
-                -- compare marked-up value > raw_max and silently drop after
-                -- dialog OK. Both sites resolve the markup through the same
-                -- accessor, so they cannot drift apart when the preset changes.
+                -- In buy mode the Value row reads the dealer asking price, as applyFilters'
+                -- predicate does, so the range and the predicate share one space.
                 if filter.target == "getSellPrice" and self.isBuyMode then
-                    value = value * RLDealerQualityResolver.getMarkup()
-                    Log:trace("[AnimalFilterDialog] onOpen: buy markup farmId=%s uniqueId=%s value=%s",
+                    value = RLDealerAsk.price(animal, RLDealerQualityResolver.getMarkup())
+                    Log:trace("[AnimalFilterDialog] onOpen: dealer ask farmId=%s uniqueId=%s value=%s",
                         tostring(animal.farmId), tostring(animal.uniqueId), tostring(value))
+                else
+                    value = animal[filter.target](animal)
+                    Log:trace("[AnimalFilterDialog] onOpen: farmId=%s uniqueId=%s %s=%s", tostring(animal.farmId),
+                        tostring(animal.uniqueId), tostring(filter.target), tostring(value))
                 end
 
             else
@@ -548,7 +544,7 @@ function AnimalFilterDialog:onOpen()
     Log:debug(string.format("[AnimalFilterDialog] onOpen init: %d filters (%d binary, %d slider). Slider cachedTexts: %s",
         #filters, binaryCount, sliderCount, table.concat(sliderSummary, " ")))
 
-    -- Save filter button + leading separator visibility. Three gates (per spec):
+    -- Save filter button + leading separator visibility. Three gates:
     --   1. self.allowSave (caller opt-in - only the five RLMenu filter frames pass true)
     --   2. tradeAnimals permission (matches RLMenuSettingsFrame:hasCreatePermission)
     --   3. g_rlMenu.openMode == MODE_FULL (Settings tab unreachable in MODE_DEALER
@@ -572,7 +568,7 @@ function AnimalFilterDialog:onOpen()
         tostring(hasCreatePermission()),
         tostring(rlMenuOpenMode))
 
-    -- One-shot runtime-measurement log (session rule 4). Fires on first frame where
+    -- One-shot runtime-measurement log. Fires on first frame where
     -- the Save button is actually visible AND has settled absSize axes.
     if saveVisible and not self.didMeasureSaveButton
         and self.saveFilterButton ~= nil
@@ -602,7 +598,7 @@ end
 ---originating filter so it survives cell recycle.
 ---@param state number          # the segment / step index at the moment of the callback
 ---@param element table         # the cloned widget that fired; carries filterRef set in populate
----@param isLeftButtonEvent boolean # unused; carried for signature parity
+---@param isLeftButtonEvent boolean # unused; the callback signature passes it
 function AnimalFilterDialog:onFilterStateChanged(state, element, isLeftButtonEvent)
 
     local filter = element and element.filterRef
@@ -637,8 +633,8 @@ function AnimalFilterDialog:onClickOk()
         if filter.template == "sliderTemplate" then
 
             local multiplier = filter.multiplier or 1
-            -- min/max via math.min/math.max preserves legacy getLowestState/getHighestState
-            -- parity when thumbs are crossed (left thumb may be > right thumb).
+            -- math.min/math.max, because the thumbs can be crossed (left thumb may be
+            -- > right thumb).
             local left = filter.uiLeftState or 1
             local right = filter.uiRightState or 1
 
@@ -677,8 +673,8 @@ function AnimalFilterDialog:onClickOk()
 
     end
 
-    -- Scrub transient dialog-internal keys so consumer callbacks (Info/Move/Sell/Buy frames +
-    -- AnimalScreen) receive clean filter tables. Boundary discipline.
+    -- Scrub transient dialog-internal keys so the consumer callbacks receive clean filter
+    -- tables.
     for _, filter in pairs(self.filters) do
         filter.uiState = nil
         filter.uiLeftState = nil
@@ -719,8 +715,7 @@ function AnimalFilterDialog:onClickSaveFilter()
     -- Click-time permission re-check. onOpen hides the button when permission is
     -- absent, but permission can flip while the dialog is open (MP admin role
     -- changes, broadcast settings updates). The local :create mutation runs
-    -- before the server's event-side permission check (Pattern A caller-mutates-
-    -- first), so without this gate a permission loss mid-dialog produces a
+    -- before the server's event-side permission check, so without this gate a permission loss mid-dialog produces a
     -- phantom local filter the server then refuses to authorize. Mirrors the
     -- gate in RLMenuSettingsFrame:onClickNewFilter.
     if not hasCreatePermission() then
@@ -830,7 +825,7 @@ end
 --- On `:create` returning nil (malformed payload defensive branch), leaves the
 --- QF open so the user can adjust + retry.
 --- @param payload table saved-filter create payload
---- @param droppedValue boolean true iff a getSellPrice row was narrowed and dropped (threaded through purely for the AC observability log)
+--- @param droppedValue boolean true iff a getSellPrice row was narrowed and dropped (only for the log line)
 function AnimalFilterDialog:doCreateAndNavigate(payload, droppedValue)
 
     local created = g_rlFilterService:create(payload)
@@ -841,7 +836,7 @@ function AnimalFilterDialog:doCreateAndNavigate(payload, droppedValue)
 
     local conditionCount = (payload.expression ~= nil and payload.expression.children ~= nil)
         and #payload.expression.children or 0
-    -- Canonical AC observability line (single INFO per successful save).
+    -- Single INFO per successful save.
     Log:info("[AnimalFilterDialog] onClickSaveFilter: savedFilterId=%s conditions=%d droppedValue=%s",
         tostring(created.id), conditionCount, tostring(droppedValue == true))
 
@@ -915,11 +910,9 @@ function AnimalFilterDialog:populateCellForItemInSection(list, section, index, c
             local templateTexts = {}
             for _, data in pairs(filter.text) do table.insert(templateTexts, data.text) end
             template:setTexts(templateTexts)
-            -- Direct state seed: TripleOption's setState with skipAnimation=true routes through
-            -- a slider animation-skip path that always snaps the highlight to an extreme based on
-            -- the sliding direction - it has no concept of "snap to MIDDLE". For non-extreme
-            -- targets (state=2 / ANY), this lands the visual highlight on the wrong button.
-            -- Seed state + slider geometry directly instead.
+            -- Direct state seed: TripleOption's setState with skipAnimation=true always lands the
+            -- highlight on an outer button, so the middle state (2 / ANY) would show the wrong
+            -- one. Seed state + slider geometry directly instead.
             template.state = filter.uiState
             template.oldState = filter.uiState
             template:updateSelection()
@@ -948,7 +941,7 @@ end
 --- Keep the items that pass every slider and binary filter.
 --- @param items table list items, each carrying `animal` or `cluster`
 --- @param filters table filter rows from the dialog
---- @param isBuyMode boolean|nil true applies the dealer markup to the Value slider
+--- @param isBuyMode boolean|nil true reads the Value slider at the dealer asking price
 --- @return table result the passing items, each stamped with `originalIndex`
 function AnimalFilterDialog.applyFilters(items, filters, isBuyMode)
 
@@ -977,17 +970,17 @@ function AnimalFilterDialog.applyFilters(items, filters, isBuyMode)
 
                 elseif filter.isFunction then
 
-                    value = animal[filter.target](animal)
-
-                    -- Key off the stable function-name target, NOT the
-                    -- localized filter.name (e.g. "Wert", "Valor"). The markup
-                    -- resolves through the same accessor the range derivation
-                    -- uses, keeping the filter space and the displayed price
-                    -- one space under every dealer-quality preset.
+                    -- Key off the stable function-name target, never the localized filter.name;
+                    -- in buy mode the Value row reads the dealer asking price, as onOpen's range does.
                     if filter.target == "getSellPrice" and isBuyMode then
-                        value = value * RLDealerQualityResolver.getMarkup()
-                        Log:trace("[AnimalFilterDialog] applyFilters: buy markup farmId=%s uniqueId=%s value=%s",
+                        value = RLDealerAsk.price(animal, RLDealerQualityResolver.getMarkup())
+                        Log:trace("[AnimalFilterDialog] applyFilters: dealer ask farmId=%s uniqueId=%s value=%s",
                             tostring(animal.farmId), tostring(animal.uniqueId), tostring(value))
+                    else
+                        value = animal[filter.target](animal)
+                        Log:trace("[AnimalFilterDialog] applyFilters: farmId=%s uniqueId=%s %s=%s",
+                            tostring(animal.farmId), tostring(animal.uniqueId), tostring(filter.target),
+                            tostring(value))
                     end
 
                 else

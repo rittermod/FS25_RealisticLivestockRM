@@ -81,7 +81,7 @@ end
 
 --- Execute the event on the receiver.
 ---
---- Pattern A flow (caller-mutates-first + rebroadcast-from-run + ignoreConnection=sender):
+--- Flow (caller mutates first, run() rebroadcasts, ignoreConnection=sender):
 ---   * Caller (HandToolAIStraw:onInseminate) calls animal:setInsemination locally BEFORE sendEvent.
 ---   * Server branch (`not connection:getIsServer()`): apply mutation (idempotent),
 ---     then rebroadcast to other clients with ignoreConnection=sender.
@@ -126,7 +126,7 @@ function AnimalInseminationEvent:run(connection)
 					tostring(identifiers.uniqueId))
 			end
 
-			-- Rebroadcast to other clients excluding sender (Pattern A).
+			-- Rebroadcast to other clients excluding sender.
 			-- Sender mutated locally before sendEvent and must not receive an echo.
 			g_server:broadcastEvent(
 				AnimalInseminationEvent.new(self.object, self.animal, self.semen),

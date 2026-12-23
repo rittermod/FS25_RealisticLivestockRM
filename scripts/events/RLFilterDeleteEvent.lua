@@ -2,7 +2,7 @@
     RLFilterDeleteEvent.lua
     Network event for deleting a saveable filter by id.
 
-    Pattern A: the caller (RLFilterService:delete) MUST mutate local state BEFORE calling
+    The caller (RLFilterService:delete) MUST mutate local state BEFORE calling
     sendEvent; run() removes the filter on every receiver that is not the original sender,
     and the server rebroadcasts with ignoreConnection=sender.
 

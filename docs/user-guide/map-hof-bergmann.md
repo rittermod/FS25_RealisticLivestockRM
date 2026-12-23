@@ -71,8 +71,13 @@ The map's default animal data is derived from 3D model dimensions, which sometim
 
 | Animal | What's Corrected | Why |
 |--------|-----------------|-----|
-| **Geese** | Weight reduced from ~90 kg to 5-8 kg | Map derived weight from navigation mesh size, not real goose weight |
-| **Rabbits** | Weight refined to 2.5-5.5 kg | Same navigation mesh issue |
+| **Geese** | Weight set to a 7 kg adult goose and an 8 kg gander, fully grown at about 9 months | Map derived weight from navigation mesh size, not real goose weight |
+| **Rabbits** | Weight set to a 4.75 kg adult doe and a 4.5 kg buck, fully grown at about 7 months | Same navigation mesh issue; New Zealand White does are the heavier sex |
+| **Ducks** | Weight set to a 3.4 kg adult duck and a 4 kg drake, fully grown at about 9 months | The map's duck had no weights of its own, so it took 36 kg from its navigation mesh |
+| **Wild ducks** *(v1.4+)* | Weight set to a 1.08 kg female and a 1.24 kg drake, fully grown at about 6 months | Same navigation mesh issue |
+| **Quail** *(v1.4+)* | Weight set to a 0.22 kg hen and a 0.19 kg cock, fully grown at about 2 months | The map's hen had no weights of its own (36 kg); real quail hens are heavier than cocks |
+| **Alpaca males** *(v1.4+)* | Weight set to a 67 kg adult, fully grown at about 54 months | Matches the mod's own alpaca males |
+| **Highland cows** | Weight set to a 475 kg adult, fully grown at about 60 months | With the Highland DLC off the map's own Highland cow loads; it now matches the mod's Highland cow |
 | **Rabbits** | Male breeding age set to 6 months | Map default was 18 months; real rabbits mature at 3-4 months |
 | **Cats** | Litter size raised to usually 3 kittens, rarely up to 6 | Map default was usually 1, at most 3; real cats have 3-5 per litter |
 | **Geese** | Clutch size set to usually 3 eggs, rarely up to 6 | Map default was usually 1, at most 3 |
@@ -80,6 +85,18 @@ The map's default animal data is derived from 3D model dimensions, which sometim
 | **Quail** *(v1.4)* | Clutch size raised to usually 8 chicks, rarely up to 14 | Map default was usually 1, at most 3; real quail lay 8-12 eggs per clutch |
 
 Exotic females keep the mod's default timing: cats, geese, rabbits and quail first conceive at about 13 months, even though their males can breed earlier.
+
+Fully grown ages are for an intact animal of average metabolism. Metabolism also moves each animal's own adult weight and how fast it gets there, and castrated animals grow faster than intact males.
+
+**Older saves:** female ducks, wild ducks of both sexes and quail hens from before this update load at no more than
+their new maximum weight, so they sell above their value until the weight comes down - within about five months in a
+pen, while dealer animals keep the weight they loaded with until they are sold or replaced. Drakes, alpaca males and
+Highland cows can sell above or below their value until they reach their new weights. Geese, ganders, rabbits and
+quail cocks, lighter than their new weights, sell below their value until they catch up, and can lose health while
+they are far behind. Saved filters and herdsman rules with a Weight condition may need new values: a
+quail hen is now 0.22 kg, not 36 kg.
+
+Geese, quail, wild ducks, rabbits, cats, dogs and pasture bulls sell for their meat value. So do the map's own alpacas while the Beans & Alpacas Expansion is not active.
 
 ---
 
@@ -151,6 +168,10 @@ The pasture bull still gets individual tracking, a name, and genetics - it just 
 Hof Bergmann includes 8 dog breeds (4 Labrador variants, 4 Border Collie variants). In base FS25, dogs are companion animals with special behaviour.
 
 RLRM tracks dogs as individuals with names and genetics, but does not add breeding or reproduction. Dogs remain companion animals that behave the same as in vanilla FS25.
+
+### Breed Packs for Horses and Chickens
+
+Hof Bergmann has its own horse, chicken and duck models. A pack that adds horse or chicken breeds replaces them, so the Horse Breeds Pack and the Chicken Breeds Pack do not work here. See [Animal Packs](guide-animal-packs.md#not-all-packs-are-safe-to-combine).
 
 ### Bundled Animal Transport Pack
 

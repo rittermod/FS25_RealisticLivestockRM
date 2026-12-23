@@ -4,8 +4,8 @@
 
     Opened via the RL_MENU input action (default-bound Right Shift + O,
     remappable in Settings -> Controls). ESC closes via the standard FS25
-    back-button pattern; the menu does NOT implement toggle-to-close (Fresh's
-    quick-view pattern is unsuitable for a destination menu).
+    back-button pattern; the menu does NOT implement toggle-to-close, because
+    players stay in it to work rather than glance at it.
 
     Tabs (Buy, Sell, Move, Manage, AI, Messages, Settings) live under
     frames/ with shared logic under services/.
@@ -42,8 +42,7 @@ RLMenu.TRAILER_EPP = RLMenuTabPolicy.EPP
 
 -- Highest page id registered in setupMenuPages. Used as the upper bound for
 -- openFromBridge's startPageId validation. If a tab is added/removed, bump
--- this and renumber setupMenuPages in lockstep -- the spec ASKS to halt on
--- such changes.
+-- this and renumber setupMenuPages in lockstep.
 RLMenu.PAGE_COUNT = 9
 
 -- Dev-only GUI hot-reload: open() re-runs setupGui() so on-disk XML edits show on reopen
@@ -341,10 +340,8 @@ function RLMenu:onClose()
             tostring(superErr))
     end
 
-    -- Force the restore index AFTER super onClose, which overwrites it with a VISIBLE-tab
-    -- index. A collapsed mode's visible indices differ from full mode's, so a naive
-    -- snapshot lands the next open on the wrong tab. BOTH fields must be cleared:
-    -- TabbedMenu:onOpen reads restorePage first, so a stale one re-introduces the cross.
+    -- Reset both restore fields AFTER super onClose, or the next open lands on the wrong
+    -- tab: a collapsed mode's visible tab indices differ from full mode's.
     if wasDealer or wasTrailer then
         self.restorePageIndex = 1
         self.restorePage = nil
@@ -364,10 +361,8 @@ function RLMenu.open()
         return
     end
 
-    -- The currentlyReloading flag MUST bracket the re-parse: without it, re-loading the
-    -- profiles XML silently keeps the previously-loaded values and on-disk edits are
-    -- dropped. The pcall guarantees the reset, since a stuck `true` has the same effect
-    -- on every later load.
+    -- Keep the currentlyReloading flag around the re-parse, or edited profiles do not
+    -- take effect. The pcall guarantees that the flag is reset.
     if RLMenu.DEV_RELOAD_XML then
         Log:debug("RLMenu.open: DEV reloading GUI XML (profiles + frames + menu)")
         g_gui.currentlyReloading = true
@@ -425,16 +420,16 @@ end
 ---   caller may branch on it. The MODE_TRAILER branch
 ---   propagates openTrailerFromBridge's result.
 function RLMenu.openFromBridge(startPageId, mode, context)
-    -- Mod load order regression: setupGui() not yet completed when bridge
-    -- fires. Caller WARN-no-ops if we early-out (there is no vanilla fallback).
+    -- setupGui() has not completed when the bridge fires. The caller warns and
+    -- opens nothing (there is no vanilla fallback).
     if g_rlMenu == nil then
         Log:warning("openFromBridge: g_rlMenu nil, no-op (no vanilla fallback)")
         return false
     end
 
     -- MODE_TRAILER takes a dedicated, context-driven path (ordered validation,
-    -- heuristic anchor, no startPageId). Branch here so the existing FULL /
-    -- DEALER callers below stay byte-identical. Propagate its opened/refused result.
+    -- heuristic anchor, no startPageId), so it never reaches the FULL /
+    -- DEALER code below. Propagate its opened/refused result.
     if mode == RLMenu.MODE_TRAILER then
         return RLMenu.openTrailerFromBridge(context)
     end
@@ -483,9 +478,7 @@ function RLMenu.openFromBridge(startPageId, mode, context)
         end
     end
 
-    -- Force restorePageIndex over restorePage: TabbedMenu:onOpen reads
-    -- restorePage first, so clearing it makes
-    -- pageSelector:setState(restorePageIndex, true) the authoritative path.
+    -- Clear restorePage too: a stale one would open the wrong page.
     g_rlMenu.openMode = mode
     g_rlMenu.restorePageIndex = startPageId
     g_rlMenu.restorePage = nil
@@ -569,8 +562,8 @@ function RLMenu.openTrailerFromBridge(context)
 
     if counterpart ~= RLMenu.TRAILER_DEALER then
         -- Transfer is the SOLE visible tab here, so the anchor is visible index 1; a
-        -- future pen/world tab must revisit that. Both restore fields must be set,
-        -- because onOpen reads restorePage first and a stale one would mode-cross.
+        -- future pen/world tab must revisit that. Set both restore fields: a stale
+        -- restorePage would open a page of the previous mode.
         local priorOpenMode = g_rlMenu.openMode
         local priorRestorePageIndex = g_rlMenu.restorePageIndex
         local priorRestorePage = g_rlMenu.restorePage
@@ -620,8 +613,7 @@ function RLMenu.openTrailerFromBridge(context)
 
     -- DEALER counterpart: snapshot for rollback (incl. trailer-context fields),
     -- anchor Buy (empty) / Sell (loaded) via the pure policy off the mandatory
-    -- isEmpty read, then open. restorePage cleared so TabbedMenu:onOpen uses
-    -- restorePageIndex (it reads restorePage first).
+    -- isEmpty read, then open. restorePage is cleared so no stale page opens.
     local priorOpenMode = g_rlMenu.openMode
     local priorRestorePageIndex = g_rlMenu.restorePageIndex
     local priorRestorePage = g_rlMenu.restorePage

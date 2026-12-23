@@ -1,6 +1,6 @@
 --[[
     AnimalPersistence.lua
-    XML save/load logic extracted from Animal.lua.
+    XML save/load for Animal.
 
     Provides loadFromXMLFile (static) and saveToXMLFile (instance-to-module)
     for XML persistence. Animal.lua retains thin delegates that route to
@@ -17,6 +17,9 @@
 AnimalPersistence = {}
 
 local Log = RmLogging.getLogger("RLRM")
+
+-- Animals whose saved weight loaded above their subtype maxWeight since the last mission start.
+AnimalPersistence.loadWeightCapCount = 0
 
 
 -- =============================================================================
@@ -50,7 +53,7 @@ local Log = RmLogging.getLogger("RLRM")
 ---         must not silently include another's. The consequence to know when reading a log: a
 ---         pregnant mother's returned figure does not cover her children, and a child's own
 ---         warning renders `farmId=nil uniqueId=nil`, because the pregnancy key it loads from
----         carries neither - a pre-existing property of that path, inherited rather than added.
+---         carries neither.
 function AnimalPersistence.loadFromXMLFile(xmlFile, key, clusterSystem, isLegacy)
 
     local subTypeIndex
@@ -231,7 +234,7 @@ function AnimalPersistence.loadFromXMLFile(xmlFile, key, clusterSystem, isLegacy
 
     -- Counts ONE drop reason: a record written in the pre-switchover shape. The other two
     -- skips below keep their own per-record warnings and are not counted here, because this
-    -- number is an ORACLE - a suite asserts it, a logger spy is banned portfolio-wide, and a
+    -- number is an ORACLE - a suite asserts it, tests must not spy on the logger, and a
     -- WARNING moves neither the error pin nor a sequence pin - so folding three reasons into
     -- one figure would make it unassertable for any of them.
     local droppedLegacyDiseaseRecords = 0
@@ -426,6 +429,21 @@ function AnimalPersistence.loadFromXMLFile(xmlFile, key, clusterSystem, isLegacy
 
     end
 
+
+    -- Cap an old save's weight at the subtype maximum; read the subtype at the index Animal.new is built with.
+    local loadSubType = g_currentMission.animalSystem:getSubTypeByIndex(subTypeIndex)
+    if loadSubType ~= nil then
+        local savedWeight = weight
+        local capped
+        weight, capped = RLWeightCurve.capLoadedWeight(weight, loadSubType.maxWeight)
+        if capped then
+            AnimalPersistence.loadWeightCapCount = AnimalPersistence.loadWeightCapCount + 1
+            Log:debug("loadAnimal: weight cap %s farmId=%s id=%s saved %s kg -> %s kg", tostring(loadSubType.name),
+                tostring(farmId), tostring(id), tostring(savedWeight), tostring(weight))
+        end
+    else
+        Log:trace("loadAnimal: no subtype at index %s, weight %s kept", tostring(subTypeIndex), tostring(weight))
+    end
 
 
     local animal = Animal.new({

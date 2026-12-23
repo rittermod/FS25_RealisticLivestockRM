@@ -23,7 +23,7 @@
 --     buyMarkup           = number,                        -- active dealer-quality markup
 --     diseaseManager      = <real DiseaseManager>,         -- getHerdsmanDosesFor (vaccinate), diseasesEnabled (treat)
 --     butcherAgeWindows   = { [eppUniqueId] = { [animalTypeIndex] = { minimumAge, maximumAge } } },
---   }                                                      -- optional; nil or {} plans every move as before
+--   }                                                      -- optional; nil or {} plans every move without a butcher check
 -- `buyMarkup` is a STRUCTURAL dep, deliberately unguarded and undefaulted: any default this module
 -- could pick would be the one wrong number that reading the preset exists to eliminate, so a ctx
 -- missing it RAISES on the buy arithmetic rather than pricing every automated purchase at a stale
@@ -86,8 +86,7 @@ local LOG_PREFIX = "[planActions]"
 
 --- Buy applies the ACTIVE dealer-quality markup on the sell price before adding transport, with the
 --- markup injected as `ctx.buyMarkup` rather than compiled in. Sell applies NO markup - which is not
---- "the raw price" either, because the transport fee is still ADDED here, where the player sell path
---- subtracts it.
+--- "the raw price" either, because the transport fee is subtracted, as on the player sell path.
 local SELL_MARKUP = 1.0
 
 --- Per-operation claim traits - how each operation threads state across the sequential rule passes:
@@ -537,13 +536,26 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
         end
     end
 
-    --- Real per-animal price: the REAL getSellPrice scaled by the caller's markup, plus the REAL
-    --- transport fee, which is ADDED for both legs. The caller guarantees `animalSystem` is usable.
+    --- Sell price: getSellPrice times markup, minus the transport fee, as the Sell tab pays.
+    --- The caller checks `animalSystem`.
     ---@param animal table
     ---@param markup number
     ---@return number price
     local function priceOf(animal, markup)
-        return animal:getSellPrice() * markup
+        local sellPrice = animal:getSellPrice() * markup
+        local fee = animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
+        local net = sellPrice - fee
+        Log:trace("%s sell price uniqueId=%s subTypeIndex=%s price=%s fee=%s net=%s", LOG_PREFIX,
+            tostring(animal.uniqueId), tostring(animal.subTypeIndex), tostring(sellPrice), tostring(fee), tostring(net))
+        return net
+    end
+
+    --- Buy price: the dealer asking price (RLDealerAsk) at the caller's markup, plus the REAL transport fee.
+    ---@param animal table
+    ---@param markup number
+    ---@return number price
+    local function buyPriceOf(animal, markup)
+        return (RLDealerAsk.price(animal, markup))
             + animalSystem:getAnimalTransportFee(animal.subTypeIndex, animal.age)
     end
 
@@ -613,11 +625,17 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
     --- invokes. A row can pass the identity gate yet be a non-Animal data table without them, and
     --- pricing it would be a call-on-nil-method raise, so the caller skips and warns instead.
     ---@param animal table identity-valid candidate
-    ---@param needsCanBeSold boolean true for Sell (also needs getCanBeSold)
+    ---@param needsCanBeSold boolean true for Sell (also needs getCanBeSold); false for Buy (also needs getValues,
+    ---       which the dealer ask reads)
     ---@return boolean priceable
     local function isPriceableAnimal(animal, needsCanBeSold)
         if type(animal.getSellPrice) ~= "function" then return false end
         if needsCanBeSold and type(animal.getCanBeSold) ~= "function" then return false end
+        if not needsCanBeSold and type(animal.getValues) ~= "function" then
+            Log:trace("%s isPriceableAnimal: Buy candidate uniqueId=%s has no getValues, not priceable", LOG_PREFIX,
+                tostring(animal.uniqueId))
+            return false
+        end
         return true
     end
 
@@ -732,7 +750,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
         if op == "sell" then
             -- A missing animalSystem is a wiring error: fail closed rather than crash the tick.
             if type(animalSystem) ~= "table" then
-                Log:warning("%s rule=%s op=sell skipped: ctx.animalSystem missing (T4 wiring)", LOG_PREFIX, tostring(rule.id))
+                Log:warning("%s rule=%s op=sell skipped: ctx.animalSystem missing (day-tick wiring)", LOG_PREFIX, tostring(rule.id))
             else
                 local maxN = normalizeMaxAnimals(rule, params)
                 if maxN ~= nil then
@@ -836,7 +854,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                             local matched = matchFromPool(pool, filter, false, claimed)
                             -- A butcher that has a window for this pen's type takes only animals
                             -- RLButcherAcceptance accepts; refused ones stay unclaimed in the pool for
-                            -- later rules. No window table, or no entry for the type, plans as before.
+                            -- later rules. No window table, or no entry for the type, refuses none.
                             local destWindows = butcherAgeWindows[dest]
                             local window = type(destWindows) == "table" and destWindows[h.animalTypeIndex] or nil
                             if type(window) == "table" then
@@ -905,7 +923,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
 
         elseif op == "buy" then
             if type(animalSystem) ~= "table" then
-                Log:warning("%s rule=%s op=buy skipped: ctx.animalSystem missing (T4 wiring)", LOG_PREFIX, tostring(rule.id))
+                Log:warning("%s rule=%s op=buy skipped: ctx.animalSystem missing (day-tick wiring)", LOG_PREFIX, tostring(rule.id))
             else
                 local maxN = normalizeMaxAnimals(rule, params)
                 -- Gate on maxAnimals FIRST, and validate the budget only for a rule that would
@@ -970,7 +988,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                             if not isPriceableAnimal(a, false) then
                                                 warnNotPriceable(a)
                                             else
-                                                local p = priceOf(a, buyMarkup)
+                                                local p = buyPriceOf(a, buyMarkup)
                                                 if p <= budget then
                                                     shortlist[#shortlist + 1] = { animal = a, price = p, key = animalKey(a) }
                                                 end
@@ -1017,10 +1035,14 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
                                             for _, item in ipairs(selectedItems) do
                                                 local a = item.animal
                                                 local sell = a:getSellPrice()
-                                                Log:debug("%s rule=%s op=buy husbandry=%s bought uniqueId=%s farmId=%s subType=%s age=%s sellPrice=%.4f markup=%.3f fee=%.2f total=%.4f",
+                                                local ask, part = RLDealerAsk.price(a, buyMarkup)
+                                                Log:debug("%s rule=%s op=buy husbandry=%s bought uniqueId=%s "
+                                                    .. "farmId=%s subType=%s age=%s sellPrice=%.4f part=%s "
+                                                    .. "markup=%.3f ask=%.4f fee=%.2f total=%.4f",
                                                     LOG_PREFIX, tostring(rule.id), tostring(uid), tostring(a.uniqueId),
                                                     tostring(a.farmId), tostring(a.subTypeIndex), tostring(a.age),
-                                                    sell, buyMarkup, item.price - sell * buyMarkup, item.price)
+                                                    sell, tostring(part), buyMarkup, ask,
+                                                    item.price - ask, item.price)
                                             end
                                         end
                                         if n > 0 then
@@ -1191,7 +1213,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
             -- counts as named). No cap, no mark. A missing name system is a wiring error -> fail
             -- closed, mirroring the sell/buy guard.
             if type(animalNameSystem) ~= "table" or type(animalNameSystem.getNamesAlphabetical) ~= "function" then
-                Log:warning("%s rule=%s op=naming skipped: ctx.animalNameSystem missing/invalid (T4 wiring)", LOG_PREFIX, tostring(rule.id))
+                Log:warning("%s rule=%s op=naming skipped: ctx.animalNameSystem missing/invalid (day-tick wiring)", LOG_PREFIX, tostring(rule.id))
             else
                 -- "random" -> random; anything else -> alphabetical, warning when it is not literally
                 -- "alphabetical" (stale "" / "legacy" / nil).
@@ -1279,7 +1301,7 @@ function RLHerdsmanPlanner.planActions(rules, ctx)
             end
 
         elseif op == "ai" then
-            -- Owned-herd, non-end-task, the LAST op. Deliberate genetics-first deviation: this
+            -- Owned-herd, non-end-task, the LAST op. Deliberately genetics-first: this
             -- planner collects compatible dewars straw-IGNORANT, sorts candidates genetics-desc
             -- FIRST, then greedily assigns scarce straws best-first against the planner-wide ledger.
             -- Because greedy straw assignment is an order-dependent bipartite matching, in the rare

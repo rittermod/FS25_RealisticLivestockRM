@@ -38,8 +38,7 @@ local LOG_PREFIX = "[herdsmanMessages]"
 ---
 --- Every id here is one link of a three-link chain - ID_FAMILY -> RLMessage[id] ->
 --- rl_message_<text> - and nothing in the runtime gates it: a break at the second link discards the
---- player's saved messages at load, a break at the third renders the missing-key fallback. The
---- registry cross-check in the dual-run suite walks this table and asserts both links.
+--- player's saved messages at load, a break at the third renders the missing-key fallback.
 local ID_FAMILY = {
     sell = {
         exec = { single = "AI_MANAGER_SOLD_SINGLE",   multiple = "AI_MANAGER_SOLD_MULTIPLE",   amountField = "amountGained" },
@@ -116,7 +115,7 @@ local function copyArgs(args)
     return out
 end
 
--- Exposed for the dual-run suite.
+-- Exposed for tests.
 RLHerdsmanMessages._isFiniteNumber = isFiniteNumber
 RLHerdsmanMessages._copyArgs       = copyArgs
 RLHerdsmanMessages.ID_FAMILY       = ID_FAMILY
@@ -195,7 +194,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney)
                 elseif n < 1 then
                     addSkip(row, "count-below-one:" .. tostring(countSource), "debug")
                 else
-                    local count = math.floor(n)         -- fractional (corrupt) -> floor; legacy counts are integers
+                    local count = math.floor(n)         -- fractional (corrupt) -> floor; a valid count is an integer
                     local single = count == 1
                     local id = single and idSet.single or idSet.multiple
                     -- The count rides as a STRING, the canonical RL message arg type: readStream
@@ -207,7 +206,7 @@ function RLHerdsmanMessages.buildMessages(results, formatMoney)
                         amount = row[family.exec.amountField]
                         if not isFiniteNumber(amount) then
                             -- The executor fail-closes a non-finite sell or buy amount before dispatch,
-                            -- and a cull's salvage is the game's sale price, so this is defensive:
+                            -- and a cull's salvage is a third of the animal's meat value, so this is defensive:
                             -- carry and format 0 and flag it for emit to WARN.
                             amount = 0
                             warn = "nil/non-number amount on dispatched " .. tostring(op)

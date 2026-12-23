@@ -7,10 +7,10 @@
     The butcher is a pure SINK - you deliver a loaded trailer to it and never pull animals
     back out - so this adapter is ONE-WAY: it enumerates nothing, and dispatch guards the
     reverse direction BEFORE any move, then routes the deliver to
-    RLAnimalMoveService.moveAnimals, the SAME AnimalMoveEvent leg the vanilla EPP screen
-    fires. context.counterpartHandle IS the production point. moveAnimals auto-detects a pp
+    RLAnimalMoveService.moveAnimals, which fires AnimalMoveEvent.
+    context.counterpartHandle IS the production point. moveAnimals auto-detects a pp
     target by its animalsTypeData and age/type-filters before dispatch, with the server
-    rechecking, so no new validation lives here. Tier: IN-GAME; stateless; registered at load.
+    rechecking, so no validation lives here. Tier: IN-GAME; stateless; registered at load.
 ]]
 
 RLTransferEppAdapter = {}
@@ -83,8 +83,8 @@ end
 
 --- Deliver the selected animals to the butcher. ONE-WAY: pulling FROM the butcher is
 --- refused BEFORE any plan resolution or dispatch, so the sink can never mutate the
---- trailer. The deliver direction routes to the SAME move event the vanilla EPP screen
---- fires. The result is wrapped into the frame's uniform completion contract, and the
+--- trailer. The deliver direction routes to RLAnimalMoveService.moveAnimals.
+--- The result is wrapped into the frame's uniform completion contract, and the
 --- accept flag propagates so the frame releases its lock on a false return.
 --- @param direction string  DIR_INTO_TRAILER | DIR_OUT_OF_TRAILER
 --- @param animals table  the selected trailer animals (clusters)
@@ -130,8 +130,8 @@ function RLTransferEppAdapter:dispatch(direction, animals, context)
 end
 
 -- Register at load so forCounterpart("epp") resolves this adapter in-game. The registry
--- is a plain Lua table (assigning into it is registration ceremony, not game state - the
--- sanctioned load-time escape). Keyed by RLMenuTabPolicy.EPP, which equals
+-- is a plain Lua table (assigning into it touches no
+-- game state). Keyed by RLMenuTabPolicy.EPP, which equals
 -- g_rlMenu.trailerCounterpart for the EPP onOpen redirect.
 RLTransferAdapter._adapters[RLMenuTabPolicy.EPP] = RLTransferEppAdapter
 

@@ -24,14 +24,8 @@
 -- development, "0.0.0.1" is experiment + stable. isStableVersion() therefore
 -- answers axis 2 ONLY - use isProductionVersion() for "released AND stable".
 --
--- Any suffix that is not a recognized -dev form (e.g. "-rc.1", "-dev 2",
--- "-dev.1-hotfix") is a PARSE FAILURE, not a stable version. Guessing "stable"
--- for an unrecognized suffix would make a release candidate indistinguishable
--- from a shipped release; failing to parse keeps every predicate false instead.
---
--- LOGGING: the caller supplies its own logger, which this module then uses for
--- every message. Nothing is keyed by mod name, so `rmSetLoglevel <YourLogger>`
--- governs these diagnostics like any other line the mod emits.
+-- Any suffix other than a -dev form, such as "-rc.1" or
+-- "-dev.1-hotfix", is a PARSE FAILURE, not a stable version.
 -- ============================================================================
 
 -- Idempotent initialization (safe to source multiple times)
@@ -180,7 +174,7 @@ function RmVersion.parse(versionStr)
 
     if suffix ~= nil then
         local tag, num = string.match(string.lower(suffix), "^(%a+)%.?(%d*)$")
-        if tag ~= "dev" then
+        if tag ~= "dev" or string.sub(suffix, -1) == "." then
             return nil, string.format("unrecognized suffix '%s' in '%s' - only '-dev' and " ..
                 "'-dev.N' are recognized", suffix, s)
         end
@@ -387,10 +381,8 @@ end
 -- Split into two named readers so each can be exercised directly by a test
 -- against the real game APIs, rather than being reachable only through forMod.
 
----Read a mod's declared version from the mod manager.
----This is the normal path: loadModDesc() registers every mod (and its version)
----before loadMod() sources any extraSourceFiles, so it resolves even when
----called from a mod's main.lua.
+---Read a mod's version from the mod manager. Every mod is registered before any
+---mod's scripts load, so main.lua can call this.
 ---@param modName string
 ---@return string|nil version
 function RmVersion._readVersionFromModManager(modName)
@@ -405,9 +397,8 @@ function RmVersion._readVersionFromModManager(modName)
     return mod.version
 end
 
----Read a mod's declared version straight from its modDesc.xml.
----Fallback for contexts that run before mod registration - an internal mod's
----preLoadSourceFiles block.
+---Read a mod's version from its modDesc.xml, for when the mod manager does not
+---know the mod.
 ---@param modName string
 ---@return string|nil version
 function RmVersion._readVersionFromModDesc(modName)
