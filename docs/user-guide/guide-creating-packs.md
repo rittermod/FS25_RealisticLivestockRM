@@ -218,6 +218,16 @@ RLRM prices every animal on two values: a **meat value** and a **herd value** (w
 
 **Defaults.** An attribute a `<subType>` leaves out takes the type's value; one the type leaves out stays unset, and a type with no `finishAgeMonth` has no value data at all. `youngExponent`, shares, weights and `premium` are plain numbers with no unit. A sex whose herd curve has no `reference` gets no herd value at all, not even as a producer, and neither does a female without a herd anchor or `anchorAgeMonth` (a horse's or alpaca's herd value comes instead from the care price it sells for). `uplift` is `ramp` unless it says `full`, and `ramp` needs `upliftFromMonth` and a meat anchor. `producerShare` defaults to 0.558 (not for alpacas, below).
 
+**Required fields.** RLRM works out a value only when every field it needs is there, from your block or from the type. When you change a `mode`, add the fields of the new mode:
+
+- `<valueClass mode="slide">` needs `primeEndMonth`, a later `cullFromMonth`, `female` and `male`.
+- `<valueClass mode="status">` needs `female`, `male` and `bullFromMonth`.
+- `<valueOldAge mode="window">` needs `startMonth`, a later `endMonth`, and `floor`.
+- `<valueOldAge mode="step">` needs `fromMonth` and `factor`.
+- The herd value of cattle, pigs, sheep, goats and chickens needs a `<valueHerdCurve>` with a `reference` for the breed's sex. A female also needs `anchorAgeMonth`, and `upliftFromMonth` unless `uplift` is `full`. `maleHerdScale` needs a curve key with a value of 1 or more.
+
+If a field is missing, the breed gets no meat value or no herd value, and the game log names the field: `ValueData: 'COW_ANGUS' has incomplete meat data (valueOldAge mode window lacks startMonth)`. A breed with no herd curve at all gets no herd value, and the log names that only for a female breed with its own `<valueAnchor herd>`. The log names one missing field at a time for each value, so check it again after a fix.
+
 A horse or alpaca pack row takes a finish age like any other type, but it needs its own `<valueAnchor meat>`: nothing is worked out from `sellPrice` for these types, so a row without one logs a warning and gets no meat value. For an alpaca, `<valueHerd producerShare>` is the share of a year's fleece its herd value counts, with no default: without it the fleece adds nothing.
 
 `family` on `<valueClass>`, `<valueHerdCurve>` and `<valueIndex>` is optional except on `<valueIndex>`: an element with a family applies to breeds of that family, one without applies to all. A breed's family is its own `<valueMeat family>`, else the type's.
