@@ -153,7 +153,7 @@ local function slideClass(class, age, intact)
 end
 
 
---- Old age: step multiplies from fromMonth; window moves the class toward floor across the window.
+--- Old age: step multiplies from fromMonth; window lowers the class toward floor, never raises it.
 local function oldAgeClass(oldAge, age, value)
     if oldAge.mode == "step" then
         if age >= oldAge.fromMonth then
@@ -164,6 +164,11 @@ local function oldAgeClass(oldAge, age, value)
             tostring(oldAge.fromMonth))
         return value
     elseif oldAge.mode == "window" then
+        if oldAge.floor >= value then
+            Log:trace("RLAnimalValue: old-age window skipped, class %s not above floor %s", tostring(value),
+                tostring(oldAge.floor))
+            return value
+        end
         local tOld = clamp((age - oldAge.startMonth) / (oldAge.endMonth - oldAge.startMonth), 0, 1)
         Log:trace("RLAnimalValue: old-age window t=%s floor=%s", tostring(tOld), tostring(oldAge.floor))
         return value + (oldAge.floor - value) * tOld
