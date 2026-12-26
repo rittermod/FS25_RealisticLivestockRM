@@ -123,7 +123,9 @@
         <text name="rl_ui_pane_breedingValue" text="Da riproduzione"/>
         <text name="rl_ui_pane_productionValue" text="Da produzione"/>
         <text name="rl_ui_pane_askingPrice" text="Prezzo richiesto"/>
+        <text name="rl_ui_pane_salePrice" text="Prezzo di vendita"/>
         <text name="rl_ui_pane_sickCannotBeSold" text="Malato - non vendibile"/>
+        <text name="rl_ui_pane_monitorHint" text="?: applica un monitor per visualizzare questi valori"/>
         <text name="rl_ui_valueReason_CASTRATED" text="Castrato"/>
         <text name="rl_ui_valueReason_INFERTILE" text="Infertile"/>
         <text name="rl_ui_valueReason_PAST_BREEDING_AGE" text="Oltre l'età riproduttiva"/>
@@ -147,7 +149,7 @@
         <text name="rl_ui_male" text="Maschio"/>
         <text name="rl_ui_female" text="Femmina"/>
         <text name="rl_ui_weight" text="Peso"/>
-        <text name="rl_ui_weightWithNormal" text="%s (media %s)"/>
+        <text name="rl_ui_weightWithNormal" text="%s (Peso Standard %s)"/>
         <text name="rl_ui_targetWeight" text="Peso obiettivo"/>
         <text name="rl_ui_value" text="Valore"/>
         <text name="rl_ui_valuePerKilo" text="Valore per kg"/>
