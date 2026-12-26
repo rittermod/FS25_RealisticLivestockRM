@@ -14,7 +14,7 @@
         <text name="fillType_bull_highland_cattle" text="Toro Highland"/>
         <text name="fillType_cow_brahman" text="Brahman"/>
         <text name="fillType_bull_brahman" text="Toro Brahman"/>
-        <text name="animal_descriptionBullFeed" text="Ai tori piaciono l'erba, il fieno e la TMR."/>
+        <text name="animal_descriptionBullFeed" text="Ai tori piacciono l'erba, il fieno e la TMR."/>
         <text name="animal_descriptionBullYoung" text="Questo è un vitello maschio."/>
         <text name="animal_descriptionBullReproduction" text="I tori sani e più vecchi di 12 mesi possono riprodursi."/>
         <text name="rl_descriptionCowReproduction" text="Le mucche sane e più vecchie di 12 mesi possono riprodursi."/>
