@@ -47,8 +47,8 @@
         <text name="animal_group_alpacas" text="Alpaca"/>
         <text name="animal_descriptionAlpacaYoung" text="Gli alpaca giovani hanno bisogno di fieno o erba oltre che di acqua, ma non producono ancora vello."/>
         <text name="animal_descriptionAlpacaAdult" text="Gli alpaca adulti hanno bisogno di fieno o erba oltre che di acqua e producono un vello pregiato."/>
-        <text name="animal_descriptionAlpacaReproduction" text="Gli Alpaca femmine sani e più vecchi di 14 mesi possono riprodursi."/>
-        <text name="animal_descriptionAlpacaMaleReproduction" text="Gli Alpaca maschi sani e più vecchi di 24 mesi possono riprodursi."/>
+        <text name="animal_descriptionAlpacaReproduction" text="Le femmine di alpaca sane e più vecchie di 14 mesi possono riprodursi."/>
+        <text name="animal_descriptionAlpacaMaleReproduction" text="I maschi di alpaca sani e più vecchi di 24 mesi possono riprodursi."/>
         <text name="rl_descriptionSheepReproduction" text="Le pecore sane e più vecchie di 8 mesi possono riprodursi."/>
 
         <!-- GOATS -->
@@ -72,7 +72,7 @@
         <text name="fillType_alpaca_brown" text="Alpaca marrone"/>
         <text name="fillType_alpaca_brown_male" text="Alpaca marrone maschio"/>
         <text name="fillType_alpaca_grey" text="Alpaca grigio"/>
-        <text name="fillType_alpaca_grey_male" text="Alpaca girgio maschio"/>
+        <text name="fillType_alpaca_grey_male" text="Alpaca grigio maschio"/>
         <text name="fillType_alpaca_fawn" text="Alpaca biondo"/>
         <text name="fillType_alpaca_fawn_male" text="Alpaca biondo maschio"/>
         <text name="animal_descriptionStallionFeed" text="Gli stalloni amano il fieno, l'avena e il sorgo."/>
@@ -149,7 +149,7 @@
         <text name="rl_ui_male" text="Maschio"/>
         <text name="rl_ui_female" text="Femmina"/>
         <text name="rl_ui_weight" text="Peso"/>
-        <text name="rl_ui_weightWithNormal" text="%s (Peso Standard %s)"/>
+        <text name="rl_ui_weightWithNormal" text="%s (Peso standard %s)"/>
         <text name="rl_ui_targetWeight" text="Peso obiettivo"/>
         <text name="rl_ui_value" text="Valore"/>
         <text name="rl_ui_valuePerKilo" text="Valore per kg"/>
@@ -289,8 +289,8 @@
         <text name="rl_ui_herdsmanRecentlyBought" text="Acquisto recente del mandriano"/>
         <text name="rl_ui_herdsmanWages" text="Stipendi del mandriano"/>
         <text name="finance_herdsmanWages" text="Stipendi del mandriano"/>
-        <text name="rl_ui_medicine" text="Medicina"/>
-        <text name="finance_medicine" text="Medicina"/>
+        <text name="rl_ui_medicine" text="Farmaci"/>
+        <text name="finance_medicine" text="Farmaci"/>
         <text name="rl_ui_semenPurchase" text="Acquisto seme"/>
         <text name="rl_ui_semenPurchase_github" text="Acquisto seme"/>
         <text name="finance_semenPurchase" text="Acquisto seme"/>
@@ -437,13 +437,13 @@
         <text name="rl_settings_accidentsChance_tooltip" text="Modifica la probabilità che gli animali vengano rimossi a causa di incidenti casuali"/>
         <text name="rl_settings_accidentsChance_tooltip_github" text="Modifica la probabilità che gli animali muoiano a causa di incidenti casuali"/>
 
-        <text name="rl_settings_foodScale_label" text="Scala alimentazione"/>
+        <text name="rl_settings_foodScale_label" text="Fabbisogno alimentare"/>
         <text name="rl_settings_foodScale_tooltip" text="Modifica la quantità di cibo mangiata dagli animali"/>
 
         <text name="rl_settings_maxDealerAnimals_label" text="Numero massimo di animali del rivenditore"/>
         <text name="rl_settings_maxDealerAnimals_tooltip" text="Modifica il numero massimo di animali che il rivenditore di animali avrà in stock per ogni tipo di animale"/>
         <text name="rl_settings_dealerQuality_label" text="Qualità commerciante di animali"/>
-        <text name="rl_settings_dealerQuality_tooltip" text="Determina la qualità - e il costo - degli animali offerti dal commerciante. Budget sono più scarsi ed economici; Premium sono migliori e più costosi. Questa operazione sostituisce gli animali offerti. Non influisce sugli animali IA usati per l'inseminazione."/>
+        <text name="rl_settings_dealerQuality_tooltip" text="Determina la qualità e il prezzo degli animali offerti dal commerciante. Budget: animali di qualità inferiore e più economici; Premium: animali di qualità superiore e più costosi. La modifica sostituisce gli animali attualmente disponibili. Non influisce sugli animali utilizzati per l'inseminazione artificiale."/>
         <text name="rl_settings_dealerQuality_texts_1" text="Budget"/>
         <text name="rl_settings_dealerQuality_texts_2" text="Standard"/>
         <text name="rl_settings_dealerQuality_texts_3" text="Premium"/>
@@ -460,7 +460,7 @@
         <text name="rl_settings_dealerSale_tooltip" text="Scegli quali animali e gruppi di età il commerciante offre in vendita. Questa operazione sostituisce gli animali offerti."/>
         <text name="rl_settings_dealerSale_text" text="Scegli animali in vendita"/>
         <text name="rl_settings_diseaseSelection_label" text="Scegli le malattie"/>
-        <text name="rl_settings_diseaseSelection_tooltip" text="Scegli quali malattie usare. Disattivarne uno interrompe l'insorgere di nuovi casi; gli animali che ne sono già affetti guariscono o muoiono, come avviene di consueto."/>
+        <text name="rl_settings_diseaseSelection_tooltip" text="Scegli quali malattie usare. Disattivarne una interrompe l'insorgere di nuovi casi; gli animali che ne sono già affetti guariscono o muoiono, come avviene di consueto."/>
 
         <text name="rl_settings_resetAIAnimals_label" text="Reimposta animali IA"/>
         <text name="rl_settings_resetAIAnimals_tooltip" text="Rimuovi tutti gli animali IA disponibili per l'inseminazione artificiale e rimpiazzali con nuovi animali generati casualmente"/>
@@ -525,11 +525,11 @@
         <text name="rl_help_pregnancy_1" text="Le femmine richiedono almeno 1 maschio per poter potenzialmente rimanere incinte. Entrambi gli animali devono avere età e salute corrette e devono appartenere alla stessa specie. L'accoppiamento tra razze diverse (ad es. mucca Holstein e toro Angus) è consentito."/>
         <text name="rl_help_pregnancy_2" text="L'accoppiamento tra consanguinei non è consentito. Se un maschio e una femmina sono direttamente imparentati, non si riprodurranno."/>
         <text name="rl_help_pregnancy_3" text="La probabilità che una femmina rimanga incinta dipende dalla fertilità sia sua sia del maschio. Una femmina con fertilità più alta ha anche una probabilità significativamente maggiore di produrre più cuccioli alla volta."/>
-        <text name="rl_help_pregnancy_4" text="Una volta incinta, la femmina inizierà a portare i cuccioli. Puoi vedere la data prevista del parto e il numero di cuccioli guardando l'animale nel recinto o cliccando su di lei nel menu animali."/>
+        <text name="rl_help_pregnancy_4" text="Una volta incinta, la femmina inizierà la gestazione. Puoi vedere la data prevista del parto e il numero di cuccioli guardando l'animale nel recinto o cliccando su di lei nel menu animali."/>
         <text name="rl_help_pregnancy_5" text="Quando raggiunge la data del parto, darà alla luce i suoi piccoli. Tuttavia, i neonati hanno una certa probabilità di essere rimossi, così come la madre se la gravidanza va male. I neonati nati in un recinto sovraffollato verranno venduti automaticamente."/>
 
         <text name="rl_help_production_title" text="Produzione"/>
-        <text name="rl_help_production_1" text="Le mucche di qualsiasi razza inizieranno a produrre latte solo dopo il parto. Una volta partorito, la mucca produrrà latte in modo esponenziale per 3 mesi, poi la produzione calerà lentamente nei 6 mesi successivi. A 10 mesi dalla gravidanza, la mucca smetterà di produrre latte fino alla gravidanza successiva."/>
+        <text name="rl_help_production_1" text="Le mucche di qualsiasi razza inizieranno a produrre latte solo dopo il parto. Dopo il parto, la mucca produrrà latte in modo esponenziale per 3 mesi, poi la produzione calerà lentamente nei 6 mesi successivi. A 10 mesi dalla gravidanza, la mucca smetterà di produrre latte fino alla gravidanza successiva."/>
         <text name="rl_help_production_2" text="Le pecore producono lana nei mesi caldi. Nei mesi freddi, sotto i 12°C, non produrranno lana."/>
         <text name="rl_help_production_3" text="La produzione di latte, lana e uova è ulteriormente influenzata dalla genetica dell'animale. Un animale con una buona genetica produttiva produrrà di più, mentre un animale con una genetica scarsa produrrà pochissimo."/>
 
@@ -540,7 +540,7 @@
         <text name="rl_help_genetics_title" text="Genetica"/>
         <text name="rl_help_genetics_1" text="Ogni animale ha 4 diversi valori genetici: metabolismo, fertilità, salute e qualità. La genetica viene combinata tra madre e padre e poi trasmessa ai figli."/>
         <text name="rl_help_genetics_2" text="Il metabolismo influisce sulla capacità dell'animale di convertire il cibo in peso e sulla quantità che mangia."/>
-        <text name="rl_help_genetics_3" text="La fertilità influisce sulla probabilità che l'animale rimanga incinta, o che fecondi una femmina, e sul numero di cuccioli che produrrà."/>
+        <text name="rl_help_genetics_3" text="La fertilità influisce sulla probabilità che l'animale rimanga incinta o fecondi una femmina, nonché sul numero di piccoli per parto."/>
         <text name="rl_help_genetics_4" text="La salute influisce sulle condizioni di salute dell'animale e sulla sua probabilità di essere rimosso ogni mese. Un animale con una genetica di salute più alta avrà anche una vita più lunga."/>
         <text name="rl_help_genetics_5" text="La qualità influisce sul valore dell'animale stesso; un animale di qualità più alta verrà venduto a molto di più."/>
         <text name="rl_help_genetics_6" text="Bovini, pecore e polli hanno anche una genetica produttiva, che influisce su quanta produzione di latte/uova/lana hanno."/>
@@ -556,7 +556,7 @@
         <text name="rl_ui_resumeTreatment" text="Riprendi trattamento"/>
         <text name="rl_ui_stopTreatment" text="Interrompi trattamento"/>
         <text name="rl_ui_cull" text="Abbatti"/>
-        <text name="rl_ui_cullConfirm" text="Abbattere %s? Viene rimosso definitivamente dalla tua mandria, e riceverai %s come indennizzo."/>
+        <text name="rl_ui_cullConfirm" text="Abbattere %s? Verrà rimosso definitivamente dalla tua mandria, e riceverai %s come indennizzo."/>
         <text name="rl_ui_startTreatmentConfirm" text="Iniziare il trattamento di %s per %s? Il ciclo dura %s e costa %s al mese."/>
         <text name="rl_ui_resumeTreatmentConfirm" text="Riprendere il trattamento di %s per %s? Il ciclo prevede ancora %s e ha un costo di %s al mese."/>
         <text name="rl_ui_stopTreatmentConfirm" text="Interrompere il trattamento di %s per %s? Durante l'interruzione non viene addebitato alcun costo e, in caso di ripresa, i mesi già fruiti rimangono validi."/>
@@ -648,7 +648,7 @@
         <text name="rl_message_aiManager_moveSkippedSick_single" text="Il mandriano ha saltato 1 animale (Gli animali malati non possono andare al macello)"/>
         <text name="rl_message_aiManager_moveSkippedSick_multiple" text="Il mandriano ha saltato %s animali (Gli animali malati non possono andare al macello)"/>
         <text name="rl_message_aiManager_horseCare_single" text="Il mandriano ha accudito 1 cavallo"/>
-        <text name="rl_message_aiManager_horseCare_multiple" text="Il mandriano ha accudito %s cavalli "/>
+        <text name="rl_message_aiManager_horseCare_multiple" text="Il mandriano ha accudito %s cavalli"/>
         <text name="rl_message_aiManager_vaccinated_single" text="Il mandriano ha vaccinato 1 animale per %s"/>
         <text name="rl_message_aiManager_vaccinated_multiple" text="Il mandriano ha vaccinato %s animali per %s"/>
         <text name="rl_message_aiManager_culled_single" text="Il mandriano ha abbattuto 1 animale per %s"/>
@@ -733,7 +733,7 @@
         <text name="rl_menu_messages_confirm_delete_all" text="Eliminare tutti i %s messaggi? L'operazione non può essere annullata."/>
         <text name="rl_menu_messages_delete_all_button" text="Elimina tutto"/>
         <text name="rl_menu_messages_delete_button" text="Elimina"/>
-        <text name="rl_menu_messages_empty" text="Nessun messaggio ancora"/>
+        <text name="rl_menu_messages_empty" text="Nessun messaggio per il momento"/>
         <text name="rl_menu_messages_no_farm" text="Devi possedere una fattoria per visualizzare i messaggi"/>
         <text name="rl_menu_messages_summary" text="%s messaggi"/>
         <text name="rl_menu_messages_title" text="Messaggi"/>
@@ -819,7 +819,7 @@
         <text name="rl_menu_herdsman_husbandry_count" text="%d selezionati"/>
         <text name="rl_menu_herdsman_husbandry_picker_title" text="Seleziona allevamenti"/>
         <text name="rl_menu_herdsman_husbandry_picker_empty" text="Nessun allevamento disponibile per questa regola."/>
-        <text name="rl_menu_dealerSale_title" text="Animali in Vendita."/>
+        <text name="rl_menu_dealerSale_title" text="Animali in Vendita"/>
         <text name="rl_menu_dealerSale_empty" text="Nessun animale disponibile da questo commerciante."/>
         <text name="rl_menu_herdsman_husbandry_emptyRejected" text="Seleziona almeno un allevamento."/>
         <text name="rl_menu_herdsman_filter_picker_currentUnavailable" text="Il filtro corrente non è disponibile per questa operazione."/>
